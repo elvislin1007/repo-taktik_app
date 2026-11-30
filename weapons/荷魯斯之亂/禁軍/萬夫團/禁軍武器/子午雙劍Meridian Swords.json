@@ -21,7 +21,7 @@
     {
       "icon": "mode",
       "name": "擒虹蛇Grasp the Rainbow Serpent",
-      "rules": "致命",
+      "rules": "即死",
       "RNG": "CC1",
       "STR": "+11",
       "D": "3",
@@ -31,7 +31,7 @@
     {
       "icon": "mode",
       "name": "斷雲手Hands Cut the Clouds",
-      "rules": "✶致命",
+      "rules": "✶即死",
       "RNG": "CC1",
       "STR": "+7",
       "D": "2",

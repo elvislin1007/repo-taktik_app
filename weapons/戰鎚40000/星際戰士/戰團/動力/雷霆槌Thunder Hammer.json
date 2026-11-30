@@ -1,7 +1,7 @@
 {
   "type": "melee",
   "name": "雷霆槌Thunder Hammer",
-  "rules": "能量力場、沉重",
+  "rules": "能量力場、後攻2",
   "RNG": "CC1",
   "STR": "+8",
   "D": "3",

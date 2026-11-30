@@ -99,7 +99,7 @@
     {
       "type": "ranged",
       "name": "處決者爆彈步槍Executor Bolt Rifle",
-      "rules": "爆彈、重刑、光學",
+      "rules": "爆彈、重型、光學",
       "RNG": "36(6-42)",
       "STR": "11",
       "D": "2",

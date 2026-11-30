@@ -48,7 +48,7 @@
     {
       "type": "ranged",
       "name": "特斯拉卡賓槍Tesla carbine",
-      "rules": "特斯拉、✶連擊2、突擊",
+      "rules": "能量、✶連擊2、突擊",
       "RNG": "24",
       "STR": "9",
       "D": "1",

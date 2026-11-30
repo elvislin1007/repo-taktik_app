@@ -1,7 +1,7 @@
 {
   "type": "melee",
   "name": "腐化戰斧Tainted Axe",
-  "rules": "後攻1、✶致命",
+  "rules": "後攻1、✶即死",
   "RNG": "CC1",
   "STR": "+7",
   "D": "1",

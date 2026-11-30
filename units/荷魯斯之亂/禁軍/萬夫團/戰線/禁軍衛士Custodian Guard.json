@@ -80,7 +80,7 @@
     {
       "type": "melee",
       "name": "悲憫匕首Misericordia",
-      "rules": "能量力場、額外攻擊、即死",
+      "rules": "能量力場、額外、即死",
       "RNG": "CC1",
       "STR": "+4",
       "D": "1",
@@ -142,7 +142,7 @@
         {
           "icon": "ranged",
           "name": "射擊Shooting",
-          "rules": "突擊、能量、致命、過熱1",
+          "rules": "突擊、能量、即死、過熱1",
           "RNG": "18",
           "STR": "12",
           "D": "3",
@@ -248,7 +248,7 @@
         {
           "icon": "mode",
           "name": "擒虹蛇Grasp the Rainbow Serpent",
-          "rules": "致命",
+          "rules": "即死",
           "RNG": "CC1",
           "STR": "+11",
           "D": "3",
@@ -258,7 +258,7 @@
         {
           "icon": "mode",
           "name": "斷雲手Hands Cut the Clouds",
-          "rules": "✶致命",
+          "rules": "✶即死",
           "RNG": "CC1",
           "STR": "+7",
           "D": "2",
@@ -270,7 +270,7 @@
     {
       "type": "melee",
       "name": "烈陽動力拳套Solerite Power Gauntlet",
-      "rules": "能量力場、沉重",
+      "rules": "能量力場、後攻2",
       "RNG": "CC1",
       "STR": "+11",
       "D": "3",

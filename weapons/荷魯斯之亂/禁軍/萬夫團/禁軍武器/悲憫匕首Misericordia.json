@@ -1,7 +1,7 @@
 {
   "type": "melee",
   "name": "悲憫匕首Misericordia",
-  "rules": "能量力場、額外攻擊、即死",
+  "rules": "能量力場、額外、即死",
   "RNG": "CC1",
   "STR": "+4",
   "D": "1",

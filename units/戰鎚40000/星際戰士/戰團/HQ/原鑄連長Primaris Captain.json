@@ -101,7 +101,7 @@
     {
       "type": "ranged",
       "name": "精工潛行爆彈步槍Stalker Bolt Rifle",
-      "rules": "爆彈、重型、瞄準1",
+      "rules": "爆彈、重型、光學",
       "RNG": "30(6-36)",
       "STR": "10",
       "D": "2",
@@ -183,7 +183,7 @@
     {
       "type": "melee",
       "name": "雷霆槌Thunder Hammer",
-      "rules": "能量力場、沉重",
+      "rules": "能量力場、後攻2",
       "RNG": "CC1",
       "STR": "+8",
       "D": "3",

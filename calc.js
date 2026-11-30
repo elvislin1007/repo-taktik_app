@@ -301,8 +301,11 @@
   const fmtSigned = (v) => (v >= 0 ? '+' : '−') + Math.abs(v);
 
   // ---------- 武器 ----------
+  // RNG、STR、D、AS、RL 填「-」＝ ×1（不加、不扣；特殊道具四個值都可以是 -）
+  const isDash = (v) => /^\s*[-－—]\s*$/.test(String(v == null ? '' : v));
   function asMult(asText, rules, type, warn, name) {
     const s = String(asText || '').trim();
+    if (isDash(s)) return [1, '- ×1'];
     if (type === 'melee' || type === 'shield') {
       if (s === '' || /^\+?0$/.test(s)) return [1, '一般 ×1'];
       if (/^-1$/.test(s)) return [0.7, '慢 ×0.7'];
@@ -378,19 +381,20 @@
     const isShooting = type === 'ranged' || type === 'grenade';
 
     const [asM, asTxt] = asMult(w.AS, rules, type, warn, name);
-    const dPair = String(w.D || '').split('/').map(num);
+    const dPair = isDash(w.D) ? [1] : String(w.D || '').split('/').map(num);
     const dmg = (d) => 1 + (d - 1) * 0.3;
     let lines = [];
     let total = 0;
 
     if (isShooting) {
-      const strPair = String(w.STR || '').split('/').map(num);
-      const rngV = num(w.RNG);
-      const rngM = rngV * 0.05;
+      const strDash = isDash(w.STR), rngDash = isDash(w.RNG);
+      const strPair = strDash ? [] : String(w.STR || '').split('/').map(num);
+      const rngV = rngDash ? '-' : num(w.RNG);
+      const rngM = rngDash ? 1 : rngV * 0.05;
       const [rlM, rlTxt] = rlMult(w.RL);
-      const base = STR_BASE[strPair[0]];
+      const base = strDash ? 0 : STR_BASE[strPair[0]];
       if (base == null) warn.push(`${name}：STR「${w.STR || ''}」查不到基數`);
-      if (isNaN(rngV)) warn.push(`${name}：RNG 沒有數字`);
+      if (!rngDash && isNaN(rngV)) warn.push(`${name}：RNG 沒有數字`);
       const direct = ((base || 0) + baseAdd) * dmg(dPair[0]) * rngM * (1 + add) * asM * rlM * mod;
       lines.push(`(${base} + ${baseAdd}) × ${r2(dmg(dPair[0]))} × ${r2(rngM)} × ${r2(1 + add)} × ${r2(asM)} × ${rlM} × ${r2(mod)}`);
       total = direct;
@@ -406,20 +410,24 @@
       else if (strPair.length > 1) warn.push(`${name}：STR 有兩個值但沒有 HE／HEAT 半徑`);
       out.steps.push({ label: `武器：${name}${type === 'grenade' ? '（手榴彈）' : ''}`, calc: `RNG ${rngV}、STR ${w.STR}、D ${w.D}、AS ${asTxt}、${rlTxt}；規則 ${addP.join('、') || '無'}${baseP.length ? '；基數加值 ' + baseP.join('、') : ''}${modP.length ? '；修正 ' + modP.join('、') : ''}`, value: '' });
     } else {
-      const x = meleeX(w.STR);
-      const strIdx = 2 * x - 1;
-      const base = STR_BASE[strIdx];
+      const strDash = isDash(w.STR);
+      const x = strDash ? '-' : meleeX(w.STR);
+      const strIdx = strDash ? '-' : 2 * x - 1;
+      const base = strDash ? 0 : STR_BASE[strIdx];
       if (base == null) warn.push(`${name}：近戰 STR 要填 +X（例 +6），「${w.STR || ''}」查不到`);
       const rngTxt = String(w.RNG || '').trim().toUpperCase();
       let rngM = 1;
       if (rngTxt === 'CC2') rngM = 1.1;
-      else if (rngTxt !== 'CC1' && rngTxt !== '') warn.push(`${name}：近戰 RNG 要填 CC1 或 CC2`);
+      else if (rngTxt !== 'CC1' && rngTxt !== '' && !isDash(rngTxt)) warn.push(`${name}：近戰 RNG 要填 CC1 或 CC2`);
       total = ((base || 0) + baseAdd) * 2 * dmg(dPair[0]) * rngM * (1 + add) * asM * mod;
       lines.push(`(${base} + ${baseAdd}) × 2 × ${r2(dmg(dPair[0]))} × ${rngM} × ${r2(1 + add)} × ${r2(asM)} × ${r2(mod)}`);
       out.steps.push({ label: `武器：${name}（${type === 'shield' ? '盾牌' : '近戰'}）`, calc: `${rngTxt || 'CC1'}、STR +${x}（查 STR ${strIdx}）、D ${w.D}、AS ${asTxt}；規則 ${addP.join('、') || '無'}${baseP.length ? '；基數加值 ' + baseP.join('、') : ''}${modP.length ? '；修正 ' + modP.join('、') : ''}`, value: '' });
     }
-    const rounded = round5(total);
+    let rounded = round5(total);
     out.steps.push({ label: '　算式', calc: lines.join('；') + ` = ${r2(total)} → 取整`, value: rounded });
+    // 武器說明最後寫「分數」→ 直接加（特殊道具：數值都填 -，能力寫在說明、分數寫在最後）
+    const ts = parseAbility({ text: w.text }).score;
+    if (!isNaN(ts)) { rounded += ts; out.steps.push({ label: `　${name} 說明的分數`, calc: '說明最後寫的「分數」', value: ts }); }
     return rounded;
   }
 

@@ -99,7 +99,7 @@
     {
       "type": "ranged",
       "name": "潛行爆彈步槍Stalker Bolt Rifle",
-      "rules": "爆彈、重刑、光學",
+      "rules": "爆彈、重型、光學",
       "RNG": "30(6-36)",
       "STR": "10",
       "D": "2",
