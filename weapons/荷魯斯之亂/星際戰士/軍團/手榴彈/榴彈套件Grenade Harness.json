@@ -1,7 +1,7 @@
 {
   "type": "grenade",
   "name": "榴彈套件Grenade Harness",
-  "rules": "HE3”、突擊、額外攻擊",
+  "rules": "HE3”、突擊、額外",
   "RNG": "12",
   "STR": "6",
   "D": "3",
@@ -11,5 +11,5 @@
   "faction": "星際戰士",
   "subfaction": "軍團",
   "category": "手榴彈",
-  "savedAt": "2026-11-24T12:00:00.000Z"
+  "savedAt": "2026-11-30T10:30:11.183Z"
 }
