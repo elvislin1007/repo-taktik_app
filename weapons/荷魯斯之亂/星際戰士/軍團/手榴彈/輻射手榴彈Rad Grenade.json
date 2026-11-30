@@ -1,7 +1,7 @@
 {
   "type": "grenade",
   "name": "輻射手榴彈Rad Grenade",
-  "rules": "AOE 3”、輻射",
+  "rules": "AOE 3”、輻射1",
   "RNG": "8",
   "STR": "3",
   "D": "1",
@@ -11,5 +11,5 @@
   "faction": "星際戰士",
   "subfaction": "軍團",
   "category": "手榴彈",
-  "savedAt": "2026-11-24T12:00:00.000Z"
+  "savedAt": "2026-11-30T10:28:50.890Z"
 }
