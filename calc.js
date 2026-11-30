@@ -93,11 +93,12 @@
 
   // 04 額外加成的係數（公式形狀寫在程式裡，係數可以從關鍵字資料庫改）
   const EXTRA_DEF = {
-    '熱視線': { k: 0.3 }, '夜視': { k: 0.3 }, '先進視覺': { k: 0.6 },       // k × (距離 − 6)
-    '法術視覺': { v: 10 }, '盲視': { v: 10 },                               // 固定
+    '熱視線': { k: 0.3 }, '夜視': { k: 0.3 }, '先進視覺': { k: 0.6 }, '法術視線': { k: 0.3 }, // k × (距離 − 6)
+    '盲視': { v: 10 },                                                      // 固定
     '領導': { ind: 30, troop: 6 },                                         // 每級（Lv1 不算）：獨立／部隊
     '戰術家': { ind: 30, troop: 6 },                                       // × X
-    '維修': { ind: 15, troop: 3 }, '醫療': { ind: 15, troop: 3 }, '法術': { ind: 15, troop: 3 },
+    '維修': { ind: 15, troop: 3 }, '醫療': { ind: 15, troop: 3 },
+    '法術': { ind: 15, troop: 3 },                                         // 法術等級：每級；法術(X)、靈能者(LvX) 都算（會的法術另外寫在能力裡，每個 15）
     '抗性': { small: 0.1, big: 0.2 },                                      // 小抗性／大抗性 每級（本體加乘）
     '反-': { k: 5 },                                                       // 武器基數 + k × (7 − X)
     'HE': { k: 0.5 }, 'HEAT': { k: 0.5 },                                  // 爆炸分數的權重：直擊 ＋ 爆炸 × k
@@ -230,12 +231,12 @@
       // 類型
       if (TYPE_KEYS.includes(r.name) && (r.arg == null || r.name === '人物')) { ignored.push(tok + '（類型）'); return; }
       // 額外加成（04）
-      if (['熱視線', '夜視', '先進視覺'].includes(r.name) && r.arg != null) {
-        const n = dist(r.arg); const x = n - 6; const k = ex(r.name, 'k');
+      if (['熱視線', '夜視', '先進視覺', '法術視線', '法術視覺'].includes(r.name) && r.arg != null) {
+        const n = dist(r.arg); const x = n - 6; const k = ex(r.name === '法術視覺' ? '法術視線' : r.name, 'k');
         extras.push({ name: tok + tag, calc: `X = ${n} − 6 = ${x}；${k} × ${x}`, value: k * x });
         return;
       }
-      if (['法術視覺', '盲視'].includes(r.name) && r.arg == null) { extras.push({ name: tok + tag, calc: '固定', value: ex(r.name, 'v') }); return; }
+      if (r.name === '盲視' && r.arg == null) { extras.push({ name: tok + tag, calc: '固定', value: ex(r.name, 'v') }); return; }
       if (r.name === '領導') {
         const lv = num(r.arg);
         const per = independent ? ex('領導', 'ind') : ex('領導', 'troop');
@@ -247,8 +248,9 @@
         extras.push({ name: tok, calc: `${per} × ${x}`, value: per * x });
         return;
       }
-      if (['維修', '醫療', '法術'].includes(r.name) && r.arg != null) {
-        const x = num(r.arg); const per = independent ? ex(r.name, 'ind') : ex(r.name, 'troop');
+      if (['維修', '醫療', '法術', '靈能者'].includes(r.name) && r.arg != null) {
+        const key = r.name === '靈能者' ? '法術' : r.name;
+        const x = num(String(r.arg).replace(/^\s*Lv\s*/i, '')); const per = independent ? ex(key, 'ind') : ex(key, 'troop');
         extras.push({ name: tok, calc: `${per} × ${x}`, value: per * x });
         return;
       }
