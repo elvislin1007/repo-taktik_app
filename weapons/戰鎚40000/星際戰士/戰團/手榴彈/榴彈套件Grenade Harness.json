@@ -3,13 +3,13 @@
   "name": "榴彈套件Grenade Harness",
   "rules": "HE3”、突擊、額外",
   "RNG": "12",
-  "STR": "6",
-  "D": "3",
+  "STR": "7/7",
+  "D": "3/1",
   "AS": "1",
   "RL": "-",
   "series": "戰鎚40000",
   "faction": "星際戰士",
   "subfaction": "戰團",
   "category": "手榴彈",
-  "savedAt": "2026-11-24T12:00:00.000Z"
+  "savedAt": "2026-12-01T02:15:27.497Z"
 }
