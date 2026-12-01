@@ -94,7 +94,7 @@
       },
       {
         "label": "武器：鏈鋸劍Chainsword（近戰）",
-        "calc": "CC1、STR +3（查 STR 5）、D 1、AS 一般 ×1；規則 撕碎 +0.3",
+        "calc": "CC1、STR +3（查 STR 5）、D 1、AS 中 ×1；規則 撕碎 +0.3",
         "value": ""
       },
       {

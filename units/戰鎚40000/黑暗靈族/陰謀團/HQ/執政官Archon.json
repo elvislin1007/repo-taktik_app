@@ -74,7 +74,7 @@
       },
       {
         "label": "武器：動力劍Power Sword（近戰）",
-        "calc": "CC1、STR +6（查 STR 11）、D 1、AS 一般 ×1；規則 能量力場 +0.2",
+        "calc": "CC1、STR +6（查 STR 11）、D 1、AS 中 ×1；規則 能量力場 +0.2",
         "value": ""
       },
       {

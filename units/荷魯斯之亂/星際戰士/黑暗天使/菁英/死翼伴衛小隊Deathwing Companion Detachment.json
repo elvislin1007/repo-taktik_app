@@ -346,7 +346,7 @@
       },
       {
         "label": "武器：卡利班戰刃Calibanite Warblade（近戰）",
-        "calc": "CC1、STR +7（查 STR 13）、D 1、AS 一般 ×1；規則 能量力場 +0.2",
+        "calc": "CC1、STR +7（查 STR 13）、D 1、AS 中 ×1；規則 能量力場 +0.2",
         "value": ""
       },
       {

@@ -374,7 +374,7 @@
       },
       {
         "label": "武器：戰鬥刀Combat Knife（近戰）",
-        "calc": "CC1、STR +2（查 STR 3）、D 1、AS 一般 ×1；規則 無",
+        "calc": "CC1、STR +2（查 STR 3）、D 1、AS 中 ×1；規則 無",
         "value": ""
       },
       {

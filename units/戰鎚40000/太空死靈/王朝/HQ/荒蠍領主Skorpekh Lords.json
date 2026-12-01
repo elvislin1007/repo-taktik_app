@@ -87,7 +87,7 @@
       },
       {
         "label": "武器：削骨爪Flensing claw（近戰）",
-        "calc": "CC1、STR +3（查 STR 5）、D 1、AS 極快 ×2；規則 能量力場 +0.2、撕碎 +0.3",
+        "calc": "CC1、STR +3（查 STR 5）、D 1、AS ×2：×2；規則 能量力場 +0.2、撕碎 +0.3",
         "value": ""
       },
       {
@@ -97,7 +97,7 @@
       },
       {
         "label": "武器：相位收割者Hyperphase harvester（近戰）",
-        "calc": "CC2、STR +8（查 STR 15）、D 3、AS 一般 ×1；規則 能量力場 +0.2、後攻1 −0.2×1",
+        "calc": "CC2、STR +8（查 STR 15）、D 3、AS 中 ×1；規則 能量力場 +0.2、後攻1 −0.2×1",
         "value": ""
       },
       {

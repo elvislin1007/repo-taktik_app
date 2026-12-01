@@ -133,7 +133,7 @@
     "steps": [
       {
         "label": "武器：烈陽動力拳套Solerite Power Gauntlet（近戰）",
-        "calc": "CC1、STR +11（查 STR 21）、D 3、AS 一般 ×1；規則 能量力場 +0.2、後攻2 −0.2×2",
+        "calc": "CC1、STR +11（查 STR 21）、D 3、AS 中 ×1；規則 能量力場 +0.2、後攻2 −0.2×2",
         "value": ""
       },
       {

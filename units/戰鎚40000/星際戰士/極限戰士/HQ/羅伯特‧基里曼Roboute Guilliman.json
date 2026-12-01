@@ -95,7 +95,7 @@
     "steps": [
       {
         "label": "武器：帝皇之劍Emperor’s Sword（近戰）",
-        "calc": "CC2、STR +8（查 STR 15）、D 3、AS 一般 ×1；規則 能量力場 +0.2；基數加值 法術武器Lv3 +5×3",
+        "calc": "CC2、STR +8（查 STR 15）、D 3、AS 中 ×1；規則 能量力場 +0.2；基數加值 法術武器Lv3 +5×3",
         "value": ""
       },
       {
@@ -115,7 +115,7 @@
       },
       {
         "label": "武器：統御之手Hand of Dominion ▶近戰Melee（近戰）",
-        "calc": "CC1、STR +11（查 STR 21）、D 4、AS 一般 ×1；規則 能量力場 +0.2",
+        "calc": "CC1、STR +11（查 STR 21）、D 4、AS 中 ×1；規則 能量力場 +0.2",
         "value": ""
       },
       {

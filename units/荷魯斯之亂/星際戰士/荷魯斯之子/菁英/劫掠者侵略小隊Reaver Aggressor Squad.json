@@ -335,7 +335,7 @@
       },
       {
         "label": "武器：鏈鋸斧Chainaxe（近戰）",
-        "calc": "CC1、STR +4（查 STR 7）、D 1、AS 一般 ×1；規則 撕碎 +0.3",
+        "calc": "CC1、STR +4（查 STR 7）、D 1、AS 中 ×1；規則 撕碎 +0.3",
         "value": ""
       },
       {

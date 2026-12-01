@@ -54,7 +54,7 @@
     "steps": [
       {
         "label": "武器：雷霆槌Thunder Hammer（近戰）",
-        "calc": "CC1、STR +8（查 STR 15）、D 3、AS 一般 ×1；規則 能量力場 +0.2、後攻2 −0.2×2",
+        "calc": "CC1、STR +8（查 STR 15）、D 3、AS 中 ×1；規則 能量力場 +0.2、後攻2 −0.2×2",
         "value": ""
       },
       {

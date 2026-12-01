@@ -76,7 +76,7 @@
     "steps": [
       {
         "label": "武器：相位掠奪刃Hyperphase Thresshers（近戰）",
-        "calc": "CC1、STR +5（查 STR 9）、D 2、AS 快 ×1.3；規則 能量力場 +0.2、雙持 +0.3",
+        "calc": "CC1、STR +5（查 STR 9）、D 2、AS 稍快 ×1.3；規則 能量力場 +0.2、雙持 +0.3",
         "value": ""
       },
       {

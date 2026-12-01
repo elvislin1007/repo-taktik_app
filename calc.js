@@ -307,11 +307,19 @@
     const s = String(asText || '').trim();
     if (isDash(s)) return [1, '- ×1'];
     if (type === 'melee' || type === 'shield') {
-      if (s === '' || /^\+?0$/.test(s)) return [1, '一般 ×1'];
-      if (/^-1$/.test(s)) return [0.7, '慢 ×0.7'];
-      if (/^\+1$/.test(s)) return [1.3, '快 ×1.3'];
-      if (/^[×x*]2$/i.test(s)) return [2, '極快 ×2'];
-      warn.push(`${name}：近戰 AS「${s}」看不懂（+0、−1、+1、×2）`); return [1, '?'];
+      // 05 近戰 AS：-1 ×0.7、+0 ×1、+1 ×1.3、*N（N 次）／N（額外近戰 N 次）：N ×1、2 ×2、3 以上 ×N×0.8、/2 ×0.5
+      const t = s.replace(/[−–]/g, '-').replace(/[×xX]/g, '*').replace(/\s+/g, '');
+      if (t === '' || /^\+?0$/.test(t)) return [1, '中 ×1'];
+      if (t === '-1') return [0.7, '稍慢 ×0.7'];
+      if (t === '+1') return [1.3, '稍快 ×1.3'];
+      if (t === '/2') return [0.5, '慢 ÷2'];
+      const m = t.match(/^\*?(\d+)$/);
+      if (m) {
+        const n = parseInt(m[1], 10);
+        const tag = t.startsWith('*') ? `×${n}` : `額外近戰 ${n} 次`;
+        return n >= 3 ? [n * 0.8, `${tag}：${n} × 0.8`] : [n, `${tag}：×${n}`];
+      }
+      warn.push(`${name}：近戰 AS「${s}」看不懂（-1、+0、+1、*2～*4、/2、額外近戰 1～4）`); return [1, '?'];
     }
     let v;
     if (s.includes('/')) {
@@ -416,9 +424,11 @@
       const base = strDash ? 0 : STR_BASE[strIdx];
       if (base == null) warn.push(`${name}：近戰 STR 要填 +X（例 +6），「${w.STR || ''}」查不到`);
       const rngTxt = String(w.RNG || '').trim().toUpperCase();
+      // 05 近戰射程：CC1 ×1、CC2 ×1.1（長柄、超重單位近戰）、CC3 ×1.2（超重單位長柄）
       let rngM = 1;
       if (rngTxt === 'CC2') rngM = 1.1;
-      else if (rngTxt !== 'CC1' && rngTxt !== '' && !isDash(rngTxt)) warn.push(`${name}：近戰 RNG 要填 CC1 或 CC2`);
+      else if (rngTxt === 'CC3') rngM = 1.2;
+      else if (rngTxt !== 'CC1' && rngTxt !== '' && !isDash(rngTxt)) warn.push(`${name}：近戰 RNG 要填 CC1、CC2 或 CC3`);
       total = ((base || 0) + baseAdd) * 2 * dmg(dPair[0]) * rngM * (1 + add) * asM * mod;
       lines.push(`(${base} + ${baseAdd}) × 2 × ${r2(dmg(dPair[0]))} × ${rngM} × ${r2(1 + add)} × ${r2(asM)} × ${r2(mod)}`);
       out.steps.push({ label: `武器：${name}（${type === 'shield' ? '盾牌' : '近戰'}）`, calc: `${rngTxt || 'CC1'}、STR +${x}（查 STR ${strIdx}）、D ${w.D}、AS ${asTxt}；規則 ${addP.join('、') || '無'}${baseP.length ? '；基數加值 ' + baseP.join('、') : ''}${modP.length ? '；修正 ' + modP.join('、') : ''}`, value: '' });
