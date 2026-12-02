@@ -307,11 +307,12 @@
     const s = String(asText || '').trim();
     if (isDash(s)) return [1, '- ×1'];
     if (type === 'melee' || type === 'shield') {
-      // 05 近戰 AS：-1 ×0.7、+0 ×1、+1 ×1.3、*N（N 次）／N（額外近戰 N 次）：N ×1、2 ×2、3 以上 ×N×0.8、/2 ×0.5
+      // 05 近戰 AS：-1 ×0.7、+0 ×1、+1 ×1.3、+2 ×1.6、*N（N 次）／N（額外近戰 N 次）：N ×1、2 ×2、3 以上 ×N×0.8、/2 ×0.5
       const t = s.replace(/[−–]/g, '-').replace(/[×xX]/g, '*').replace(/\s+/g, '');
       if (t === '' || /^\+?0$/.test(t)) return [1, '中 ×1'];
       if (t === '-1') return [0.7, '稍慢 ×0.7'];
       if (t === '+1') return [1.3, '稍快 ×1.3'];
+      if (t === '+2') return [1.6, '+2 ×1.6'];
       if (t === '/2') return [0.5, '慢 ÷2'];
       const m = t.match(/^\*?(\d+)$/);
       if (m) {
@@ -319,7 +320,7 @@
         const tag = t.startsWith('*') ? `×${n}` : `額外近戰 ${n} 次`;
         return n >= 3 ? [n * 0.8, `${tag}：${n} × 0.8`] : [n, `${tag}：×${n}`];
       }
-      warn.push(`${name}：近戰 AS「${s}」看不懂（-1、+0、+1、*2～*4、/2、額外近戰 1～4）`); return [1, '?'];
+      warn.push(`${name}：近戰 AS「${s}」看不懂（-1、+0、+1、+2、*2～*4、/2、額外近戰 1～4）`); return [1, '?'];
     }
     let v;
     if (s.includes('/')) {
