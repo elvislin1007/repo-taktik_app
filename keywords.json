@@ -3879,6 +3879,26 @@
           }
         }
       ]
+    },
+    {
+      "id": "kwmx6yp9zx",
+      "group": "通用關鍵字",
+      "name": "機械",
+      "en": "Machine",
+      "aliases": [
+        "機械",
+        "Machine"
+      ],
+      "text": "",
+      "scores": [
+        {
+          "key": "機械",
+          "body": {
+            "v": 0,
+            "x": ""
+          }
+        }
+      ]
     }
   ]
 }
