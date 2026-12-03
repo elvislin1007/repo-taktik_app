@@ -3899,6 +3899,26 @@
           }
         }
       ]
+    },
+    {
+      "id": "kwmx6yqwzt",
+      "group": "通用關鍵字",
+      "name": "獨行",
+      "en": "Solo",
+      "aliases": [
+        "獨行",
+        "Solo"
+      ],
+      "text": "",
+      "scores": [
+        {
+          "key": "獨行",
+          "body": {
+            "v": 0,
+            "x": ""
+          }
+        }
+      ]
     }
   ]
 }
