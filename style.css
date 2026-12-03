@@ -257,3 +257,6 @@ button.mini { padding: 1px 10px; font-size: 12.5px; }
 .sc-x { max-width: 190px; }
 .kw-form .sc-cell.sc-bonus { flex-wrap: wrap; white-space: normal; }
 .sc-sub { font-size: 13px; color: var(--muted); }
+
+/* 載具卡編輯提示 */
+.card .v-hint { font-size: 11px; color: #777; padding: 2px 4px; line-height: 1.4; }

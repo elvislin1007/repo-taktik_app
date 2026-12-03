@@ -2,6 +2,7 @@
   'use strict';
   const C = window.TaktikCalc;
   const R = window.TaktikRepo;
+  const TC = window.TaktikCard;
   // 發布時 GitHub Actions 會把下面換成這次發布的版本號，並產生 version.json。
   // 保存前比對：這個頁面如果是舊版（開著沒重新整理），就不讓它保存，免得用舊程式存錯地方。
   const BUILD = '__BUILD__';
@@ -49,6 +50,12 @@
       card.profiles = [{ name: '', keywords: c.keywords || '', stats: Object.assign(blankStats(), c.stats || {}) }];
     } else card.profiles = c.profiles.map((p) => ({ name: p.name || '', keywords: p.keywords || '', stats: Object.assign(blankStats(), p.stats || {}) }));
     delete card.keywords; delete card.stats;
+    // 載具：只有一個本體（裝甲 Turret／Hull／Shield）＋組員
+    if (c.kind === 'vehicle') {
+      card.profiles = card.profiles.slice(0, 1);
+      card.profiles[0].armor = TC.normArmor(c.profiles && c.profiles[0] && c.profiles[0].armor);
+      card.crew = TC.normCrew(c.crew);
+    } else { delete card.kind; delete card.crew; }
     // 舊存檔的能力分數放在另一欄 → 改成寫在能力文字最後面
     card.abilities = (card.abilities || []).map((a) => {
       const t = String(a.text || '');
@@ -114,7 +121,9 @@
 
     // 模型：只有一種時 = 關鍵字列＋能力值；能力值不同的模型分開列（範本：歐克老大／歐克小子）
     const multi = card.profiles.length > 1;
-    card.profiles.forEach((p, i) => {
+    const vehicle = card.kind === 'vehicle';
+    if (vehicle) renderVehicleTop(card, edit, root);
+    if (!vehicle) card.profiles.forEach((p, i) => {
       if (!multi) {
         root.append(edit
           ? editable(p.keywords, (v) => { p.keywords = v; }, { tag: 'div', class: 'kw', ph: '關鍵字：陣營、子陣營、類型、特規，用「、」分隔' })
@@ -134,7 +143,7 @@
         el('tr', { class: 'v' }, STAT_KEYS.map((k) => el('td', null,
           edit ? editable(p.stats[k], (v) => { p.stats[k] = v; }, { tag: 'div', ph: '–' }) : statView(p.stats[k], k, shieldOn))))));
     });
-    if (edit) root.append(el('div', { class: 'add-row add-in' }, el('button', { type: 'button', title: '同一個單位裡能力值不同的模型分開列', onclick: () => {
+    if (edit && !vehicle) root.append(el('div', { class: 'add-row add-in' }, el('button', { type: 'button', title: '同一個單位裡能力值不同的模型分開列', onclick: () => {
       const last = card.profiles[card.profiles.length - 1];
       card.profiles.push({ name: '', keywords: last.keywords, stats: Object.assign({}, last.stats) });
       rerender(); focusLast('.pname');
@@ -142,7 +151,10 @@
 
     // 單位構成
     root.append(el('div', { class: 'gray' }, 'UNIT COMPOSITION'));
-    root.append(bulletList(card.composition, edit, 'comp', multi ? '單位構成：每種模型一行' : '單位構成', multi ? card.profiles.map((p) => text(p.name).split(' ')[0]).filter(Boolean) : []));
+    const zh = (s) => text(s).replace(/\s+/g, '').replace(/[A-Za-z].*$/, '');
+    root.append(bulletList(card.composition, edit, 'comp',
+      vehicle ? '1台載具名配備：武器[掛載位置]*數量、…（下一行：N個組員名：車長[領導(Lv2)]*1、…）' : multi ? '單位構成：每種模型一行' : '單位構成',
+      vehicle ? [zh(card.name), ...card.crew.map((c) => zh(c.name))].filter(Boolean) : multi ? card.profiles.map((p) => text(p.name).split(' ')[0]).filter(Boolean) : []));
 
     // 能力
     root.append(el('div', { class: 'gray' }, 'ABILITIES'));
@@ -159,6 +171,53 @@
       }
     }
     return root;
+  }
+
+  // 載具：關鍵字列＋裝甲能力值表＋組員（名稱、關鍵字、12 欄能力值）
+  function renderVehicleTop(card, edit, root) {
+    const p = card.profiles[0];
+    const cell = edit
+      ? (get, set, cls) => editable(get(), set, { tag: 'div', ph: '–', class: cls || undefined })
+      : (get, set, cls, k) => { const s = text(get()); return k === 'DEF' || k === 'HP' ? statView(s, k, false) : (cls ? el('span', { class: cls }, s) : s); };
+    root.append(edit
+      ? editable(p.keywords, (v) => { p.keywords = v; }, { tag: 'div', class: 'kw', ph: '關鍵字：陣營、子陣營、載具(履帶)、特規，用「、」分隔' })
+      : el('div', { class: 'kw' }, stripBrackets(p.keywords)));
+    root.append(TC.vehicleStats(p, cell, edit));
+    if (edit) root.append(el('div', { class: 'hint v-hint' }, '沒有砲塔的載具 Turret 那行留白；同一面兩個值寫 21/19（傾斜裝甲）；AGI 寫 4(+0)；沒有護盾 Shield 那行留白，有的話最後一格是護盾 HP。'));
+    card.crew.forEach((c, i) => {
+      const row = el('div', { class: 'prof-name row-ctrl-anchor' });
+      if (edit) {
+        row.append(editable(c.name, (v) => { c.name = v; }, { class: 'pname', ph: '組員名稱 Crew' }), ' ',
+          editable(c.keywords, (v) => { c.keywords = v; }, { class: 'kwtag', ph: '組員的關鍵字（陣營、組員、生物…）' }),
+          el('span', { class: 'ctrl' }, el('button', { type: 'button', title: '刪除這種組員', 'aria-label': '刪除這種組員', onclick: () => { card.crew.splice(i, 1); rerender(); } }, '×')));
+      } else row.append(el('span', { class: 'pname' }, text(c.name)), ' ', el('span', { class: 'kwtag' }, '[', stripBrackets(c.keywords), ']'));
+      root.append(row);
+      root.append(TC.crewStats(c, cell));
+    });
+    if (edit) root.append(el('div', { class: 'add-row add-in' }, el('button', { type: 'button', title: '能力值不同的組員分開列；人數寫在單位構成', onclick: () => {
+      card.crew.push(TC.blankCrew()); rerender(); focusLast('.pname');
+    } }, '＋ 新增組員')));
+  }
+  // 卡片類型：步兵／載具（算分分開）
+  function setKind(kind) {
+    if ((state.kind || '') === kind) return;
+    if (kind === 'vehicle') {
+      if (state.profiles.length > 1 && !confirm('載具只有一個本體，第 2 種以後的模型會刪掉，確定嗎？')) { rerender(); return; }
+      state.kind = 'vehicle';
+      state.profiles = state.profiles.slice(0, 1);
+      const st = state.profiles[0].stats;
+      state.profiles[0].stats = { M: st.M || '', STR: st.STR || '', CON: st.CON || '', AGI: st.AGI || '', HP: st.HP || '', WT: st.WT || '' };
+      state.profiles[0].armor = TC.blankArmor();
+      if (text(st.DEF)) state.profiles[0].armor.hull.F = st.DEF;
+      state.crew = [TC.blankCrew()];
+    } else {
+      if ((state.crew || []).some((c) => text(c.name) || Object.values(c.stats).some(text)) && !confirm('改回步兵會刪掉組員和裝甲資料，確定嗎？')) { rerender(); return; }
+      delete state.kind; delete state.crew;
+      const p = state.profiles[0];
+      p.stats = Object.assign(blankStats(), p.stats, { DEF: (p.armor && p.armor.hull && p.armor.hull.F) || '' });
+      delete p.armor;
+    }
+    rerender();
   }
 
   function statView(v, k, shieldOn) {
@@ -351,7 +410,8 @@
     if (isComposite(w)) {
       const nameRow = el('tr', { class: 'multi-head' },
         el('td', { class: 'row-ctrl-anchor' }, iconPicker(w, opts.rerender), ' ',
-          editable(w.name, (v) => { w.name = v; }, { class: 'wname ed-wname', ph: '複合武器名稱 English' })),
+          editable(w.name, (v) => { w.name = v; }, { class: 'wname ed-wname', ph: '複合武器名稱 English' }), ' ',
+          editable(w.rules, (v) => { w.rules = v; }, { class: 'wrules', ph: '共用特規（每個模式都算）' })),
         el('td', { class: 'n' }), el('td', { class: 'n' }), el('td', { class: 'n' }), el('td', { class: 'n' }),
         el('td', { class: 'n' }, ctrl([el('button', { type: 'button', title: '多加一種模式（多一列）', onclick: () => { w.modes.push(blankMode()); opts.rerender(); } }, '＋模式')])));
       const rows = w.modes.map((m, mi) => {
@@ -634,6 +694,7 @@
   function rerender() {
     const host = document.getElementById('card-edit');
     host.replaceChildren(renderCard(state, 'edit'));
+    document.getElementById('in-kind').value = state.kind || '';
     document.getElementById('in-series').value = state.series || '';
     document.getElementById('in-faction').value = state.faction || '';
     document.getElementById('in-subfaction').value = state.subfaction || '';
@@ -1460,6 +1521,7 @@
   document.getElementById('in-series').addEventListener('input', (e) => { state.series = e.target.value; saveDraft(); });
   document.getElementById('in-faction').addEventListener('input', (e) => { state.faction = e.target.value; saveDraft(); });
   document.getElementById('in-subfaction').addEventListener('input', (e) => { state.subfaction = e.target.value; saveDraft(); });
+  document.getElementById('in-kind').addEventListener('change', (e) => setKind(e.target.value));
   document.getElementById('btn-confirm').addEventListener('click', confirmScore);
   document.getElementById('btn-back').addEventListener('click', () => { rerender(); show('edit'); });
   document.getElementById('btn-save').addEventListener('click', save);

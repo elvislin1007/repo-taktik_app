@@ -63,3 +63,9 @@
 /* 選項武器（玩家端） */
 .card .wg.opt-wg { border-top: 2px solid #fff; }
 .card .wg.opt-wg tr.h td:first-child { white-space: nowrap; }
+
+/* 載具能力值：M STR CON AGI ｜ DEF: Front Side Rear Top ｜ HP WT（三組之間直線分隔） */
+.card .vstats td.vsep { border-left: 1px solid var(--c-black); }
+.card .vstats td.vlbl { font-weight: 400; font-size: calc(7pt * var(--s)); }
+.card .vstats col.v-lbl { width: 12%; }
+.card .vstats tr.vshield td { font-weight: 700; }

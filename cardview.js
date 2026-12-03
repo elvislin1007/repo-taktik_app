@@ -28,6 +28,61 @@
   }
 
   const blankStats = () => Object.fromEntries(STAT_KEYS.map((k) => [k, '']));
+  // ---------- 載具卡（11_資料卡格式「單位卡（載具）」） ----------
+  const V_STAT_KEYS = ['M', 'STR', 'CON', 'AGI', 'HP', 'WT'];
+  const ARMOR_ROWS = [['turret', 'Turret'], ['hull', 'Hull'], ['shield', 'Shield']];
+  const FACES = [['F', 'Front'], ['S', 'Side'], ['R', 'Rear'], ['T', 'Top']];
+  const blankArmor = () => ({ turret: { F: '', S: '', R: '', T: '' }, hull: { F: '', S: '', R: '', T: '' }, shield: { F: '', S: '', R: '', T: '', HP: '' } });
+  function normArmor(a) {
+    const b = blankArmor();
+    a = a || {};
+    ARMOR_ROWS.forEach(([k]) => Object.assign(b[k], a[k] || {}));
+    return b;
+  }
+  const rowUsed = (r, hp) => FACES.some(([f]) => text(r[f])) || (hp && text(r.HP));
+  /**
+   * 載具能力值表：M STR CON AGI ｜ DEF: Front Side Rear Top ｜ HP WT
+   * 每一列裝甲（Turret／Hull／Shield）一行；M～AGI、HP、WT 寫在第一行；Shield 行的 HP＝護盾 HP（藍字）
+   * cell(get, set, cls) → 節點（編輯器傳可編輯欄位；唯讀時傳文字）
+   */
+  function vehicleStats(p, cell, edit) {
+    p.armor = normArmor(p.armor);
+    const a = p.armor;
+    const st = p.stats;
+    const rows = edit ? ARMOR_ROWS : ARMOR_ROWS.filter(([k]) => k === 'hull' || rowUsed(a[k], k === 'shield'));
+    const t = el('table', { class: 'stats vstats' },
+      el('colgroup', null, ['m', 'str', 'con', 'agi', 'lbl', 'f', 's', 'r', 't', 'hp', 'wt'].map((c) => el('col', { class: 'v-' + c }))),
+      el('tr', { class: 'h' }, ['M', 'STR', 'CON', 'AGI'].map((k) => el('td', null, k)), el('td', { class: 'vsep' }, 'DEF:'),
+        FACES.map(([, n]) => el('td', null, n)), el('td', { class: 'vsep' }, 'HP'), el('td', null, 'WT')));
+    rows.forEach(([k, lbl], i) => {
+      const r = a[k];
+      const first = i === 0;
+      const sc = (key) => (first ? cell(() => st[key], (v) => { st[key] = v; }) : '');
+      const sh = k === 'shield';
+      t.append(el('tr', { class: 'v' + (sh ? ' vshield' : '') },
+        ['M', 'STR', 'CON', 'AGI'].map((key) => el('td', null, sc(key))),
+        el('td', { class: 'vlbl vsep' }, lbl),
+        FACES.map(([f]) => el('td', null, cell(() => r[f], (v) => { r[f] = v; }, sh ? 'blue' : null))),
+        el('td', { class: 'vsep' }, sh ? cell(() => r.HP, (v) => { r.HP = v; }, 'blue') : sc('HP')),
+        el('td', null, sc('WT'))));
+    });
+    return t;
+  }
+  // 組員的 12 欄能力值（同步兵）
+  function crewStats(c, cell) {
+    return el('table', { class: 'stats' },
+      el('tr', { class: 'h' }, STAT_KEYS.map((k) => el('td', null, k))),
+      el('tr', { class: 'v' }, STAT_KEYS.map((k) => el('td', null, cell(() => c.stats[k], (v) => { c.stats[k] = v; }, null, k)))));
+  }
+  const blankCrew = () => ({ name: '', keywords: '', stats: Object.fromEntries(STAT_KEYS.map((k) => [k, ''])) });
+  function normCrew(list) {
+    return (Array.isArray(list) ? list : []).map((c) => {
+      const s = Object.assign(Object.fromEntries(STAT_KEYS.map((k) => [k, ''])), c.stats || {});
+      if (!text(s.CON) && c.stats && c.stats.PH != null) s.CON = c.stats.PH; // 組員欄寫 PH 的當成 CON
+      delete s.PH;
+      return { name: c.name || '', keywords: c.keywords || '', stats: s };
+    });
+  }
   // 存檔格式整理（舊格式：單一 keywords／stats；能力分數在另一欄）
   function normalize(c) {
     c = c || {};
@@ -41,6 +96,12 @@
     card.profiles = Array.isArray(c.profiles) && c.profiles.length
       ? c.profiles.map((p) => ({ name: p.name || '', keywords: p.keywords || '', stats: Object.assign(blankStats(), p.stats || {}) }))
       : [{ name: '', keywords: c.keywords || '', stats: Object.assign(blankStats(), c.stats || {}) }];
+    if (c.kind === 'vehicle') {
+      card.kind = 'vehicle';
+      card.profiles = card.profiles.slice(0, 1);
+      card.profiles[0].armor = normArmor((c.profiles && c.profiles[0] && c.profiles[0].armor) || {});
+      card.crew = normCrew(c.crew);
+    }
     card.abilities = (c.abilities || []).map((a) => {
       const t = String((a && a.text) || '');
       const sc = String(a && a.score != null ? a.score : '').trim();
@@ -114,7 +175,18 @@
       el('td', null, card.name), el('td', { class: 'pts' }, total != null ? `${total}pts` : '—pts'))));
 
     const multi = card.profiles.length > 1;
-    card.profiles.forEach((p) => {
+    const vehicle = card.kind === 'vehicle';
+    const roCell = (get, set, cls, k) => { const s = text(get()); return k === 'DEF' || k === 'HP' ? statView(s, k, false) : (cls ? el('span', { class: cls }, s) : s); };
+    if (vehicle) {
+      const p = card.profiles[0];
+      root.append(el('div', { class: 'kw' }, kwText(p.keywords)));
+      root.append(vehicleStats(p, roCell, false));
+      card.crew.forEach((c) => {
+        root.append(el('div', { class: 'prof-name' }, el('span', { class: 'pname' }, text(c.name)), ' ', el('span', { class: 'kwtag' }, '[', kwText(c.keywords), ']')));
+        root.append(crewStats(c, roCell));
+      });
+    }
+    if (!vehicle) card.profiles.forEach((p) => {
       if (!multi) root.append(el('div', { class: 'kw' }, kwText(p.keywords)));
       else root.append(el('div', { class: 'prof-name' }, el('span', { class: 'pname' }, text(p.name)), ' ', el('span', { class: 'kwtag' }, kwText(p.keywords))));
       const shieldOn = /能量護盾/.test(p.keywords || '');
@@ -124,7 +196,9 @@
     });
 
     root.append(el('div', { class: 'gray' }, 'UNIT COMPOSITION'));
-    const names = multi ? card.profiles.map((p) => text(p.name).split(' ')[0]).filter(Boolean) : [];
+    const zh = (s) => text(s).replace(/\s+/g, '').replace(/[A-Za-z].*$/, '');
+    const names = vehicle ? [zh(card.name), ...card.crew.map((c) => zh(c.name))].filter(Boolean)
+      : multi ? card.profiles.map((p) => text(p.name).split(' ')[0]).filter(Boolean) : [];
     root.append(el('ul', { class: 'bul' }, card.composition.filter((x) => text(x)).map((x) => el('li', null, blueTags(x, names)))));
 
     root.append(el('div', { class: 'gray' }, 'ABILITIES'));
@@ -140,7 +214,7 @@
       if (Array.isArray(w.modes) && w.modes.length) {
         const ht = WTYPES[w.type] ? w.type : 'ranged';
         tbl.append(el('tr', null,
-          el('td', null, el('img', { class: 'icon', src: iconBase + WTYPES[ht].icon, alt: WTYPES[ht].label }), el('span', { class: 'wname' }, text(w.name))),
+          el('td', null, el('img', { class: 'icon', src: iconBase + WTYPES[ht].icon, alt: WTYPES[ht].label }), el('span', { class: 'wname' }, text(w.name)), ' ', el('span', { class: 'wrules' }, kwText(w.rules))),
           ...['RNG', 'STR', 'D', 'AS', 'RL'].map(() => el('td', { class: 'n' }))));
         (w.modes || []).forEach((m) => {
           const melee = C.modeType(m) === 'melee';
@@ -197,5 +271,5 @@
     return root;
   }
 
-  global.TaktikCard = { render, normalize, STAT_KEYS, WTYPES };
+  global.TaktikCard = { render, normalize, STAT_KEYS, WTYPES, vehicleStats, crewStats, blankArmor, normArmor, blankCrew, normCrew };
 })(window);

@@ -175,31 +175,42 @@
   const dist = (arg) => num(String(arg).replace(/[”"″]/g, ''));
 
   // ---------- 本體 ----------
-  function scoreBody(card, out) {
+  // opt.vehicle：載具的裝甲 { turret, hull, shield }（本體基數改用載具算式）；opt.crew：組員（「-」的欄位＝0，不警告）
+  function scoreBody(card, out, opt) {
+    opt = opt || {};
     const st = card.stats || {};
     const steps = out.steps;
     const warn = out.warnings;
-    const get = (k) => firstNum(st[k]);
+    const get = (k) => (opt.crew && isDash(st[k]) ? NaN : firstNum(st[k]));
 
     // 基數
     const parts = [];
     let sum = 0;
     const strV = get('STR');
+    if (opt.vehicle) sum = vehicleBase(st, opt.vehicle, parts, warn, out);
+    else {
+    if (opt.crew && isDash(st.STR)) parts.push('STR - = 0');
+    else
     if (!(strV in STR_BASE)) warn.push(`STR「${st.STR || ''}」查不到基數`);
     else { sum += STR_BASE[strV]; parts.push(`STR${strV}=${STR_BASE[strV]}`); }
     ATTRS.forEach((k) => {
       const v = get(k);
+      if (opt.crew && isDash(st[k])) { parts.push(`${k} - = 0`); return; }
       if (!(v in ATTR_BASE)) { warn.push(`${k}「${st[k] || ''}」查不到基數（屬性 1–9）`); return; }
       sum += ATTR_BASE[v]; parts.push(`${k}${v}=${ATTR_BASE[v]}`);
     });
     const defV = get('DEF');
-    if (!((defV - 3) in STR_BASE)) warn.push(`DEF「${st.DEF || ''}」查不到基數`);
+    if (opt.crew && isDash(st.DEF)) parts.push('DEF - = 0');
+    else if (!((defV - 3) in STR_BASE)) warn.push(`DEF「${st.DEF || ''}」查不到基數`);
     else { sum += STR_BASE[defV - 3]; parts.push(`DEF${defV}=${STR_BASE[defV - 3]}`); }
+    }
     steps.push({ label: '本體基數總和', calc: parts.join(' + '), value: r2(sum) });
 
-    const hpV = get('HP');
+    let hpV = get('HP');
+    let mV = get('M');
+    if (opt.crew && isDash(st.HP)) hpV = 1;
+    if (opt.crew && isDash(st.M)) mV = 0;
     const hpM = 1 + (hpV - 1) * 0.3;
-    const mV = get('M');
     const mM = 1 + mV * 0.05;
     if (isNaN(hpV)) warn.push('HP 沒有數字');
     if (isNaN(mV)) warn.push('M 沒有數字');
@@ -226,11 +237,30 @@
     const multParts = [];
     const extras = [];
     const ignored = [];
+    // 同一種視覺寫了好幾次（例：阿斯塔特帶的 先進視覺(24”) ＋ 卡上的 先進視覺72”）→ 只算最遠的
+    const VISION = ['熱視線', '夜視', '先進視覺', '法術視線', '法術視覺'];
+    const bestVision = {};
+    expanded.forEach(({ tok }) => { const r = parseRule(tok); if (VISION.includes(r.name) && r.arg != null) { const d = dist(r.arg); if (!(bestVision[r.name] >= d)) bestVision[r.name] = d; } });
+    const usedVision = new Set();
     expanded.forEach(({ tok, from }) => {
       let r = parseRule(tok);
       const alias = BODY_ALIAS[tok];
       if (alias) r = { name: alias, arg: null, raw: tok };
       const tag = from ? `（${from}）` : '';
+      if (VISION.includes(r.name) && r.arg != null) {
+        if (usedVision.has(r.name) || dist(r.arg) < bestVision[r.name]) { out.notes.push(`「${tok}${tag}」：同一種視覺只算最遠的 ${bestVision[r.name]}”`); return; }
+        usedVision.add(r.name);
+      }
+      // 載具(履帶)、載具(懸停/飛行)：括號裡的移動方式有分數就算（懸停/飛行 ＝ 飛行/懸停）
+      if (r.name === '載具' && r.arg != null) {
+        const mv = clean(r.arg);
+        const both = /懸停/.test(mv) && /飛行/.test(mv);
+        const key = both ? '飛行/懸停' : mv;
+        if (key in BODY_FIXED && BODY_FIXED[key]) { mult += BODY_FIXED[key]; multParts.push(`${tok} ${fmtSigned(BODY_FIXED[key])}`); }
+        else ignored.push(tok + '（類型）');
+        return;
+      }
+      if (opt.vehicle && (r.name === '能量護盾' || r.name === '射線護盾') && r.arg == null) { out.notes.push(`「${tok}」：載具的護盾照能力值表的 Shield 列算`); return; }
       // 類型
       if (TYPE_KEYS.includes(r.name) && (r.arg == null || r.name === '人物')) { ignored.push(tok + '（類型）'); return; }
       // 額外加成（04）
@@ -277,7 +307,6 @@
           bonusHit = true;
         }
       }
-      if (r.name === '運輸') { warn.push(`「${tok}」：加分 = X × 乘客每隻 WT，卡上沒有乘客 WT，這次沒算`); return; }
       // 本體特規（03）
       if (r.arg == null && r.name in BODY_FIXED) { mult += BODY_FIXED[r.name]; multParts.push(`${tok}${tag} ${fmtSigned(BODY_FIXED[r.name])}`); return; }
       if (r.arg != null && !r.bare && r.name in BODY_NOUN && isNaN(num(r.arg))) { mult += BODY_NOUN[r.name]; multParts.push(`${tok}${tag} ${fmtSigned(BODY_NOUN[r.name])}`); return; }
@@ -471,9 +500,12 @@
     const modes = (w.modes || []).filter((m) => clean(m.name) || m.STR || m.RNG);
     if (!modes.length) { out.warnings.push(`${clean(w.name) || '複合武器'}：還沒有填任何模式`); return 0; }
     const best = { ranged: null, melee: null };
+    // 名稱列的特規（例：88mm 坦克砲[重型]）套到每個模式；同名的只算一次
+    const head = splitList(w.rules);
+    const merge = (r) => { const l = splitList(r); head.forEach((h) => { if (!l.some((x) => parseRule(x).name === parseRule(h).name)) l.push(h); }); return l.join('、'); };
     modes.forEach((m) => {
       const t = modeType(m);
-      const v = scoreWeapon({ type: m.icon === 'grenade' ? 'grenade' : t, name: `${clean(w.name)} ▶${clean(m.name)}`, rules: m.rules, RNG: m.RNG, STR: m.STR, D: m.D, AS: m.AS, RL: m.RL }, null, out);
+      const v = scoreWeapon({ type: m.icon === 'grenade' ? 'grenade' : t, name: `${clean(w.name)} ▶${clean(m.name)}`, rules: merge(m.rules), RNG: m.RNG, STR: m.STR, D: m.D, AS: m.AS, RL: m.RL }, null, out);
       if (best[t] == null || v > best[t]) best[t] = v;
     });
     const parts = [];
@@ -540,7 +572,209 @@
     return n || 1;
   }
 
+  // ---------- 載具（設計系統(3)「載具/火炮算式」，跟步兵分開） ----------
+  // (STR基數 + CON屬性基數 + AGI加成 + DEF平均) × 血量 × 速度 × (1 + 關鍵字) + 額外加成 + 護盾 + 能力 + 組員 × 0.5 + 武器（× 掛載位置）
+  const FACES = ['F', 'S', 'R', 'T'];
+  const FACE_NAME = { F: 'Front', S: 'Side', R: 'Rear', T: 'Top' };
+  const AGI_K = 0.3; // AGI 括號裡的加成：-1 → −0.3、+0 → 0、+1 → +0.3
+  const faceNum = (v) => (isDash(v) || !String(v == null ? '' : v).trim() ? NaN : firstNum(v));
+  const hasRow = (r) => !!r && FACES.some((f) => !isNaN(faceNum(r[f])));
+  function vehicleBase(st, armor, parts, warn, out) {
+    let sum = 0;
+    const strV = firstNum(st.STR);
+    if (!(strV in STR_BASE)) warn.push(`STR「${st.STR || ''}」查不到基數`); else { sum += STR_BASE[strV]; parts.push(`STR${strV}=${STR_BASE[strV]}`); }
+    const conV = firstNum(st.CON);
+    if (!(conV in ATTR_BASE)) warn.push(`CON「${st.CON || ''}」查不到基數（屬性 1–9）`); else { sum += ATTR_BASE[conV]; parts.push(`CON${conV}=${ATTR_BASE[conV]}`); }
+    const am = String(st.AGI || '').replace(/[（]/g, '(').replace(/[）]/g, ')').replace(/[−–]/g, '-').match(/\(\s*([+-]?\d+)\s*\)/);
+    if (!am) warn.push(`AGI「${st.AGI || ''}」沒有寫括號裡的加成（例：4(+0)），這次當 +0`);
+    const agi = am ? parseInt(am[1], 10) * AGI_K : 0;
+    sum += agi; parts.push(`AGI加成${am ? am[1] : '+0'}=${r2(agi)}`);
+    // DEF 平均：有砲塔取 8 面（砲塔 4 面＋車體 4 面），沒砲塔取車體 4 面；同一面寫兩個值（傾斜裝甲）取第一個
+    const rows = hasRow(armor.turret) ? [['砲塔', armor.turret], ['車體', armor.hull || {}]] : [['車體', armor.hull || {}]];
+    const vals = [];
+    let sloped = false;
+    rows.forEach(([lbl, r]) => FACES.forEach((f) => {
+      const raw = String(r[f] == null ? '' : r[f]);
+      const v = faceNum(raw);
+      if (raw.includes('/')) sloped = true;
+      if (isNaN(v) || !((v - 3) in STR_BASE)) { warn.push(`DEF ${lbl} ${FACE_NAME[f]}「${raw}」查不到基數，這面算 0`); vals.push(0); return; }
+      vals.push(STR_BASE[v - 3]);
+    }));
+    const avg = vals.reduce((a, b) => a + b, 0) / (vals.length || 1);
+    if (sloped) out.notes.push('同一面寫了兩個 DEF 值（傾斜裝甲），DEF 平均取第一個值');
+    sum += avg; parts.push(`DEF平均(${rows.length * 4}面)=(${vals.map(r2).join('+')})/${vals.length}=${r2(avg)}`);
+    return sum;
+  }
+  // ---------- 單位構成裡的 [特規] ----------
+  // 「1個士官[領導(Lv1)]配備：…」「1台X配備：重型爆彈槍[車體前方90°]*2、…」「5個組員：車長[領導 Lv2]*1、…」
+  // 模型旁的 [ ] → 那幾個模型多了這些特規；武器旁的 [ ] → 那幾把武器多了這些特規；全部照關鍵字資料庫算分
+  const normTag = (t) => { t = clean(t); const m = t.match(/^(.+?)\s*Lv\s*(\d+)$/i); return m && !/[()（）]/.test(t) ? `${m[1].trim()}(Lv${m[2]})` : t; };
+  function splitItem(it) {
+    const tags = [];
+    const re = /[\[［]([^\]］]*)[\]］]/g;
+    let m;
+    while ((m = re.exec(it))) splitList(m[1]).forEach((t) => tags.push(normTag(t)));
+    const nm = it.replace(re, '').trim().match(/^(.*?)\s*(?:[*×xX]\s*(\d+))?\s*$/);
+    return { name: nm[1].trim(), tags, n: nm[2] ? parseInt(nm[2], 10) : 1 };
+  }
+  function parseComp(lines) {
+    return (lines || []).map((l) => {
+      const raw = String(l || '').replace(/^[\s⚫•●・]+/, '');
+      const ci = raw.search(/[：:]/);
+      const head = ci < 0 ? raw : raw.slice(0, ci);
+      const body = ci < 0 ? '' : raw.slice(ci + 1);
+      const equip = /配備\s*$/.test(head);
+      const hm = head.replace(/配備\s*$/, '').match(/^\s*(\d+)\s*[個名位隻台輛架門]\s*(.*)$/);
+      const model = splitItem(hm ? hm[2] : head.replace(/配備\s*$/, ''));
+      const items = body ? body.split(/[、，,]/).map((x) => x.trim()).filter(Boolean).map(splitItem) : [];
+      return { count: hm ? parseInt(hm[1], 10) : 0, name: model.name, tags: model.tags, weapons: equip ? items : [], roles: equip ? [] : items, raw };
+    });
+  }
+  // 掛載位置的寫法 → 武器特規（同軸、固定、角度(N°) 的倍率在關鍵字資料庫）；砲塔、樞軸不算分
+  function tagRule(t) {
+    if (/同軸|備用/.test(t)) return '同軸';
+    if (/砲塔|樞軸/.test(t)) return null;
+    if (/固定/.test(t) && !/^完全固定$/.test(t)) return '固定';
+    const a = t.match(/(\d+)\s*[°度]/);
+    if (a) return parseInt(a[1], 10) >= 360 ? null : `角度(${parseInt(a[1], 10)}°)`;
+    return t;
+  }
+  // 武器多了 [特規] 之後的分數（steps 寫進 out；silent 時不寫）
+  function weaponWith(w, tags, out) {
+    const rules = tags.map(tagRule).filter(Boolean);
+    const w2 = Object.assign({}, w, { rules: [clean(w.rules), ...rules].filter(Boolean).join('、') });
+    if (w.type === 'equipment') return scoreEquipment(w2, out);
+    if (Array.isArray(w.modes) && w.modes.length) return scoreMulti(w2, out);
+    return scoreWeapon(w.type === 'multi' ? Object.assign(w2, { type: modeType(w) }) : w2, null, out);
+  }
+  const silent = () => ({ steps: [], warnings: [], notes: [] });
+  // 模型多了 [特規] 之後，每個模型多幾分（本體＋額外加成的差）
+  function bodyDelta(stats, keywords, tags, out, opt) {
+    const o0 = silent(), o1 = silent();
+    const b0 = scoreBody({ stats, keywords }, o0, opt);
+    const b1 = scoreBody({ stats, keywords: [clean(keywords), ...tags].filter(Boolean).join('、') }, o1, opt);
+    o1.warnings.filter((x) => !o0.warnings.includes(x)).forEach((x) => out.warnings.push(x));
+    return (b1.body + b1.extra) - (b0.body + b0.extra);
+  }
+  function findWeapon(ws, nm) {
+    const k = nm.replace(/\s+/g, '');
+    const list = (ws || []).filter((w) => clean(w.name));
+    return list.find((w) => zhKey(w.name) === k) || list.find((w) => clean(w.name).replace(/\s+/g, '').startsWith(k));
+  }
+  const zhKey = (s) => clean(s).replace(/\s+/g, '').replace(/[A-Za-z].*$/, '') || clean(s).replace(/\s+/g, '');
+  function lineCount(lines, key, re) {
+    let n = 0;
+    (lines || []).forEach((l) => {
+      const c = clean(l).replace(/^[⚫•●・]\s*/, '');
+      const m = c.match(re);
+      if (m && key && c.replace(/\s+/g, '').includes(key)) n += parseInt(m[1], 10);
+    });
+    return n;
+  }
+  function scoreVehicle(card) {
+    const out = { steps: [], warnings: [], notes: [] };
+    const p = profilesOf(card)[0] || { stats: {} };
+    const armor = p.armor || {};
+    const b = scoreBody({ stats: p.stats || {}, keywords: p.keywords }, out, { vehicle: armor });
+    const st = p.stats || {};
+    let model = b.body + b.extra;
+    // 護盾：A ＝ 護盾 4 面 DEF 基數的平均（「-」那面＝0），B ＝ 護盾 HP；加 A × B
+    if (hasRow(armor.shield)) {
+      const vs = FACES.map((f) => { const v = faceNum(armor.shield[f]); return isNaN(v) || !((v - 3) in STR_BASE) ? 0 : STR_BASE[v - 3]; });
+      const a = vs.reduce((x, y) => x + y, 0) / 4;
+      const hp = firstNum(armor.shield.HP);
+      if (isNaN(hp)) out.warnings.push('Shield 列沒有寫護盾 HP，護盾沒算');
+      else { model += a * hp; out.steps.push({ label: '額外加成：護盾', calc: `A = 護盾 4 面基數平均 (${vs.map(r2).join('+')})/4 = ${r2(a)}，B = 護盾HP ${hp}；A × B`, value: r2(a * hp) }); }
+    }
+    // 能力：載具算獨立，照寫的分數
+    (card.abilities || []).forEach((a) => {
+      const pa = parseAbility(a);
+      if (isNaN(pa.score) || !pa.score) return;
+      model += pa.score;
+      out.steps.push({ label: `能力：${pa.text.split('：')[0].slice(0, 24)}`, calc: `能力後面寫的 ${pa.score}（獨立）`, value: pa.score });
+    });
+    // 組員：每名照步兵算式、先取整，× 人數；領導(LvX) 照部隊 6 × (X − 1)；全部 × 0.5
+    let crewSum = 0;
+    const crewDesc = [];
+    (card.crew || []).forEach((c, i) => {
+      const cs = Object.assign({}, c.stats || {});
+      if (cs.CON == null || cs.CON === '') if (cs.PH != null) cs.CON = cs.PH;
+      out.steps.push({ label: `〔組員：${clean(c.name) || '組員 ' + (i + 1)}〕`, calc: '', value: '' });
+      const cb = scoreBody({ stats: cs, keywords: c.keywords }, out, { crew: true });
+      const per = round5(cb.body + cb.extra);
+      const key = zhKey(c.name) || '組員';
+      let n = lineCount(card.composition, key, /^(\d+)\s*[個名位]/);
+      if (!n) { out.warnings.push(`單位構成裡找不到「${key}」的人數（要寫成「N個${key}：…」），先當 1 個算`); n = 1; }
+      crewSum += per * n;
+      crewDesc.push(`${per}×${n}`);
+      out.steps.push({ label: '組員每名', calc: `${r2(cb.body + cb.extra)} → ${per}；${n} 個`, value: per * n });
+    });
+    // 組員那幾行的 [特規]：「5個組員[…]」→ 5 個都加；「車長[領導 Lv2]*1」→ 那 1 個加
+    const comp = parseComp(card.composition);
+    comp.forEach((c) => {
+      if (c.weapons.length) return;
+      const crew = (card.crew || []).find((x) => { const k = zhKey(x.name); return k && c.name.replace(/\s+/g, '').includes(k); });
+      if (!crew) return;
+      const cs = Object.assign({}, crew.stats || {});
+      if ((cs.CON == null || cs.CON === '') && cs.PH != null) cs.CON = cs.PH;
+      const add = (tags, n, who) => {
+        if (!tags.length) return;
+        const d = bodyDelta(cs, crew.keywords, tags, out, { crew: true });
+        const v = round5(d * n);
+        crewSum += v; crewDesc.push(`[${tags.join('、')}]${v}`);
+        out.steps.push({ label: `組員 ${who}［${tags.join('、')}］`, calc: `每個 +${r2(d)}${n > 1 ? ' × ' + n : ''}`, value: v });
+      };
+      add(c.tags, c.count || 1, c.name);
+      c.roles.forEach((r) => add(r.tags, r.n, r.name));
+    });
+    if (crewSum) {
+      const cr = round5(crewSum * 0.5);
+      model += cr;
+      out.steps.push({ label: '組員合計', calc: `(${crewDesc.join(' + ')}) × 0.5`, value: `${r2(crewSum * 0.5)} → ${cr}` });
+    }
+    // 武器：單位構成「配備：」那一行的每一項＝武器[特規／掛載位置]*數量；每一項先取整
+    const usedW = new Set();
+    let wSum = 0;
+    comp.forEach((c) => {
+      if (!c.weapons.length) return;
+      const vtags = c.tags; // 「1台X[…]配備」：載具本身多的特規
+      if (vtags.length) {
+        const d = bodyDelta(st, p.keywords, vtags, out, { vehicle: armor });
+        model += d; out.steps.push({ label: `單位構成［${vtags.join('、')}］`, calc: '載具多的特規', value: r2(d) });
+      }
+      c.weapons.forEach((it) => {
+        const w = findWeapon(card.weapons, it.name);
+        if (!w) { out.warnings.push(`單位構成的「${it.name}」在武器表找不到，沒算`); return; }
+        usedW.add(w);
+        const v = weaponWith(w, it.tags, out);
+        const x = round5(v * it.n);
+        wSum += x;
+        if (it.tags.some((t) => /樞軸/.test(t))) out.notes.push(`「${it.name}[樞軸]」：樞軸暫定 ×1`);
+        out.steps.push({ label: `　${it.name}${it.tags.length ? '［' + it.tags.join('、') + '］' : ''}`, calc: `${v}${it.n > 1 ? ' × ' + it.n + ' 把' : ''}`, value: x });
+      });
+    });
+    (card.weapons || []).forEach((w) => {
+      if (usedW.has(w) || (!clean(w.name) && !w.STR && !w.RNG)) return;
+      const v = weaponWith(w, [], out);
+      if (w.type !== 'equipment') out.warnings.push(`「${clean(w.name)}」在單位構成的「配備：」裡找不到，先算 1 把`);
+      wSum += v;
+    });
+    model += wSum;
+    const vkey = zhKey(card.name);
+    const cnt = lineCount(card.composition, vkey, /^(\d+)\s*[台輛架門]/) || 1;
+    out.steps.push({ label: '每台', calc: `本體 ${r2(b.body)} + 額外 ${r2(b.extra)} + 其他（護盾、能力、組員）+ 武器 ${wSum}`, value: r2(model) });
+    const total = round5(model * cnt);
+    out.steps.push({ label: '總分', calc: cnt > 1 ? `${r2(model)} × ${cnt} 台` : `${r2(model)}`, value: total });
+    out.total = total;
+    out.profiles = [{ name: clean(p.name), strValue: b.strV, count: cnt, model: round5(model) }];
+    out.modelCount = cnt;
+    out.strValue = b.strV;
+    out.vehicle = true;
+    return out;
+  }
+
   function scoreUnit(card) {
+    if (card && card.kind === 'vehicle') return scoreVehicle(card);
     const out = { steps: [], warnings: [], notes: [] };
     const profiles = profilesOf(card);
     const multi = profiles.length > 1;
@@ -583,15 +817,25 @@
     });
     if (wSum) out.notes.push('武器分數算在每一個模型上（單位裡的模型都帶列出的全部武器）');
 
-    // 單位構成裡的指揮模型：Lv2 以上才算
-    (card.composition || []).forEach((l) => {
-      const m = clean(l).match(/領導\s*\(?\s*Lv\s*(\d+)\)?/i);
-      if (m) {
-        const lv = parseInt(m[1], 10);
-        const per = anyIndependent ? 30 : 6;
-        if (lv > 1) { const v = per * (lv - 1); unit += v; out.steps.push({ label: '指揮模型 領導', calc: `${per} × (${lv} − 1)`, value: v }); }
-        else out.notes.push('單位構成裡的 領導(Lv1) 不算分');
+    // 單位構成裡的 [特規]：模型旁的（例：士官[領導(Lv1)]）加在那幾個模型上；武器旁的加在那幾把武器上
+    parseComp(card.composition).forEach((c) => {
+      const cnt = c.count || 1;
+      const prof = multi ? profiles.find((p) => profileKey(p) && c.raw.includes(profileKey(p))) || profiles[0] : profiles[0];
+      if (c.tags.length) {
+        const d = bodyDelta(prof.stats || {}, prof.keywords, c.tags, out);
+        const v = round5(d * cnt);
+        if (v) { unit += v; out.steps.push({ label: `單位構成 ${c.name}［${c.tags.join('、')}］`, calc: `每個 +${r2(d)}${cnt > 1 ? ' × ' + cnt : ''}`, value: v }); }
+        else out.notes.push(`單位構成「${c.name}[${c.tags.join('、')}]」不加分`);
       }
+      c.weapons.forEach((it) => {
+        if (!it.tags.length) return;
+        const w = findWeapon(card.weapons, it.name);
+        if (!w) { out.warnings.push(`單位構成的「${it.name}[${it.tags.join('、')}]」在武器表找不到，沒算`); return; }
+        const d = weaponWith(w, it.tags, silent()) - weaponWith(w, [], silent());
+        const v = round5(d * it.n * cnt);
+        unit += v;
+        out.steps.push({ label: `單位構成 ${it.name}［${it.tags.join('、')}］`, calc: `每把 ${d >= 0 ? '+' : ''}${r2(d)} × ${it.n * cnt}`, value: v });
+      });
     });
 
     const total = round5(unit);
