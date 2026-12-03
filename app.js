@@ -1106,6 +1106,7 @@
   const X_BODY = [['', '固定'], ['n', '×X（先攻2）'], ['7-', '×(7−X)（免傷5+）']];
   const X_WEAPON = [['', '固定'], ['n', '×X（穿甲2）'], ['7-', '×(7−X)（腐蝕5+）'], ['2-', '×(2−X)（曲射-1）']];
   const X_BASE = [['n', '×X'], ['7-', '×(7−X)'], ['1', '×1（固定，不看 X）']];
+  const X_BONUS = [['n', '×X（法術2、戰術家2）'], ['n-1', '×(X−1)（Lv1 不算）'], ['', '固定']];
   const X_MOD = [['', '固定'], ['n', '×(值×X)（角度9 → ×0.9）'], ['1+n', '×(1＋值×X)'], ['7-', '×(值×(7−X))']];
   // 每一列下方的例子：「免傷6+ → +0.2、5+ → +0.4、4+ → +0.6」
   function tierExample(key, v, x) {
@@ -1153,12 +1154,13 @@
       if (s.wbase) p.push(`基數+${s.wbase.v}${s.wbase.x === '1' ? '' : fmtX(s.wbase.x)}`);
       if (s.wmod != null) p.push(typeof s.wmod === 'object' ? `倍率 ${s.wmod.v}${s.wmod.x === '1+n' ? '：1＋值×X' : fmtX(s.wmod.x)}` : `×${s.wmod}`);
       if (s.extra) p.push('公式 ' + Object.values(s.extra).join('／'));
+      if (s.bonus) p.push(`額外 獨立${s.bonus.ind}／部隊${s.bonus.troop != null ? s.bonus.troop : s.bonus.ind / 5}${{ n: '×X', 'n-1': '×(X−1)' }[s.bonus.x] || ''}`);
       if (p.length) parts.push(((it.scores.length > 1 || s.key !== it.name) ? s.key + ' ' : '') + p.join(' '));
     });
     return parts.join('；');
   }
   const numIn = (v, label) => el('input', { type: 'number', step: 'any', class: 'sc-num', value: v == null ? '' : String(v), 'aria-label': label });
-  const xSel = (opts, v, label) => { const s = el('select', { class: 'sc-x', 'aria-label': label }, opts.map(([k, t]) => el('option', { value: k }, t))); s.value = v || opts[0][0]; return s; };
+  const xSel = (opts, v, label) => { const s = el('select', { class: 'sc-x', 'aria-label': label }, opts.map(([k, t]) => el('option', { value: k }, t))); s.value = v != null && opts.some((o) => o[0] === v) ? v : opts[0][0]; return s; };
   function scRow(sc) {
     sc = sc || {};
     const row = el('div', { class: 'sc-row' });
@@ -1188,6 +1190,14 @@
       const mi = row.querySelector('input[data-f="wmod"]'); const ms = row.querySelector('select[data-f="wmodX"]');
       const mt = mi && ms ? modExample(k, mi.value, ms.value) : '';
       if (mt) lines.push(`武器倍率：${mt}`);
+      const bi = row.querySelector('input[data-f="bonus"]'); const bt = row.querySelector('input[data-f="bonusTroop"]'); const bs = row.querySelector('select[data-f="bonusX"]');
+      if (bi && bi.value !== '' && !isNaN(Number(bi.value))) {
+        const ind = Number(bi.value); const tr = bt.value !== '' && !isNaN(Number(bt.value)) ? Number(bt.value) : ind / 5;
+        const f = (q) => Math.round(q * 100) / 100;
+        lines.push('額外加分：' + (bs.value === '' ? `獨立 +${f(ind)}、部隊 +${f(tr)}`
+          : bs.value === 'n-1' ? `${k}(1) → +0、${k}(2) → 獨立 +${f(ind)}／部隊 +${f(tr)}、${k}(3) → 獨立 +${f(2 * ind)}／部隊 +${f(2 * tr)}`
+          : `${k}(1) → 獨立 +${f(ind)}／部隊 +${f(tr)}、${k}(2) → 獨立 +${f(2 * ind)}／部隊 +${f(2 * tr)}`));
+      }
       ex.textContent = lines.length ? '例：' + lines.join('；') : '';
     };
     const cell = (lbl, field, opts, v) => {
@@ -1202,6 +1212,13 @@
       cell('本體加乘', 'body', X_BODY, sc.body), cell('武器加乘', 'weapon', X_WEAPON, sc.weapon),
       cell('武器基數加', 'wbase', X_BASE, sc.wbase), cell('武器倍率 ×', 'wmod', X_MOD, sc.wmod != null ? (typeof sc.wmod === 'object' ? sc.wmod : { v: sc.wmod, x: '' }) : null));
     if (sc.bodyNoun != null) grid.append(cell('本體（寫名詞時）', 'bodyNoun', null, { v: sc.bodyNoun }));
+    // 額外加分（跟 戰術家、法術 一樣）：獨立每級、部隊每級（沒填＝獨立 ÷ 5）
+    const bo = sc.bonus || {};
+    const bc = cell('額外加分：獨立', 'bonus', X_BONUS, { v: bo.ind, x: bo.x == null ? 'n' : bo.x });
+    const bt = numIn(bo.troop, '額外加分：部隊'); bt.dataset.f = 'bonusTroop'; bt.placeholder = '÷5'; bt.addEventListener('input', showEx);
+    bc.insertBefore(el('span', { class: 'sc-sub' }, '部隊'), bc.querySelector('select')); bc.insertBefore(bt, bc.querySelector('select'));
+    bc.classList.add('sc-bonus');
+    grid.append(bc);
     row.append(grid, ex);
     showEx();
     return row;
@@ -1224,6 +1241,7 @@
       if (val('weapon') != null) sc.weapon = { v: val('weapon'), x: xv('weapon') };
       if (val('wbase') != null) sc.wbase = { v: val('wbase'), x: xv('wbase') || 'n' };
       if (val('wmod') != null) sc.wmod = xv('wmod') ? { v: val('wmod'), x: xv('wmod') } : val('wmod');
+      if (val('bonus') != null) { sc.bonus = { ind: val('bonus'), x: xv('bonus') }; if (val('bonusTroop') != null) sc.bonus.troop = val('bonusTroop'); }
       out.push(sc);
     });
     return out;

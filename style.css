@@ -255,3 +255,5 @@ button.mini { padding: 1px 10px; font-size: 12.5px; }
 .sc-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 .kw-form .sc-cell { white-space: nowrap; }
 .sc-x { max-width: 190px; }
+.kw-form .sc-cell.sc-bonus { flex-wrap: wrap; white-space: normal; }
+.sc-sub { font-size: 13px; color: var(--muted); }

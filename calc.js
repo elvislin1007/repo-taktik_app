@@ -89,6 +89,8 @@
   const W_MOD_TIER = { '角度': [0.1, 'n'] };
   // 武器基數加 ×1：不看 X，寫了就固定加
   const W_BASEFIX = {};
+  // 額外加分（跟 戰術家、法術 一樣）：{ ind 獨立, troop 部隊, x: 'n' ×X、'' 固定、'n-1' ×(X−1) }；部隊沒填＝獨立 ÷ 5
+  const BONUS = {};
   const DIRECT_ONLY = ['能量', 'HEAT', 'APHE'];
 
   // 04 額外加成的係數（公式形狀寫在程式裡，係數可以從關鍵字資料庫改）
@@ -107,7 +109,7 @@
   const ex = (name, f) => (EXTRA[name] && EXTRA[name][f] != null ? EXTRA[name][f] : EXTRA_DEF[name][f]);
 
   // 預設表（程式內建）；編輯器讀到關鍵字資料庫後用 setScores() 換成資料庫的分數
-  const TABLES = { BODY_FIXED, BODY_NOUN, BODY_TIER, W_RULE, W_TIER, W_BASEADD, W_MOD, W_MOD_TIER, W_BASEFIX };
+  const TABLES = { BODY_FIXED, BODY_NOUN, BODY_TIER, W_RULE, W_TIER, W_BASEADD, W_MOD, W_MOD_TIER, W_BASEFIX, BONUS };
   const TABLE_DEF = JSON.parse(JSON.stringify(TABLES));
   // items[].scores = [{ key, body:{v,x}, bodyNoun, weapon:{v,x}, wbase:{v,x}, wmod, extra:{...} }]
   //   x：'' 固定、'n' ×X、'7-' ×(7−X)、'2-' ×(2−X)；資料庫有寫到的 key 以資料庫為準（沒填的部分＝不算分）
@@ -134,6 +136,7 @@
       if (sc.wmod != null && typeof sc.wmod === 'object') {
         if (!isNaN(num0(sc.wmod.v))) { if (sc.wmod.x) W_MOD_TIER[k] = [num0(sc.wmod.v), sc.wmod.x]; else W_MOD[k] = num0(sc.wmod.v); }
       } else if (!isNaN(num0(sc.wmod))) W_MOD[k] = num0(sc.wmod);
+      if (sc.bonus && !isNaN(num0(sc.bonus.ind))) BONUS[k] = { ind: num0(sc.bonus.ind), troop: isNaN(num0(sc.bonus.troop)) ? num0(sc.bonus.ind) / 5 : num0(sc.bonus.troop), x: sc.bonus.x || '' };
     }));
   }
   const getScoreTables = () => JSON.parse(JSON.stringify({ ...TABLE_DEF, EXTRA: EXTRA_DEF }));
@@ -261,6 +264,19 @@
         extras.push({ name: tok, calc: `A = 護盾DEF${sDef} 基數 ${a}，B = 護盾HP ${sHp}；A × B`, value: a * sHp });
         return;
       }
+      // 關鍵字資料庫填的「額外加分」（跟 戰術家、法術 一樣：每級 × X，獨立／部隊分開）
+      let bonusHit = false;
+      if (r.name in BONUS) {
+        const bo = BONUS[r.name]; const per = independent ? bo.ind : bo.troop;
+        if (bo.x === '') { extras.push({ name: tok + tag, calc: `固定 ${per}`, value: per }); bonusHit = true; }
+        else {
+          const x = num(String(r.arg == null ? '' : r.arg).replace(/^\s*Lv\s*/i, ''));
+          if (isNaN(x)) warn.push(`「${tok}」的額外加分要 × X，但沒寫數字，這次沒算`);
+          else if (bo.x === 'n-1') extras.push({ name: tok + tag, calc: `Lv1 不算，${per} × (${x} − 1)`, value: Math.max(0, per * (x - 1)) });
+          else extras.push({ name: tok + tag, calc: `${per} × ${x}`, value: per * x });
+          bonusHit = true;
+        }
+      }
       if (r.name === '運輸') { warn.push(`「${tok}」：加分 = X × 乘客每隻 WT，卡上沒有乘客 WT，這次沒算`); return; }
       // 本體特規（03）
       if (r.arg == null && r.name in BODY_FIXED) { mult += BODY_FIXED[r.name]; multParts.push(`${tok}${tag} ${fmtSigned(BODY_FIXED[r.name])}`); return; }
@@ -278,7 +294,7 @@
         if (BIG_RES.includes(res[1])) { mult += kb * x; multParts.push(`${tok} 大抗性 +${kb}×${x}`); return; }
         warn.push(`「${tok}」：${res[1]} 不在小抗性／大抗性清單，要歸哪一類？這次沒算`); return;
       }
-      ignored.push(tok);
+      if (!bonusHit) ignored.push(tok);
     });
 
     if (ignored.length) out.notes.push(`不計分：${ignored.join('、')}（陣營／子陣營／類型。若其中有特規，表示資料庫查不到，請確認）`);
