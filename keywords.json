@@ -3919,6 +3919,22 @@
           }
         }
       ]
+    },
+    {
+      "id": "kwmx6yy4c5",
+      "group": "通用關鍵字",
+      "name": "祭司",
+      "en": "Priest",
+      "aliases": [
+        "祭司",
+        "Priest"
+      ],
+      "text": "",
+      "scores": [
+        {
+          "key": "祭司"
+        }
+      ]
     }
   ]
 }
