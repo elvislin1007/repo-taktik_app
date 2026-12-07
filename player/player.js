@@ -356,7 +356,7 @@
     const AR = window.TaktikRules;
     const rules = AR ? AR.forUnit(u.segs) : [];
     if (rules.length) $('unit-meta').append(el('span', { class: 'unit-rules' }, '陣營規則：',
-      ...rules.flatMap((x, i) => [i ? '、' : '', el('a', { href: '#/rule/' + encodeURIComponent(x.id) }, x.subfaction || `${x.faction}（陣營共用）`)])), el('br'));
+      ...rules.flatMap((x, i) => [i ? '、' : '', el('a', { href: '#/rule/' + encodeURIComponent(x.id) }, x.subfaction || (x.faction ? `${x.faction}（陣營共用）` : '通用戰術'))])), el('br'));
     const saved = u.data.savedAt ? new Date(u.data.savedAt) : null;
     // 玩家端只能看，不放任何編輯入口
     if (saved) $('unit-meta').append(`最後保存：${saved.toLocaleDateString('zh-TW')}`);

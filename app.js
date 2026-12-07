@@ -1448,7 +1448,7 @@
     return { version: d.version || 1, items: Array.isArray(d.items) ? d.items : [] };
   }
   async function loadAr() { arIn('count').textContent = '讀取中…'; ardb = await fetchAr(); renderArList(); }
-  const arWhere = (it) => [it.series || '所有系列', it.faction || '（未填陣營）', it.subfaction || '陣營共用'].join(' › ');
+  const arWhere = (it) => (!it.faction && !it.subfaction ? '通用（所有陣營共用）' : [it.series || '所有系列', it.faction || '（未填陣營）', it.subfaction || '陣營共用'].join(' › '));
   const arHay = (it) => [it.series, it.faction, it.subfaction, it.name, it.intro,
     ...(it.abilities || []).flatMap((a) => [a.name, a.text]), ...(it.tactics || []).flatMap((t) => [t.name, t.timing, t.effect])].join('\n').toLowerCase();
   const arSort = (a, b) => [a.series || '', a.faction, a.subfaction ? 1 : 0, a.subfaction].join('/').localeCompare([b.series || '', b.faction, b.subfaction ? 1 : 0, b.subfaction].join('/'), 'zh-Hant');
@@ -1460,10 +1460,10 @@
     let last = null;
     const rows = [];
     hits.forEach((it) => {
-      const g = `${it.series || '所有系列'} › ${it.faction}`;
+      const g = it.faction ? `${it.series || '所有系列'} › ${it.faction}` : '通用（所有陣營共用）';
       if (g !== last) { last = g; rows.push(el('li', { class: 'ar-group' }, g)); }
       rows.push(el('li', null, el('button', { type: 'button', class: 'kw-item' + (it.id === arSel ? ' current' : ''), onclick: () => editAr(it.id) },
-        el('span', { class: 'kw-item-name' }, it.subfaction ? it.subfaction : '陣營共用'), ' ', el('span', { class: 'kw-item-en' }, it.name || ''),
+        el('span', { class: 'kw-item-name' }, it.subfaction ? it.subfaction : it.faction ? '陣營共用' : '通用'), ' ', el('span', { class: 'kw-item-en' }, it.name || ''),
         el('span', { class: 'kw-item-group' }, `能力 ${(it.abilities || []).length}・戰術 ${(it.tactics || []).length}`))));
     });
     arIn('list').replaceChildren(...rows);
@@ -1557,9 +1557,10 @@
     const fail = (t) => { msg.textContent = t; msg.className = 'save-msg err'; };
     if (!arSel) return fail('先從左邊選一筆，或按「＋ 新增」。');
     const form = readArForm();
-    if (!remove && !form.faction) return fail('陣營是必填。');
+    if (!remove && !form.faction && !form.subfaction && !confirm('陣營空白＝通用（所有陣營都能用），確定這樣保存？')) return;
+    if (!remove && !form.faction && form.subfaction) return fail('子陣營規則要填陣營。');
     if (!remove && !arIn('sub-wrap').hidden && !form.subfaction) return fail('子陣營規則要填子陣營。');
-    if (!remove && !form.name) form.name = form.subfaction || form.faction;
+    if (!remove && !form.name) form.name = form.subfaction || form.faction || '通用戰術';
     if (remove && !confirm(`刪除「${arWhere(form)}」的規則和戰術？\n（檔案歷史裡還找得到）`)) return;
     if (!(await pageIsCurrent())) return fail(STALE_MSG.replace('；你填的內容已存成草稿，重新整理後按上方「繼續上次草稿」就會回來', ''));
     msg.textContent = '保存中…'; msg.className = 'save-msg';

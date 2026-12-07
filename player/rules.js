@@ -72,14 +72,16 @@
     const g = new Map();
     const add = (s, it) => { const k = `${s}\u0000${it.faction}`; if (!g.has(k)) g.set(k, { series: s, faction: it.faction, list: [] }); g.get(k).list.push(it); };
     items().forEach((it) => {
+      if (!it.faction) return add('通用', Object.assign({}, it, { faction: '所有陣營' }));
       if (it.series) return add(it.series, it);
       const ss = [...new Set([...unitSeries(it.faction), ...items().filter((x) => x.series && x.faction === it.faction).map((x) => x.series)])];
       (ss.length ? ss : ['所有系列']).forEach((s) => add(s, it));
     });
-    const out = [...g.values()].sort((a, b) => `${a.series}/${a.faction}`.localeCompare(`${b.series}/${b.faction}`, 'zh-Hant'));
+    const out = [...g.values()].sort((a, b) => (a.series === '通用' ? 0 : 1) - (b.series === '通用' ? 0 : 1) || `${a.series}/${a.faction}`.localeCompare(`${b.series}/${b.faction}`, 'zh-Hant'));
     out.forEach((x) => x.list.sort((a, b) => (a.subfaction ? 1 : 0) - (b.subfaction ? 1 : 0) || (a.series ? 1 : 0) - (b.series ? 1 : 0) || a.subfaction.localeCompare(b.subfaction, 'zh-Hant')));
     return out;
   }
+  const label = (it) => it.subfaction || (it.faction && it.faction !== '所有陣營' ? `${it.faction}（陣營共用）` : '通用戰術');
   const hay = (it) => [it.series, it.faction, it.subfaction, it.name, it.intro, ...(it.abilities || []).flatMap((a) => [a.name, a.text]),
     ...(it.tactics || []).flatMap((t) => [t.name, t.timing, t.effect])].join('\n').toLowerCase();
 
@@ -98,7 +100,7 @@
         n++;
         ul.append(el('li', null, el('a', { class: 'unit-row ar-row', href: '#/rule/' + encodeURIComponent(it.id) },
           el('div', { class: 'row-main' },
-            el('div', { class: 'row-name' }, it.subfaction || `${it.faction}（陣營共用）`),
+            el('div', { class: 'row-name' }, label(it)),
             el('div', { class: 'row-kw ar-snip' }, [it.name, ...(it.abilities || []).map((a) => a.name.replace(/[A-Za-z].*$/, '').trim())].filter(Boolean).join('・')),
             el('div', { class: 'ar-meta' }, `能力 ${(it.abilities || []).length}・戰術 ${(it.tactics || []).length}`)))));
       });
@@ -108,10 +110,10 @@
   }
   function renderRule(id) {
     const it = items().find((x) => x.id === id);
-    $('rule-title').textContent = it ? (it.subfaction || it.faction) : (items().length ? '找不到' : '讀取中…');
+    $('rule-title').textContent = it ? (it.subfaction || it.faction || '通用戰術') : (items().length ? '找不到' : '讀取中…');
     const body = $('rule-body');
     if (!it) { body.replaceChildren(el('p', { class: 'empty' }, items().length ? '這筆規則不在資料庫裡（可能被改名或刪除）。' : '讀取中…')); $('rule-path').textContent = ''; return; }
-    $('rule-path').textContent = [it.series || '所有系列', it.faction, it.subfaction || '陣營共用'].join(' › ');
+    $('rule-path').textContent = it.faction ? [it.series || '所有系列', it.faction, it.subfaction || '陣營共用'].join(' › ') : '所有陣營共用';
     const kids = [el('h3', { class: 'ar-name' }, it.name)];
     if (text(it.intro)) kids.push(el('div', { class: 'ar-intro kws-body' }, rich(it.intro)));
     if ((it.abilities || []).length) {
@@ -123,15 +125,15 @@
       kids.push(el('div', { class: 'ar-tacs' }, it.tactics.map(tacticCard)));
     }
     // 同陣營的其他筆
-    const rel = items().filter((x) => x.id !== it.id && x.faction === it.faction && (!x.series || !it.series || x.series === it.series));
+    const rel = !it.faction ? [] : items().filter((x) => x.id !== it.id && x.faction === it.faction && (!x.series || !it.series || x.series === it.series));
     if (rel.length) kids.push(el('p', { class: 'ar-rel' }, '同陣營：', ...rel.flatMap((x, i) => [i ? '、' : '', el('a', { href: '#/rule/' + encodeURIComponent(x.id) }, x.subfaction || `${x.faction}（陣營共用）`)])));
     body.replaceChildren(...kids);
   }
   // 單位頁用：這個單位適用的陣營規則（陣營共用＋自己的子陣營）
   function forUnit(segs) {
     const [s, f, sf] = segs;
-    return items().filter((x) => x.faction === f && (!x.series || x.series === s) && (!x.subfaction || x.subfaction === sf))
-      .sort((a, b) => (a.subfaction ? 1 : 0) - (b.subfaction ? 1 : 0));
+    return items().filter((x) => !x.faction || x.faction === f && (!x.series || x.series === s) && (!x.subfaction || x.subfaction === sf))
+      .sort((a, b) => (a.faction ? 1 : 0) - (b.faction ? 1 : 0) || (a.subfaction ? 1 : 0) - (b.subfaction ? 1 : 0));
   }
   $('ar-search').addEventListener('submit', (e) => { e.preventDefault(); $('ar-q').blur(); });
   $('ar-q').addEventListener('input', () => {
