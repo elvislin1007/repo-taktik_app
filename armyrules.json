@@ -1,590 +1,590 @@
 {
- "version": 1,
- "items": [
-  {
-   "id": "ar-universal",
-   "series": "",
-   "faction": "",
-   "subfaction": "",
-   "name": "通用戰術Universal Taktiks",
-   "intro": "所有陣營都可以使用的戰術技能。",
-   "abilities": [],
-   "tactics": [
+  "version": 1,
+  "items": [
     {
-     "name": "戰術重擲Tactical Re-roll",
-     "tp": "1",
-     "timing": "在任何時候使用。",
-     "effect": "可以重擲一顆失敗的測試，防禦，造傷，比骰。",
-     "weapons": []
+      "id": "ar-universal",
+      "series": "",
+      "faction": "",
+      "subfaction": "",
+      "name": "通用戰術Universal Taktiks",
+      "intro": "所有陣營都可以使用的戰術技能。",
+      "abilities": [],
+      "tactics": [
+        {
+          "name": "戰術重擲Tactical Re-roll",
+          "tp": "1",
+          "timing": "在任何時候使用。",
+          "effect": "可以重擲一顆失敗的測試，防禦，造傷，比骰。",
+          "weapons": []
+        },
+        {
+          "name": "連鎖命令Chain Command",
+          "tp": "1",
+          "timing": "你的[指揮官]啟動/反應時使用。",
+          "effect": "指定一個上述單位指揮距離內的友方單位，該單位可立刻啟動，對因為[擊倒]效果而臥倒的單位無效。",
+          "weapons": []
+        }
+      ]
     },
     {
-     "name": "連鎖命令Chain Command",
-     "tp": "1",
-     "timing": "你的[指揮官]啟動/反應時使用。",
-     "effect": "指定一個上述單位指揮距離內的友方單位，該單位可立刻啟動，對因為[擊倒]效果而臥倒的單位無效。",
-     "weapons": []
+      "id": "ar-space-marines-40k",
+      "series": "戰鎚40000",
+      "faction": "星際戰士",
+      "subfaction": "",
+      "name": "星際戰士Space Marines",
+      "intro": "",
+      "abilities": [
+        {
+          "name": "爆彈訓練Bolter Discipline",
+          "text": "擁有此能力的[阿斯塔特]單位使用[爆彈]關鍵字武器時，滿足下列任一項條件都可發動[速射]。\n・當射擊的目標位於武器一半射程內時。\n・當射擊的模型是[步兵]並保持靜止。\n・當射擊的模型具有[穩定作戰]關鍵字。"
+        },
+        {
+          "name": "戰鬥教條Combat Doctrines",
+          "text": "[人類帝國(40K)]的[阿斯塔特]單位可獲得此能力，每個回合的[開始階段]可以選擇以下一條教條。對場上所有具有此能力的單位生效，效果持續一回合。當所有教條都使用過後才可以重複使用先前已經選擇過的。\n・毀滅教條Devastator Doctrine：此單位重型武器STR+1。\n・戰術教條Tactical Doctrine：此單位速射、突擊、手槍武器STR+1。\n・突擊教條Assault Doctrine：此單位近戰、手榴彈武器STR+1。"
+        },
+        {
+          "name": "指揮官能力Commander Abilities",
+          "text": "你可以擲D6隨機選擇一個指揮官能力，或是直接從下表中選擇一個。\n・帝國之劍(指揮)The Imperium’s Sword(Cmd.)：此模型能重擲衝鋒；此模型衝鋒或英勇介入後STR和AS+1。\n・恐懼化身(指揮)Fear Made Manifest(Cmd.)：此模型指揮距離內敵方單位WP-1，進行士氣測試時將擲骰結果-1。\n・鋼鐵決心(指揮)Iron Resolve(Cmd.)：此模型HP+1，獲得[免傷6+]。\n・人類勇士(指揮)Champion of Humanity(Cmd.)：此模型在敵方人物近戰範圍內時，AS+1；此模型對人物單位近戰命中、造傷+1。\n・烈火風暴(指揮)Storm of Fire(Cmd.)：此模型指揮距離內[阿斯塔特]單位射擊武器獲得[✶穿甲1]。\n・戰爭藝術(指揮)Arts of War(Cmd.)：此模型指揮距離內[阿斯塔特]單位視為[戰線]。"
+        }
+      ],
+      "tactics": [
+        {
+          "name": "叛徒必死Death To The Traitors!",
+          "tp": "1",
+          "timing": "一個友方[阿斯塔特]單位進行[近戰]攻擊時。",
+          "effect": "上述單位攻擊[異端阿斯塔特]或[叛亂軍團30K]時可以重擲任意[命中]。",
+          "weapons": []
+        },
+        {
+          "name": "光耀戰團Honour The Chapter",
+          "tp": "2",
+          "timing": "一個友方[突擊仲裁者]單位結束一場近戰時。",
+          "effect": "每回合只能使用一次，上述單位可以額外進行一次[近戰]攻擊。",
+          "weapons": []
+        },
+        {
+          "name": "連續射擊Rapid Fire",
+          "tp": "2",
+          "timing": "一個友方[仲裁者]或[老兵仲裁者]單位結束一次射擊時。",
+          "effect": "每回合只能使用一次，上述單位可以額外進行一次[射擊]攻擊。",
+          "weapons": []
+        },
+        {
+          "name": "蔑視甲冑Armour Of Contempt",
+          "tp": "1",
+          "timing": "一個友方[阿斯塔特]單位被攻擊時。",
+          "effect": "每回合只能使用一次，此次對上述單位的攻擊STR-1。",
+          "weapons": []
+        },
+        {
+          "name": "機魂之力Power Of The Machine Spirit",
+          "tp": "2",
+          "timing": "每回合的[開始階段]時。",
+          "effect": "每回合只能使用一次，指定一個友方[機魂]單位。該單位此回合可以無視損傷狀態影響，受到任何損傷狀態在[結束階段]結算。",
+          "weapons": []
+        },
+        {
+          "name": "一連之怒Fury Of The First",
+          "tp": "1",
+          "timing": "一個友方[阿斯塔特]單位進行[射擊]時。",
+          "effect": "每回合只能使用一次，上述單位內所有[終結者]模型BS+1。",
+          "weapons": []
+        },
+        {
+          "name": "適應性策略Adaptive Strategy",
+          "tp": "2",
+          "timing": "一個友方[阿斯塔特]單位啟動時。",
+          "effect": "每回合只能使用一次，上述單位此次啟動期間同時適用[毀滅教條]、[戰術教條]和[突擊教條]效果。",
+          "weapons": []
+        },
+        {
+          "name": "軌道打擊Orbital Strike",
+          "tp": "3",
+          "timing": "你的[指揮官]啟動時。",
+          "effect": "每場遊戲只能使用一次，上述單位可使用以下武器。",
+          "weapons": [
+            {
+              "name": "軌道打擊Orbital Strike",
+              "rules": "炮擊、能量、HE6”",
+              "RNG": "∞",
+              "STR": "20/12",
+              "D": "6/3",
+              "AS": "1",
+              "RL": "-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ar-ultramarines-40k",
+      "series": "戰鎚40000",
+      "faction": "星際戰士",
+      "subfaction": "極限戰士",
+      "name": "極限戰士Ultramarines",
+      "intro": "選擇此[戰團]的[阿斯塔特]單位擁有下能力：",
+      "abilities": [
+        {
+          "name": "聖典紀律Codex Discipline",
+          "text": "[極限戰士]單位WP+1；[撤退]時可進行BS-1射擊。"
+        },
+        {
+          "name": "基里曼之嗣Scions Of Guilliman",
+          "text": "[極限戰士]單位在[戰術教條]啟動時移動後射擊視為保持靜止。"
+        },
+        {
+          "name": "指揮官能力Commander Abilities",
+          "text": "你可以擲D6隨機選擇一個指揮官能力，或是直接從下表中選擇一個。\n・聖典門徒(指揮)Adept Of The Codex(Cmd.)：只要此模型在場上，場上友方[極限戰士]單位第一次使用[戰術技能]時TP花費降低1。\n・戰略大師(指揮)Master Of Strategy(Cmd.)：每回合一次，此模型啟動時選擇一個指揮距離內[極限戰士]單位並啟用[戰術教條]。\n・沉著冷靜(指揮)Calm Under Fire(Cmd.)：此模型[指揮距離]內[極限戰士]單位撤退射擊時不受BS-1的減值。\n・戰爭英傑(指揮)Paragon Of War(Cmd.)：此模型近戰武器獲得[✶即死1]。\n・英雄楷模(指揮)Nobility Made Manifest(Cmd.)：此模型[指揮距離]內的[極限戰士]單位進行[介入]時距離提升至12”，且可以使用[衝鋒]進行介入。\n・馬庫拉格衛士(指揮)Warden Of Macragge(Cmd.)：此模型介入範圍提高至水平6”, 垂直6”, 且介入時可正常移動而非移動M/2"
+        }
+      ],
+      "tactics": [
+        {
+          "name": "為逝者復仇Avenge The Fallen",
+          "tp": "1",
+          "timing": "一個友方[極限戰士]單位被敵方單位摧毀時。",
+          "effect": "在此場遊戲結束，場上所有[極限戰士]單位攻擊上述敵方單位可重擲結果1的[命中]。",
+          "weapons": []
+        }
+      ]
+    },
+    {
+      "id": "ar-iron-hands-40k",
+      "series": "戰鎚40000",
+      "faction": "星際戰士",
+      "subfaction": "鋼鐵之手",
+      "name": "鋼鐵之手Iron Hands",
+      "intro": "選擇此[戰團]的[阿斯塔特]單位擁有下能力：",
+      "abilities": [
+        {
+          "name": "血肉苦弱The Flesh is Weak",
+          "text": "・具有此能力的單位擁有[免傷6+]。\n・具有此能力的[載具]、[機甲]、[火砲]單位受到損傷表的影響總是-1(無視輕微損傷，嚴重損傷視為輕微損傷)。\n當[毀滅教條]啟動時，具有此能力的單位射擊可以無視[重型]影響；在[毀滅教條]啟動時使用[重型]武器射擊的單位可重擲結果1的命中。"
+        },
+        {
+          "name": "精算怒火 Calculated Fury",
+          "text": "當[毀滅教條]啟動時，具有此能力的單位射擊可以無視[重型]影響；在[毀滅教條]啟動時使用[重型]武器射擊的單位可重擲結果1的命中。"
+        }
+      ],
+      "tactics": [
+        {
+          "name": "仁慈即軟弱Mercy Is Weakness",
+          "tp": "1",
+          "timing": "一個友方[鋼鐵之手]單位射擊或近戰時。",
+          "effect": "此次攻擊期間此單位所有射擊或近戰武器獲得[✶重擊1]。",
+          "weapons": []
+        },
+        {
+          "name": "摒棄血肉，擁抱機械Reject The Flesh, Embrace The Machine",
+          "tp": "1",
+          "timing": "一個友方[鋼鐵之手]單位被指定為攻擊目標時。",
+          "effect": "此次攻擊期間此單位獲得[免傷5+]。",
+          "weapons": []
+        }
+      ]
+    },
+    {
+      "id": "ar-30k-legiones-astartes-30k-hh",
+      "series": "荷魯斯之亂",
+      "faction": "星際戰士",
+      "subfaction": "",
+      "name": "阿斯塔特軍團(30K)Legiones Astartes(30K)",
+      "intro": "",
+      "abilities": [
+        {
+          "name": "爆彈訓練Bolter Discipline",
+          "text": "擁有此能力的[阿斯塔特]單位使用[爆彈]關鍵字武器時，滿足下列任一項條件都可發動[速射]。\n・當射擊的目標位於武器一半射程內時。\n・當射擊的模型是[步兵]並保持靜止。\n・當射擊的模型具有[穩定作戰]關鍵字。"
+        },
+        {
+          "name": "戰爭準則Principia Belicosa",
+          "text": "[人類帝國(30K)]的[阿斯塔特]單位可獲得此能力，每個回合的[開始階段]可以選擇以下一條準則。對場上所有具有此能力的單位生效，效果持續一回合。當所有準則都使用過後才可以重複使用先前已經選擇過的。\n・火力覆蓋Tegimen Misilium：射擊發動[速射]時AS額外+1。\n・靈活戰術Tactica Versatilis：移動後仍視為保持靜止。\n・迅猛突擊Impetus Rapidus：發動衝鋒時可以重擲任意[近戰命中]。"
+        }
+      ],
+      "tactics": [
+        {
+          "name": "叛徒必死Death To The Traitors!",
+          "tp": "1",
+          "timing": "一個友方[阿斯塔特]單位進行[近戰]攻擊時。",
+          "effect": "上述單位攻擊[異端阿斯塔特]或[叛亂軍團30K]時可以重擲任意[命中]。",
+          "weapons": []
+        },
+        {
+          "name": "光耀戰團Honour The Chapter",
+          "tp": "2",
+          "timing": "一個友方[突擊仲裁者]單位結束一場近戰時。",
+          "effect": "每回合只能使用一次，上述單位可以額外進行一次[近戰]攻擊。",
+          "weapons": []
+        },
+        {
+          "name": "連續射擊Rapid Fire",
+          "tp": "2",
+          "timing": "一個友方[仲裁者]或[老兵仲裁者]單位結束一次射擊時。",
+          "effect": "每回合只能使用一次，上述單位可以額外進行一次[射擊]攻擊。",
+          "weapons": []
+        },
+        {
+          "name": "蔑視甲冑Armour Of Contempt",
+          "tp": "1",
+          "timing": "一個友方[阿斯塔特]單位被攻擊時。",
+          "effect": "每回合只能使用一次，此次對上述單位的攻擊STR-1。",
+          "weapons": []
+        },
+        {
+          "name": "機魂之力Power Of The Machine Spirit",
+          "tp": "2",
+          "timing": "每回合的[開始階段]時。",
+          "effect": "每回合只能使用一次，指定一個友方[機魂]單位。該單位此回合可以無視損傷狀態影響，受到任何損傷狀態在[結束階段]結算。",
+          "weapons": []
+        },
+        {
+          "name": "一連之怒Fury Of The First",
+          "tp": "1",
+          "timing": "一個友方[阿斯塔特]單位進行[射擊]時。",
+          "effect": "每回合只能使用一次，上述單位內所有[終結者]模型BS+1。",
+          "weapons": []
+        },
+        {
+          "name": "適應性策略Adaptive Strategy",
+          "tp": "2",
+          "timing": "一個友方[阿斯塔特]單位啟動時。",
+          "effect": "每回合只能使用一次，上述單位此次啟動期間同時適用[毀滅教條]、[戰術教條]和[突擊教條]效果。",
+          "weapons": []
+        },
+        {
+          "name": "軌道打擊Orbital Strike",
+          "tp": "3",
+          "timing": "你的[指揮官]啟動時。",
+          "effect": "每場遊戲只能使用一次，上述單位可使用以下武器。",
+          "weapons": [
+            {
+              "name": "軌道打擊Orbital Strike",
+              "rules": "炮擊、能量、HE6”",
+              "RNG": "∞",
+              "STR": "20/12",
+              "D": "6/3",
+              "AS": "1",
+              "RL": "-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ar-sons-of-horus-hh",
+      "series": "荷魯斯之亂",
+      "faction": "星際戰士",
+      "subfaction": "荷魯斯之子",
+      "name": "荷魯斯之子Sons of Horus",
+      "intro": "",
+      "abilities": [
+        {
+          "name": "無情鬥士Merciless Fighters",
+          "text": "[荷魯斯之子]單位若在任何近戰時模型數多於敵方單位，則參與該場近戰的每個模型AS+1；若近戰攻擊低於初始兵力或HP的敵方單位，則參與該場近戰的每個模型STR+1。"
+        }
+      ],
+      "tactics": []
+    },
+    {
+      "id": "ar-word-bearers-hh",
+      "series": "荷魯斯之亂",
+      "faction": "星際戰士",
+      "subfaction": "懷言者",
+      "name": "懷言者Word Bearers",
+      "intro": "",
+      "abilities": [
+        {
+          "name": "真理狂信徒True Believers",
+          "text": "回合開始時，選擇一個在戰場上的敵方單位作為[祭品]，若洛迦在戰場上可以選擇兩個[祭品]。[懷言者]單位對[祭品]攻擊時無視命中及造傷減值，[祭品]被消滅時選擇一個[懷言者]單位，該單位STR, M, FS永久+1，下回合開始時重新選擇[祭品]。此外[叛亂軍團(30K)]的[懷言者]步兵和機甲可以選擇獲得[腐化者1]。"
+        },
+        {
+          "name": "腐化者(X) Corrupted(X)",
+          "text": "此單位WP無視任何減值，獲得恐懼X，士氣測試失敗時立即受d3點無法豁免的致命傷取代被壓制或潰逃的效果，同時擁有無懼時以恐懼X取代此關鍵字。"
+        },
+        {
+          "name": "祭司 Priest",
+          "text": "禱言掌握數量=等級\n祭司Lv1 3+成功 祈禱1次（靈能5）\n祭司Lv2 3+成功 祈禱2次（靈能6）\n祭司Lv3 2+成功 祈禱2次（靈能7）\n祭司Lv4 2+成功 祈禱3次（靈能8）"
+        }
+      ],
+      "tactics": []
+    },
+    {
+      "id": "ar-iron-warriors-hh",
+      "series": "荷魯斯之亂",
+      "faction": "星際戰士",
+      "subfaction": "鋼鐵勇士",
+      "name": "鋼鐵勇士Iron Warriors",
+      "intro": "",
+      "abilities": [
+        {
+          "name": "破碎滅絕Wreck and ruin",
+          "text": "[鋼鐵勇士]單位可正常移動後射擊[重型]武器且射擊[重型]武器時STR+1；當[火力覆蓋]準則啟動時，射擊任意武器皆STR+1。"
+        },
+        {
+          "name": "指揮官能力Commander Abilities",
+          "text": "你可擲D6隨機選擇一個指揮官能力，或是直接從下表中選擇一個。\n・磐石兄弟會暴君(指揮)Tyrant of Dodekatheon(Cmd.)：戰鬥開始前選擇1個[廢墟]和[建築]，敵方無法自該地形獲得任何掩體增益；在選擇的[廢墟]中停留或經過時受1點擦傷並M-2；友方[[鋼鐵勇士]]單位對選擇的[建築]攻擊時D+1。\n・精鋼兄弟會暴君(指揮)Tyrant of Apolokron(Cmd.)：此模型視為[智械統帥]，即使其並非[百夫長]；此模型及其加入的單位獲得[無懼]，但必須射擊/衝鋒在自身12”內的敵方單位，且只能射擊/衝鋒離自身最近的有效敵方單位。\n・雷霆兄弟會暴君(指揮)Tyrant of Lyssatra(Cmd.)：此模型及其加入的單位射擊蓋板和噴射以外的武器時可以選擇使其AS+1並獲得[過熱1]，若已有[過熱]則將其等級+1；此模型加入的單位發動[苦澀怒火]的TP消耗-1。\n・寒冷兄弟會暴君(指揮)Tyrant of Kheledakos(Cmd.)：此模型額外掌握[軌道打擊]戰術技能；一場遊戲可以使用3次此技能，且TP消耗-1。"
+        }
+      ],
+      "tactics": [
+        {
+          "name": "苦澀怒火Bitter Fury",
+          "tp": "2",
+          "timing": "友方[鋼鐵勇士]單位被選為射擊目標時。",
+          "effect": "每場遊戲只能使用一次，結算完損傷及移除模型前，此單位可以對攻擊方額外進行一次射擊，所有射擊武器AS*2並獲得[過熱1]，若已有[過熱]則將其等級+1。無法使用不需視線的攻擊。",
+          "weapons": []
+        },
+        {
+          "name": "鐵與火Iron & Fire",
+          "tp": "3",
+          "timing": "每回合的[開始階段]時。",
+          "effect": "所有[鋼鐵勇士]單位投擲射擊偏移骰時只需投擲1D6，所有[鋼鐵勇士]步兵單位被[HE]武器攻擊時該攻擊STR-1，持續到回合結束。若當前啟動[火力覆蓋]準則，TP消耗-1。",
+          "weapons": []
+        },
+        {
+          "name": "奧林匹亞之錘Hammer of Olympia",
+          "tp": "3",
+          "timing": "每回合的[開始階段]時。",
+          "effect": "所有[鋼鐵勇士]單位射擊[榴霰爆彈]武器時AS+1且能重擲結果為1的命中，持續到回合結束。若當前啟動[靈活戰術]準則，TP消耗-1",
+          "weapons": []
+        },
+        {
+          "name": "含恨反擊Spiteful Demise",
+          "tp": "3",
+          "timing": "回合開始時，友方[鋼鐵勇士]單位。",
+          "effect": "所有[鋼鐵勇士]步兵模型在近戰中死亡，移除模型前，能以[含恨反擊]進行1下攻擊，持續到回合結束。若當前啟動[迅猛突擊]準則，TP消耗-1。",
+          "weapons": [
+            {
+              "name": "含恨反擊Spiteful Demise",
+              "rules": "✶穿甲2、額外",
+              "RNG": "CC1",
+              "STR": "+7",
+              "D": "3",
+              "AS": "1",
+              "RL": "-"
+            }
+          ]
+        },
+        {
+          "name": "內外皆鋼Iron Within, Iron Without",
+          "tp": "2",
+          "timing": "每回合的[開始階段]時。",
+          "effect": "每回合只能使用一次，選擇一個[鋼鐵勇士]單位，效果持續到回合結束。此單位獲得[無懼]和[免傷5+]；已經有[免傷]的單位效果疊加至[免傷4+]。",
+          "weapons": []
+        },
+        {
+          "name": "輕賤逐臣The Unfavoured",
+          "tp": "1",
+          "timing": "每回合的[開始階段]時。",
+          "effect": "選擇一個[鋼鐵勇士][戰線]單位，剩餘遊戲中該單位獲得[棄子]。\n棄子Expandable：與此單位處於近戰中的敵方單位可以被射擊，射擊中失敗的命中將命中此單位；此單位被消滅時敵方勝利點數-1。",
+          "weapons": []
+        }
+      ]
+    },
+    {
+      "id": "ar-adeptus-custodes",
+      "series": "",
+      "faction": "禁軍",
+      "subfaction": "",
+      "name": "禁軍Adeptus Custodes",
+      "intro": "",
+      "abilities": [
+        {
+          "name": "帝皇之聲The Voice of the Emperor",
+          "text": "・具有此能力的[禁軍]單位在接任指揮官時WP測試自動通過，並且在接任指揮官的回合可以恢復全部的TP而非只恢復一半。\n・當場上不具備任何[禁軍][領導]單位時，任意[禁軍]模型都可獲得[領導6]並成為指揮官。"
+        },
+        {
+          "name": "帝皇之怒的化身Instruments Of The Emperor's Wrath",
+          "text": "・此單位射擊9”內敵方單位時武器STR+1。\n・此單位可以重擲任意[衝刺/衝鋒]檢測。"
+        },
+        {
+          "name": "禁軍武藝Martial Ka’ Tah",
+          "text": "每場遊戲開始前，除了[盾衛團]本身的[主要武藝]，選擇兩個[次要武藝]並記錄下來。每回合[開始階段]時必須宣告發動一個武藝，對場上所有具有此能力的[禁軍]單位生效。\n・如果發動的是[主要武藝]兩種姿態的效果都會在該回合發動。\n・如果發動的是[次要武藝]則從該武藝的兩個姿態中選擇一個效果。\n・當你上回合發動了[次要武藝]，可以繼續發動另一種姿態效果或是切換成下一個武藝，一旦切換接下來遊戲中就不能發動已經發動過的武藝。\n#1.雷霆出擊Calistus\n・姿態1：此單位進行[衝刺]時，額外投擲1D6。\n・姿態2：此單位進行[衝刺]後，仍視為[保持靜止]。\n#2.運籌帷幄Conservai\n・姿態1：此單位行[衝刺]或[後撤]後，仍可以進行[偵查]和[射擊]。\n・姿態2：此單位進行[偵查]或[技術]動作後，可額外進行1次[射擊]。\n#3.橫掃千軍Dacatarai\n・姿態1：敵方單位從此單位[近戰範圍]開始移動M-2。\n・姿態2：此單位[近戰武器]AS+1。\n#4.百步穿楊Salvus\n・姿態1：此單位的射擊時BS+1。\n・姿態2：此單位如果不在近戰中並沒有進行[衝刺]，可使用[爆彈]武器進行2次[射擊]。\n#5.摧枯拉朽Rendax\n・姿態1：此單位所有武器對[巨獸]和[載具]的造傷結果自動視為6。\n・姿態2：此單位進行[衝鋒]、[介入]或被衝鋒時，近戰武器對[巨獸]和[載具]STR+1。\n#6.無路可逃Kaptaris\n・姿態1：對此單位的近戰命中無法被重擲。\n・姿態2：敵方非[載具]或[巨獸]單位從此[步兵]單位近戰範圍中撤退時進AGI比骰-1。"
+        }
+      ],
+      "tactics": [
+        {
+          "name": "掃蕩推進Sweeping Advance",
+          "tp": "1",
+          "timing": "一個友方[禁軍]單位進行近戰時。",
+          "effect": "此單位進行接戰(Pile In)時可移動M而非移動M/2。",
+          "weapons": []
+        },
+        {
+          "name": "收放自如Martial Discretion",
+          "tp": "12",
+          "timing": "一個正在發動[禁軍武藝]效果的友方[禁軍]單位啟動或進行近戰時。",
+          "effect": "此單位可以選擇一個[禁軍武藝]來取代目前發動的武藝效果，可以是已選擇過的。當此單位包含4個或更少模型此戰術技能花費1TP；否則花費2TP。",
+          "weapons": []
+        },
+        {
+          "name": "快速反應Rapid Reactions",
+          "tp": "1",
+          "timing": "一個友方[禁軍]單位進行近戰，並且敵方成功[後撤]時。",
+          "effect": "此單位可以立刻對進行後撤的敵方單位進行一次額外的[射擊]。",
+          "weapons": []
+        }
+      ]
+    },
+    {
+      "id": "ar-dread-host-40k",
+      "series": "戰鎚40000",
+      "faction": "禁軍",
+      "subfaction": "懼懲軍",
+      "name": "懼懲軍Dread Host",
+      "intro": "",
+      "abilities": [
+        {
+          "name": "帝皇之怒的化身Instruments Of The Emperor’S Wrath",
+          "text": "・此單位射擊9”內敵方單位時武器STR+1。\n・此單位可以重擲任意[衝刺/衝鋒]檢測。"
+        },
+        {
+          "name": "全知殲滅者(指揮)All-Seeing Annihilator(Cmd.)",
+          "text": "每個回合[開始階段]時，指定一個此模型[指揮距離]內的友方[懼懲軍]單位，該單位獲得[✶連擊1]，效果持續一回合。"
+        }
+      ],
+      "tactics": [
+        {
+          "name": "命運三女神之金光(靈能)Golden Light of The Moiraides(Psychic)",
+          "tp": "2",
+          "timing": "一個友方[懼懲軍]單位使用[傳送]佈署時。",
+          "effect": "任意對此單位的射擊FS-1，對[盲視]單位無效，效果持續一回合；此單位發動[衝刺/衝鋒]時，敵方單位無法對其進行[伏擊]。",
+          "weapons": []
+        }
+      ]
+    },
+    {
+      "id": "ar-the-ten-thousand-hh",
+      "series": "荷魯斯之亂",
+      "faction": "禁軍",
+      "subfaction": "萬夫團",
+      "name": "萬夫團The Ten Thousand",
+      "intro": "將[人類帝國(40k)]替換為[人類帝國(30k)]的[禁軍]單位，可將[盾衛團]關鍵字替換成[萬夫團]關鍵字。",
+      "abilities": [
+        {
+          "name": "王座大敵Nemesis",
+          "text": "[萬夫團][禁軍]單位會獲得此能力，下列單位將被視為[王座大敵]：\n・[載具]、[巨獸]、[人物]、[渾沌惡魔]、[腐化者]。\n・該單位包括敵方[指揮官]。\n・該單位大多數模型的[FS]、[BS]、[AGI]或[HP]任一屬性為5以上。\n你軍隊中的所有[萬夫團]單位對被視為[王座大敵]的獲得以下能力：\n・對[王座大敵]近戰時AS+1並能重擲任意[命中]。\n・對[王座大敵]發動[衝鋒]時M+2”。\n・對[王座大敵]施放的[精神][法術]成功抵抗時，施法者受到1點致命傷"
+        }
+      ],
+      "tactics": []
+    },
+    {
+      "id": "ar-drukhari-40k",
+      "series": "戰鎚40000",
+      "faction": "黑暗靈族",
+      "subfaction": "",
+      "name": "黑暗靈族Drukhari",
+      "intro": "",
+      "abilities": [
+        {
+          "name": "痛苦之力Power From Pain",
+          "text": "具有此能力的單位每回合會獲得額外效果，這些效果可以疊加。\n回合｜痛苦之力效果\n1｜飽經苦難Inured to Suffering：此單位獲得[免傷6+]。\n2｜撕碎渴望Eager to Flay：此單位進行[移動]後可額外進行一次[衝鋒]。\n3｜拆骨剔肉Flensing Fury：此單位可重擲任意[近戰命中]。\n4｜痛苦罩身Mantle of Agony：此單位獲得[免傷5+]。\n5+｜浴血狂亂Emboldened by Bloodshed：此單位自動通過所有[士氣]檢測。"
+        },
+        {
+          "name": "刀鋒技藝Blade Artists",
+          "text": "此模型近戰武器獲得[✶穿甲1]。"
+        },
+        {
+          "name": "戰鬥藥Combat Drugs",
+          "text": "具有此能力的單位可以從以下列表選擇1個戰鬥藥效果，或是投擲2D6隨機選擇2個效果(如果重複重擲直到選擇到2種效果)。\nD6｜戰鬥藥效果\n1｜腎上腺燃燒Adrenalight：此單位獲得[速攻1]。\n2｜墓地之蓮Grave Lotus：此單位STR+1。\n3｜海佩克斯Hypex：此單位M+2。\n4｜痛苦使者Serpentin：此單位DEF和CON+1。\n5｜如蛇蜿蜒Serpentin：此單位FS+1。\n6｜思維分裂Splintermind：此單位BS和WP+1。"
+        }
+      ],
+      "tactics": []
+    },
+    {
+      "id": "ar-necrons-40k",
+      "series": "戰鎚40000",
+      "faction": "太空死靈",
+      "subfaction": "",
+      "name": "太空死靈Necrons",
+      "intro": "",
+      "abilities": [
+        {
+          "name": "指揮協定Command Protocols",
+          "text": "每回合[開始階段]時可以選擇一個以下協定，對場上所有具有此能力的[太空死靈]單位生效。每個單位啟動或受到攻擊時可以從該協定中的兩個指令中選擇一個效果。每種協定一場遊戲只能使用一次。\n#1.永恆護衛協定Protocol of the Eternal Guardian\n・指令1：此單位如果未進行任何移動，遮擋額外+1。\n・指令2：此單位格檔時FS+1。\n#2.突發風暴協定Protocol of the Sudden Storm\n・指令1：此單位M和AGI+1。\n・指令2：此單位進行[主動動作]後可額外進行一次[射擊]。\n#3.復仇星辰協定Protocol of the Vengeful Stars\n・指令1：此單位的射擊武器獲得[✶穿甲1]。\n・指令2：此單位進射擊一半射程內的目標獲得[無視掩體]。\n4.飢渴虛空協定Protocol of the Hungry Void\n・指令1：此單位的近戰武器獲得[✶穿甲1]。\n・指令2：此單位進行[衝鋒]、[介入]時該輪近戰STR+1。\n5.不朽軍團協定Protocol of the Undying Legions\n・指令1：此單位的[再生]強度+1，最高疊加至4+。\n・指令2：此單位可以重擲任何[再生]的D6。\n#6.征服暴君協定Protocol of the Conquering Tyrant\n・指令1：此單位的[射擊]武器射程+3”，[指揮距離]+3”。\n・指令2：此單位撤退時可進行BS-1的[射擊]。"
+        }
+      ],
+      "tactics": [
+        {
+          "name": "次元走廊Dimensional Corridor",
+          "tp": "1",
+          "timing": "一個友方[太空死靈] [步兵]單位啟動時。",
+          "effect": "每回合只能使用一次，立刻將上述單位從場上移除，重新將其佈署在友方[王朝] [巨石堡壘]的3”內和距離敵方12”以上的位置。",
+          "weapons": []
+        },
+        {
+          "name": "科技秘術瞄準Techno-Oracular Targeting",
+          "tp": "1",
+          "timing": "一個友方[太空死靈]模型進行[射擊]時。",
+          "effect": "每回合只能使用一次，上述模型的一下射擊[造傷]結果自動視為[貫穿]。",
+          "weapons": []
+        },
+        {
+          "name": "復活協議Resurrection Protocols",
+          "tp": "1",
+          "timing": "一個友方[太空死靈][人物]模型被摧毀時。",
+          "effect": "為上述模型投擲D6，4+該模型復活並恢復D3點HP，必須盡可能放置在被摧毀位置並距離敵方單位1”，，一個人物只能被復活一次。",
+          "weapons": []
+        },
+        {
+          "name": "無情火網Relentless Onslaught",
+          "tp": "1",
+          "timing": "一個友方[太空死靈] [步兵]單位進行射擊時。",
+          "effect": "每回合只能使用一次，上述單位[速射]射擊武器獲得[✶連擊1]。",
+          "weapons": []
+        },
+        {
+          "name": "迴旋刃舞Whirling Onslaught",
+          "tp": "1",
+          "timing": "一個友方[荒蠍領主]或(荒蠍毀滅者)被攻擊時。",
+          "effect": "每回合只能使用一次，上述單位在此次射擊期間可使用[近戰武器]格檔[射擊]；並且可重擲結果1的[格檔]。",
+          "weapons": []
+        },
+        {
+          "name": "擾動力場Disruption Fields",
+          "tp": "1",
+          "timing": "一個友方[太空死靈](步兵)單位進行[近戰]時。",
+          "effect": "每回合只能使用一次，上述單位此次近戰期間STR+1。",
+          "weapons": []
+        },
+        {
+          "name": "裂解雷爆Disintegration Capacitors",
+          "tp": "1",
+          "timing": "一個友方[太空死靈]單位使用[高斯]武器進行[射擊]時。",
+          "effect": "每回合只能使用一次，上述武器造傷結果6自動視為[貫穿]。",
+          "weapons": []
+        },
+        {
+          "name": "日光脈衝Solar Pulse",
+          "tp": "1",
+          "timing": "一個友方[太空死靈]單位啟動時。",
+          "effect": "指定上述單位視線內一個敵方單位，場上所有友方[太空死靈]單位對此目標進行[偵查]和[射擊]都可忽略掩體的遮擋，效果持續一回合。",
+          "weapons": []
+        }
+      ]
+    },
+    {
+      "id": "ar-szarekhan-40k",
+      "series": "戰鎚40000",
+      "faction": "太空死靈",
+      "subfaction": "薩雷赫",
+      "name": "薩雷赫Szarekhan",
+      "intro": "選擇此[王朝]的[太空死靈]單位擁有下能力：",
+      "abilities": [
+        {
+          "name": "神機巧匠Uncanny Artificers",
+          "text": "・所有模型獲得[法術抗性1]。\n・此單位每次進行攻擊時可重擲1顆失敗[造傷]。\n・當[不朽軍團協定]發動時可以同時生效2個指令的效果。"
+        },
+        {
+          "name": "三聖意志(指揮)The Triarch’S Will(Cmd.)",
+          "text": "當此模型在場上時，可以重複發動一個[指揮協定]一次 。"
+        }
+      ],
+      "tactics": [
+        {
+          "name": "亞空間阻滯Empyric Damping",
+          "tp": "1",
+          "timing": "一個敵方[靈能]單位進行施法後。",
+          "effect": "為目標施放的法術每點SC投擲D6，4+該點SC無效。",
+          "weapons": []
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "ar-space-marines-40k",
-   "series": "戰鎚40000",
-   "faction": "星際戰士",
-   "subfaction": "",
-   "name": "星際戰士Space Marines",
-   "intro": "",
-   "abilities": [
-    {
-     "name": "爆彈訓練Bolter Discipline",
-     "text": "擁有此能力的[阿斯塔特]單位使用[爆彈]關鍵字武器時，滿足下列任一項條件都可發動[速射]。\n・當射擊的目標位於武器一半射程內時。\n・當射擊的模型是[步兵]並保持靜止。\n・當射擊的模型具有[穩定作戰]關鍵字。"
-    },
-    {
-     "name": "戰鬥教條Combat Doctrines",
-     "text": "[人類帝國(40K)]的[阿斯塔特]單位可獲得此能力，每個回合的[開始階段]可以選擇以下一條教條。對場上所有具有此能力的單位生效，效果持續一回合。當所有教條都使用過後才可以重複使用先前已經選擇過的。\n・毀滅教條Devastator Doctrine：此單位重型武器STR+1。\n・戰術教條Tactical Doctrine：此單位速射、突擊、手槍武器STR+1。\n・突擊教條Assault Doctrine：此單位近戰、手榴彈武器STR+1。"
-    },
-    {
-     "name": "指揮官能力Commander Abilities",
-     "text": "你可以擲D6隨機選擇一個指揮官能力，或是直接從下表中選擇一個。\n・帝國之劍(指揮)The Imperium’s Sword(Cmd.)：此模型能重擲衝鋒；此模型衝鋒或英勇介入後STR和AS+1。\n・恐懼化身(指揮)Fear Made Manifest(Cmd.)：此模型指揮距離內敵方單位WP-1，進行士氣測試時將擲骰結果-1。\n・鋼鐵決心(指揮)Iron Resolve(Cmd.)：此模型HP+1，獲得[免傷6+]。\n・人類勇士(指揮)Champion of Humanity(Cmd.)：此模型在敵方人物近戰範圍內時，AS+1；此模型對人物單位近戰命中、造傷+1。\n・烈火風暴(指揮)Storm of Fire(Cmd.)：此模型指揮距離內[阿斯塔特]單位射擊武器獲得[✶穿甲1]。\n・戰爭藝術(指揮)Arts of War(Cmd.)：此模型指揮距離內[阿斯塔特]單位視為[戰線]。"
-    }
-   ],
-   "tactics": [
-    {
-     "name": "叛徒必死Death To The Traitors!",
-     "tp": "1",
-     "timing": "一個友方[阿斯塔特]單位進行[近戰]攻擊時。",
-     "effect": "上述單位攻擊[異端阿斯塔特]或[叛亂軍團30K]時可以重擲任意[命中]。",
-     "weapons": []
-    },
-    {
-     "name": "光耀戰團Honour The Chapter",
-     "tp": "2",
-     "timing": "一個友方[突擊仲裁者]單位結束一場近戰時。",
-     "effect": "每回合只能使用一次，上述單位可以額外進行一次[近戰]攻擊。",
-     "weapons": []
-    },
-    {
-     "name": "連續射擊Rapid Fire",
-     "tp": "2",
-     "timing": "一個友方[仲裁者]或[老兵仲裁者]單位結束一次射擊時。",
-     "effect": "每回合只能使用一次，上述單位可以額外進行一次[射擊]攻擊。",
-     "weapons": []
-    },
-    {
-     "name": "蔑視甲冑Armour Of Contempt",
-     "tp": "1",
-     "timing": "一個友方[阿斯塔特]單位被攻擊時。",
-     "effect": "每回合只能使用一次，此次對上述單位的攻擊STR-1。",
-     "weapons": []
-    },
-    {
-     "name": "機魂之力Power Of The Machine Spirit",
-     "tp": "2",
-     "timing": "每回合的[開始階段]時。",
-     "effect": "每回合只能使用一次，指定一個友方[機魂]單位。該單位此回合可以無視損傷狀態影響，受到任何損傷狀態在[結束階段]結算。",
-     "weapons": []
-    },
-    {
-     "name": "一連之怒Fury Of The First",
-     "tp": "1",
-     "timing": "一個友方[阿斯塔特]單位進行[射擊]時。",
-     "effect": "每回合只能使用一次，上述單位內所有[終結者]模型BS+1。",
-     "weapons": []
-    },
-    {
-     "name": "適應性策略Adaptive Strategy",
-     "tp": "2",
-     "timing": "一個友方[阿斯塔特]單位啟動時。",
-     "effect": "每回合只能使用一次，上述單位此次啟動期間同時適用[毀滅教條]、[戰術教條]和[突擊教條]效果。",
-     "weapons": []
-    },
-    {
-     "name": "軌道打擊Orbital Strike",
-     "tp": "3",
-     "timing": "你的[指揮官]啟動時。",
-     "effect": "每場遊戲只能使用一次，上述單位可使用以下武器。",
-     "weapons": [
-      {
-       "name": "軌道打擊Orbital Strike",
-       "rules": "炮擊、能量、HE6”",
-       "RNG": "∞",
-       "STR": "20/12",
-       "D": "6/3",
-       "AS": "1",
-       "RL": "-"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "ar-ultramarines-40k",
-   "series": "戰鎚40000",
-   "faction": "星際戰士",
-   "subfaction": "極限戰士",
-   "name": "極限戰士Ultramarines",
-   "intro": "選擇此[戰團]的[阿斯塔特]單位擁有下能力：",
-   "abilities": [
-    {
-     "name": "聖典紀律Codex Discipline",
-     "text": "[極限戰士]單位WP+1；[撤退]時可進行BS-1射擊。"
-    },
-    {
-     "name": "基里曼之嗣Scions Of Guilliman",
-     "text": "[極限戰士]單位在[戰術教條]啟動時移動後射擊視為保持靜止。"
-    },
-    {
-     "name": "指揮官能力Commander Abilities",
-     "text": "你可以擲D6隨機選擇一個指揮官能力，或是直接從下表中選擇一個。\n・聖典門徒(指揮)Adept Of The Codex(Cmd.)：只要此模型在場上，場上友方[極限戰士]單位第一次使用[戰術技能]時TP花費降低1。\n・戰略大師(指揮)Master Of Strategy(Cmd.)：每回合一次，此模型啟動時選擇一個指揮距離內[極限戰士]單位並啟用[戰術教條]。\n・沉著冷靜(指揮)Calm Under Fire(Cmd.)：此模型[指揮距離]內[極限戰士]單位撤退射擊時不受BS-1的減值。\n・戰爭英傑(指揮)Paragon Of War(Cmd.)：此模型近戰武器獲得[✶即死1]。\n・英雄楷模(指揮)Nobility Made Manifest(Cmd.)：此模型[指揮距離]內的[極限戰士]單位進行[介入]時距離提升至12”，且可以使用[衝鋒]進行介入。\n・馬庫拉格衛士(指揮)Warden Of Macragge(Cmd.)：此模型介入範圍提高至水平6”, 垂直6”, 且介入時可正常移動而非移動M/2"
-    }
-   ],
-   "tactics": [
-    {
-     "name": "為逝者復仇Avenge The Fallen",
-     "tp": "1",
-     "timing": "一個友方[極限戰士]單位被敵方單位摧毀時。",
-     "effect": "在此場遊戲結束，場上所有[極限戰士]單位攻擊上述敵方單位可重擲結果1的[命中]。",
-     "weapons": []
-    }
-   ]
-  },
-  {
-   "id": "ar-iron-hands-40k",
-   "series": "戰鎚40000",
-   "faction": "星際戰士",
-   "subfaction": "鋼鐵之手",
-   "name": "鋼鐵之手Iron Hands",
-   "intro": "選擇此[戰團]的[阿斯塔特]單位擁有下能力：",
-   "abilities": [
-    {
-     "name": "血肉苦弱The Flesh is Weak",
-     "text": "・具有此能力的單位擁有[免傷6+]。\n・具有此能力的[載具]、[機甲]、[火砲]單位受到損傷表的影響總是-1(無視輕微損傷，嚴重損傷視為輕微損傷)。\n當[毀滅教條]啟動時，具有此能力的單位射擊可以無視[重型]影響；在[毀滅教條]啟動時使用[重型]武器射擊的單位可重擲結果1的命中。"
-    },
-    {
-     "name": "精算怒火 Calculated Fury",
-     "text": "當[毀滅教條]啟動時，具有此能力的單位射擊可以無視[重型]影響；在[毀滅教條]啟動時使用[重型]武器射擊的單位可重擲結果1的命中。"
-    }
-   ],
-   "tactics": [
-    {
-     "name": "仁慈即軟弱Mercy Is Weakness",
-     "tp": "1",
-     "timing": "一個友方[鋼鐵之手]單位射擊或近戰時。",
-     "effect": "此次攻擊期間此單位所有射擊或近戰武器獲得[✶重擊1]。",
-     "weapons": []
-    },
-    {
-     "name": "摒棄血肉，擁抱機械Reject The Flesh, Embrace The Machine",
-     "tp": "1",
-     "timing": "一個友方[鋼鐵之手]單位被指定為攻擊目標時。",
-     "effect": "此次攻擊期間此單位獲得[免傷5+]。",
-     "weapons": []
-    }
-   ]
-  },
-  {
-   "id": "ar-30k-legiones-astartes-30k-hh",
-   "series": "荷魯斯之亂",
-   "faction": "星際戰士",
-   "subfaction": "",
-   "name": "阿斯塔特軍團(30K)Legiones Astartes(30K)",
-   "intro": "",
-   "abilities": [
-    {
-     "name": "爆彈訓練Bolter Discipline",
-     "text": "擁有此能力的[阿斯塔特]單位使用[爆彈]關鍵字武器時，滿足下列任一項條件都可發動[速射]。\n・當射擊的目標位於武器一半射程內時。\n・當射擊的模型是[步兵]並保持靜止。\n・當射擊的模型具有[穩定作戰]關鍵字。"
-    },
-    {
-     "name": "戰爭準則Principia Belicosa",
-     "text": "[人類帝國(30K)]的[阿斯塔特]單位可獲得此能力，每個回合的[開始階段]可以選擇以下一條準則。對場上所有具有此能力的單位生效，效果持續一回合。當所有準則都使用過後才可以重複使用先前已經選擇過的。\n・火力覆蓋Tegimen Misilium：射擊發動[速射]時AS額外+1。\n・靈活戰術Tactica Versatilis：移動後仍視為保持靜止。\n・迅猛突擊Impetus Rapidus：發動衝鋒時可以重擲任意[近戰命中]。"
-    }
-   ],
-   "tactics": [
-    {
-     "name": "叛徒必死Death To The Traitors!",
-     "tp": "1",
-     "timing": "一個友方[阿斯塔特]單位進行[近戰]攻擊時。",
-     "effect": "上述單位攻擊[異端阿斯塔特]或[叛亂軍團30K]時可以重擲任意[命中]。",
-     "weapons": []
-    },
-    {
-     "name": "光耀戰團Honour The Chapter",
-     "tp": "2",
-     "timing": "一個友方[突擊仲裁者]單位結束一場近戰時。",
-     "effect": "每回合只能使用一次，上述單位可以額外進行一次[近戰]攻擊。",
-     "weapons": []
-    },
-    {
-     "name": "連續射擊Rapid Fire",
-     "tp": "2",
-     "timing": "一個友方[仲裁者]或[老兵仲裁者]單位結束一次射擊時。",
-     "effect": "每回合只能使用一次，上述單位可以額外進行一次[射擊]攻擊。",
-     "weapons": []
-    },
-    {
-     "name": "蔑視甲冑Armour Of Contempt",
-     "tp": "1",
-     "timing": "一個友方[阿斯塔特]單位被攻擊時。",
-     "effect": "每回合只能使用一次，此次對上述單位的攻擊STR-1。",
-     "weapons": []
-    },
-    {
-     "name": "機魂之力Power Of The Machine Spirit",
-     "tp": "2",
-     "timing": "每回合的[開始階段]時。",
-     "effect": "每回合只能使用一次，指定一個友方[機魂]單位。該單位此回合可以無視損傷狀態影響，受到任何損傷狀態在[結束階段]結算。",
-     "weapons": []
-    },
-    {
-     "name": "一連之怒Fury Of The First",
-     "tp": "1",
-     "timing": "一個友方[阿斯塔特]單位進行[射擊]時。",
-     "effect": "每回合只能使用一次，上述單位內所有[終結者]模型BS+1。",
-     "weapons": []
-    },
-    {
-     "name": "適應性策略Adaptive Strategy",
-     "tp": "2",
-     "timing": "一個友方[阿斯塔特]單位啟動時。",
-     "effect": "每回合只能使用一次，上述單位此次啟動期間同時適用[毀滅教條]、[戰術教條]和[突擊教條]效果。",
-     "weapons": []
-    },
-    {
-     "name": "軌道打擊Orbital Strike",
-     "tp": "3",
-     "timing": "你的[指揮官]啟動時。",
-     "effect": "每場遊戲只能使用一次，上述單位可使用以下武器。",
-     "weapons": [
-      {
-       "name": "軌道打擊Orbital Strike",
-       "rules": "炮擊、能量、HE6”",
-       "RNG": "∞",
-       "STR": "20/12",
-       "D": "6/3",
-       "AS": "1",
-       "RL": "-"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "ar-sons-of-horus-hh",
-   "series": "荷魯斯之亂",
-   "faction": "星際戰士",
-   "subfaction": "荷魯斯之子",
-   "name": "荷魯斯之子Sons of Horus",
-   "intro": "",
-   "abilities": [
-    {
-     "name": "無情鬥士Merciless Fighters",
-     "text": "[荷魯斯之子]單位若在任何近戰時模型數多於敵方單位，則參與該場近戰的每個模型AS+1；若近戰攻擊低於初始兵力或HP的敵方單位，則參與該場近戰的每個模型STR+1。"
-    }
-   ],
-   "tactics": []
-  },
-  {
-   "id": "ar-word-bearers-hh",
-   "series": "荷魯斯之亂",
-   "faction": "星際戰士",
-   "subfaction": "懷言者",
-   "name": "懷言者Word Bearers",
-   "intro": "",
-   "abilities": [
-    {
-     "name": "真理狂信徒True Believers",
-     "text": "回合開始時，選擇一個在戰場上的敵方單位作為[祭品]，若洛迦在戰場上可以選擇兩個[祭品]。[懷言者]單位對[祭品]攻擊時無視命中及造傷減值，[祭品]被消滅時選擇一個[懷言者]單位，該單位STR, M, FS永久+1，下回合開始時重新選擇[祭品]。此外[叛亂軍團(30K)]的[懷言者]步兵和機甲可以選擇獲得[腐化者1]。"
-    },
-    {
-     "name": "腐化者(X) Corrupted(X)",
-     "text": "此單位WP無視任何減值，獲得恐懼X，士氣測試失敗時立即受d3點無法豁免的致命傷取代被壓制或潰逃的效果，同時擁有無懼時以恐懼X取代此關鍵字。"
-    },
-    {
-     "name": "祭司 Priest",
-     "text": "禱言掌握數量=等級\n祭司Lv1 3+成功 祈禱1次（靈能5）\n祭司Lv2 3+成功 祈禱2次（靈能6）\n祭司Lv3 2+成功 祈禱2次（靈能7）\n祭司Lv4 2+成功 祈禱3次（靈能8）"
-    }
-   ],
-   "tactics": []
-  },
-  {
-   "id": "ar-iron-warriors-hh",
-   "series": "荷魯斯之亂",
-   "faction": "星際戰士",
-   "subfaction": "鋼鐵勇士",
-   "name": "鋼鐵勇士Iron Warriors",
-   "intro": "",
-   "abilities": [
-    {
-     "name": "破碎滅絕Wreck and ruin",
-     "text": "[鋼鐵勇士]單位可正常移動後射擊[重型]武器且射擊[重型]武器時STR+1；當[火力覆蓋]準則啟動時，射擊任意武器皆STR+1。"
-    },
-    {
-     "name": "指揮官能力Commander Abilities",
-     "text": "你可擲D6隨機選擇一個指揮官能力，或是直接從下表中選擇一個。\n・磐石兄弟會暴君(指揮)Tyrant of Dodekatheon(Cmd.)：戰鬥開始前選擇1個[廢墟]和[建築]，敵方無法自該地形獲得任何掩體增益；在選擇的[廢墟]中停留或經過時受1點擦傷並M-2；友方[[鋼鐵勇士]]單位對選擇的[建築]攻擊時D+1。\n・精鋼兄弟會暴君(指揮)Tyrant of Apolokron(Cmd.)：此模型視為[智械統帥]，即使其並非[百夫長]；此模型及其加入的單位獲得[無懼]，但必須射擊/衝鋒在自身12”內的敵方單位，且只能射擊/衝鋒離自身最近的有效敵方單位。\n・雷霆兄弟會暴君(指揮)Tyrant of Lyssatra(Cmd.)：此模型及其加入的單位射擊蓋板和噴射以外的武器時可以選擇使其AS+1並獲得[過熱1]，若已有[過熱]則將其等級+1；此模型加入的單位發動[苦澀怒火]的TP消耗-1。\n・寒冷兄弟會暴君(指揮)Tyrant of Kheledakos(Cmd.)：此模型額外掌握[軌道打擊]戰術技能；一場遊戲可以使用3次此技能，且TP消耗-1。"
-    }
-   ],
-   "tactics": [
-    {
-     "name": "苦澀怒火Bitter Fury",
-     "tp": "2",
-     "timing": "友方[鋼鐵勇士]單位被選為射擊目標時。",
-     "effect": "每場遊戲只能使用一次，結算完損傷及移除模型前，此單位可以對攻擊方額外進行一次射擊，所有射擊武器AS*2並獲得[過熱1]，若已有[過熱]則將其等級+1。無法使用不需視線的攻擊。",
-     "weapons": []
-    },
-    {
-     "name": "鐵與火Iron & Fire",
-     "tp": "3",
-     "timing": "每回合的[開始階段]時。",
-     "effect": "所有[鋼鐵勇士]單位投擲射擊偏移骰時只需投擲1D6，所有[鋼鐵勇士]步兵單位被[HE]武器攻擊時該攻擊STR-1，持續到回合結束。若當前啟動[火力覆蓋]準則，TP消耗-1。",
-     "weapons": []
-    },
-    {
-     "name": "奧林匹亞之錘Hammer of Olympia",
-     "tp": "3",
-     "timing": "每回合的[開始階段]時。",
-     "effect": "所有[鋼鐵勇士]單位射擊[榴霰爆彈]武器時AS+1且能重擲結果為1的命中，持續到回合結束。若當前啟動[靈活戰術]準則，TP消耗-1",
-     "weapons": []
-    },
-    {
-     "name": "含恨反擊Spiteful Demise",
-     "tp": "3",
-     "timing": "回合開始時，友方[鋼鐵勇士]單位。",
-     "effect": "所有[鋼鐵勇士]步兵模型在近戰中死亡，移除模型前，能以[含恨反擊]進行1下攻擊，持續到回合結束。若當前啟動[迅猛突擊]準則，TP消耗-1。",
-     "weapons": [
-      {
-       "name": "含恨反擊Spiteful Demise",
-       "rules": "✶穿甲2、額外",
-       "RNG": "CC1",
-       "STR": "+7",
-       "D": "3",
-       "AS": "1",
-       "RL": "-"
-      }
-     ]
-    },
-    {
-     "name": "內外皆鋼Iron Within, Iron Without",
-     "tp": "2",
-     "timing": "每回合的[開始階段]時。",
-     "effect": "每回合只能使用一次，選擇一個[鋼鐵勇士]單位，效果持續到回合結束。此單位獲得[無懼]和[免傷5+]；已經有[免傷]的單位效果疊加至[免傷4+]。",
-     "weapons": []
-    },
-    {
-     "name": "輕賤逐臣The Unfavoured",
-     "tp": "1",
-     "timing": "每回合的[開始階段]時。",
-     "effect": "選擇一個[鋼鐵勇士][戰線]單位，剩餘遊戲中該單位獲得[棄子]。\n棄子Expandable：與此單位處於近戰中的敵方單位可以被射擊，射擊中失敗的命中將命中此單位；此單位被消滅時敵方勝利點數-1。",
-     "weapons": []
-    }
-   ]
-  },
-  {
-   "id": "ar-adeptus-custodes",
-   "series": "",
-   "faction": "禁軍",
-   "subfaction": "",
-   "name": "禁軍Adeptus Custodes",
-   "intro": "",
-   "abilities": [
-    {
-     "name": "帝皇之聲The Voice of the Emperor",
-     "text": "・具有此能力的[禁軍]單位在接任指揮官時WP測試自動通過，並且在接任指揮官的回合可以恢復全部的TP而非只恢復一半。\n・當場上不具備任何[禁軍][領導]單位時，任意[禁軍]模型都可獲得[領導6]並成為指揮官。"
-    },
-    {
-     "name": "帝皇之怒的化身Instruments Of The Emperor’S Wrath",
-     "text": "・此單位射擊9”內敵方單位時武器STR+1。\n・此單位可以重擲任意[衝刺/衝鋒]檢測。"
-    },
-    {
-     "name": "禁軍武藝Martial Ka’ Tah",
-     "text": "每場遊戲開始前，除了[盾衛團]本身的[主要武藝]，選擇兩個[次要武藝]並記錄下來。每回合[開始階段]時必須宣告發動一個武藝，對場上所有具有此能力的[禁軍]單位生效。\n・如果發動的是[主要武藝]兩種姿態的效果都會在該回合發動。\n・如果發動的是[次要武藝]則從該武藝的兩個姿態中選擇一個效果。\n・當你上回合發動了[次要武藝]，可以繼續發動另一種姿態效果或是切換成下一個武藝，一旦切換接下來遊戲中就不能發動已經發動過的武藝。\n#1.雷霆出擊Calistus\n・姿態1：此單位進行[衝刺]時，額外投擲1D6。\n・姿態2：此單位進行[衝刺]後，仍視為[保持靜止]。\n#2.運籌帷幄Conservai\n・姿態1：此單位行[衝刺]或[後撤]後，仍可以進行[偵查]和[射擊]。\n・姿態2：此單位進行[偵查]或[技術]動作後，可額外進行1次[射擊]。\n#3.橫掃千軍Dacatarai\n・姿態1：敵方單位從此單位[近戰範圍]開始移動M-2。\n・姿態2：此單位[近戰武器]AS+1。\n#4.百步穿楊Salvus\n・姿態1：此單位的射擊時BS+1。\n・姿態2：此單位如果不在近戰中並沒有進行[衝刺]，可使用[爆彈]武器進行2次[射擊]。\n#5.摧枯拉朽Rendax\n・姿態1：此單位所有武器對[巨獸]和[載具]的造傷結果自動視為6。\n・姿態2：此單位進行[衝鋒]、[介入]或被衝鋒時，近戰武器對[巨獸]和[載具]STR+1。\n#6.無路可逃Kaptaris\n・姿態1：對此單位的近戰命中無法被重擲。\n・姿態2：敵方非[載具]或[巨獸]單位從此[步兵]單位近戰範圍中撤退時進AGI比骰-1。"
-    }
-   ],
-   "tactics": [
-    {
-     "name": "掃蕩推進Sweeping Advance",
-     "tp": "1",
-     "timing": "一個友方[禁軍]單位進行近戰時。",
-     "effect": "此單位進行接戰(Pile In)時可移動M而非移動M/2。",
-     "weapons": []
-    },
-    {
-     "name": "收放自如Martial Discretion",
-     "tp": "12",
-     "timing": "一個正在發動[禁軍武藝]效果的友方[禁軍]單位啟動或進行近戰時。",
-     "effect": "此單位可以選擇一個[禁軍武藝]來取代目前發動的武藝效果，可以是已選擇過的。當此單位包含4個或更少模型此戰術技能花費1TP；否則花費2TP。",
-     "weapons": []
-    },
-    {
-     "name": "快速反應Rapid Reactions",
-     "tp": "1",
-     "timing": "一個友方[禁軍]單位進行近戰，並且敵方成功[後撤]時。",
-     "effect": "此單位可以立刻對進行後撤的敵方單位進行一次額外的[射擊]。",
-     "weapons": []
-    }
-   ]
-  },
-  {
-   "id": "ar-dread-host-40k",
-   "series": "戰鎚40000",
-   "faction": "禁軍",
-   "subfaction": "懼懲軍",
-   "name": "懼懲軍Dread Host",
-   "intro": "",
-   "abilities": [
-    {
-     "name": "帝皇之怒的化身Instruments Of The Emperor’S Wrath",
-     "text": "・此單位射擊9”內敵方單位時武器STR+1。\n・此單位可以重擲任意[衝刺/衝鋒]檢測。"
-    },
-    {
-     "name": "全知殲滅者(指揮)All-Seeing Annihilator(Cmd.)",
-     "text": "每個回合[開始階段]時，指定一個此模型[指揮距離]內的友方[懼懲軍]單位，該單位獲得[✶連擊1]，效果持續一回合。"
-    }
-   ],
-   "tactics": [
-    {
-     "name": "命運三女神之金光(靈能)Golden Light of The Moiraides(Psychic)",
-     "tp": "2",
-     "timing": "一個友方[懼懲軍]單位使用[傳送]佈署時。",
-     "effect": "任意對此單位的射擊FS-1，對[盲視]單位無效，效果持續一回合；此單位發動[衝刺/衝鋒]時，敵方單位無法對其進行[伏擊]。",
-     "weapons": []
-    }
-   ]
-  },
-  {
-   "id": "ar-the-ten-thousand-hh",
-   "series": "荷魯斯之亂",
-   "faction": "禁軍",
-   "subfaction": "萬夫團",
-   "name": "萬夫團The Ten Thousand",
-   "intro": "將[人類帝國(40k)]替換為[人類帝國(30k)]的[禁軍]單位，可將[盾衛團]關鍵字替換成[萬夫團]關鍵字。",
-   "abilities": [
-    {
-     "name": "王座大敵Nemesis",
-     "text": "[萬夫團][禁軍]單位會獲得此能力，下列單位將被視為[王座大敵]：\n・[載具]、[巨獸]、[人物]、[渾沌惡魔]、[腐化者]。\n・該單位包括敵方[指揮官]。\n・該單位大多數模型的[FS]、[BS]、[AGI]或[HP]任一屬性為5以上。\n你軍隊中的所有[萬夫團]單位對被視為[王座大敵]的獲得以下能力：\n・對[王座大敵]近戰時AS+1並能重擲任意[命中]。\n・對[王座大敵]發動[衝鋒]時M+2”。\n・對[王座大敵]施放的[精神][法術]成功抵抗時，施法者受到1點致命傷"
-    }
-   ],
-   "tactics": []
-  },
-  {
-   "id": "ar-drukhari-40k",
-   "series": "戰鎚40000",
-   "faction": "黑暗靈族",
-   "subfaction": "",
-   "name": "黑暗靈族Drukhari",
-   "intro": "",
-   "abilities": [
-    {
-     "name": "痛苦之力Power From Pain",
-     "text": "具有此能力的單位每回合會獲得額外效果，這些效果可以疊加。\n回合｜痛苦之力效果\n1｜飽經苦難Inured to Suffering：此單位獲得[免傷6+]。\n2｜撕碎渴望Eager to Flay：此單位進行[移動]後可額外進行一次[衝鋒]。\n3｜拆骨剔肉Flensing Fury：此單位可重擲任意[近戰命中]。\n4｜痛苦罩身Mantle of Agony：此單位獲得[免傷5+]。\n5+｜浴血狂亂Emboldened by Bloodshed：此單位自動通過所有[士氣]檢測。"
-    },
-    {
-     "name": "刀鋒技藝Blade Artists",
-     "text": "此模型近戰武器獲得[✶穿甲1]。"
-    },
-    {
-     "name": "戰鬥藥Combat Drugs",
-     "text": "具有此能力的單位可以從以下列表選擇1個戰鬥藥效果，或是投擲2D6隨機選擇2個效果(如果重複重擲直到選擇到2種效果)。\nD6｜戰鬥藥效果\n1｜腎上腺燃燒Adrenalight：此單位獲得[速攻1]。\n2｜墓地之蓮Grave Lotus：此單位STR+1。\n3｜海佩克斯Hypex：此單位M+2。\n4｜痛苦使者Serpentin：此單位DEF和CON+1。\n5｜如蛇蜿蜒Serpentin：此單位FS+1。\n6｜思維分裂Splintermind：此單位BS和WP+1。"
-    }
-   ],
-   "tactics": []
-  },
-  {
-   "id": "ar-necrons-40k",
-   "series": "戰鎚40000",
-   "faction": "太空死靈",
-   "subfaction": "",
-   "name": "太空死靈Necrons",
-   "intro": "",
-   "abilities": [
-    {
-     "name": "指揮協定Command Protocols",
-     "text": "每回合[開始階段]時可以選擇一個以下協定，對場上所有具有此能力的[太空死靈]單位生效。每個單位啟動或受到攻擊時可以從該協定中的兩個指令中選擇一個效果。每種協定一場遊戲只能使用一次。\n#1.永恆護衛協定Protocol of the Eternal Guardian\n・指令1：此單位如果未進行任何移動，遮擋額外+1。\n・指令2：此單位格檔時FS+1。\n#2.突發風暴協定Protocol of the Sudden Storm\n・指令1：此單位M和AGI+1。\n・指令2：此單位進行[主動動作]後可額外進行一次[射擊]。\n#3.復仇星辰協定Protocol of the Vengeful Stars\n・指令1：此單位的射擊武器獲得[✶穿甲1]。\n・指令2：此單位進射擊一半射程內的目標獲得[無視掩體]。\n4.飢渴虛空協定Protocol of the Hungry Void\n・指令1：此單位的近戰武器獲得[✶穿甲1]。\n・指令2：此單位進行[衝鋒]、[介入]時該輪近戰STR+1。\n5.不朽軍團協定Protocol of the Undying Legions\n・指令1：此單位的[再生]強度+1，最高疊加至4+。\n・指令2：此單位可以重擲任何[再生]的D6。\n#6.征服暴君協定Protocol of the Conquering Tyrant\n・指令1：此單位的[射擊]武器射程+3”，[指揮距離]+3”。\n・指令2：此單位撤退時可進行BS-1的[射擊]。"
-    }
-   ],
-   "tactics": [
-    {
-     "name": "次元走廊Dimensional Corridor",
-     "tp": "1",
-     "timing": "一個友方[太空死靈] [步兵]單位啟動時。",
-     "effect": "每回合只能使用一次，立刻將上述單位從場上移除，重新將其佈署在友方[王朝] [巨石堡壘]的3”內和距離敵方12”以上的位置。",
-     "weapons": []
-    },
-    {
-     "name": "科技秘術瞄準Techno-Oracular Targeting",
-     "tp": "1",
-     "timing": "一個友方[太空死靈]模型進行[射擊]時。",
-     "effect": "每回合只能使用一次，上述模型的一下射擊[造傷]結果自動視為[貫穿]。",
-     "weapons": []
-    },
-    {
-     "name": "復活協議Resurrection Protocols",
-     "tp": "1",
-     "timing": "一個友方[太空死靈][人物]模型被摧毀時。",
-     "effect": "為上述模型投擲D6，4+該模型復活並恢復D3點HP，必須盡可能放置在被摧毀位置並距離敵方單位1”，，一個人物只能被復活一次。",
-     "weapons": []
-    },
-    {
-     "name": "無情火網Relentless Onslaught",
-     "tp": "1",
-     "timing": "一個友方[太空死靈] [步兵]單位進行射擊時。",
-     "effect": "每回合只能使用一次，上述單位[速射]射擊武器獲得[✶連擊1]。",
-     "weapons": []
-    },
-    {
-     "name": "迴旋刃舞Whirling Onslaught",
-     "tp": "1",
-     "timing": "一個友方[荒蠍領主]或(荒蠍毀滅者)被攻擊時。",
-     "effect": "每回合只能使用一次，上述單位在此次射擊期間可使用[近戰武器]格檔[射擊]；並且可重擲結果1的[格檔]。",
-     "weapons": []
-    },
-    {
-     "name": "擾動力場Disruption Fields",
-     "tp": "1",
-     "timing": "一個友方[太空死靈](步兵)單位進行[近戰]時。",
-     "effect": "每回合只能使用一次，上述單位此次近戰期間STR+1。",
-     "weapons": []
-    },
-    {
-     "name": "裂解雷爆Disintegration Capacitors",
-     "tp": "1",
-     "timing": "一個友方[太空死靈]單位使用[高斯]武器進行[射擊]時。",
-     "effect": "每回合只能使用一次，上述武器造傷結果6自動視為[貫穿]。",
-     "weapons": []
-    },
-    {
-     "name": "日光脈衝Solar Pulse",
-     "tp": "1",
-     "timing": "一個友方[太空死靈]單位啟動時。",
-     "effect": "指定上述單位視線內一個敵方單位，場上所有友方[太空死靈]單位對此目標進行[偵查]和[射擊]都可忽略掩體的遮擋，效果持續一回合。",
-     "weapons": []
-    }
-   ]
-  },
-  {
-   "id": "ar-szarekhan-40k",
-   "series": "戰鎚40000",
-   "faction": "太空死靈",
-   "subfaction": "薩雷赫",
-   "name": "薩雷赫Szarekhan",
-   "intro": "選擇此[王朝]的[太空死靈]單位擁有下能力：",
-   "abilities": [
-    {
-     "name": "神機巧匠Uncanny Artificers",
-     "text": "・所有模型獲得[法術抗性1]。\n・此單位每次進行攻擊時可重擲1顆失敗[造傷]。\n・當[不朽軍團協定]發動時可以同時生效2個指令的效果。"
-    },
-    {
-     "name": "三聖意志(指揮)The Triarch’S Will(Cmd.)",
-     "text": "當此模型在場上時，可以重複發動一個[指揮協定]一次 。"
-    }
-   ],
-   "tactics": [
-    {
-     "name": "亞空間阻滯Empyric Damping",
-     "tp": "1",
-     "timing": "一個敵方[靈能]單位進行施法後。",
-     "effect": "為目標施放的法術每點SC投擲D6，4+該點SC無效。",
-     "weapons": []
-    }
-   ]
-  }
- ]
+  ]
 }
