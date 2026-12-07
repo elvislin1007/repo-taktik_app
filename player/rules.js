@@ -72,7 +72,7 @@
     const g = new Map();
     const add = (s, it) => { const k = `${s}\u0000${it.faction}`; if (!g.has(k)) g.set(k, { series: s, faction: it.faction, list: [] }); g.get(k).list.push(it); };
     items().forEach((it) => {
-      if (!it.faction) return add('通用', Object.assign({}, it, { faction: '所有陣營' }));
+      if (!it.faction) return it.series ? add(it.series, Object.assign({}, it, { faction: '通用規則' })) : add('通用', Object.assign({}, it, { faction: '所有陣營' }));
       if (it.series) return add(it.series, it);
       const ss = [...new Set([...unitSeries(it.faction), ...items().filter((x) => x.series && x.faction === it.faction).map((x) => x.series)])];
       (ss.length ? ss : ['所有系列']).forEach((s) => add(s, it));
@@ -81,7 +81,7 @@
     out.forEach((x) => x.list.sort((a, b) => (a.subfaction ? 1 : 0) - (b.subfaction ? 1 : 0) || (a.series ? 1 : 0) - (b.series ? 1 : 0) || a.subfaction.localeCompare(b.subfaction, 'zh-Hant')));
     return out;
   }
-  const label = (it) => it.subfaction || (it.faction && it.faction !== '所有陣營' ? `${it.faction}（陣營共用）` : '通用戰術');
+  const label = (it) => it.subfaction || (it.faction === '通用規則' ? `${it.series}通用規則` : it.faction && it.faction !== '所有陣營' ? `${it.faction}（陣營共用）` : '通用戰術');
   const hay = (it) => [it.series, it.faction, it.subfaction, it.name, it.intro, ...(it.abilities || []).flatMap((a) => [a.name, a.text]),
     ...(it.tactics || []).flatMap((t) => [t.name, t.timing, t.effect])].join('\n').toLowerCase();
 
@@ -110,10 +110,10 @@
   }
   function renderRule(id) {
     const it = items().find((x) => x.id === id);
-    $('rule-title').textContent = it ? (it.subfaction || it.faction || '通用戰術') : (items().length ? '找不到' : '讀取中…');
+    $('rule-title').textContent = it ? (it.subfaction || it.faction || (it.series ? `${it.series}通用規則` : '通用戰術')) : (items().length ? '找不到' : '讀取中…');
     const body = $('rule-body');
     if (!it) { body.replaceChildren(el('p', { class: 'empty' }, items().length ? '這筆規則不在資料庫裡（可能被改名或刪除）。' : '讀取中…')); $('rule-path').textContent = ''; return; }
-    $('rule-path').textContent = it.faction ? [it.series || '所有系列', it.faction, it.subfaction || '陣營共用'].join(' › ') : '所有陣營共用';
+    $('rule-path').textContent = it.faction ? [it.series || '所有系列', it.faction, it.subfaction || '陣營共用'].join(' › ') : it.series ? `${it.series} › 所有陣營共用` : '所有系列、所有陣營共用';
     const kids = [el('h3', { class: 'ar-name' }, it.name)];
     if (text(it.intro)) kids.push(el('div', { class: 'ar-intro kws-body' }, rich(it.intro)));
     if ((it.abilities || []).length) {
@@ -132,7 +132,7 @@
   // 單位頁用：這個單位適用的陣營規則（陣營共用＋自己的子陣營）
   function forUnit(segs) {
     const [s, f, sf] = segs;
-    return items().filter((x) => !x.faction || x.faction === f && (!x.series || x.series === s) && (!x.subfaction || x.subfaction === sf))
+    return items().filter((x) => (!x.faction && (!x.series || x.series === s)) || x.faction === f && (!x.series || x.series === s) && (!x.subfaction || x.subfaction === sf))
       .sort((a, b) => (a.faction ? 1 : 0) - (b.faction ? 1 : 0) || (a.subfaction ? 1 : 0) - (b.subfaction ? 1 : 0));
   }
   $('ar-search').addEventListener('submit', (e) => { e.preventDefault(); $('ar-q').blur(); });

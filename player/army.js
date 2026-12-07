@@ -263,15 +263,17 @@
     $('pick-catbar').replaceChildren(...(pickCat ? [el('span', null, `只顯示「${pickCat}」`), el('button', { type: 'button', onclick: () => { pickCat = null; drawPicker(); } }, '顯示全部類別')] : []));
     $('pick-catbar').hidden = !pickCat;
     const LEVEL = ['系列', '陣營', '子陣營'];
-    if (!q.length && pickPath.length < 3) {
-      // 還沒到子陣營：列出下一層的資料夾
-      const next = [...new Set(inScope.map((u) => u.segs[pickPath.length]).filter(Boolean))].sort((x, y) => x.localeCompare(y, 'zh-Hant'));
+    const next = [...new Set(inScope.map((u) => u.segs[pickPath.length]).filter(Boolean))].sort((x, y) => x.localeCompare(y, 'zh-Hant'));
+    if (!q.length && pickPath.length < 3 && next.length) {
+      // 還沒到子陣營：列出下一層的資料夾；沒有子陣營的單位（只有系列 › 陣營）直接列在下面
+      const direct = inScope.filter((u) => u.segs.length === pickPath.length)
+        .sort((x, y) => P.catIndex(x.category) - P.catIndex(y.category) || x.name.localeCompare(y.name, 'zh-Hant'));
       body.replaceChildren(el('p', { class: 'pick-level' }, `選擇${LEVEL[pickPath.length]}`),
         el('ul', { class: 'pick-list' }, next.map((g) => {
           const cnt = inScope.filter((u) => u.segs[pickPath.length] === g).length;
           return el('li', null, el('button', { type: 'button', class: 'pick-row pick-folder', onclick: () => { pickPath = [...pickPath, g]; drawPicker(); } },
             el('span', { class: 'pick-name' }, g), el('span', { class: 'pick-pts' }, `${cnt} 個單位`), el('span', { class: 'pick-go', 'aria-hidden': 'true' }, '›')));
-        })));
+        })), ...(direct.length ? [el('p', { class: 'pick-level' }, '沒有子陣營的單位'), el('ul', { class: 'pick-list' }, direct.map(unitRow))] : []));
     } else {
       // 子陣營（或有搜尋）：列出單位，照類別分組
       const hits = inScope.filter((u) => q.every((w) => u.hay.includes(w)))

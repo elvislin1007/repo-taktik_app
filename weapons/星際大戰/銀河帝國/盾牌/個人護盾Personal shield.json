@@ -1,0 +1,15 @@
+{
+  "type": "shield",
+  "name": "個人護盾Personal shield",
+  "rules": "射線護盾",
+  "RNG": "CC1",
+  "STR": "-",
+  "D": "1",
+  "AS": "-",
+  "RL": "-",
+  "series": "星際大戰",
+  "faction": "銀河帝國",
+  "subfaction": "",
+  "category": "盾牌",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

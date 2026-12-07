@@ -1,0 +1,85 @@
+{
+  "series": "星海爭霸",
+  "faction": "人族",
+  "subfaction": "雷諾遊騎兵",
+  "category": "召喚",
+  "name": "定點防禦無人機Point Defense Drone",
+  "profiles": [
+    {
+      "name": "",
+      "keywords": "人族、雷諾遊騎兵、機械、懸浮、無法移動",
+      "stats": {
+        "M": "-",
+        "STR": "4",
+        "FS": "-",
+        "BS": "4",
+        "CON": "4",
+        "AGI": "3",
+        "PER": "3",
+        "INT": "-",
+        "WP": "-",
+        "DEF": "12",
+        "HP": "3",
+        "WT": "2"
+      }
+    }
+  ],
+  "composition": [
+    "1個定點防禦無人機"
+  ],
+  "abilities": [
+    {
+      "text": "定點防禦雷射Point Defense Laser：當此模型6”內友方單位被[飛彈/發射物]攻擊時，對每點命中進行BS測試，成功可抵銷該次命中。"
+    }
+  ],
+  "weapons": [],
+  "optionWeapons": [],
+  "options": [],
+  "savedAt": "2026-12-07T12:00:00.000Z",
+  "result": {
+    "total": 30,
+    "steps": [
+      {
+        "label": "本體基數總和",
+        "calc": "STR4=2.8 + FS - = 0 + BS4=1.6 + CON4=1.6 + AGI3=0.8 + PER3=0.8 + INT - = 0 + WP - = 0 + DEF12=14.8",
+        "value": 22.4
+      },
+      {
+        "label": "血量加乘",
+        "calc": "1 + (3 − 1) × 0.3",
+        "value": 1.6
+      },
+      {
+        "label": "速度加乘",
+        "calc": "1 + 0 × 0.05",
+        "value": 1
+      },
+      {
+        "label": "本體特規加成",
+        "calc": "1 + (機械 +0、懸浮 +0.1、無法移動 −0.2)",
+        "value": 0.9
+      },
+      {
+        "label": "本體分數",
+        "calc": "22.4 × 1.6 × 1 × 0.9",
+        "value": 32.26
+      },
+      {
+        "label": "每個模型",
+        "calc": "本體 32.26 + 額外 0 + 武器 0",
+        "value": "32.26 → 30"
+      },
+      {
+        "label": "模型數",
+        "calc": "依單位構成：1 個；30 × 1",
+        "value": 30
+      },
+      {
+        "label": "總分",
+        "calc": "30",
+        "value": 30
+      }
+    ],
+    "warnings": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "導彈發射器Missile Launcher",
+  "rules": "智能導彈1、HEAT 3”、防空、重型",
+  "RNG": "48",
+  "STR": "14/6",
+  "D": "3/1",
+  "AS": "1",
+  "RL": "1",
+  "series": "星際大戰",
+  "faction": "銀河帝國",
+  "subfaction": "",
+  "category": "重武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

@@ -1,0 +1,15 @@
+{
+  "type": "melee",
+  "name": "光劍Lightsaber",
+  "rules": "能量劍刃",
+  "RNG": "CC1",
+  "STR": "+6",
+  "D": "1",
+  "AS": "+1",
+  "RL": "-",
+  "series": "星際大戰",
+  "faction": "分離勢力",
+  "subfaction": "",
+  "category": "近戰武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

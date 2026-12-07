@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "輕連發爆能槍Light Repeating Blaster",
+  "rules": "能量彈、重型",
+  "RNG": "36",
+  "STR": "10",
+  "D": "1",
+  "AS": "3",
+  "RL": "-",
+  "series": "星際大戰",
+  "faction": "分離勢力",
+  "subfaction": "",
+  "category": "重武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

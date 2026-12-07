@@ -1,0 +1,153 @@
+{
+  "series": "星際大戰",
+  "faction": "分離勢力",
+  "subfaction": "",
+  "category": "戰線",
+  "name": "B2超級戰鬥機器人B2 Super Battle Droid",
+  "profiles": [
+    {
+      "name": "",
+      "keywords": "分離勢力、戰鬥機器人、步兵、機械、戰線、堅毅、堅韌",
+      "stats": {
+        "M": "6",
+        "STR": "5",
+        "FS": "3",
+        "BS": "3",
+        "CON": "4",
+        "AGI": "3",
+        "PER": "3",
+        "INT": "3",
+        "WP": "5",
+        "DEF": "10",
+        "HP": "2",
+        "WT": "2"
+      }
+    }
+  ],
+  "composition": [
+    "5個B2超級戰鬥機器人配備：腕部爆能槍"
+  ],
+  "abilities": [
+    {
+      "text": "戰術目標、方陣"
+    }
+  ],
+  "weapons": [
+    {
+      "type": "ranged",
+      "name": "腕部爆能槍Wrist Blaster",
+      "rules": "能量彈、突擊",
+      "RNG": "18",
+      "STR": "7",
+      "D": "1",
+      "AS": "4",
+      "RL": "-"
+    }
+  ],
+  "optionWeapons": [
+    {
+      "type": "ranged",
+      "name": "三連爆能槍Tri-Blaster",
+      "rules": "能量彈、突擊",
+      "RNG": "18",
+      "STR": "7",
+      "D": "1",
+      "AS": "6",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "腕部導彈發射器Wrist Missile Launcher",
+      "rules": "智能導彈1、HEAT 3”、防空",
+      "RNG": "24",
+      "STR": "14/6",
+      "D": "3/1",
+      "AS": "1",
+      "RL": "1"
+    }
+  ],
+  "options": [
+    {
+      "text": "此單位可以最多增加7個[B2超級戰鬥機器人]",
+      "pts": "每個90pts",
+      "sub": false
+    },
+    {
+      "text": "此單位每有5個模型，1個模型可以將[腕部爆能槍]替換成以下選項：",
+      "pts": "",
+      "sub": false
+    },
+    {
+      "text": "三連爆能槍",
+      "pts": "20pts",
+      "sub": true
+    },
+    {
+      "text": "腕部導彈發射器",
+      "pts": "50pts",
+      "sub": true
+    }
+  ],
+  "savedAt": "2026-12-07T12:00:00.000Z",
+  "result": {
+    "total": 450,
+    "steps": [
+      {
+        "label": "武器：腕部爆能槍Wrist Blaster",
+        "calc": "RNG 18、STR 7、D 1、AS 4 × 0.8、無須裝填 ×1；規則 能量彈 +0.2、突擊 +0.1",
+        "value": ""
+      },
+      {
+        "label": "　算式",
+        "calc": "(8.8 + 0) × 1 × 0.9 × 1.3 × 3.2 × 1 × 1 = 32.95 → 取整",
+        "value": 35
+      },
+      {
+        "label": "本體基數總和",
+        "calc": "STR5=4.4 + FS3=0.8 + BS3=0.8 + CON4=1.6 + AGI3=0.8 + PER3=0.8 + INT3=0.8 + WP5=3.2 + DEF10=8.8",
+        "value": 22
+      },
+      {
+        "label": "血量加乘",
+        "calc": "1 + (2 − 1) × 0.3",
+        "value": 1.3
+      },
+      {
+        "label": "速度加乘",
+        "calc": "1 + 6 × 0.05",
+        "value": 1.3
+      },
+      {
+        "label": "本體特規加成",
+        "calc": "1 + (機械 +0、堅毅 +0.1、堅韌 +0.2)",
+        "value": 1.3
+      },
+      {
+        "label": "本體分數",
+        "calc": "22 × 1.3 × 1.3 × 1.3",
+        "value": 48.33
+      },
+      {
+        "label": "額外加成：熱視線(24”)（戰鬥機器人）",
+        "calc": "X = 24 − 6 = 18；0.3 × 18（部隊）",
+        "value": 5.4
+      },
+      {
+        "label": "每個模型",
+        "calc": "本體 48.33 + 額外 5.4 + 武器 35",
+        "value": "88.73 → 90"
+      },
+      {
+        "label": "模型數",
+        "calc": "依單位構成：5 個；90 × 5",
+        "value": 450
+      },
+      {
+        "label": "總分",
+        "calc": "450",
+        "value": 450
+      }
+    ],
+    "warnings": []
+  }
+}

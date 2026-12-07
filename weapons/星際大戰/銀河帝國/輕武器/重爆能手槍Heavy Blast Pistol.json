@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "重爆能手槍Heavy Blast Pistol",
+  "rules": "能量彈、手槍",
+  "RNG": "12",
+  "STR": "7",
+  "D": "1",
+  "AS": "1",
+  "RL": "-",
+  "series": "星際大戰",
+  "faction": "銀河帝國",
+  "subfaction": "",
+  "category": "輕武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

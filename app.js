@@ -706,7 +706,6 @@
     await ensureKwdb();
     const kw = C.splitList(state.profiles[0] && state.profiles[0].keywords);
     if (!text(state.faction) && kw[0]) state.faction = kw[0];
-    if (!text(state.subfaction) && kw[1]) state.subfaction = kw[1];
     lastResult = C.scoreUnit(state);
     document.getElementById('card-result').replaceChildren(window.TaktikCard.render(state, lastResult));
     renderBreakdown(lastResult);
@@ -718,8 +717,8 @@
     const msg = document.getElementById('save-msg');
     if (!text(state.name)) { msg.textContent = '單位名稱是空的，回上頁填好再保存。'; msg.className = 'save-msg err'; return; }
     // 一定要照分類存：units/<系列>/<陣營>/<子陣營>/<類別>/
-    if (!text(state.series) || !text(state.faction) || !text(state.subfaction) || !text(state.category)) {
-      msg.textContent = '系列、陣營、子陣營、類別都要填，才能照分類保存。請回上頁填卡片上方的四個欄位。'; msg.className = 'save-msg err'; return;
+    if (!text(state.series) || !text(state.faction) || !text(state.category)) {
+      msg.textContent = '系列、陣營、類別都要填，才能照分類保存（子陣營沒有的話可以空白）。請回上頁填卡片上方的欄位。'; msg.className = 'save-msg err'; return;
     }
     if (!(await pageIsCurrent())) { saveDraft(); msg.textContent = STALE_MSG; msg.className = 'save-msg err'; return; }
     const payload = { ...state, result: { total: lastResult.total, steps: lastResult.steps, warnings: lastResult.warnings }, savedAt: new Date().toISOString() };
@@ -850,7 +849,7 @@
   const libMsg = (t, cls) => { const m = document.getElementById('wlib-msg'); if (m) { m.textContent = t; m.className = 'wlib-msg ' + (cls || ''); } };
   async function saveWeaponToLib(w) {
     if (!text(w.name)) { libMsg('武器名稱是空的，不能存入武器庫', 'err'); return; }
-    if (!text(state.series) || !text(state.faction) || !text(state.subfaction)) { libMsg('要先填卡片上方的「系列」「陣營」「子陣營」，武器才知道存在哪個分類', 'err'); return; }
+    if (!text(state.series) || !text(state.faction)) { libMsg('要先填卡片上方的「系列」「陣營」（子陣營沒有可以空白），武器才知道存在哪個分類', 'err'); return; }
     if (!(await pageIsCurrent())) { saveDraft(); libMsg(STALE_MSG, 'err'); return; }
     if (!cats) await loadCats();
     const category = await pickWeaponCat(state.series, state.faction, state.subfaction);
@@ -893,7 +892,7 @@
       libItems = raw.filter((x) => x && x.path && x.data).map((x) => {
         const segs = x.path.replace(/^weapons\//, '').replace(/\.json$/, '').split('/');
         segs.pop(); // 檔名
-        return { path: x.path, series: x.data.series || segs[0] || '', faction: x.data.faction || segs[1] || '', subfaction: x.data.subfaction || segs[2] || '', category: x.data.category || (segs.length > 3 ? segs[3] : ''), w: x.data };
+        return { path: x.path, series: x.data.series || segs[0] || '', faction: x.data.faction || segs[1] || '', subfaction: x.data.subfaction != null ? x.data.subfaction : (segs[2] || ''), category: x.data.category || (segs.length > 3 ? segs[3] : ''), w: x.data };
       });
       st.textContent = libItems.length ? '' : '武器庫是空的。在武器那一列按「存入武器庫」就會加進來。';
     } catch (e) {
@@ -1016,7 +1015,7 @@
     const w = wstate.w;
     const fail = (t) => { msg.textContent = t; msg.className = 'save-msg err'; };
     if (!text(w.name)) return fail('武器名稱是空的。');
-    if (!text(wstate.series) || !text(wstate.faction) || !text(wstate.subfaction) || !text(wstate.category)) return fail('系列、陣營、子陣營、武器種類都要填。');
+    if (!text(wstate.series) || !text(wstate.faction) || !text(wstate.category)) return fail('系列、陣營、武器種類都要填（子陣營沒有可以空白）。');
     if (!(await pageIsCurrent())) return fail(STALE_MSG.replace('；你填的內容已存成草稿，重新整理後按上方「繼續上次草稿」就會回來', '（武器欄位要重新填）'));
     const path = R.weaponPath(wstate.series, wstate.faction, wstate.subfaction, wstate.category, w.name);
     const item = copyWeapon(w, true);
@@ -1103,7 +1102,7 @@
     try { us = await R.loadBundle('units', 'units.json', false); } catch (e) { /* 讀不到就只用武器的 */ }
     const fromUnits = (us || []).filter((u) => u && u.path).map((u) => {
       const segs = u.path.replace(/^units\//, '').split('/'); const d = u.data || {};
-      return [d.series || segs[0], d.faction || segs[1], d.subfaction || segs[2]];
+      return [d.series || segs[0], d.faction || segs[1], d.subfaction != null ? d.subfaction : segs[2]];
     });
     knownKeys = [...fromUnits, ...(libItems || []).map((x) => [x.series, x.faction, x.subfaction]),
       ...Object.keys((cats && cats.weapons) || {}).map((k) => k.split('/'))].map((a) => a.map(text));
@@ -1448,7 +1447,7 @@
     return { version: d.version || 1, items: Array.isArray(d.items) ? d.items : [] };
   }
   async function loadAr() { arIn('count').textContent = '讀取中…'; ardb = await fetchAr(); renderArList(); }
-  const arWhere = (it) => (!it.faction && !it.subfaction ? '通用（所有陣營共用）' : [it.series || '所有系列', it.faction || '（未填陣營）', it.subfaction || '陣營共用'].join(' › '));
+  const arWhere = (it) => (!it.faction && !it.subfaction ? (it.series ? `${it.series} › 通用規則（這個系列所有陣營共用）` : '通用（所有系列、所有陣營共用）') : [it.series || '所有系列', it.faction || '（未填陣營）', it.subfaction || '陣營共用'].join(' › '));
   const arHay = (it) => [it.series, it.faction, it.subfaction, it.name, it.intro,
     ...(it.abilities || []).flatMap((a) => [a.name, a.text]), ...(it.tactics || []).flatMap((t) => [t.name, t.timing, t.effect])].join('\n').toLowerCase();
   const arSort = (a, b) => [a.series || '', a.faction, a.subfaction ? 1 : 0, a.subfaction].join('/').localeCompare([b.series || '', b.faction, b.subfaction ? 1 : 0, b.subfaction].join('/'), 'zh-Hant');
@@ -1460,7 +1459,7 @@
     let last = null;
     const rows = [];
     hits.forEach((it) => {
-      const g = it.faction ? `${it.series || '所有系列'} › ${it.faction}` : '通用（所有陣營共用）';
+      const g = it.faction ? `${it.series || '所有系列'} › ${it.faction}` : it.series ? `${it.series} › 通用規則` : '通用（所有陣營共用）';
       if (g !== last) { last = g; rows.push(el('li', { class: 'ar-group' }, g)); }
       rows.push(el('li', null, el('button', { type: 'button', class: 'kw-item' + (it.id === arSel ? ' current' : ''), onclick: () => editAr(it.id) },
         el('span', { class: 'kw-item-name' }, it.subfaction ? it.subfaction : it.faction ? '陣營共用' : '通用'), ' ', el('span', { class: 'kw-item-en' }, it.name || ''),
@@ -1557,7 +1556,7 @@
     const fail = (t) => { msg.textContent = t; msg.className = 'save-msg err'; };
     if (!arSel) return fail('先從左邊選一筆，或按「＋ 新增」。');
     const form = readArForm();
-    if (!remove && !form.faction && !form.subfaction && !confirm('陣營空白＝通用（所有陣營都能用），確定這樣保存？')) return;
+    if (!remove && !form.faction && !form.subfaction && !confirm(form.series ? `陣營空白＝${form.series}所有陣營共用，確定這樣保存？` : '系列和陣營都空白＝通用（所有系列、所有陣營都能用），確定這樣保存？')) return;
     if (!remove && !form.faction && form.subfaction) return fail('子陣營規則要填陣營。');
     if (!remove && !arIn('sub-wrap').hidden && !form.subfaction) return fail('子陣營規則要填子陣營。');
     if (!remove && !form.name) form.name = form.subfaction || form.faction || '通用戰術';

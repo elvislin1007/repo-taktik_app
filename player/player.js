@@ -176,12 +176,15 @@
   let generatedAt = null;
 
   function toUnit(path, data) {
-    const segs = path.replace(/^units\//, '').replace(/\.json$/, '').split('/');
-    const file = segs.pop();
+    const ps = path.replace(/^units\//, '').replace(/\.json$/, '').split('/');
+    const file = ps.pop();
+    // 系列 › 陣營 › 子陣營（子陣營空白的就只有兩層）；類別另外存
+    const d = data || {};
+    const segs = d.series ? [d.series, d.faction, d.subfaction].map(text).filter(Boolean) : ps.slice(0, 3);
     const card = CARD.normalize(data);
     const name = text(card.name) || file;
     const total = data && data.result && data.result.total != null ? data.result.total : null;
-    const category = text(data && data.category) || (segs.length > 3 ? segs[3] : '');
+    const category = text(data && data.category) || (ps.length > 3 ? ps[3] : '');
     const hay = [
       name, segs.join(' '),
       ...card.profiles.map((p) => `${p.name} ${p.keywords}`),
@@ -356,7 +359,7 @@
     const AR = window.TaktikRules;
     const rules = AR ? AR.forUnit(u.segs) : [];
     if (rules.length) $('unit-meta').append(el('span', { class: 'unit-rules' }, '陣營規則：',
-      ...rules.flatMap((x, i) => [i ? '、' : '', el('a', { href: '#/rule/' + encodeURIComponent(x.id) }, x.subfaction || (x.faction ? `${x.faction}（陣營共用）` : '通用戰術'))])), el('br'));
+      ...rules.flatMap((x, i) => [i ? '、' : '', el('a', { href: '#/rule/' + encodeURIComponent(x.id) }, x.subfaction || (x.faction ? `${x.faction}（陣營共用）` : x.series ? `${x.series}通用規則` : '通用戰術'))])), el('br'));
     const saved = u.data.savedAt ? new Date(u.data.savedAt) : null;
     // 玩家端只能看，不放任何編輯入口
     if (saved) $('unit-meta').append(`最後保存：${saved.toLocaleDateString('zh-TW')}`);

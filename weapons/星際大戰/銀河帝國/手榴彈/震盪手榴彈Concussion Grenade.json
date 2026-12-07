@@ -1,0 +1,15 @@
+{
+  "type": "grenade",
+  "name": "震盪手榴彈Concussion Grenade",
+  "rules": "HE 3”",
+  "RNG": "STR+3",
+  "STR": "7/7",
+  "D": "2/1",
+  "AS": "1",
+  "RL": "-",
+  "series": "星際大戰",
+  "faction": "銀河帝國",
+  "subfaction": "",
+  "category": "手榴彈",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

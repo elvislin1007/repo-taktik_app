@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "火焰槍Flamer",
+  "rules": "噴射、無視掩體、燃燒1",
+  "RNG": "12",
+  "STR": "8",
+  "D": "1",
+  "AS": "D6",
+  "RL": "-",
+  "series": "星際大戰",
+  "faction": "銀河帝國",
+  "subfaction": "",
+  "category": "火焰武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

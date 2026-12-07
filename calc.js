@@ -175,13 +175,13 @@
   const dist = (arg) => num(String(arg).replace(/[”"″]/g, ''));
 
   // ---------- 本體 ----------
-  // opt.vehicle：載具的裝甲 { turret, hull, shield }（本體基數改用載具算式）；opt.crew：組員（「-」的欄位＝0，不警告）
+  // opt.vehicle：載具的裝甲 { turret, hull, shield }（本體基數改用載具算式）。能力值寫「-」＝那格基數 0（HP「-」＝1、M「-」＝0），不警告
   function scoreBody(card, out, opt) {
     opt = opt || {};
     const st = card.stats || {};
     const steps = out.steps;
     const warn = out.warnings;
-    const get = (k) => (opt.crew && isDash(st[k]) ? NaN : firstNum(st[k]));
+    const get = (k) => (isDash(st[k]) ? NaN : firstNum(st[k]));
 
     // 基數
     const parts = [];
@@ -189,18 +189,18 @@
     const strV = get('STR');
     if (opt.vehicle) sum = vehicleBase(st, opt.vehicle, parts, warn, out);
     else {
-    if (opt.crew && isDash(st.STR)) parts.push('STR - = 0');
+    if (isDash(st.STR)) parts.push('STR - = 0');
     else
     if (!(strV in STR_BASE)) warn.push(`STR「${st.STR || ''}」查不到基數`);
     else { sum += STR_BASE[strV]; parts.push(`STR${strV}=${STR_BASE[strV]}`); }
     ATTRS.forEach((k) => {
       const v = get(k);
-      if (opt.crew && isDash(st[k])) { parts.push(`${k} - = 0`); return; }
+      if (isDash(st[k])) { parts.push(`${k} - = 0`); return; }
       if (!(v in ATTR_BASE)) { warn.push(`${k}「${st[k] || ''}」查不到基數（屬性 1–9）`); return; }
       sum += ATTR_BASE[v]; parts.push(`${k}${v}=${ATTR_BASE[v]}`);
     });
     const defV = get('DEF');
-    if (opt.crew && isDash(st.DEF)) parts.push('DEF - = 0');
+    if (isDash(st.DEF)) parts.push('DEF - = 0');
     else if (!((defV - 3) in STR_BASE)) warn.push(`DEF「${st.DEF || ''}」查不到基數`);
     else { sum += STR_BASE[defV - 3]; parts.push(`DEF${defV}=${STR_BASE[defV - 3]}`); }
     }
@@ -208,8 +208,8 @@
 
     let hpV = get('HP');
     let mV = get('M');
-    if (opt.crew && isDash(st.HP)) hpV = 1;
-    if (opt.crew && isDash(st.M)) mV = 0;
+    if (isDash(st.HP)) hpV = 1;
+    if (isDash(st.M)) mV = 0;
     const hpM = 1 + (hpV - 1) * 0.3;
     const mM = 1 + mV * 0.05;
     if (isNaN(hpV)) warn.push('HP 沒有數字');
@@ -585,7 +585,8 @@
     if (!(strV in STR_BASE)) warn.push(`STR「${st.STR || ''}」查不到基數`); else { sum += STR_BASE[strV]; parts.push(`STR${strV}=${STR_BASE[strV]}`); }
     const conV = firstNum(st.CON);
     if (!(conV in ATTR_BASE)) warn.push(`CON「${st.CON || ''}」查不到基數（屬性 1–9）`); else { sum += ATTR_BASE[conV]; parts.push(`CON${conV}=${ATTR_BASE[conV]}`); }
-    const am = String(st.AGI || '').replace(/[（]/g, '(').replace(/[）]/g, ')').replace(/[−–]/g, '-').match(/\(\s*([+-]?\d+)\s*\)/);
+    const agiS = String(st.AGI || '').replace(/[（]/g, '(').replace(/[）]/g, ')').replace(/[−–]/g, '-');
+    const am = agiS.match(/\(\s*([+-]?\d+)\s*\)/) || agiS.match(/^\s*([+-]\d+)\s*$/); // 4(+0)，或只寫 +0
     if (!am) warn.push(`AGI「${st.AGI || ''}」沒有寫括號裡的加成（例：4(+0)），這次當 +0`);
     const agi = am ? parseInt(am[1], 10) * AGI_K : 0;
     sum += agi; parts.push(`AGI加成${am ? am[1] : '+0'}=${r2(agi)}`);
@@ -633,10 +634,10 @@
   // 掛載位置的寫法 → 武器特規（同軸、固定、角度(N°) 的倍率在關鍵字資料庫）；砲塔、樞軸不算分
   function tagRule(t) {
     if (/同軸|備用/.test(t)) return '同軸';
-    if (/砲塔|樞軸/.test(t)) return null;
-    if (/固定/.test(t) && !/^完全固定$/.test(t)) return '固定';
+    if (/固定/.test(t) && !/^完全固定$/.test(t)) return '固定'; // 「砲塔前方固定」也算固定
     const a = t.match(/(\d+)\s*[°度]/);
     if (a) return parseInt(a[1], 10) >= 360 ? null : `角度(${parseInt(a[1], 10)}°)`;
+    if (/砲塔|樞軸/.test(t)) return null;
     return t;
   }
   // 武器多了 [特規] 之後的分數（steps 寫進 out；silent 時不寫）

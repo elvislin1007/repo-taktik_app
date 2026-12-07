@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "DLT-19X遠程爆能槍DLT-19X Longblaster",
+  "rules": "能量彈、狙擊",
+  "RNG": "36(12-48)",
+  "STR": "9",
+  "D": "1",
+  "AS": "1",
+  "RL": "-",
+  "series": "星際大戰",
+  "faction": "分離勢力",
+  "subfaction": "",
+  "category": "輕武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

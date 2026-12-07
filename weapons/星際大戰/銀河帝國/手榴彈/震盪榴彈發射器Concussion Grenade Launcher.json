@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "震盪榴彈發射器Concussion Grenade Launcher",
+  "rules": "HE 3”、榴彈、曲射",
+  "RNG": "6-40",
+  "STR": "7/7",
+  "D": "2/1",
+  "AS": "2",
+  "RL": "-",
+  "series": "星際大戰",
+  "faction": "銀河帝國",
+  "subfaction": "",
+  "category": "手榴彈",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

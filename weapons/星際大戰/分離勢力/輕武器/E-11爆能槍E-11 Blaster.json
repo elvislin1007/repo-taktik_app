@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "E-11爆能槍E-11 Blaster",
+  "rules": "能量彈、突擊",
+  "RNG": "18",
+  "STR": "6",
+  "D": "1",
+  "AS": "2",
+  "RL": "-",
+  "series": "星際大戰",
+  "faction": "分離勢力",
+  "subfaction": "",
+  "category": "輕武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

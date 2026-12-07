@@ -1,0 +1,168 @@
+{
+  "series": "星海爭霸",
+  "faction": "人族",
+  "subfaction": "",
+  "category": "菁英",
+  "name": "醫護兵Medic",
+  "profiles": [
+    {
+      "name": "",
+      "keywords": "人族、組織、戰鬥服、步兵、生物、醫療(Lv2)",
+      "stats": {
+        "M": "7",
+        "STR": "6",
+        "FS": "3",
+        "BS": "3",
+        "CON": "3",
+        "AGI": "3",
+        "PER": "3",
+        "INT": "4",
+        "WP": "4",
+        "DEF": "10",
+        "HP": "2",
+        "WT": "3"
+      }
+    }
+  ],
+  "composition": [
+    "1個醫護兵配備：光學閃光、戰鬥盾"
+  ],
+  "abilities": [
+    {
+      "text": "陣地防禦"
+    },
+    {
+      "text": "醫療裝備Med-Equip：此單位治療的距離提高至6”，此外每次成功治療可以同時移除目標的1點[中毒]、[輻射]、[暈宣]或[至盲]效果。「10」"
+    }
+  ],
+  "weapons": [
+    {
+      "type": "ranged",
+      "name": "光學閃光Optical Flare",
+      "rules": "致盲1",
+      "RNG": "8",
+      "STR": "-",
+      "D": "-",
+      "AS": "1",
+      "RL": "-"
+    },
+    {
+      "type": "shield",
+      "name": "戰鬥盾Combat Shield",
+      "rules": "額外裝備",
+      "RNG": "CC1",
+      "STR": "+5",
+      "D": "1",
+      "AS": "+0",
+      "RL": "-"
+    }
+  ],
+  "optionWeapons": [
+    {
+      "type": "ranged",
+      "name": "A-13榴彈發射器 A-13 Grenade Launcher",
+      "rules": "致盲1、AOE 3”、曲射”、額外裝備",
+      "RNG": "12(6-18)",
+      "STR": "-",
+      "D": "-",
+      "AS": "1",
+      "RL": "-"
+    }
+  ],
+  "options": [
+    {
+      "text": "此單位可以最多增加2個醫護兵",
+      "pts": "每個150pts",
+      "sub": false
+    },
+    {
+      "text": "每個模型可以額外裝備A-13榴彈發射器",
+      "pts": "每個20pts",
+      "sub": false
+    }
+  ],
+  "savedAt": "2026-12-07T12:00:00.000Z",
+  "result": {
+    "total": 90,
+    "steps": [
+      {
+        "label": "武器：光學閃光Optical Flare",
+        "calc": "RNG 8、STR -、D -、AS ×1、無須裝填 ×1；規則 無；基數加值 致盲1 +0.3×1",
+        "value": ""
+      },
+      {
+        "label": "　算式",
+        "calc": "(0 + 0.3) × 1 × 0.4 × 1 × 1 × 1 × 1 = 0.12 → 取整",
+        "value": 0
+      },
+      {
+        "label": "武器：戰鬥盾Combat Shield（盾牌）",
+        "calc": "CC1、STR +5（查 STR 9）、D 1、AS 中 ×1；規則 盾牌（類型） +0",
+        "value": ""
+      },
+      {
+        "label": "　算式",
+        "calc": "(14.8 + 0) × 2 × 1 × 1 × 1 × 1 × 1 = 29.6 → 取整",
+        "value": 30
+      },
+      {
+        "label": "本體基數總和",
+        "calc": "STR6=6.4 + FS3=0.8 + BS3=0.8 + CON3=0.8 + AGI3=0.8 + PER3=0.8 + INT4=1.6 + WP4=1.6 + DEF10=8.8",
+        "value": 22.4
+      },
+      {
+        "label": "血量加乘",
+        "calc": "1 + (2 − 1) × 0.3",
+        "value": 1.3
+      },
+      {
+        "label": "速度加乘",
+        "calc": "1 + 7 × 0.05",
+        "value": 1.35
+      },
+      {
+        "label": "本體特規加成",
+        "calc": "無",
+        "value": 1
+      },
+      {
+        "label": "本體分數",
+        "calc": "22.4 × 1.3 × 1.35 × 1",
+        "value": 39.31
+      },
+      {
+        "label": "額外加成：先進視覺(24\")（戰鬥服）",
+        "calc": "X = 24 − 6 = 18；0.6 × 18（部隊）",
+        "value": 10.8
+      },
+      {
+        "label": "額外加成：醫療(Lv2)",
+        "calc": "3 × 2（部隊）",
+        "value": 6
+      },
+      {
+        "label": "能力：醫療裝備Med-Equip",
+        "calc": "能力後面寫的 10 × 1/5（部隊，每個模型）",
+        "value": 2
+      },
+      {
+        "label": "每個模型",
+        "calc": "本體 39.31 + 額外 16.8 + 能力 2 + 武器 30",
+        "value": "88.11 → 90"
+      },
+      {
+        "label": "模型數",
+        "calc": "依單位構成：1 個；90 × 1",
+        "value": 90
+      },
+      {
+        "label": "總分",
+        "calc": "90",
+        "value": 90
+      }
+    ],
+    "warnings": [
+      "戰鬥盾Combat Shield：武器特規「額外裝備」資料庫查不到，這次沒算"
+    ]
+  }
+}

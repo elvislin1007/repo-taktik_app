@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "突擊爆能槍Assault Blaster",
+  "rules": "能量彈、突擊",
+  "RNG": "30",
+  "STR": "7",
+  "D": "1",
+  "AS": "2",
+  "RL": "-",
+  "series": "星際大戰",
+  "faction": "分離勢力",
+  "subfaction": "",
+  "category": "輕武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

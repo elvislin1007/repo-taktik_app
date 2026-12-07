@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "E-5S遠程爆能槍E-5S Longblaster",
+  "rules": "能量彈、狙擊",
+  "RNG": "36(12-48)",
+  "STR": "9",
+  "D": "2",
+  "AS": "1",
+  "RL": "-",
+  "series": "星際大戰",
+  "faction": "銀河帝國",
+  "subfaction": "",
+  "category": "輕武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

@@ -1,0 +1,15 @@
+{
+  "type": "grenade",
+  "name": "熱能炸彈Thermal Detonator",
+  "rules": "AOE 4”、使用1",
+  "RNG": "STR+3",
+  "STR": "14",
+  "D": "4",
+  "AS": "1",
+  "RL": "-",
+  "series": "星際大戰",
+  "faction": "銀河帝國",
+  "subfaction": "",
+  "category": "手榴彈",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}
