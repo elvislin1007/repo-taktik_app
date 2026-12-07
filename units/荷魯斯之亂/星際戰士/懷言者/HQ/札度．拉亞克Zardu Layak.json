@@ -156,16 +156,6 @@
   "optionWeapons": [
     {
       "type": "ranged",
-      "name": "SPELLS",
-      "rules": "",
-      "RNG": "RNG(”)",
-      "STR": "STR",
-      "D": "D",
-      "AS": "AS",
-      "RL": "SC"
-    },
-    {
-      "type": "ranged",
       "name": "心靈鎖鏈Telepathetic Chains",
       "rules": "精神",
       "RNG": "-",
