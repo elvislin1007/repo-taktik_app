@@ -1502,7 +1502,7 @@
     const ws = (t.weapons || []).map(wToLine).join('\n');
     row.append(el('div', { class: 'ar-item-head' },
       el('input', { class: 'ar-t-name', value: t.name || '', placeholder: '戰術名稱 English', 'aria-label': '戰術名稱' }),
-      el('label', { class: 'ar-tp' }, el('input', { class: 'ar-t-tp', type: 'number', min: '0', step: '1', value: t.tp || '', 'aria-label': 'TP' }), 'TP'),
+      el('label', { class: 'ar-tp' }, el('input', { class: 'ar-t-tp', value: t.tp || '', placeholder: '1、1/2', 'aria-label': 'TP（可寫 1/2 這種兩段）' }), 'TP'),
       arMoveBtns(row)),
       el('label', null, '時機', el('textarea', { class: 'ar-t-timing', rows: String(taRows(t.timing)) }, t.timing || '')),
       el('label', null, '效果', el('textarea', { class: 'ar-t-effect', rows: String(taRows(t.effect)) }, t.effect || '')),

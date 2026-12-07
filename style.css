@@ -269,7 +269,7 @@ button.mini { padding: 1px 10px; font-size: 12.5px; }
 .ar-item-head { display: flex; gap: 6px; align-items: center; }
 .ar-item-head > input:first-child { flex: 1 1 auto; min-width: 0; font-weight: 700; }
 .kw-form label.ar-tp { flex-direction: row; align-items: center; gap: 4px; }
-.ar-tp input { width: 56px; }
+.ar-tp input { width: 64px; text-align: center; }
 .ar-btns { display: flex; gap: 2px; }
 .ar-btns button { padding: 2px 7px; }
 .ar-fmt { margin: 0; }
