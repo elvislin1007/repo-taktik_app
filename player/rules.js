@@ -54,11 +54,8 @@
       el('div', { class: 'ar-tac-head' }, el('span', null, t.name), el('span', { class: 'ar-tac-tp' }, t.tp ? `${t.tp}TP` : '')),
       el('div', { class: 'ar-tac-body' },
         t.timing ? el('p', null, el('b', null, '時機：'), api.kwInline(t.timing)) : null,
-        el('p', null, el('b', null, '效果：'), api.kwInline(String(t.effect || '').split('
-')[0])),
-        rich(String(t.effect || '').split('
-').slice(1).join('
-'))));
+        el('p', null, el('b', null, '效果：'), api.kwInline(String(t.effect || '').split('\n')[0])),
+        rich(String(t.effect || '').split('\n').slice(1).join('\n'))));
     if ((t.weapons || []).length) {
       box.append(el('table', { class: 'ar-wg' },
         el('tr', { class: 'h' }, el('td', null, 'WARGEARS'), ['RNG(”)', 'STR', 'D', 'AS', 'RL'].map((h) => el('td', null, h))),
