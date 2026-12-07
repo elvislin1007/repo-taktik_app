@@ -593,7 +593,8 @@
     const agi = am ? parseInt(am[1], 10) * AGI_K : 0;
     sum += agi; parts.push(`AGI加成${am ? am[1] : '+0'}=${r2(agi)}`);
     // DEF 平均：有砲塔取 8 面（砲塔 4 面＋車體 4 面），沒砲塔取車體 4 面；同一面寫兩個值（傾斜裝甲）取第一個
-    const rows = hasRow(armor.turret) ? [['砲塔', armor.turret], ['車體', armor.hull || {}]] : [['車體', armor.hull || {}]];
+    // 砲塔＋車體 8 面；只有砲塔（例：伺服砲塔）就砲塔 4 面；沒有砲塔就車體 4 面
+    const rows = hasRow(armor.turret) ? (hasRow(armor.hull) ? [['砲塔', armor.turret], ['車體', armor.hull]] : [['砲塔', armor.turret]]) : [['車體', armor.hull || {}]];
     const vals = [];
     let sloped = false;
     rows.forEach(([lbl, r]) => FACES.forEach((f) => {

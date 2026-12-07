@@ -1,0 +1,373 @@
+{
+  "series": "荷魯斯之亂",
+  "faction": "星際戰士",
+  "subfaction": "軍團",
+  "category": "重型",
+  "name": "迪莫斯型掠食者Deimos Pattern Predator",
+  "profiles": [
+    {
+      "name": "",
+      "keywords": "人類帝國(30K)、阿斯塔特、軍團、機魂、載具(履帶)、先進視覺48”、煙霧發射器",
+      "stats": {
+        "M": "10",
+        "STR": "10",
+        "CON": "7",
+        "AGI": "4(+0)",
+        "HP": "11",
+        "WT": "9"
+      },
+      "armor": {
+        "turret": {
+          "F": "21/19",
+          "S": "18",
+          "R": "16",
+          "T": "15"
+        },
+        "hull": {
+          "F": "21/19",
+          "S": "18",
+          "R": "16",
+          "T": "15"
+        },
+        "shield": {}
+      }
+    }
+  ],
+  "composition": [
+    "1台迪莫斯型掠食者配備：掠食者自動砲*1、重型爆彈槍[側面180°]*2",
+    "2個星際戰士組員"
+  ],
+  "abilities": [
+    {
+      "text": "爆彈訓練、戰鬥教條"
+    }
+  ],
+  "weapons": [
+    {
+      "type": "ranged",
+      "name": "掠食者自動砲Predator Autocannon",
+      "rules": "重型、✶穿甲2",
+      "RNG": "48",
+      "STR": "14",
+      "D": "3",
+      "AS": "4",
+      "RL": "1"
+    },
+    {
+      "type": "ranged",
+      "name": "重型爆彈槍Heavy Bolter",
+      "rules": "爆彈、重型",
+      "RNG": "36",
+      "STR": "10",
+      "D": "2",
+      "AS": "4",
+      "RL": "-",
+      "series": "荷魯斯之亂",
+      "faction": "星際戰士",
+      "subfaction": "軍團",
+      "category": "爆彈",
+      "savedAt": "2026-11-24T12:00:00.000Z"
+    }
+  ],
+  "optionWeapons": [
+    {
+      "type": "ranged",
+      "name": "雙聯雷射砲Twin-Lascannon",
+      "rules": "能量、重型",
+      "RNG": "48",
+      "STR": "17",
+      "D": "4",
+      "AS": "2",
+      "RL": "1"
+    },
+    {
+      "type": "ranged",
+      "name": "烈焰風暴砲Flamestorm Cannon",
+      "rules": "重型、噴射、無視掩體、燃燒1",
+      "RNG": "18",
+      "STR": "13",
+      "D": "2",
+      "AS": "D6",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "劊子手電漿毀滅者Executioner Plasma Destroyer",
+      "rules": "重型、能量彈",
+      "RNG": "",
+      "STR": "",
+      "D": "",
+      "AS": "",
+      "RL": "",
+      "modes": [
+        {
+          "icon": "mode",
+          "name": "標準Standard",
+          "rules": "AOE5”",
+          "RNG": "48",
+          "STR": "15",
+          "D": "2",
+          "AS": "1",
+          "RL": "1"
+        },
+        {
+          "icon": "mode",
+          "name": "充能Supercharge",
+          "rules": "AOE6”、”過熱2",
+          "RNG": "48",
+          "STR": "17",
+          "D": "3",
+          "AS": "1",
+          "RL": "2"
+        }
+      ]
+    },
+    {
+      "type": "ranged",
+      "name": "重型轉換光束砲Heavy Conversion Beam Cannon",
+      "rules": "重型、能量、AOE5”、致盲1",
+      "RNG": "",
+      "STR": "",
+      "D": "",
+      "AS": "",
+      "RL": "",
+      "modes": [
+        {
+          "icon": "mode",
+          "name": "近距離Short Range",
+          "rules": "",
+          "RNG": "0-24",
+          "STR": "7",
+          "D": "2",
+          "AS": "1",
+          "RL": "1"
+        },
+        {
+          "icon": "mode",
+          "name": "中距離Medium Range",
+          "rules": "",
+          "RNG": "25-48",
+          "STR": "15",
+          "D": "3",
+          "AS": "1",
+          "RL": "1"
+        },
+        {
+          "icon": "mode",
+          "name": "遠距離Long Range",
+          "rules": "",
+          "RNG": "49-72",
+          "STR": "21",
+          "D": "4",
+          "AS": "1",
+          "RL": "1"
+        }
+      ]
+    },
+    {
+      "type": "ranged",
+      "name": "熱熔超重砲Magna-Melta Cannon",
+      "rules": "重型、能量、熱熔",
+      "RNG": "36",
+      "STR": "17",
+      "D": "3",
+      "AS": "6",
+      "RL": "1"
+    },
+    {
+      "type": "ranged",
+      "name": "重力砲Graviton Cannon",
+      "rules": "重型、能量、AOE5”、重力、擊暈1",
+      "RNG": "36",
+      "STR": "14",
+      "D": "2",
+      "AS": "1",
+      "RL": "1"
+    },
+    {
+      "type": "ranged",
+      "name": "巨型爆燃隼砲Volkite Marco-Saker",
+      "rules": "重型、能量、爆燃",
+      "RNG": "45",
+      "STR": "11",
+      "D": "2",
+      "AS": "8",
+      "RL": "1"
+    },
+    {
+      "type": "ranged",
+      "name": "中子爆裂砲Neutron Blaster",
+      "rules": "重型、能量、過熱2、EMP、擊暈3",
+      "RNG": "24",
+      "STR": "19",
+      "D": "4",
+      "AS": "1",
+      "RL": "1"
+    }
+  ],
+  "options": [
+    {
+      "text": "此模型可以將[掠食者自動砲]替換成[雙聯雷射砲]",
+      "pts": "50pts",
+      "sub": false
+    },
+    {
+      "text": "此模型可以在兩側新增一種以下武器：",
+      "pts": "",
+      "sub": false
+    },
+    {
+      "text": "重爆彈槍",
+      "pts": "200pts",
+      "sub": true
+    },
+    {
+      "text": "雷射砲",
+      "pts": "450pts",
+      "sub": true
+    }
+  ],
+  "kind": "vehicle",
+  "crew": [
+    {
+      "name": "星際戰士組員Crew",
+      "keywords": "人類帝國(30K)、阿斯塔特、軍團、組員、生物",
+      "stats": {
+        "M": "7",
+        "STR": "6",
+        "FS": "4",
+        "BS": "4",
+        "CON": "4",
+        "AGI": "4",
+        "PER": "4",
+        "INT": "4",
+        "WP": "5",
+        "DEF": "11",
+        "HP": "2",
+        "WT": "4"
+      }
+    }
+  ],
+  "savedAt": "2026-12-07T12:00:00.000Z",
+  "result": {
+    "total": 1370,
+    "steps": [
+      {
+        "label": "本體基數總和",
+        "calc": "STR10=18.4 + CON7=12.8 + AGI加成+0=0 + DEF平均(8面)=(61.6+42.4+31.6+26.8+61.6+42.4+31.6+26.8)/8=40.6",
+        "value": 71.8
+      },
+      {
+        "label": "血量加乘",
+        "calc": "1 + (11 − 1) × 0.3",
+        "value": 4
+      },
+      {
+        "label": "速度加乘",
+        "calc": "1 + 10 × 0.05",
+        "value": 1.5
+      },
+      {
+        "label": "本體特規加成",
+        "calc": "1 + (英勇（阿斯塔特） +0.2、自動操作（機魂） +0.2、自動滅火（機魂） +0.1、煙霧發射器 +0.1)",
+        "value": 1.6
+      },
+      {
+        "label": "本體分數",
+        "calc": "71.8 × 4 × 1.5 × 1.6",
+        "value": 689.28
+      },
+      {
+        "label": "額外加成：先進視覺48”",
+        "calc": "X = 48 − 6 = 42；0.6 × 42（獨立）",
+        "value": 25.2
+      },
+      {
+        "label": "〔組員：星際戰士組員Crew〕",
+        "calc": "",
+        "value": ""
+      },
+      {
+        "label": "本體基數總和",
+        "calc": "STR6=6.4 + FS4=1.6 + BS4=1.6 + CON4=1.6 + AGI4=1.6 + PER4=1.6 + INT4=1.6 + WP5=3.2 + DEF11=11.6",
+        "value": 30.8
+      },
+      {
+        "label": "血量加乘",
+        "calc": "1 + (2 − 1) × 0.3",
+        "value": 1.3
+      },
+      {
+        "label": "速度加乘",
+        "calc": "1 + 7 × 0.05",
+        "value": 1.35
+      },
+      {
+        "label": "本體特規加成",
+        "calc": "1 + (英勇（阿斯塔特） +0.2)",
+        "value": 1.2
+      },
+      {
+        "label": "本體分數",
+        "calc": "30.8 × 1.3 × 1.35 × 1.2",
+        "value": 64.86
+      },
+      {
+        "label": "額外加成：先進視覺(24\")（阿斯塔特）",
+        "calc": "X = 24 − 6 = 18；0.6 × 18（部隊）",
+        "value": 10.8
+      },
+      {
+        "label": "組員每名",
+        "calc": "75.66 → 75；2 個",
+        "value": 150
+      },
+      {
+        "label": "組員合計",
+        "calc": "(75×2) × 0.5",
+        "value": "75 → 75"
+      },
+      {
+        "label": "武器：掠食者自動砲Predator Autocannon",
+        "calc": "RNG 48、STR 14、D 3、AS 4 × 0.8、正常裝填 ×0.8；規則 重型 −0.2、✶穿甲2 +0.1×2",
+        "value": ""
+      },
+      {
+        "label": "　算式",
+        "calc": "(36.8 + 0) × 1.6 × 2.4 × 1 × 3.2 × 0.8 × 1 = 361.76 → 取整",
+        "value": 360
+      },
+      {
+        "label": "　掠食者自動砲",
+        "calc": "360",
+        "value": 360
+      },
+      {
+        "label": "武器：重型爆彈槍Heavy Bolter",
+        "calc": "RNG 36、STR 10、D 2、AS 4 × 0.8、無須裝填 ×1；規則 爆彈 +0.1、重型 −0.2；修正 角度(180°) ×0.9",
+        "value": ""
+      },
+      {
+        "label": "　算式",
+        "calc": "(18.4 + 0) × 1.3 × 1.8 × 0.9 × 3.2 × 1 × 0.9 = 111.6 → 取整",
+        "value": 110
+      },
+      {
+        "label": "　重型爆彈槍［側面180°］",
+        "calc": "110 × 2 把",
+        "value": 220
+      },
+      {
+        "label": "每台",
+        "calc": "本體 689.28 + 額外 25.2 + 其他（護盾、能力、組員）+ 武器 580",
+        "value": 1369.48
+      },
+      {
+        "label": "總分",
+        "calc": "1369.48",
+        "value": 1370
+      }
+    ],
+    "warnings": []
+  }
+}

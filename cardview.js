@@ -49,7 +49,8 @@
     p.armor = normArmor(p.armor);
     const a = p.armor;
     const st = p.stats;
-    const rows = edit ? ARMOR_ROWS : ARMOR_ROWS.filter(([k]) => k === 'hull' || rowUsed(a[k], k === 'shield'));
+    // 唯讀：沒填的行不顯示；Hull 在沒有 Turret 時一定顯示（只有砲塔的，例：伺服砲塔，就不顯示空的 Hull）
+    const rows = edit ? ARMOR_ROWS : ARMOR_ROWS.filter(([k]) => rowUsed(a[k], k === 'shield') || (k === 'hull' && !rowUsed(a.turret)));
     const t = el('table', { class: 'stats vstats' },
       el('colgroup', null, ['m', 'str', 'con', 'agi', 'lbl', 'f', 's', 'r', 't', 'hp', 'wt'].map((c) => el('col', { class: 'v-' + c }))),
       el('tr', { class: 'h' }, ['M', 'STR', 'CON', 'AGI'].map((k) => el('td', null, k)), el('td', { class: 'vsep' }, 'DEF:'),
