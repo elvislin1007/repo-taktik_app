@@ -48,6 +48,17 @@
   const kwById = (id) => (kwIndex.items || []).find((x) => x.id === id);
   const cardKeywords = () => ({ lookup: (t) => KW.lookup(kwIndex, t) });
 
+  // 一段文字裡的 [ ]：查得到的變成連結（陣營規則頁也用）
+  function kwInline(str) {
+    const frag = document.createDocumentFragment();
+    String(str || '').split(/(\[[^\]]+\])/).forEach((part) => {
+      const m = part.match(/^\[([^\]]+)\]$/);
+      if (!m) { if (part) frag.append(part); return; }
+      const it = KW.lookup(kwIndex, m[1]);
+      frag.append(it ? el('button', { type: 'button', class: 'kwlink', 'data-kw': it.id }, m[1]) : el('span', { class: 'kwref' }, m[1]));
+    });
+    return frag;
+  }
   // 說明文字：一行一段、「・」開頭是條列、[ ] 裡查得到的變成連結
   function kwRich(s) {
     const frag = document.createDocumentFragment();
@@ -56,12 +67,7 @@
       const bullet = /^\s*[・•]/.test(line);
       const body = line.replace(/^\s*[・•]\s*/, '');
       const host = el(bullet ? 'li' : 'p');
-      body.split(/(\[[^\]]+\])/).forEach((part) => {
-        const m = part.match(/^\[([^\]]+)\]$/);
-        if (!m) { if (part) host.append(part); return; }
-        const it = KW.lookup(kwIndex, m[1]);
-        host.append(it ? el('button', { type: 'button', class: 'kwlink', 'data-kw': it.id }, m[1]) : el('span', { class: 'kwref' }, m[1]));
-      });
+      host.append(kwInline(body));
       if (bullet) { if (!ul) { ul = el('ul'); frag.append(ul); } ul.append(host); }
       else { ul = null; if (line.trim()) frag.append(host); }
     });
@@ -243,6 +249,8 @@
     if (h.startsWith('/unit/')) return { view: 'unit', path: decodeURIComponent(h.slice(6)) };
     if (h === '/armies') return { view: 'armies' };
     if (h.startsWith('/army/')) return { view: 'army', id: decodeURIComponent(h.slice(6)) };
+    if (h.startsWith('/rules')) return { view: 'rules', q: new URLSearchParams(h.split('?')[1] || '').get('q') || '' };
+    if (h.startsWith('/rule/')) return { view: 'rule', id: decodeURIComponent(h.slice(6)) };
     if (h.startsWith('/keywords')) return { view: 'keywords', q: new URLSearchParams(h.split('?')[1] || '').get('q') || '' };
     const [route0, query] = h.split('?');
     // 舊網址 #/?p=… 也當成單位圖鑑
@@ -344,6 +352,11 @@
     const inner = el('div', { class: 'card-scale' }, CARD.render(u.data, null, { iconBase: '../icons/', total: u.total, keywords: cardKeywords(), showOptionWeapons: true }));
     frame.append(inner);
     fitCard();
+    // 這個單位適用的陣營／子陣營規則
+    const AR = window.TaktikRules;
+    const rules = AR ? AR.forUnit(u.segs) : [];
+    if (rules.length) $('unit-meta').append(el('span', { class: 'unit-rules' }, '陣營規則：',
+      ...rules.flatMap((x, i) => [i ? '、' : '', el('a', { href: '#/rule/' + encodeURIComponent(x.id) }, x.subfaction || `${x.faction}（陣營共用）`)])), el('br'));
     const saved = u.data.savedAt ? new Date(u.data.savedAt) : null;
     // 玩家端只能看，不放任何編輯入口
     if (saved) $('unit-meta').append(`最後保存：${saved.toLocaleDateString('zh-TW')}`);
@@ -362,7 +375,7 @@
   if ('ResizeObserver' in window) new ResizeObserver(fitCard).observe($('card-frame'));
 
   // ---------- 畫面切換 ----------
-  const SCREENS = ['home', 'list', 'unit', 'keywords', 'armies', 'army'];
+  const SCREENS = ['home', 'list', 'unit', 'keywords', 'armies', 'army', 'rules', 'rule'];
   function showScreen(name) { SCREENS.forEach((x) => { $('screen-' + x).hidden = x !== name; }); }
   function route() {
     closeDrawer(false);
@@ -382,6 +395,14 @@
       else { $('screen-army').dataset.id = r.id; if (A) A.renderArmy(r.id); document.title = `${$('army-name').value || '軍表'}｜Taktik`; }
       renderNav();
       if (!same) window.scrollTo(0, 0);
+    } else if (r.view === 'rules' || r.view === 'rule') {
+      const AR = window.TaktikRules;
+      const was = !$('screen-' + r.view).hidden;
+      showScreen(r.view);
+      if (AR) { if (r.view === 'rules') AR.renderList(r.q); else AR.renderRule(r.id); }
+      document.title = r.view === 'rules' ? '陣營規則｜Taktik' : `${$('rule-title').textContent}｜Taktik`;
+      renderNav();
+      if (!was || r.view === 'rule') window.scrollTo(0, 0);
     } else if (r.view === 'keywords') {
       const wasKw = !$('screen-keywords').hidden;
       showScreen('keywords');
@@ -443,6 +464,7 @@
     { id: 'home', label: '首頁', href: '#/' },
     { id: 'units', label: '單位圖鑑', href: '#/units', children: () => folderTree([]) },
     { id: 'keywords', label: '關鍵字', href: '#/keywords' },
+    { id: 'rules', label: '陣營規則與戰術', href: '#/rules' },
     { id: 'armies', label: '組軍表', href: '#/armies' },
   ];
   const openSub = new Set();
@@ -467,7 +489,7 @@
   function renderNav() {
     const r = parseHash();
     // 目前所在的資料夾也標示出來
-    const activeId = r.view === 'home' ? 'home' : r.view === 'keywords' ? 'keywords' : (r.view === 'armies' || r.view === 'army') ? 'armies' : (r.view === 'list' && r.p.length && !r.q ? 'units/' + r.p.join('/') : 'units');
+    const activeId = r.view === 'home' ? 'home' : r.view === 'keywords' ? 'keywords' : (r.view === 'rules' || r.view === 'rule') ? 'rules' : (r.view === 'armies' || r.view === 'army') ? 'armies' : (r.view === 'list' && r.p.length && !r.q ? 'units/' + r.p.join('/') : 'units');
     $('menu').replaceChildren(...menuItems(MENU, 0, activeId));
     renderHome();
   }
@@ -483,6 +505,10 @@
     el('a', { class: 'home-card', href: '#/keywords' },
       el('div', { class: 'hc-title' }, '關鍵字'),
       el('div', { class: 'hc-desc' }, kwdb && kwdb.items ? `${kwVisible(kwdb).items.length} 個關鍵字・可搜尋` : '讀取中…'),
+      el('div', { class: 'hc-go', 'aria-hidden': 'true' }, '›')),
+    el('a', { class: 'home-card', href: '#/rules' },
+      el('div', { class: 'hc-title' }, '陣營規則與戰術'),
+      el('div', { class: 'hc-desc' }, window.TaktikRules && window.TaktikRules.count() ? `${window.TaktikRules.count()} 個陣營／子陣營・${window.TaktikRules.tacticCount()} 個戰術技能` : '讀取中…'),
       el('div', { class: 'hc-go', 'aria-hidden': 'true' }, '›')),
     el('a', { class: 'home-card', href: '#/armies' },
       el('div', { class: 'hc-title' }, '組軍表'),
@@ -528,7 +554,7 @@
   }
 
   // 組軍表（army.js）用的共用工具
-  window.__playerAPI = { el, store, CARD, catIndex, go, get units() { return units; }, get catList() { return catList; } };
+  window.__playerAPI = { el, store, CARD, catIndex, go, kwInline, get units() { return units; }, get catList() { return catList; } };
 
   // ---------- 開始 ----------
   useBundle(store.get(BUNDLE_KEY, null));
@@ -539,5 +565,12 @@
   loadKeywords().then(() => { renderHome(); const v = parseHash().view; if (v === 'unit' || v === 'keywords') route(); });
 
   window.__player = { get units() { return units; }, sync, route };
+  // 陣營規則（rules.js 在這個檔案後面載入）
+  window.addEventListener('DOMContentLoaded', () => {
+    if (!window.TaktikRules) return;
+    const v = parseHash().view;
+    if (v === 'rules' || v === 'rule') route();
+    window.TaktikRules.load().then(() => { renderHome(); const v2 = parseHash().view; if (v2 === 'rules' || v2 === 'rule' || v2 === 'unit') route(); });
+  });
   window.addEventListener('load', () => { const v = parseHash().view; if (v === 'army' || v === 'armies') route(); renderHome(); });
 })();

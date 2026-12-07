@@ -110,6 +110,33 @@
     <div class="list" id="kw-list"></div>
   </section>
 
+  <!-- 陣營規則與戰術：只能看 -->
+  <section id="screen-rules" class="screen" hidden aria-labelledby="ar-title">
+    <div class="pagehead">
+      <h2 id="ar-title">陣營規則與戰術</h2>
+    </div>
+    <div class="toolbar">
+      <form class="search" id="ar-search" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="ar-q" type="search" placeholder="搜尋陣營、能力、戰術…" autocomplete="off" enterkeyhint="search" aria-label="搜尋陣營規則">
+      </form>
+      <div class="listhead"><span id="ar-count" role="status"></span></div>
+    </div>
+    <div class="list" id="ar-list"></div>
+  </section>
+  <section id="screen-rule" class="screen" hidden aria-labelledby="rule-title">
+    <div class="pagehead">
+      <a class="icon-btn dark" href="#/rules" aria-label="返回陣營規則">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <h2 id="rule-title"></h2>
+    </div>
+    <div class="unit">
+      <p class="unit-path" id="rule-path"></p>
+      <div class="ar-page" id="rule-body"></div>
+    </div>
+  </section>
+
   <!-- 組軍表：清單 -->
   <section id="screen-armies" class="screen" hidden aria-labelledby="armies-title">
     <div class="pagehead">
@@ -194,5 +221,6 @@
 <script src="../cardview.js?v=__BUILD__"></script>
 <script src="player.js?v=__BUILD__"></script>
 <script src="army.js?v=__BUILD__"></script>
+<script src="rules.js?v=__BUILD__"></script>
 </body>
 </html>

@@ -19,6 +19,7 @@
     <button type="button" id="btn-list">已存單位</button>
     <button type="button" id="btn-weapons">武器庫</button>
     <button type="button" id="btn-keywords">關鍵字</button>
+    <button type="button" id="btn-rules">陣營／戰術</button>
     <button type="button" id="btn-settings">GitHub 設定</button>
     <a class="navlink" href="player/">單位圖鑑</a>
   </nav>
@@ -159,6 +160,52 @@
   </section>
 
   <!-- 關鍵字資料庫 -->
+  <!-- 陣營／子陣營規則與戰術技能（armyrules.json） -->
+  <section id="view-rules" class="view" hidden>
+    <h2>陣營規則與戰術</h2>
+    <div class="kw-layout">
+      <div class="kw-side">
+        <input id="ar-q" type="search" placeholder="搜尋名稱、能力、戰術…" autocomplete="off" aria-label="搜尋陣營規則">
+        <div class="kw-side-actions">
+          <button type="button" id="ar-new-fac">＋ 新增陣營規則</button>
+          <button type="button" id="ar-new-sub">＋ 新增子陣營規則</button>
+          <button type="button" id="ar-reload" title="讀 repo 上最新的">重新讀取</button>
+        </div>
+        <p id="ar-count" class="hint" role="status"></p>
+        <ul id="ar-list" class="kw-list"></ul>
+      </div>
+      <form id="ar-form" class="kw-form" autocomplete="off">
+        <div class="kw-form-head">
+          <span id="ar-badge" class="kw-badge" hidden></span>
+          <h3 id="ar-form-title">從左邊選一個陣營／子陣營來編輯，或按「＋ 新增」</h3>
+        </div>
+        <div id="ar-fields" class="kw-fields" hidden>
+          <div class="kw-row">
+            <label>系列 <input id="ar-series" list="dl-ar-series" placeholder="空白＝所有系列共用"></label>
+            <label>陣營 <input id="ar-faction" list="dl-ar-faction"></label>
+            <label id="ar-sub-wrap">子陣營 <input id="ar-subfaction" list="dl-ar-sub"></label>
+          </div>
+          <datalist id="dl-ar-series"></datalist><datalist id="dl-ar-faction"></datalist><datalist id="dl-ar-sub"></datalist>
+          <label>顯示名稱（中文＋英文，例：極限戰士Ultramarines）<input id="ar-name"></label>
+          <label>前言（選填；例：選擇此[戰團]的[阿斯塔特]單位擁有下能力：）<textarea id="ar-intro" rows="2"></textarea></label>
+          <p class="hint ar-fmt">說明的寫法：一行一段；「・」開頭是條列；「#」開頭是粗體小標；用「｜」分欄會排成表格（例：1｜飽經苦難…）；[ ] 裡查得到的關鍵字在玩家端會變成連結。</p>
+          <div class="ar-sec">
+            <div class="kw-score-head"><b>能力（含指揮官能力）</b><button type="button" id="ar-abil-add">＋ 新增能力</button></div>
+            <div id="ar-abil-list"></div>
+          </div>
+          <div class="ar-sec">
+            <div class="kw-score-head"><b>戰術技能</b><button type="button" id="ar-tac-add">＋ 新增戰術</button></div>
+            <div id="ar-tac-list"></div>
+          </div>
+          <div class="actions kw-actions">
+            <button type="button" id="ar-delete">刪除</button>
+            <button type="submit" class="primary" id="ar-save">保存</button>
+            <span id="ar-msg" class="save-msg" role="status"></span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
   <section id="view-keywords" class="view" hidden>
     <h2>關鍵字資料庫</h2>
     <div class="kw-layout">

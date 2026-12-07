@@ -688,7 +688,7 @@
   }
 
   // ---------- 畫面切換 ----------
-  const views = ['edit', 'result', 'list', 'weapons', 'keywords'];
+  const views = ['edit', 'result', 'list', 'weapons', 'keywords', 'rules'];
   function show(v) { views.forEach((x) => { document.getElementById('view-' + x).hidden = x !== v; }); window.scrollTo(0, 0); }
 
   function rerender() {
@@ -1433,6 +1433,172 @@
     }
   }
   document.getElementById('btn-keywords').addEventListener('click', async () => { show('keywords'); if (!kwdb) await loadKwdb(); });
+  // ---------- 陣營／子陣營規則與戰術技能（armyrules.json）：玩家端可查 ----------
+  // 一筆＝一個陣營（子陣營空白）或一個子陣營：前言、能力（含指揮官能力）、戰術技能；系列空白＝所有系列共用
+  const AR_PATH = 'armyrules.json';
+  let ardb = null;
+  let arSel = null; // 目前編輯的 id；'new' = 新增中
+  const arIn = (k) => document.getElementById('ar-' + k);
+  async function fetchAr() {
+    let d = null;
+    try { d = await R.loadUnit(AR_PATH); } catch (e) {
+      if (e.status !== 404) { try { const r = await fetch(AR_PATH, { cache: 'no-cache' }); if (r.ok) d = await r.json(); } catch (e2) { /* 用空的 */ } }
+    }
+    d = d || {};
+    return { version: d.version || 1, items: Array.isArray(d.items) ? d.items : [] };
+  }
+  async function loadAr() { arIn('count').textContent = '讀取中…'; ardb = await fetchAr(); renderArList(); }
+  const arWhere = (it) => [it.series || '所有系列', it.faction || '（未填陣營）', it.subfaction || '陣營共用'].join(' › ');
+  const arHay = (it) => [it.series, it.faction, it.subfaction, it.name, it.intro,
+    ...(it.abilities || []).flatMap((a) => [a.name, a.text]), ...(it.tactics || []).flatMap((t) => [t.name, t.timing, t.effect])].join('\n').toLowerCase();
+  const arSort = (a, b) => [a.series || '', a.faction, a.subfaction ? 1 : 0, a.subfaction].join('/').localeCompare([b.series || '', b.faction, b.subfaction ? 1 : 0, b.subfaction].join('/'), 'zh-Hant');
+  function renderArList() {
+    const q = arIn('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const all = ardb.items.slice().sort(arSort);
+    const hits = all.filter((it) => { const h = arHay(it); return q.every((w) => h.includes(w)); });
+    arIn('count').textContent = `${hits.length} / ${all.length} 筆（${all.reduce((n, it) => n + (it.tactics || []).length, 0)} 個戰術）`;
+    let last = null;
+    const rows = [];
+    hits.forEach((it) => {
+      const g = `${it.series || '所有系列'} › ${it.faction}`;
+      if (g !== last) { last = g; rows.push(el('li', { class: 'ar-group' }, g)); }
+      rows.push(el('li', null, el('button', { type: 'button', class: 'kw-item' + (it.id === arSel ? ' current' : ''), onclick: () => editAr(it.id) },
+        el('span', { class: 'kw-item-name' }, it.subfaction ? it.subfaction : '陣營共用'), ' ', el('span', { class: 'kw-item-en' }, it.name || ''),
+        el('span', { class: 'kw-item-group' }, `能力 ${(it.abilities || []).length}・戰術 ${(it.tactics || []).length}`))));
+    });
+    arIn('list').replaceChildren(...rows);
+    // 系列／陣營／子陣營的建議清單：武器分類、已存單位、這個檔案裡已有的
+    const keys = Object.keys((cats && cats.weapons) || {}).map((k) => k.split('/'));
+    ardb.items.forEach((it) => keys.push([it.series, it.faction, it.subfaction]));
+    const uniq = (i) => [...new Set(keys.map((k) => k[i]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+    arIn('series').list.replaceChildren(...uniq(0).map((v) => el('option', { value: v })));
+    arIn('faction').list.replaceChildren(...uniq(1).map((v) => el('option', { value: v })));
+    arIn('subfaction').list.replaceChildren(...uniq(2).map((v) => el('option', { value: v })));
+  }
+  const taRows = (v) => Math.min(14, Math.max(2, String(v || '').split('\n').length + 1));
+  function arMoveBtns(row) {
+    const mv = (d) => { const sib = d < 0 ? row.previousElementSibling : row.nextElementSibling; if (sib) row.parentNode.insertBefore(row, d < 0 ? sib : sib.nextElementSibling); };
+    return el('span', { class: 'ar-btns' },
+      el('button', { type: 'button', title: '往上移', 'aria-label': '往上移', onclick: () => mv(-1) }, '↑'),
+      el('button', { type: 'button', title: '往下移', 'aria-label': '往下移', onclick: () => mv(1) }, '↓'),
+      el('button', { type: 'button', title: '刪除', 'aria-label': '刪除', onclick: () => row.remove() }, '×'));
+  }
+  function arAbilRow(a) {
+    a = a || {};
+    const row = el('div', { class: 'ar-item ar-abil' });
+    row.append(el('div', { class: 'ar-item-head' }, el('input', { class: 'ar-a-name', value: a.name || '', placeholder: '能力名稱 English（例：指揮官能力Commander Abilities）', 'aria-label': '能力名稱' }), arMoveBtns(row)),
+      el('textarea', { class: 'ar-a-text', rows: String(taRows(a.text)), 'aria-label': '能力說明' }, a.text || ''));
+    return row;
+  }
+  const wToLine = (w) => [`${w.name || ''}${w.rules ? ' [' + w.rules + ']' : ''}`, w.RNG, w.STR, w.D, w.AS, w.RL].map((x) => text(x == null ? '' : String(x))).join('｜');
+  function lineToW(l) {
+    const c = l.split(/[｜|]/).map((x) => x.trim());
+    const m = c[0].match(/^(.*?)\s*[\[［]([^\]］]*)[\]］]\s*$/);
+    return { name: (m ? m[1] : c[0]).trim(), rules: m ? m[2].trim() : '', RNG: c[1] || '', STR: c[2] || '', D: c[3] || '', AS: c[4] || '', RL: c[5] || '-' };
+  }
+  function arTacRow(t) {
+    t = t || {};
+    const row = el('div', { class: 'ar-item ar-tac' });
+    const ws = (t.weapons || []).map(wToLine).join('\n');
+    row.append(el('div', { class: 'ar-item-head' },
+      el('input', { class: 'ar-t-name', value: t.name || '', placeholder: '戰術名稱 English', 'aria-label': '戰術名稱' }),
+      el('label', { class: 'ar-tp' }, el('input', { class: 'ar-t-tp', type: 'number', min: '0', step: '1', value: t.tp || '', 'aria-label': 'TP' }), 'TP'),
+      arMoveBtns(row)),
+      el('label', null, '時機', el('textarea', { class: 'ar-t-timing', rows: String(taRows(t.timing)) }, t.timing || '')),
+      el('label', null, '效果', el('textarea', { class: 'ar-t-effect', rows: String(taRows(t.effect)) }, t.effect || '')),
+      el('label', null, '附帶武器（選填；一行一把：名稱 [特規]｜RNG｜STR｜D｜AS｜RL）', el('textarea', { class: 'ar-t-weapons', rows: String(ws ? taRows(ws) : 1) }, ws)));
+    return row;
+  }
+  function fillArForm(it, isSub) {
+    arIn('fields').hidden = false;
+    arIn('series').value = it.series || '';
+    arIn('faction').value = it.faction || '';
+    arIn('subfaction').value = it.subfaction || '';
+    arIn('sub-wrap').hidden = !isSub;
+    arIn('name').value = it.name || '';
+    arIn('intro').value = it.intro || '';
+    arIn('abil-list').replaceChildren(...(it.abilities || []).map(arAbilRow));
+    arIn('tac-list').replaceChildren(...(it.tactics || []).map(arTacRow));
+    arIn('badge').hidden = false;
+    arIn('badge').textContent = isSub ? '子陣營' : '陣營';
+    arIn('delete').disabled = !arSel || arSel === 'new';
+    arIn('msg').textContent = '';
+  }
+  function editAr(id) {
+    const it = ardb.items.find((x) => x.id === id);
+    if (!it) return;
+    arSel = id;
+    arIn('form-title').textContent = arWhere(it);
+    fillArForm(it, !!it.subfaction);
+    renderArList();
+  }
+  function newAr(isSub) {
+    arSel = 'new';
+    const cur = ardb.items.find((x) => x.id === arSel);
+    arIn('form-title').textContent = isSub ? '新增子陣營規則' : '新增陣營規則（子陣營空白＝整個陣營共用）';
+    fillArForm(cur || { series: arIn('series').value, faction: arIn('faction').value }, isSub);
+    arIn(isSub ? 'subfaction' : 'name').focus();
+    renderArList();
+  }
+  function readArForm() {
+    const isSub = !arIn('sub-wrap').hidden;
+    const abilities = [...arIn('abil-list').querySelectorAll('.ar-abil')].map((r) => ({ name: text(r.querySelector('.ar-a-name').value), text: r.querySelector('.ar-a-text').value.replace(/\s+$/, '') }))
+      .filter((a) => a.name || text(a.text));
+    const tactics = [...arIn('tac-list').querySelectorAll('.ar-tac')].map((r) => ({
+      name: text(r.querySelector('.ar-t-name').value), tp: text(r.querySelector('.ar-t-tp').value),
+      timing: text(r.querySelector('.ar-t-timing').value), effect: r.querySelector('.ar-t-effect').value.trim(),
+      weapons: r.querySelector('.ar-t-weapons').value.split('\n').map((l) => l.trim()).filter(Boolean).map(lineToW),
+    })).filter((t) => t.name || t.effect);
+    return { series: text(arIn('series').value), faction: text(arIn('faction').value), subfaction: isSub ? text(arIn('subfaction').value) : '',
+      name: text(arIn('name').value), intro: arIn('intro').value.trim(), abilities, tactics };
+  }
+  async function saveAr(remove) {
+    const msg = arIn('msg');
+    const fail = (t) => { msg.textContent = t; msg.className = 'save-msg err'; };
+    if (!arSel) return fail('先從左邊選一筆，或按「＋ 新增」。');
+    const form = readArForm();
+    if (!remove && !form.faction) return fail('陣營是必填。');
+    if (!remove && !arIn('sub-wrap').hidden && !form.subfaction) return fail('子陣營規則要填子陣營。');
+    if (!remove && !form.name) form.name = form.subfaction || form.faction;
+    if (remove && !confirm(`刪除「${arWhere(form)}」的規則和戰術？\n（檔案歷史裡還找得到）`)) return;
+    if (!(await pageIsCurrent())) return fail(STALE_MSG.replace('；你填的內容已存成草稿，重新整理後按上方「繼續上次草稿」就會回來', ''));
+    msg.textContent = '保存中…'; msg.className = 'save-msg';
+    try {
+      const latest = await fetchAr();
+      const id = arSel === 'new' ? 'ar-' + Date.now().toString(36) : arSel;
+      const i = latest.items.findIndex((x) => x.id === id);
+      if (!remove) {
+        const dup = latest.items.find((x) => x.id !== id && (x.series || '') === form.series && x.faction === form.faction && (x.subfaction || '') === form.subfaction);
+        if (dup && !confirm(`「${arWhere(form)}」已經有一筆了，還是要另外保存？（建議回到那一筆修改）`)) { msg.textContent = ''; return; }
+      }
+      if (remove) { if (i >= 0) latest.items.splice(i, 1); }
+      else if (i >= 0) latest.items[i] = Object.assign({ id }, form);
+      else latest.items.push(Object.assign({ id }, form));
+      const label = remove ? '刪除' : (arSel === 'new' ? '新增' : '更新');
+      const res = await R.saveFile(AR_PATH, latest, `陣營規則${label}：${arWhere(form)}`);
+      ardb = latest;
+      arSel = remove ? null : id;
+      renderArList();
+      if (remove) { arIn('form-title').textContent = '已刪除，從左邊再選一筆'; arIn('fields').hidden = true; arIn('badge').hidden = true; }
+      else arIn('form-title').textContent = arWhere(form);
+      arIn('delete').disabled = !arSel || arSel === 'new';
+      msg.replaceChildren(`已${label}（玩家端約 1 分鐘後更新） `, res.commitUrl ? el('a', { href: res.commitUrl, target: '_blank', rel: 'noopener' }, '看這次 commit') : '');
+      msg.className = 'save-msg ok';
+    } catch (e) {
+      fail(`保存失敗：${e.message}`);
+      if (e.status === 0 || e.status === 401 || e.status === 403) openSettings();
+    }
+  }
+  document.getElementById('btn-rules').addEventListener('click', async () => { show('rules'); if (!ardb) await loadAr(); });
+  arIn('q').addEventListener('input', () => { if (ardb) renderArList(); });
+  arIn('reload').addEventListener('click', loadAr);
+  arIn('new-fac').addEventListener('click', () => { if (ardb) newAr(false); });
+  arIn('new-sub').addEventListener('click', () => { if (ardb) newAr(true); });
+  arIn('abil-add').addEventListener('click', () => { const r = arAbilRow(); arIn('abil-list').append(r); r.querySelector('input').focus(); });
+  arIn('tac-add').addEventListener('click', () => { const r = arTacRow(); arIn('tac-list').append(r); r.querySelector('input').focus(); });
+  arIn('form').addEventListener('submit', (e) => { e.preventDefault(); saveAr(false); });
+  arIn('delete').addEventListener('click', () => saveAr(true));
+
   document.getElementById('kw-q').addEventListener('input', () => kwdb && renderKwList());
   document.getElementById('kw-reload').addEventListener('click', loadKwdb);
   kwIn('sc-add').addEventListener('click', () => {

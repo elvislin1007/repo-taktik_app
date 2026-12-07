@@ -260,3 +260,16 @@ button.mini { padding: 1px 10px; font-size: 12.5px; }
 
 /* 載具卡編輯提示 */
 .card .v-hint { font-size: 11px; color: #777; padding: 2px 4px; line-height: 1.4; }
+
+/* 陣營規則與戰術（編輯器） */
+.ar-group { padding: 6px 10px 2px; font-size: 12px; color: var(--muted); font-weight: 700; background: rgba(0,0,0,.03); }
+.ar-sec { border-top: 1px solid var(--panel-border); padding-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+.ar-item { border: 1px solid var(--panel-border); border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.ar-tac { border-left: 4px solid #222; }
+.ar-item-head { display: flex; gap: 6px; align-items: center; }
+.ar-item-head > input:first-child { flex: 1 1 auto; min-width: 0; font-weight: 700; }
+.kw-form label.ar-tp { flex-direction: row; align-items: center; gap: 4px; }
+.ar-tp input { width: 56px; }
+.ar-btns { display: flex; gap: 2px; }
+.ar-btns button { padding: 2px 7px; }
+.ar-fmt { margin: 0; }

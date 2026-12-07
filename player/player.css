@@ -324,3 +324,31 @@ body.kw-open { overflow: hidden; }
 .cat-add { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); font-weight: 800; font-size: 18px; display: grid; place-items: center; }
 .pick-catbar { display: flex; align-items: center; gap: 8px; margin: 2px 0; font-size: 14px; }
 .pick-catbar button { border: 1px solid var(--line); background: var(--surface); border-radius: 16px; min-height: 32px; padding: 0 12px; font-size: 13px; }
+
+/* 陣營規則與戰術 */
+.ar-meta { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.ar-page { max-width: 640px; margin: 0 auto; }
+.ar-name { font-size: 20px; margin: 0 0 8px; }
+.ar-intro { color: var(--muted); }
+h4.ar-sec { margin: 22px 0 10px; font-size: 13px; letter-spacing: .06em; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.ar-abil { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 10px; }
+.ar-abil h5 { margin: 0 0 6px; font-size: 16.5px; }
+.ar-page .ar-sub { font-weight: 700; margin: 10px 0 4px; }
+.ar-tbl { border-collapse: collapse; margin: 4px 0 10px; width: 100%; font-size: 15px; }
+.ar-tbl td { border: 1px solid var(--line); padding: 4px 8px; vertical-align: top; }
+.ar-tbl tr:first-child td { background: var(--surface-2); font-weight: 700; }
+.ar-tacs { display: grid; gap: 10px; }
+.ar-tac { background: var(--surface); border: 1px solid #000; border-radius: 4px; overflow: hidden; font-size: 15.5px; line-height: 1.6; }
+.ar-tac-head { display: flex; justify-content: space-between; gap: 10px; background: #000; color: #fff; font-weight: 700; padding: 6px 12px; }
+.ar-tac-tp { flex: none; }
+.ar-tac-body { padding: 8px 12px; }
+.ar-tac-body p { margin: 0 0 4px; }
+.ar-tac-body ul { margin: 0 0 4px; padding-left: 1.3em; }
+.ar-tac .kwlink, .ar-abil .kwlink, .ar-tbl .kwlink { all: unset; color: var(--accent); display: inline; border-bottom: 1.5px dashed currentColor; cursor: pointer; }
+.ar-wg { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ar-wg td { padding: 3px 6px; text-align: center; border-top: 1px solid var(--line); }
+.ar-wg td:first-child { text-align: left; }
+.ar-wg tr.h td { background: #A6A6A6; color: #000; font-size: 12px; }
+.ar-wr { color: var(--accent); font-size: 13px; }
+.ar-rel { margin-top: 18px; color: var(--muted); font-size: 14px; }
+.ar-rel a, .unit-rules a { color: var(--accent); }
