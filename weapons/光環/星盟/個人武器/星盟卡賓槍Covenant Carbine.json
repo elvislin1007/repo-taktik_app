@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "星盟卡賓槍Covenant Carbine",
+  "rules": "光學、速射、擊退",
+  "RNG": "24(6-30)",
+  "STR": "7",
+  "D": "1",
+  "AS": "1/2",
+  "RL": "-",
+  "series": "光環",
+  "faction": "星盟",
+  "subfaction": "",
+  "category": "個人武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

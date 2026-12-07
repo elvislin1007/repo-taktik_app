@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "晶刺步槍Needle Rifle",
+  "rules": "速射、光學",
+  "RNG": "30(6-36)",
+  "STR": "7",
+  "D": "1",
+  "AS": "1/3",
+  "RL": "-",
+  "series": "光環",
+  "faction": "星盟",
+  "subfaction": "",
+  "category": "個人武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

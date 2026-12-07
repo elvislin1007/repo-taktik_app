@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "CQS48鬥牛犬CQS48 Bulldog",
+  "rules": "霰彈、突擊",
+  "RNG": "12",
+  "STR": "8",
+  "D": "1",
+  "AS": "2",
+  "RL": "-",
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "個人武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

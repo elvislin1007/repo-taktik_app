@@ -1,0 +1,16 @@
+{
+  "type": "equipment",
+  "name": "衝擊波裝置Repulsor",
+  "rules": "重力偏轉、噴射、突擊",
+  "RNG": "-",
+  "STR": "-",
+  "D": "-",
+  "AS": "-",
+  "RL": "-",
+  "text": "啟動和反應時使用，視為免費的射擊動作。「50」",
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "特殊裝備",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

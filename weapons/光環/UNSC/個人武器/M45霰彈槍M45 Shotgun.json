@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "M45霰彈槍M45 Shotgun",
+  "rules": "霰彈、突擊、✶穿甲1",
+  "RNG": "16",
+  "STR": "7",
+  "D": "1",
+  "AS": "2",
+  "RL": "-",
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "個人武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

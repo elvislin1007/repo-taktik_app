@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "M7S衝鋒槍M7S SMG",
+  "rules": "速射、突擊、光學",
+  "RNG": "18(6-24)",
+  "STR": "6",
+  "D": "1",
+  "AS": "2/4",
+  "RL": "-",
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "個人武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

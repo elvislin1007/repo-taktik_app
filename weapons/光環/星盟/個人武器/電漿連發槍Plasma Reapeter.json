@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "電漿連發槍Plasma Reapeter",
+  "rules": "能量彈、突擊、速射、過熱1",
+  "RNG": "24",
+  "STR": "7",
+  "D": "1",
+  "AS": "1/3",
+  "RL": "-",
+  "series": "光環",
+  "faction": "星盟",
+  "subfaction": "",
+  "category": "個人武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

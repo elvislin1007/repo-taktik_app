@@ -1,0 +1,16 @@
+{
+  "type": "equipment",
+  "name": "目標定位器Target Locator",
+  "rules": "",
+  "RNG": "-",
+  "STR": "-",
+  "D": "-",
+  "AS": "-",
+  "RL": "-",
+  "text": "持有者的視線24”內進行的[砲擊]不偏誤；並且[轟炸]結果+1，對[隱蔽]和[隱身]單位無效。「50」",
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "特殊裝備",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

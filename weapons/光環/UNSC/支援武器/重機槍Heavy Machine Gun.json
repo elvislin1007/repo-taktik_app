@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "重機槍Heavy Machine Gun",
+  "rules": "重型",
+  "RNG": "36",
+  "STR": "8",
+  "D": "1",
+  "AS": "8",
+  "RL": "-",
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "支援武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

@@ -582,9 +582,11 @@
   function vehicleBase(st, armor, parts, warn, out) {
     let sum = 0;
     const strV = firstNum(st.STR);
-    if (!(strV in STR_BASE)) warn.push(`STR「${st.STR || ''}」查不到基數`); else { sum += STR_BASE[strV]; parts.push(`STR${strV}=${STR_BASE[strV]}`); }
+    if (isDash(st.STR)) parts.push('STR - = 0');
+    else if (!(strV in STR_BASE)) warn.push(`STR「${st.STR || ''}」查不到基數`); else { sum += STR_BASE[strV]; parts.push(`STR${strV}=${STR_BASE[strV]}`); }
     const conV = firstNum(st.CON);
-    if (!(conV in ATTR_BASE)) warn.push(`CON「${st.CON || ''}」查不到基數（屬性 1–9）`); else { sum += ATTR_BASE[conV]; parts.push(`CON${conV}=${ATTR_BASE[conV]}`); }
+    if (isDash(st.CON)) parts.push('CON - = 0');
+    else if (!(conV in ATTR_BASE)) warn.push(`CON「${st.CON || ''}」查不到基數（屬性 1–9）`); else { sum += ATTR_BASE[conV]; parts.push(`CON${conV}=${ATTR_BASE[conV]}`); }
     const agiS = String(st.AGI || '').replace(/[（]/g, '(').replace(/[）]/g, ')').replace(/[−–]/g, '-');
     const am = agiS.match(/\(\s*([+-]?\d+)\s*\)/) || agiS.match(/^\s*([+-]\d+)\s*$/); // 4(+0)，或只寫 +0
     if (!am) warn.push(`AGI「${st.AGI || ''}」沒有寫括號裡的加成（例：4(+0)），這次當 +0`);

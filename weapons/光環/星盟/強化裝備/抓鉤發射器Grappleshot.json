@@ -1,0 +1,16 @@
+{
+  "type": "equipment",
+  "name": "抓鉤發射器Grappleshot",
+  "rules": "抓鉤、突擊",
+  "RNG": "-",
+  "STR": "-",
+  "D": "-",
+  "AS": "-",
+  "RL": "-",
+  "text": "啟動或反應時使用，視為免費的射擊動作。「20」",
+  "series": "光環",
+  "faction": "星盟",
+  "subfaction": "",
+  "category": "強化裝備",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

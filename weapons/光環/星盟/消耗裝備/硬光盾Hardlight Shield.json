@@ -1,0 +1,16 @@
+{
+  "type": "equipment",
+  "name": "硬光盾Hardlight Shield",
+  "rules": "一次性",
+  "RNG": "-",
+  "STR": "-",
+  "D": "-",
+  "AS": "-",
+  "RL": "-",
+  "text": "持有者能量護盾的DEF+5，直到護盾受損時解除效果。「50」",
+  "series": "光環",
+  "faction": "星盟",
+  "subfaction": "",
+  "category": "消耗裝備",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

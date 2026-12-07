@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "電漿發射器Plasma Launcher",
+  "rules": "能量彈、AOE 2”、✶沾黏、重型",
+  "RNG": "30",
+  "STR": "12/10",
+  "D": "2/1",
+  "AS": "3",
+  "RL": "-",
+  "series": "光環",
+  "faction": "星盟",
+  "subfaction": "",
+  "category": "重型武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

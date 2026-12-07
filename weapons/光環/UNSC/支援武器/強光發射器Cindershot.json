@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "強光發射器Cindershot",
+  "rules": "能量彈、曲射、AOE 4”、制導1",
+  "RNG": "12(6-24)",
+  "STR": "11",
+  "D": "2",
+  "AS": "1",
+  "RL": "-",
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "支援武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "M7衝鋒槍M7 SMG",
+  "rules": "速射、手槍",
+  "RNG": "12",
+  "STR": "6",
+  "D": "1",
+  "AS": "4",
+  "RL": "-",
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "個人武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

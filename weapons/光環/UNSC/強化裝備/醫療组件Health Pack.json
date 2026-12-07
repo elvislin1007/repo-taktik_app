@@ -1,0 +1,16 @@
+{
+  "type": "equipment",
+  "name": "醫療组件Health Pack",
+  "rules": "",
+  "RNG": "-",
+  "STR": "-",
+  "D": "-",
+  "AS": "-",
+  "RL": "-",
+  "text": "持有者獲得[再生5+]。「20」",
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "強化裝備",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

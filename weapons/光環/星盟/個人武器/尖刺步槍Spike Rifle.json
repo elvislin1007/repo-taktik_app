@@ -1,0 +1,37 @@
+{
+  "type": "multi",
+  "name": "尖刺步槍Spike Rifle",
+  "rules": "",
+  "RNG": "",
+  "STR": "",
+  "D": "",
+  "AS": "",
+  "RL": "",
+  "modes": [
+    {
+      "icon": "mode",
+      "name": "遠程Ranged",
+      "rules": "突擊",
+      "RNG": "18",
+      "STR": "6",
+      "D": "1",
+      "AS": "3",
+      "RL": "-"
+    },
+    {
+      "icon": "mode",
+      "name": "近戰Melee",
+      "rules": "雙手",
+      "RNG": "CC1",
+      "STR": "+2",
+      "D": "1",
+      "AS": "+0",
+      "RL": "-"
+    }
+  ],
+  "series": "光環",
+  "faction": "星盟",
+  "subfaction": "",
+  "category": "個人武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

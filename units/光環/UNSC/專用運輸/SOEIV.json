@@ -1,0 +1,89 @@
+{
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "專用運輸",
+  "name": "SOEIV",
+  "profiles": [
+    {
+      "name": "",
+      "keywords": "UNSC、載具、空降突擊、無法移動",
+      "stats": {
+        "M": "-",
+        "STR": "-",
+        "CON": "4",
+        "AGI": "4(+0)",
+        "HP": "2",
+        "WT": "4"
+      },
+      "armor": {
+        "turret": {},
+        "hull": {
+          "F": "12",
+          "S": "12",
+          "R": "12",
+          "T": "12"
+        },
+        "shield": {}
+      }
+    }
+  ],
+  "composition": [
+    "1台SOEIV"
+  ],
+  "abilities": [
+    {
+      "text": "運輸Transport：可運輸1個[ODST]或[斯巴達]步兵模型。SOEIV"
+    },
+    {
+      "text": "一次性裝備Disposable：完成佈署並在運輸模型完成[下車]動作後，可將模型保留在原地；也可選擇直接將其移除。摧毀此模型不會獲得任何任務分數。"
+    }
+  ],
+  "weapons": [],
+  "optionWeapons": [],
+  "options": [],
+  "kind": "vehicle",
+  "crew": [],
+  "savedAt": "2026-12-07T12:00:00.000Z",
+  "result": {
+    "total": 15,
+    "steps": [
+      {
+        "label": "本體基數總和",
+        "calc": "STR - = 0 + CON4=1.6 + AGI加成+0=0 + DEF平均(4面)=(14.8+14.8+14.8+14.8)/4=14.8",
+        "value": 16.4
+      },
+      {
+        "label": "血量加乘",
+        "calc": "1 + (2 − 1) × 0.3",
+        "value": 1.3
+      },
+      {
+        "label": "速度加乘",
+        "calc": "1 + 0 × 0.05",
+        "value": 1
+      },
+      {
+        "label": "本體特規加成",
+        "calc": "1 + (無法移動 −0.2)",
+        "value": 0.8
+      },
+      {
+        "label": "本體分數",
+        "calc": "16.4 × 1.3 × 1 × 0.8",
+        "value": 17.06
+      },
+      {
+        "label": "每台",
+        "calc": "本體 17.06 + 額外 0 + 其他（護盾、能力、組員）+ 武器 0",
+        "value": 17.06
+      },
+      {
+        "label": "總分",
+        "calc": "17.06",
+        "value": 15
+      }
+    ],
+    "warnings": []
+  }
+}

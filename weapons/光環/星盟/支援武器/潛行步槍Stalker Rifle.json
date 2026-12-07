@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "潛行步槍Stalker Rifle",
+  "rules": "能量彈、過熱1、狙擊",
+  "RNG": "30(12-42)",
+  "STR": "10",
+  "D": "1",
+  "AS": "2",
+  "RL": "-",
+  "series": "光環",
+  "faction": "星盟",
+  "subfaction": "",
+  "category": "支援武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

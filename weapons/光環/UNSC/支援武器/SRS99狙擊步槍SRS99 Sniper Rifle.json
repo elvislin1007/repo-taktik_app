@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "SRS99狙擊步槍SRS99 Sniper Rifle",
+  "rules": "重型、狙擊",
+  "RNG": "36(12-48)",
+  "STR": "12",
+  "D": "2",
+  "AS": "1",
+  "RL": "1",
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "支援武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

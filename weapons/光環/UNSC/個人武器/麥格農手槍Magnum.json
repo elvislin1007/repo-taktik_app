@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "麥格農手槍Magnum",
+  "rules": "速射、手槍、光學",
+  "RNG": "12(6-18)",
+  "STR": "7",
+  "D": "1",
+  "AS": "1/3",
+  "RL": "-",
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "個人武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

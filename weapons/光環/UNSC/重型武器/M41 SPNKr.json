@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "M41 SPNKr",
+  "rules": "智能導彈1、HEAT3”、重型、防空",
+  "RNG": "30",
+  "STR": "15/10",
+  "D": "3/1",
+  "AS": "1",
+  "RL": "-",
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "重型武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

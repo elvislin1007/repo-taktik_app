@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "震盪步槍Concussion rifle",
+  "rules": "能量彈、曲射、HE 2”",
+  "RNG": "15(6-30)",
+  "STR": "10/8",
+  "D": "2/1",
+  "AS": "2",
+  "RL": "-",
+  "series": "光環",
+  "faction": "星盟",
+  "subfaction": "",
+  "category": "支援武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

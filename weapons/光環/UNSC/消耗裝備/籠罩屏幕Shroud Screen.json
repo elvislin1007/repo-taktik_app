@@ -1,0 +1,16 @@
+{
+  "type": "equipment",
+  "name": "籠罩屏幕Shroud Screen",
+  "rules": "AOE 4”、一次性",
+  "RNG": "-",
+  "STR": "-",
+  "D": "-",
+  "AS": "-",
+  "RL": "-",
+  "text": "啟動或反應時使用，指定3”內一個點為中心放上1個4”圓形蓋板，蓋版範圍與後方皆為不可看穿地形，回合結束時將蓋版移除。「50」",
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "消耗裝備",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

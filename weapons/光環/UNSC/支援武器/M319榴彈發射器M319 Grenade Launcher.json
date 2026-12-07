@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "M319榴彈發射器M319 Grenade Launcher",
+  "rules": "榴彈、曲射、HE 3”、EMP4+",
+  "RNG": "12(6-24)",
+  "STR": "7/7",
+  "D": "2/1",
+  "AS": "1",
+  "RL": "-",
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "支援武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

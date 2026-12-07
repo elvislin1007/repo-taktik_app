@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "九頭蛇Hydra",
+  "rules": "智能導彈2、HE 2”、防空",
+  "RNG": "24",
+  "STR": "10/8",
+  "D": "2",
+  "AS": "2",
+  "RL": "-",
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "支援武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "M392精確射手步槍M392 DMR",
+  "rules": "光學、✶穿甲1",
+  "RNG": "36(6-42)",
+  "STR": "7",
+  "D": "1",
+  "AS": "1",
+  "RL": "-",
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "個人武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

@@ -915,6 +915,107 @@
         }
       ],
       "tactics": []
+    },
+    {
+      "id": "ar-halo-general-rules-halo",
+      "series": "光環",
+      "faction": "",
+      "subfaction": "",
+      "name": "光環通用規則Halo General Rules",
+      "intro": "",
+      "abilities": [
+        {
+          "name": "通用裝備Universal Wargear",
+          "text": "具有此關鍵字的模型適用以下額外規則。\n・模型陣亡時，放置一個[指示物]在原地，任何有同樣能力的單位(不論敵我)進入指示物1”內可拾取-用該陣亡模型的任何裝備替換自己身上的任何裝備，拾取後可立刻使用該裝備。\n・擁有[抓鉤]武器單位可對指示物進行射擊，命中立刻視為獲得該裝備。\n・不論裝備如何替換，一個模型最多只能裝備2把個人武器/近戰武器，或是1把個人武器/近戰武器和1把支援武器，並且只能攜帶1種手榴彈和1種特殊裝備。"
+        }
+      ],
+      "tactics": []
+    },
+    {
+      "id": "ar-unsc-united-nations-space-command-halo",
+      "series": "光環",
+      "faction": "UNSC",
+      "subfaction": "",
+      "name": "UNSC (United Nations Space Command)",
+      "intro": "",
+      "abilities": [
+        {
+          "name": "斯巴達永不死Spartans Never Die",
+          "text": "此單位和其6”內友方[UNSC]單位可重擲失敗的[士氣]。"
+        },
+        {
+          "name": "地獄傘兵Helljumpers",
+          "text": "完全由[ODST]組成的[步兵]單位，每個模型都可免費獲得一台[SOEIV]並使[空降突擊]方式佈署。"
+        },
+        {
+          "name": "指揮官能力Commander Abilities",
+          "text": "你可擲D6隨機選擇一個指揮官能力，或是直接從下表中選擇一個。\n・永遠第一(指揮)Semper Primus(Cmd.)：只要此模型在場上，場上友方[UNSC]單位每回合第一次使用[戰術技能]時TP花費降低1。\n・時刻就緒(指揮)Semper Paratus (Cmd.)：此模型指揮距離內[UNSC]單位可重擲任何失敗的[反應]。\n・情勢預判(指揮)Situation Prediction(Cmd.)此每回[開始階段]時，此模型和其[指揮距離]內的友方單位可任意改變姿態。\n・魅力型領袖(指揮) Charismatic Leader(Cmd.)：此模型指揮距離+6”。\n・大師射手(指揮)Master Shooter(Cmd.)：此模型BS+1。\n・身經百戰(指揮)Battle Hardened(Cmd.)：此模型加入單位的可重擲任意[命中]。"
+        }
+      ],
+      "tactics": [
+        {
+          "name": "智能掃描Intelligent Scan",
+          "tp": "1",
+          "timing": "一個友方[斯巴達戰士]單位啟動時。",
+          "effect": "每回合只能使用一次，指定一個24”內視線中的敵方目標使用，該敵方的隱蔽立刻降低1點，並且此單位對目標射擊時無視任何地形遮擋效果。",
+          "weapons": []
+        },
+        {
+          "name": "弱點偵測Weakness detection",
+          "tp": "1",
+          "timing": "一個友方[斯巴達戰士]單位射擊時。",
+          "effect": "每回合只能使用一次，此次射擊STR+1，對[隱蔽]和[隱身]單位無效。",
+          "weapons": []
+        },
+        {
+          "name": "雙腳先踏入地獄Feet First Into Hell",
+          "tp": "1/2",
+          "timing": "第一回合的[開始階段]時。",
+          "effect": "每場遊戲只能使用一次，所有的搭乘[SOEIV]的[ODST]單位都可立刻使用[空降突擊]方式佈署，而非通常只能佈署1半。如果額外佈署1個單位此戰術技能花費1TP；額外佈署2個或更多單位則花費2TP。",
+          "weapons": []
+        },
+        {
+          "name": "EMP打擊EMP Strike",
+          "tp": "2",
+          "timing": "你的[指揮官]單位啟動/反應時。",
+          "effect": "每場遊戲只能使用一次，上述單位使用以下武器。",
+          "weapons": [
+            {
+              "name": "EMP打擊EMP Strike",
+              "rules": "炮擊、EMP 2+、AOE 6”",
+              "RNG": "∞",
+              "STR": "-",
+              "D": "-",
+              "AS": "1",
+              "RL": "-"
+            }
+          ]
+        },
+        {
+          "name": "導彈襲擊Missiles Strike",
+          "tp": "2",
+          "timing": "你的[指揮官]單位啟動/反應時。",
+          "effect": "每場遊戲只能使用一次，上述單位使用以下武器。\n此攻擊投擲轟炸結果表時投擲2D6取最大結果。",
+          "weapons": [
+            {
+              "name": "導彈襲擊Missiles Strike",
+              "rules": "炮擊、轟炸6”、HE 3”",
+              "RNG": "∞",
+              "STR": "15/6",
+              "D": "3/1",
+              "AS": "1",
+              "RL": "-"
+            }
+          ]
+        },
+        {
+          "name": "裝備空投Equipment Airdrop",
+          "tp": "1/3",
+          "timing": "任意回合的[開始階段]時。",
+          "effect": "每回合只能使用一次，指定一個位置，並宣告要空投任何[通用裝備]，必須是該單位可升級的選項，指定該單位6”內佈置一個點進行空投-擲2D6加上偏誤骰決定空投物落點(擲出準心不偏誤)，該指示物適用[通用裝備]規則(可被拾取)。如果空投的是[個人武器]此戰術技能花費1TP；空投的是[支援武器]或[近戰武器]則花費2TP；空投[重型武器]則花費3TP。",
+          "weapons": []
+        }
+      ]
     }
   ]
 }

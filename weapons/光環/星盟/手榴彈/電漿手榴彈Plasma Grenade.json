@@ -1,0 +1,15 @@
+{
+  "type": "grenade",
+  "name": "電漿手榴彈Plasma Grenade",
+  "rules": "HE 2”、✶沾黏",
+  "RNG": "STR+3",
+  "STR": "8/6",
+  "D": "2",
+  "AS": "1",
+  "RL": "-",
+  "series": "光環",
+  "faction": "星盟",
+  "subfaction": "",
+  "category": "手榴彈",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

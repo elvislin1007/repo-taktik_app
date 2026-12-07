@@ -1,0 +1,37 @@
+{
+  "type": "multi",
+  "name": "重力錘Gravity Hammer",
+  "rules": "",
+  "RNG": "",
+  "STR": "",
+  "D": "",
+  "AS": "",
+  "RL": "",
+  "modes": [
+    {
+      "icon": "mode",
+      "name": "遠程Ranged",
+      "rules": "能量、噴射、無視掩體、擊退",
+      "RNG": "6",
+      "STR": "10",
+      "D": "1",
+      "AS": "D3",
+      "RL": "-"
+    },
+    {
+      "icon": "mode",
+      "name": "近戰Melee",
+      "rules": "能量力場、重力偏轉、雙手、遲緩",
+      "RNG": "CC1",
+      "STR": "+8",
+      "D": "2",
+      "AS": "+0",
+      "RL": "-"
+    }
+  ],
+  "series": "光環",
+  "faction": "星盟",
+  "subfaction": "",
+  "category": "近戰武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

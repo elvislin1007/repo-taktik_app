@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "M7057火焰噴射器M7057 Flamethrower",
+  "rules": "噴射、燃燒2、無視掩體",
+  "RNG": "12",
+  "STR": "10",
+  "D": "1",
+  "AS": "D6",
+  "RL": "-",
+  "series": "光環",
+  "faction": "UNSC",
+  "subfaction": "",
+  "category": "支援武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

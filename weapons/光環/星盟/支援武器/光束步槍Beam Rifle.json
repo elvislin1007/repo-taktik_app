@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "光束步槍Beam Rifle",
+  "rules": "能量、過熱2、狙擊",
+  "RNG": "42(12-54)",
+  "STR": "11",
+  "D": "2",
+  "AS": "1",
+  "RL": "1",
+  "series": "光環",
+  "faction": "星盟",
+  "subfaction": "",
+  "category": "支援武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

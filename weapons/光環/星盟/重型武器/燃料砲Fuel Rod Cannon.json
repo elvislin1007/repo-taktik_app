@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "燃料砲Fuel Rod Cannon",
+  "rules": "榴彈、AOE 3”、曲射-1、重型",
+  "RNG": "6-24",
+  "STR": "13/11",
+  "D": "3/1",
+  "AS": "3",
+  "RL": "-",
+  "series": "光環",
+  "faction": "星盟",
+  "subfaction": "",
+  "category": "重型武器",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}
