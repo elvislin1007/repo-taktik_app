@@ -50,9 +50,9 @@
         {
           "icon": "mode",
           "name": "破片Frag",
-          "rules": "壓制",
+          "rules": "HE 4”、壓制",
           "RNG": "48",
-          "STR": "8/7",
+          "STR": "7/7",
           "D": "4/2",
           "AS": "1",
           "RL": "1"
@@ -97,13 +97,13 @@
     "steps": [
       {
         "label": "武器：暴君火箭巢Tyrant Rocket Launcher ▶破片Frag",
-        "calc": "RNG 48、STR 8/7、D 4/2、AS ×1、正常裝填 ×0.8；規則 壓制 +0.1、重型 −0.2",
+        "calc": "RNG 48、STR 7/7、D 4/2、AS ×1、正常裝填 ×0.8；規則 壓制 +0.1、重型 −0.2",
         "value": ""
       },
       {
         "label": "　算式",
-        "calc": "(11.6 + 0) × 1.9 × 2.4 × 0.9 × 1 × 0.8 × 1 = 38.09 → 取整",
-        "value": 40
+        "calc": "(8.8 + 0) × 1.9 × 2.4 × 0.9 × 1 × 0.8 × 1；爆炸 (8.8 + 0) × 1.3 × 2.4 × 0.9 × 4\" × 1 × 0.8 × 1 = 79.07，×0.5 = 68.43 → 取整",
+        "value": 70
       },
       {
         "label": "武器：暴君火箭巢Tyrant Rocket Launcher ▶穿甲Krak",
@@ -191,9 +191,7 @@
         "value": 2460
       }
     ],
-    "warnings": [
-      "暴君火箭巢Tyrant Rocket Launcher ▶破片Frag：STR 有兩個值但沒有 HE／HEAT 半徑"
-    ]
+    "warnings": []
   },
-  "savedAt": "2026-12-09T08:59:34.015Z"
+  "savedAt": "2026-12-09T09:00:49.148Z"
 }
