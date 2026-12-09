@@ -4060,6 +4060,26 @@
       "includes": [
         "熱視線(24”)"
       ]
+    },
+    {
+      "id": "kwmxfvqsgl",
+      "group": "通用關鍵字",
+      "name": "棄子",
+      "en": "Sacrifice",
+      "aliases": [
+        "棄子",
+        "Sacrifice"
+      ],
+      "text": "",
+      "scores": [
+        {
+          "key": "棄子",
+          "body": {
+            "v": 0,
+            "x": ""
+          }
+        }
+      ]
     }
   ]
 }
