@@ -63,7 +63,7 @@
           "rules": "HEAT 3”",
           "RNG": "48",
           "STR": "15/6",
-          "D": "3",
+          "D": "3/1",
           "AS": "1",
           "RL": "1"
         },
@@ -73,7 +73,7 @@
           "rules": "HEAT 3”、防空",
           "RNG": "48",
           "STR": "14/5",
-          "D": "3",
+          "D": "3/1",
           "AS": "1",
           "RL": "1"
         }
@@ -90,10 +90,10 @@
       "RL": "-"
     }
   ],
-  "optionWeapons": [],
   "options": [],
+  "optionWeapons": [],
   "result": {
-    "total": 2400,
+    "total": 2460,
     "steps": [
       {
         "label": "武器：暴君火箭巢Tyrant Rocket Launcher ▶破片Frag",
@@ -107,28 +107,28 @@
       },
       {
         "label": "武器：暴君火箭巢Tyrant Rocket Launcher ▶穿甲Krak",
-        "calc": "RNG 48、STR 15/6、D 3、AS ×1、正常裝填 ×0.8；規則 重型 −0.2",
+        "calc": "RNG 48、STR 15/6、D 3/1、AS ×1、正常裝填 ×0.8；規則 重型 −0.2",
         "value": ""
       },
       {
         "label": "　算式",
-        "calc": "(42.4 + 0) × 1.6 × 2.4 × 0.8 × 1 × 0.8 × 1 = 104.2 → 取整",
-        "value": 105
+        "calc": "(42.4 + 0) × 1.6 × 2.4 × 0.8 × 1 × 0.8 × 1；爆炸 (6.4 + 0) × 1 × 2.4 × 0.8 × 3\" × 1 × 0.8 × 1 = 29.49，×0.5 = 118.95 → 取整",
+        "value": 120
       },
       {
         "label": "武器：暴君火箭巢Tyrant Rocket Launcher ▶防空Flak",
-        "calc": "RNG 48、STR 14/5、D 3、AS ×1、正常裝填 ×0.8；規則 重型 −0.2；修正 防空 ×1.2",
+        "calc": "RNG 48、STR 14/5、D 3/1、AS ×1、正常裝填 ×0.8；規則 重型 −0.2；修正 防空 ×1.2",
         "value": ""
       },
       {
         "label": "　算式",
-        "calc": "(36.8 + 0) × 1.6 × 2.4 × 0.8 × 1 × 0.8 × 1.2 = 108.53 → 取整",
-        "value": 110
+        "calc": "(36.8 + 0) × 1.6 × 2.4 × 0.8 × 1 × 0.8 × 1.2；爆炸 (4.4 + 0) × 1 × 2.4 × 0.8 × 3\" × 1 × 0.8 × 1.2 = 24.33，×0.5 = 120.69 → 取整",
+        "value": 120
       },
       {
         "label": "　暴君火箭巢Tyrant Rocket Launcher 合計",
-        "calc": "射擊取最高 110",
-        "value": 110
+        "calc": "射擊取最高 120",
+        "value": 120
       },
       {
         "label": "武器：動力拳套Power Fist（近戰）",
@@ -177,25 +177,23 @@
       },
       {
         "label": "每個模型",
-        "calc": "本體 121.14 + 額外 10.8 + 能力 20 + 武器 250",
-        "value": "401.94 → 400"
+        "calc": "本體 121.14 + 額外 10.8 + 能力 20 + 武器 260",
+        "value": "411.94 → 410"
       },
       {
         "label": "模型數",
-        "calc": "依單位構成：6 個；400 × 6",
-        "value": 2400
+        "calc": "依單位構成：6 個；410 × 6",
+        "value": 2460
       },
       {
         "label": "總分",
-        "calc": "2400",
-        "value": 2400
+        "calc": "2460",
+        "value": 2460
       }
     ],
     "warnings": [
-      "暴君火箭巢Tyrant Rocket Launcher ▶破片Frag：STR 有兩個值但沒有 HE／HEAT 半徑",
-      "暴君火箭巢Tyrant Rocket Launcher ▶穿甲Krak：有 HEAT 3\" 但 D 只寫一個值（要寫成 直擊/爆炸，例 2/1），爆炸部分沒算",
-      "暴君火箭巢Tyrant Rocket Launcher ▶防空Flak：有 HEAT 3\" 但 D 只寫一個值（要寫成 直擊/爆炸，例 2/1），爆炸部分沒算"
+      "暴君火箭巢Tyrant Rocket Launcher ▶破片Frag：STR 有兩個值但沒有 HE／HEAT 半徑"
     ]
   },
-  "savedAt": "2026-11-24T16:00:00.000Z"
+  "savedAt": "2026-12-09T08:59:34.015Z"
 }
