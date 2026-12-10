@@ -168,7 +168,7 @@
   ],
   "options": [],
   "result": {
-    "total": 2105,
+    "total": 2205,
     "steps": [
       {
         "label": "武器：爆彈手槍Bolt Pistol",
@@ -291,6 +291,11 @@
         "value": 90
       },
       {
+        "label": "額外加成：祭司(Lv2)",
+        "calc": "50 × 2（獨立）",
+        "value": 100
+      },
+      {
         "label": "能力：戰爭之儀Rites of Battle",
         "calc": "能力後面寫的 100（獨立）",
         "value": 100
@@ -317,13 +322,13 @@
       },
       {
         "label": "每個模型",
-        "calc": "本體 260.41 + 額外 220.8 + 能力 370 + 武器 175",
-        "value": "1026.21 → 1025"
+        "calc": "本體 260.41 + 額外 320.8 + 能力 370 + 武器 175",
+        "value": "1126.21 → 1125"
       },
       {
         "label": "模型數",
-        "calc": "依單位構成：1 個；1025 × 1",
-        "value": 1025
+        "calc": "依單位構成：1 個；1125 × 1",
+        "value": 1125
       },
       {
         "label": "〔安納卡提斯-庫爾劍奴 Anakatis-Kur Bladeslave〕",
@@ -397,8 +402,8 @@
       },
       {
         "label": "總分",
-        "calc": "札度．拉亞克 Zardu Layak 1025×1 + 安納卡提斯-庫爾劍奴 Anakatis-Kur Bladeslave 540×2",
-        "value": 2105
+        "calc": "札度．拉亞克 Zardu Layak 1125×1 + 安納卡提斯-庫爾劍奴 Anakatis-Kur Bladeslave 540×2",
+        "value": 2205
       }
     ],
     "warnings": [

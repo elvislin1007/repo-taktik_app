@@ -41,7 +41,7 @@
   // ---------- 04 額外加成（加） ----------
   const INDEPENDENT_KEYS = ['人物', '載具', '機甲', '巨獸'];
   // 12 單位類型：不計分
-  const TYPE_KEYS = ['生物', '步兵', '戰線', '組員', '人物', '載具', '機甲', '巨獸'];
+  const TYPE_KEYS = ['生物', '步兵', '戰線', '組員', '人物', '載具', '機甲', '巨獸', '火砲'];
   // 12 複合關鍵字：預設值；編輯器讀到關鍵字資料庫後用 setCompound() 換成資料庫裡的（includes 有填的那些）
   let COMPOUND = {
     '阿斯塔特': ['英勇', '先進視覺(24”)'],
@@ -106,6 +106,7 @@
     'HE': { k: 0.5 }, 'HEAT': { k: 0.5 },                                  // 爆炸分數的權重：直擊 ＋ 爆炸 × k
   };
   let EXTRA = JSON.parse(JSON.stringify(EXTRA_DEF));
+  let EXTRA_ALIAS = {}; // 關鍵字資料庫的別名 → 額外加成的名稱（例：原力、幽能 → 法術）
   const ex = (name, f) => (EXTRA[name] && EXTRA[name][f] != null ? EXTRA[name][f] : EXTRA_DEF[name][f]);
 
   // 預設表（程式內建）；編輯器讀到關鍵字資料庫後用 setScores() 換成資料庫的分數
@@ -138,6 +139,20 @@
       } else if (!isNaN(num0(sc.wmod))) W_MOD[k] = num0(sc.wmod);
       if (sc.bonus && !isNaN(num0(sc.bonus.ind))) BONUS[k] = { ind: num0(sc.bonus.ind), troop: isNaN(num0(sc.bonus.troop)) ? num0(sc.bonus.ind) / 5 : num0(sc.bonus.troop), x: sc.bonus.x || '' };
     }));
+    // 別名：資料卡上寫成關鍵字的別名，照那個關鍵字的分數算（例：法術 的別名 原力、幽能 → 原力(Lv7) 算法術等級）
+    // 別名本身已經有自己的分數就不蓋掉
+    EXTRA_ALIAS = {};
+    (items || []).forEach((it) => {
+      const keys = (it.scores || []).map((sc) => normKey(sc.key)).filter(Boolean);
+      if (!keys.length) return;
+      const main = normKey(it.name);
+      const own = keys.includes(main) ? main : keys[0];
+      (it.aliases || []).map(normKey).filter((a) => a && !keys.includes(a)).forEach((a) => {
+        if (EXTRA_DEF[own]) { if (!EXTRA_DEF[a]) EXTRA_ALIAS[a] = own; return; }
+        if (Object.values(TABLES).some((t) => a in t)) return;
+        Object.values(TABLES).forEach((t) => { if (own in t) t[a] = JSON.parse(JSON.stringify(t[own])); });
+      });
+    });
   }
   const getScoreTables = () => JSON.parse(JSON.stringify({ ...TABLE_DEF, EXTRA: EXTRA_DEF }));
 
@@ -244,6 +259,7 @@
     const usedVision = new Set();
     expanded.forEach(({ tok, from }) => {
       let r = parseRule(tok);
+      if (EXTRA_ALIAS[r.name]) r = Object.assign({}, r, { name: EXTRA_ALIAS[r.name] });
       const alias = BODY_ALIAS[tok];
       if (alias) r = { name: alias, arg: null, raw: tok };
       const tag = from ? `（${from}）` : '';

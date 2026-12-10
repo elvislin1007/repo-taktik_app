@@ -117,7 +117,7 @@
   "optionWeapons": [],
   "options": [],
   "result": {
-    "total": 1120,
+    "total": 1270,
     "steps": [
       {
         "label": "武器：電漿手槍Plasma Pistol ▶標準Standard",
@@ -215,6 +215,11 @@
         "value": 90
       },
       {
+        "label": "額外加成：祭司(Lv3)",
+        "calc": "50 × 3（獨立）",
+        "value": 150
+      },
+      {
         "label": "能力：戰爭之儀Rites of Battle",
         "calc": "能力後面寫的 100（獨立）",
         "value": 100
@@ -236,18 +241,18 @@
       },
       {
         "label": "每個模型",
-        "calc": "本體 332.91 + 額外 280.8 + 能力 280 + 武器 225",
-        "value": "1118.71 → 1120"
+        "calc": "本體 332.91 + 額外 430.8 + 能力 280 + 武器 225",
+        "value": "1268.71 → 1270"
       },
       {
         "label": "模型數",
-        "calc": "依單位構成：1 個；1120 × 1",
-        "value": 1120
+        "calc": "依單位構成：1 個；1270 × 1",
+        "value": 1270
       },
       {
         "label": "總分",
-        "calc": "1120",
-        "value": 1120
+        "calc": "1270",
+        "value": 1270
       }
     ],
     "warnings": [
