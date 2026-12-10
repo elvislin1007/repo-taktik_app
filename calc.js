@@ -799,20 +799,45 @@
     const profiles = profilesOf(card);
     const multi = profiles.length > 1;
 
-    // 武器：每個模型都帶單位的全部武器，分數只算一次
-    let wSum = 0;
-    (card.weapons || []).forEach((w) => {
-      if (w.type === 'equipment') { wSum += scoreEquipment(w, out); return; }
-      if (Array.isArray(w.modes) && w.modes.length) { wSum += scoreMulti(w, out); return; }
-      if (w.type === 'multi') w = Object.assign({}, w, { type: modeType(w) }); // 只是用了「近戰＋射擊」圖示的單一武器：看 RNG
-      if (!clean(w.name) && !w.STR && !w.RNG) return;
-      wSum += scoreWeapon(w, null, out);
+    // 武器分數：照武器欄，每把算一次
+    const wScore = new Map();
+    (card.weapons || []).forEach((w0) => {
+      let w = w0, v;
+      if (w.type === 'equipment') v = scoreEquipment(w, out);
+      else if (Array.isArray(w.modes) && w.modes.length) v = scoreMulti(w, out);
+      else {
+        if (w.type === 'multi') w = Object.assign({}, w, { type: modeType(w) }); // 只是用了「近戰＋射擊」圖示的單一武器：看 RNG
+        if (!clean(w.name) && !w.STR && !w.RNG) return;
+        v = scoreWeapon(w, null, out);
+      }
+      wScore.set(w0, v);
     });
+    const allW = [...wScore.values()].reduce((x, y) => x + y, 0);
+
+    // 武器加到哪些模型：照單位構成「N個X配備：武器、武器*2」（2026-12-10 使用者規則）
+    // 單位構成都沒寫配備的單位 → 照舊，每個模型帶全部武器
+    const compLines = parseComp(card.composition).filter((c) => c.count > 0)
+      .map((c) => Object.assign(c, { items: c.weapons.length ? c.weapons : c.roles }));
+    const perLine = compLines.some((c) => c.items.length);
+    const used = new Set();
+    const lineWeapons = (c) => {
+      let sum = 0; const parts = [];
+      c.items.forEach((it) => {
+        const w = findWeapon(card.weapons, it.name);
+        if (!w) { out.warnings.push(`單位構成「${c.name}」配備的「${it.name}」在武器欄找不到，沒算`); return; }
+        used.add(w);
+        const v = (wScore.get(w) || 0) * it.n;
+        sum += v; parts.push(`${it.name}${it.n > 1 ? '×' + it.n : ''} ${r2(v)}`);
+      });
+      return { sum, parts };
+    };
 
     let unit = 0;
     let anyIndependent = false;
     const perProfile = [];
-    profiles.forEach((p, idx) => {
+    const lineOf = (p) => compLines.filter((c) => (multi ? profileKey(p) && c.raw.includes(profileKey(p)) : true));
+    // 先算每種模型的本體和能力
+    const prof = profiles.map((p, idx) => {
       if (multi) out.steps.push({ label: `〔${clean(p.name) || '模型 ' + (idx + 1)}〕`, calc: '', value: '' });
       const b = scoreBody({ stats: p.stats || {}, keywords: p.keywords }, out);
       anyIndependent = anyIndependent || b.independent;
@@ -826,16 +851,45 @@
         abil += v * abilK;
         out.steps.push({ label: `能力：${pa.text.split('：')[0].slice(0, 24)}`, calc: b.independent ? `能力後面寫的 ${v}（獨立）` : `能力後面寫的 ${v} × 1/5（部隊，每個模型）`, value: r2(v * abilK) });
       });
-      const model = b.body + b.extra + abil + wSum;
-      const modelR = round5(model);
-      out.steps.push({ label: '每個模型', calc: `本體 ${r2(b.body)} + 額外 ${r2(b.extra)}${abil ? ' + 能力 ' + r2(abil) : ''} + 武器 ${wSum}`, value: `${r2(model)} → ${modelR}` });
-      const count = multi ? profileCount(p, card.composition, out.warnings) : modelCount(card.composition);
-      const sub = round5(modelR * count);
-      out.steps.push({ label: '模型數', calc: `依單位構成：${count} 個；${modelR} × ${count}`, value: sub });
-      unit += sub;
-      perProfile.push({ name: clean(p.name), strValue: b.strV, count, model: modelR });
+      return { p, b, abil };
     });
-    if (wSum) out.notes.push('武器分數算在每一個模型上（單位裡的模型都帶列出的全部武器）');
+    if (perLine) {
+      // 卡上有、但單位構成沒有人配備的武器：照舊算在每個模型上
+      const lines = prof.map((x) => ({ x, ls: lineOf(x.p) }));
+      lines.forEach(({ ls }) => ls.forEach((c) => { c._w = lineWeapons(c); }));
+      const extra = [...wScore.entries()].filter(([w]) => !used.has(w));
+      const extraSum = extra.reduce((t, [, v]) => t + v, 0);
+      if (extra.length) out.warnings.push(`武器欄的「${extra.map(([w]) => clean(w.name)).join('、')}」單位構成裡沒有人配備，先算在每個模型上`);
+      lines.forEach(({ x, ls }) => {
+        const { p, b, abil } = x;
+        let count = 0, first = null;
+        if (!ls.length) {
+          out.warnings.push(`單位構成裡找不到「${profileKey(p) || '（未命名模型）'}」的數量和配備（要寫成「N個${profileKey(p) || '模型名'}配備：…」），先當 1 個、帶全部武器算`);
+          ls = [{ count: 1, name: profileKey(p), _w: { sum: allW, parts: ['全部武器'] } }];
+        }
+        ls.forEach((c) => {
+          const model = b.body + b.extra + abil + c._w.sum + extraSum;
+          const modelR = round5(model);
+          const sub = round5(modelR * c.count);
+          out.steps.push({ label: `${c.count}個${c.name}`, calc: `本體 ${r2(b.body)} + 額外 ${r2(b.extra)}${abil ? ' + 能力 ' + r2(abil) : ''} + 武器（${c._w.parts.join('、') || '無'}${extraSum ? '、其他 ' + r2(extraSum) : ''}）= ${r2(model)} → ${modelR}；× ${c.count}`, value: sub });
+          unit += sub; count += c.count; if (first == null) first = modelR;
+        });
+        perProfile.push({ name: clean(p.name), strValue: b.strV, count, model: first });
+      });
+      out.notes.push('武器分數照武器欄算，加到哪些模型照單位構成的「配備：」');
+    } else {
+      prof.forEach(({ p, b, abil }) => {
+        const model = b.body + b.extra + abil + allW;
+        const modelR = round5(model);
+        out.steps.push({ label: '每個模型', calc: `本體 ${r2(b.body)} + 額外 ${r2(b.extra)}${abil ? ' + 能力 ' + r2(abil) : ''} + 武器 ${allW}`, value: `${r2(model)} → ${modelR}` });
+        const count = multi ? profileCount(p, card.composition, out.warnings) : modelCount(card.composition);
+        const sub = round5(modelR * count);
+        out.steps.push({ label: '模型數', calc: `依單位構成：${count} 個；${modelR} × ${count}`, value: sub });
+        unit += sub;
+        perProfile.push({ name: clean(p.name), strValue: b.strV, count, model: modelR });
+      });
+      if (allW) out.notes.push('單位構成沒有寫「配備：」，武器分數算在每一個模型上');
+    }
 
     // 單位構成裡的 [特規]：模型旁的（例：士官[領導(Lv1)]）加在那幾個模型上；武器旁的加在那幾把武器上
     parseComp(card.composition).forEach((c) => {
