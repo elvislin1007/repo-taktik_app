@@ -1,5 +1,5 @@
 {
-  "type": "ranged",
+  "type": "melee",
   "name": "典範之刃Paragon Blade",
   "rules": "能量力場、✶即死",
   "RNG": "CC1",
@@ -11,5 +11,5 @@
   "faction": "星際戰士",
   "subfaction": "軍團",
   "category": "動力",
-  "savedAt": "2026-12-10T07:57:35.098Z"
+  "savedAt": "2026-12-10T07:59:04.088Z"
 }
