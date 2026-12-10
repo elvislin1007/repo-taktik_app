@@ -4104,6 +4104,26 @@
           }
         }
       ]
+    },
+    {
+      "id": "kwmxh7oh6y",
+      "group": "通用關鍵字",
+      "name": "掛載",
+      "en": "Mounted",
+      "aliases": [
+        "掛載",
+        "Mounted"
+      ],
+      "text": "使用此武器時無法使用其他武器。",
+      "scores": [
+        {
+          "key": "掛載",
+          "wbase": {
+            "v": 0,
+            "x": "n"
+          }
+        }
+      ]
     }
   ]
 }
