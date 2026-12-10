@@ -2,7 +2,7 @@
   "type": "grenade",
   "name": "破片手榴彈Frag Grenade",
   "rules": "HE 3”",
-  "RNG": "STR+3",
+  "RNG": "8",
   "STR": "7/7",
   "D": "2/1",
   "AS": "1",
@@ -11,5 +11,5 @@
   "faction": "UNSC",
   "subfaction": "",
   "category": "手榴彈",
-  "savedAt": "2026-12-09T03:37:11.496Z"
+  "savedAt": "2026-12-10T07:32:20.014Z"
 }
