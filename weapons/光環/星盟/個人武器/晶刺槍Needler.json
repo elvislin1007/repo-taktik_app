@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "晶刺槍Needler",
-  "rules": "速射、手槍、✶制導1",
+  "rules": "速射、手槍、制導1",
   "RNG": "18",
   "STR": "6",
   "D": "1",
@@ -11,5 +11,5 @@
   "faction": "星盟",
   "subfaction": "",
   "category": "個人武器",
-  "savedAt": "2026-12-07T12:00:00.000Z"
+  "savedAt": "2026-12-11T09:56:43.748Z"
 }
