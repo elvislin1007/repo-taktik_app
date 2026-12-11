@@ -1466,13 +1466,18 @@
         el('span', { class: 'kw-item-group' }, `能力 ${(it.abilities || []).length}・戰術 ${(it.tactics || []).length}`))));
     });
     arIn('list').replaceChildren(...rows);
-    // 系列／陣營／子陣營的建議清單：武器分類、已存單位、這個檔案裡已有的
+    fillArDatalists();
+  }
+  // 系列／陣營／子陣營的建議清單（武器分類、這個檔案裡已有的）：陣營只列這個系列的、子陣營只列這個系列＋陣營的
+  function fillArDatalists() {
+    if (!ardb) return;
     const keys = Object.keys((cats && cats.weapons) || {}).map((k) => k.split('/'));
     ardb.items.forEach((it) => keys.push([it.series, it.faction, it.subfaction]));
-    const uniq = (i) => [...new Set(keys.map((k) => k[i]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
-    arIn('series').list.replaceChildren(...uniq(0).map((v) => el('option', { value: v })));
-    arIn('faction').list.replaceChildren(...uniq(1).map((v) => el('option', { value: v })));
-    arIn('subfaction').list.replaceChildren(...uniq(2).map((v) => el('option', { value: v })));
+    const ser = text(arIn('series').value), fac = text(arIn('faction').value);
+    const pick = (i, f) => [...new Set(keys.filter(f).map((k) => k[i]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+    arIn('series').list.replaceChildren(...pick(0, () => true).map((v) => el('option', { value: v })));
+    arIn('faction').list.replaceChildren(...pick(1, (k) => !ser || k[0] === ser).map((v) => el('option', { value: v })));
+    arIn('subfaction').list.replaceChildren(...pick(2, (k) => (!ser || k[0] === ser) && (!fac || k[1] === fac)).map((v) => el('option', { value: v })));
   }
   const taRows = (v) => Math.min(14, Math.max(2, String(v || '').split('\n').length + 1));
   function arMoveBtns(row) {
@@ -1518,6 +1523,7 @@
     arIn('intro').value = it.intro || '';
     arIn('abil-list').replaceChildren(...(it.abilities || []).map(arAbilRow));
     arIn('tac-list').replaceChildren(...(it.tactics || []).map(arTacRow));
+    fillArDatalists();
     arIn('badge').hidden = false;
     arIn('badge').textContent = isSub ? '子陣營' : '陣營';
     arIn('delete').disabled = !arSel || arSel === 'new';
@@ -1591,6 +1597,8 @@
   }
   document.getElementById('btn-rules').addEventListener('click', async () => { show('rules'); if (!ardb) await loadAr(); });
   arIn('q').addEventListener('input', () => { if (ardb) renderArList(); });
+  arIn('series').addEventListener('input', fillArDatalists);
+  arIn('faction').addEventListener('input', fillArDatalists);
   arIn('reload').addEventListener('click', loadAr);
   arIn('new-fac').addEventListener('click', () => { if (ardb) newAr(false); });
   arIn('new-sub').addEventListener('click', () => { if (ardb) newAr(true); });
