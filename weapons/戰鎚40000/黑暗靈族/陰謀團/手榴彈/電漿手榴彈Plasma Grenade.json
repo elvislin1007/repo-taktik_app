@@ -1,15 +1,15 @@
 {
   "type": "grenade",
   "name": "電漿手榴彈Plasma Grenade ",
-  "rules": "AOE 2\"",
+  "rules": "HE 2\"",
   "RNG": "8",
-  "STR": "6",
-  "D": "2",
+  "STR": "8/6",
+  "D": "2/1",
   "AS": "1",
   "RL": "-",
   "series": "戰鎚40000",
   "faction": "黑暗靈族",
   "subfaction": "陰謀團",
   "category": "手榴彈",
-  "savedAt": "2026-12-11T03:30:31.462Z"
+  "savedAt": "2026-12-11T07:00:15.308Z"
 }
