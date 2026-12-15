@@ -49,23 +49,11 @@
     {
       "type": "shield",
       "name": "戰鬥盾Combat Shield",
-      "rules": "額外裝備",
+      "rules": "",
       "RNG": "CC1",
       "STR": "+5",
       "D": "1",
       "AS": "+0",
-      "RL": "-"
-    }
-  ],
-  "optionWeapons": [
-    {
-      "type": "ranged",
-      "name": "A-13榴彈發射器 A-13 Grenade Launcher",
-      "rules": "致盲1、AOE 3”、曲射”、額外裝備",
-      "RNG": "12(6-18)",
-      "STR": "-",
-      "D": "-",
-      "AS": "1",
       "RL": "-"
     }
   ],
@@ -81,7 +69,18 @@
       "sub": false
     }
   ],
-  "savedAt": "2026-12-07T12:00:00.000Z",
+  "optionWeapons": [
+    {
+      "type": "ranged",
+      "name": "A-13榴彈發射器 A-13 Grenade Launcher",
+      "rules": "致盲1、AOE 3”、曲射”、額外",
+      "RNG": "12(6-18)",
+      "STR": "-",
+      "D": "-",
+      "AS": "1",
+      "RL": "-"
+    }
+  ],
   "result": {
     "total": 90,
     "steps": [
@@ -156,8 +155,7 @@
         "value": 90
       }
     ],
-    "warnings": [
-      "戰鬥盾Combat Shield：武器特規「額外裝備」資料庫查不到，這次沒算"
-    ]
-  }
+    "warnings": []
+  },
+  "savedAt": "2026-12-15T10:29:54.951Z"
 }
