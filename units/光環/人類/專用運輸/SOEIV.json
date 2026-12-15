@@ -50,7 +50,7 @@
   ],
   "abilities": [
     {
-      "text": "運輸Transport：可運輸1個[ODST]或[斯巴達]步兵模型。SOEIV"
+      "text": "運輸Transport：可運輸1個[ODST]或[斯巴達]步兵模型。[30]"
     },
     {
       "text": "一次性裝備Disposable：完成佈署並在運輸模型完成[下車]動作後，可將模型保留在原地；也可選擇直接將其移除。摧毀此模型不會獲得任何任務分數。"
@@ -62,7 +62,7 @@
   "kind": "vehicle",
   "crew": [],
   "result": {
-    "total": 20,
+    "total": 50,
     "steps": [
       {
         "label": "本體基數總和",
@@ -90,17 +90,22 @@
         "value": 21.32
       },
       {
+        "label": "能力：運輸Transport",
+        "calc": "能力後面寫的 30（獨立）",
+        "value": 30
+      },
+      {
         "label": "每台",
         "calc": "本體 21.32 + 額外 0 + 其他（護盾、能力、組員）+ 武器 0",
-        "value": 21.32
+        "value": 51.32
       },
       {
         "label": "總分",
-        "calc": "21.32",
-        "value": 20
+        "calc": "51.32",
+        "value": 50
       }
     ],
     "warnings": []
   },
-  "savedAt": "2026-12-15T09:42:05.579Z"
+  "savedAt": "2026-12-15T09:42:58.003Z"
 }
