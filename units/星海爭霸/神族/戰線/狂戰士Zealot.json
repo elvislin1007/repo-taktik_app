@@ -29,7 +29,7 @@
   ],
   "abilities": [
     {
-      "text": "狂熱衝鋒Zealot Charge：此單位發動[衝鋒]時可重擲失敗的CON測試。「5」"
+      "text": "狂熱衝鋒Zealot Charge：此單位發動[衝鋒]時可重擲失敗的CON測試。「50」"
     }
   ],
   "weapons": [
@@ -44,7 +44,6 @@
       "RL": "-"
     }
   ],
-  "optionWeapons": [],
   "options": [
     {
       "text": "此單位可以最多增加2個狂戰士",
@@ -52,9 +51,9 @@
       "sub": false
     }
   ],
-  "savedAt": "2026-12-07T12:00:00.000Z",
+  "optionWeapons": [],
   "result": {
-    "total": 190,
+    "total": 200,
     "steps": [
       {
         "label": "武器：幽能劍刃Psi blades（近戰）",
@@ -98,20 +97,21 @@
       },
       {
         "label": "能力：狂熱衝鋒Zealot Charge",
-        "calc": "能力後面寫的 5 × 1/5（部隊，每個模型）",
-        "value": 1
+        "calc": "能力後面寫的 50 × 1/5（部隊，每個模型）",
+        "value": 10
       },
       {
         "label": "1個狂戰士",
-        "calc": "本體 101.34 + 額外 23.2 + 能力 1 + 武器（幽能劍刃 65）= 190.54 → 190；× 1",
-        "value": 190
+        "calc": "本體 101.34 + 額外 23.2 + 能力 10 + 武器（幽能劍刃 65）= 199.54 → 200；× 1",
+        "value": 200
       },
       {
         "label": "總分",
-        "calc": "190",
-        "value": 190
+        "calc": "200",
+        "value": 200
       }
     ],
     "warnings": []
-  }
+  },
+  "savedAt": "2026-12-15T10:02:25.947Z"
 }
