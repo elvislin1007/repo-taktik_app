@@ -977,12 +977,12 @@
       "tactics": []
     },
     {
-      "id": "ar-unsc-united-nations-space-command-halo",
+      "id": "ar-humanity-halo",
       "series": "光環",
-      "faction": "UNSC",
+      "faction": "人類",
       "subfaction": "",
-      "name": "UNSC (United Nations Space Command)",
-      "intro": "",
+      "name": "人類 Humanity",
+      "intro": "#勢力\n[勢力]：此關鍵字可以替換成任何玩家所選擇的勢力，選擇後可以使用該勢力的獨特能力、單位、升級和戰術。\n・聯合國太空司令部UNSC (United Nations Space Command)\n・聯合反抗陣線URF (United Rebel Front)\n・新殖民地聯盟NCA (New Colonial Alliance)\n#關鍵字\n・斯巴達戰士Spartan：此單位適用[英勇]和[熱視線24”]關鍵字。\n・ODST：此單位適用[熱視線24”]關鍵字。",
       "abilities": [
         {
           "name": "斯巴達永不死Spartans Never Die",
@@ -1061,6 +1061,16 @@
           "weapons": []
         }
       ]
+    },
+    {
+      "id": "ar-alien-halo",
+      "series": "光環",
+      "faction": "外星人",
+      "subfaction": "",
+      "name": "外星人 Alien",
+      "intro": "#勢力\n[勢力]：此關鍵字可以替換成任何玩家所選擇的勢力，選擇後可以使用該勢力的獨特能力、單位、升級和戰術。\n・星盟Covenant\n・向斐力歐之劍Swords of Sanghelios（神風烈士為最高領導，不可包含任何[鬼面獸Brutes]單位）\n・朱爾·穆達瑪星盟Jul 'Mdama's Covenant（UNSC秘密扶植的星盟復權派）\n・放逐者The Banished（鬼面獸為領導階級，可使用部分人類單位和一個四期斯巴達英雄-伊爾莎·贊恩Ilsa Zane）",
+      "abilities": [],
+      "tactics": []
     }
   ]
 }
