@@ -21,7 +21,7 @@
     {
       "icon": "mode",
       "name": "充能Charged",
-      "rules": "HE 2”、EMP5+、過熱2",
+      "rules": "HE 2”、過熱2",
       "RNG": "12",
       "STR": "9/7",
       "D": "2/1",
@@ -33,5 +33,5 @@
   "faction": "外星人",
   "subfaction": "",
   "category": "個人武器",
-  "savedAt": "2026-12-07T12:00:00.000Z"
+  "savedAt": "2026-12-15T10:35:41.609Z"
 }
