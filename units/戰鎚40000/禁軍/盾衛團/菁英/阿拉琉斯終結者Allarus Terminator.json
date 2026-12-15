@@ -25,7 +25,7 @@
     }
   ],
   "composition": [
-    "3個阿拉琉斯終結者配備：砲式榴彈發射器、衛士之矛"
+    "3個阿拉琉斯終結者配備：弩砲式榴彈發射器、衛士之矛"
   ],
   "abilities": [
     {
@@ -33,6 +33,16 @@
     }
   ],
   "weapons": [
+    {
+      "type": "ranged",
+      "name": "弩砲式榴彈發射器Balistus Grenade Launcher",
+      "rules": "突擊、AOE 2”",
+      "RNG": "18",
+      "STR": "12/12",
+      "D": "1/1",
+      "AS": "1",
+      "RL": "-"
+    },
     {
       "type": "multi",
       "name": "衛士之矛Guardian Spear",
@@ -66,18 +76,7 @@
       ]
     }
   ],
-  "optionWeapons": [
-    {
-      "type": "ranged",
-      "name": "弩砲式榴彈發射器Balistus Grenade Launcher",
-      "rules": "突擊、AOE 2”",
-      "RNG": "18",
-      "STR": "12/12",
-      "D": "1/1",
-      "AS": "1",
-      "RL": "-"
-    }
-  ],
+  "optionWeapons": [],
   "options": [
     {
       "text": "此單位可以最多增加9個[阿拉琉斯終結者]",
@@ -91,8 +90,18 @@
     }
   ],
   "result": {
-    "total": 1800,
+    "total": 2025,
     "steps": [
+      {
+        "label": "武器：弩砲式榴彈發射器Balistus Grenade Launcher",
+        "calc": "RNG 18、STR 12/12、D 1/1、AS ×1、無須裝填 ×1；規則 突擊 +0.1、AOE 2” +1×2",
+        "value": ""
+      },
+      {
+        "label": "　算式",
+        "calc": "(26.8 + 0) × 1 × 0.9 × 3.1 × 1 × 1 × 1 = 74.77 → 取整",
+        "value": 75
+      },
       {
         "label": "武器：衛士之矛Guardian Spear ▶射擊Range",
         "calc": "RNG 18、STR 9、D 2、AS ×2、無須裝填 ×1；規則 爆彈 +0.1、突擊 +0.1、撕碎 +0.3",
@@ -155,17 +164,17 @@
       },
       {
         "label": "3個阿拉琉斯終結者",
-        "calc": "本體 377.57 + 額外 55.6 + 武器（衛士之矛 165）= 598.17 → 600；× 3",
-        "value": 1800
+        "calc": "本體 377.57 + 額外 55.6 + 武器（弩砲式榴彈發射器 75、衛士之矛 165）= 673.17 → 675；× 3",
+        "value": 2025
       },
       {
         "label": "總分",
-        "calc": "1800",
-        "value": 1800
+        "calc": "2025",
+        "value": 2025
       }
     ],
     "warnings": [
-      "單位構成「阿拉琉斯終結者」配備的「砲式榴彈發射器」在武器欄找不到，沒算"
+      "弩砲式榴彈發射器Balistus Grenade Launcher：STR 有兩個值但沒有 HE／HEAT 半徑"
     ]
   },
   "savedAt": "2026-11-24T17:00:00.000Z"

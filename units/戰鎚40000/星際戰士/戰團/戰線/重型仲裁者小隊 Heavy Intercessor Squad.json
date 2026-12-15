@@ -217,6 +217,38 @@
       "D": "4",
       "AS": "1",
       "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "阿斯塔特榴彈發射器Astartes Grenade Launcher",
+      "rules": "曲射",
+      "RNG": "",
+      "STR": "",
+      "D": "",
+      "AS": "",
+      "RL": "",
+      "modes": [
+        {
+          "icon": "mode",
+          "name": "破片彈Frag",
+          "rules": "HE3”",
+          "RNG": "15(6-30)",
+          "STR": "7/7",
+          "D": "3/1",
+          "AS": "1",
+          "RL": "-"
+        },
+        {
+          "icon": "mode",
+          "name": "穿甲彈Krak",
+          "rules": "HEAT 2”",
+          "RNG": "15(6-30)",
+          "STR": "12/4",
+          "D": "2/1",
+          "AS": "1",
+          "RL": "-"
+        }
+      ]
     }
   ],
   "options": [
