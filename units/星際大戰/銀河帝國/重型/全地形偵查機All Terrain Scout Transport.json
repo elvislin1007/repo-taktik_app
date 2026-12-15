@@ -73,7 +73,7 @@
     {
       "type": "ranged",
       "name": "導彈發射器Missile Launcher",
-      "rules": "智能飛彈1、APHE 3”、重型、防空",
+      "rules": "智能導彈1、HEAT 3”、防空、重型",
       "RNG": "48",
       "STR": "14/6",
       "D": "3/1",
