@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "蟲族、蟲群、步兵、生物、戰線、攀爬、跳躍、掘地",
+      "keywords": "蟲族、蟲群、步兵、生物、戰線、攀爬、跳躍",
       "stats": {
         "M": "8/10",
         "STR": "4",
@@ -47,7 +47,6 @@
       "RL": "-"
     }
   ],
-  "optionWeapons": [],
   "options": [
     {
       "text": "此單位可以最多增加12個迅猛蟲",
@@ -55,7 +54,7 @@
       "sub": false
     }
   ],
-  "savedAt": "2026-12-07T12:00:00.000Z",
+  "optionWeapons": [],
   "result": {
     "total": 210,
     "steps": [
@@ -116,5 +115,6 @@
       }
     ],
     "warnings": []
-  }
+  },
+  "savedAt": "2026-12-15T09:36:30.500Z"
 }
