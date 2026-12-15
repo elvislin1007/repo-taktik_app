@@ -91,7 +91,7 @@
     {
       "type": "ranged",
       "name": "震盪導彈Concussion Missiles",
-      "rules": "智能導彈1、HEAT 3”、掛載、使用1",
+      "rules": "智能導彈1、HEAT 3”、掛載、一次性",
       "RNG": "36",
       "STR": "16/6",
       "D": "3/1",
@@ -261,5 +261,5 @@
     ],
     "warnings": []
   },
-  "savedAt": "2026-12-15T09:01:12.849Z"
+  "savedAt": "2026-12-15T10:31:44.263Z"
 }
