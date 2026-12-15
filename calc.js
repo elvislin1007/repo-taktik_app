@@ -35,7 +35,7 @@
     '毒': [0.2, 'n'], '減傷': [0.2, 'n'],
     '法術保護': [0.2, '7-'], '免傷': [0.2, '7-'], '再生': [0.2, '7-'],
   };
-  const SMALL_RES = ['火', '電', '冰', '精神', '毒'];
+  const SMALL_RES = ['火', '電', '冰', '精神', '毒', '水', '風', '土', '雷', '光', '暗'];  // 屬性（水火風土冰雷光暗）都算小抗性
   const BIG_RES = ['法術', '能量'];
 
   // ---------- 04 額外加成（加） ----------
@@ -331,7 +331,15 @@
         if (isNaN(x)) { warn.push(`「${tok}」的數值看不懂`); return; }
         mult += k * x; multParts.push(`${tok}${tag} ${fmtSigned(k)}×${x}`); return;
       }
-      const res = r.name.match(/^(.+)抗性$/);
+      // 屬性-弱點X（例：火弱點(2)、火-弱點2）：照關鍵字「類型-弱點」的本體加乘（每級，通常是負的）
+      const weak = r.name.match(/^(.+?)-?弱點$/);
+      if (weak && r.arg != null && !(r.name in BODY_TIER)) {
+        const x = num(r.arg); const wt = BODY_TIER['類型-弱點'] || BODY_TIER['弱點'];
+        if (isNaN(x)) { warn.push(`「${tok}」的數值看不懂`); return; }
+        if (!wt) { warn.push(`「${tok}」：關鍵字「類型-弱點」沒有本體分數，這次沒算`); return; }
+        mult += wt[0] * x; multParts.push(`${tok} 弱點 ${fmtSigned(wt[0])}×${x}`); return;
+      }
+      const res = r.name.match(/^(.+?)-?抗性$/);
       if (res && r.arg != null) {
         const x = num(r.arg);
         const ks = ex('抗性', 'small'), kb = ex('抗性', 'big');
