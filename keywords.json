@@ -4152,6 +4152,18 @@
           }
         }
       ]
+    },
+    {
+      "id": "kwmxoeqks5",
+      "group": "通用關鍵字",
+      "name": "野性",
+      "en": "Wild",
+      "aliases": [
+        "野性",
+        "Wild"
+      ],
+      "text": "",
+      "scores": []
     }
   ]
 }
