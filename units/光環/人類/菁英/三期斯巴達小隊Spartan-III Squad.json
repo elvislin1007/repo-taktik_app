@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "人類、勢力、斯巴達戰士、步兵、生物、靈巧、能量護盾",
+      "keywords": "人類、勢力、斯巴達戰士、步兵、生物、能量護盾",
       "stats": {
         "M": "7",
         "STR": "6",
@@ -55,7 +55,6 @@
       "RL": "-"
     }
   ],
-  "optionWeapons": [],
   "options": [
     {
       "text": "此單位可最多增加2個[三期斯巴達]",
@@ -108,7 +107,7 @@
       "sub": false
     }
   ],
-  "savedAt": "2026-12-15T12:00:00.000Z",
+  "optionWeapons": [],
   "result": {
     "total": 360,
     "steps": [
@@ -184,5 +183,6 @@
       }
     ],
     "warnings": []
-  }
+  },
+  "savedAt": "2026-12-15T09:41:31.993Z"
 }
