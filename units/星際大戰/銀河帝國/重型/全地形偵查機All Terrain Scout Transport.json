@@ -11,20 +11,37 @@
       "stats": {
         "M": "12",
         "STR": "9",
+        "FS": "",
+        "BS": "",
         "CON": "6",
         "AGI": "+0",
+        "PER": "",
+        "INT": "",
+        "WP": "",
+        "DEF": "",
         "HP": "11",
         "WT": "8"
       },
       "armor": {
-        "turret": {},
+        "turret": {
+          "F": "",
+          "S": "",
+          "R": "",
+          "T": ""
+        },
         "hull": {
           "F": "15",
           "S": "15",
           "R": "12",
           "T": "15"
         },
-        "shield": {}
+        "shield": {
+          "F": "",
+          "S": "",
+          "R": "",
+          "T": "",
+          "HP": ""
+        }
       }
     }
   ],
@@ -61,7 +78,7 @@
     {
       "type": "ranged",
       "name": "震盪榴彈發射器Concussion Grenade Launcher",
-      "rules": "HE 3”、榴彈、曲射",
+      "rules": "HE 3”、發射物、曲射",
       "RNG": "6-40",
       "STR": "7/7",
       "D": "2/1",
@@ -69,6 +86,7 @@
       "RL": "-"
     }
   ],
+  "options": [],
   "optionWeapons": [
     {
       "type": "ranged",
@@ -81,7 +99,6 @@
       "RL": "1"
     }
   ],
-  "options": [],
   "kind": "vehicle",
   "crew": [
     {
@@ -103,7 +120,6 @@
       }
     }
   ],
-  "savedAt": "2026-12-07T12:00:00.000Z",
   "result": {
     "total": 625,
     "steps": [
@@ -224,7 +240,7 @@
       },
       {
         "label": "武器：震盪榴彈發射器Concussion Grenade Launcher",
-        "calc": "RNG 6、STR 7/7、D 2/1、AS ×2、無須裝填 ×1；規則 曲射 +0.4；修正 固定 ×0.6",
+        "calc": "RNG 6、STR 7/7、D 2/1、AS ×2、無須裝填 ×1；規則 發射物 +0、曲射 +0.4；修正 固定 ×0.6",
         "value": ""
       },
       {
@@ -248,8 +264,7 @@
         "value": 625
       }
     ],
-    "warnings": [
-      "震盪榴彈發射器Concussion Grenade Launcher：武器特規「榴彈」資料庫查不到，這次沒算"
-    ]
-  }
+    "warnings": []
+  },
+  "savedAt": "2026-12-15T10:31:16.849Z"
 }
