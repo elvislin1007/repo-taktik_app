@@ -206,7 +206,7 @@
       },
       {
         "label": "武器：地獄火飛彈Hellfire Missiles",
-        "calc": "RNG 36、STR 10、D 2、AS 6 × 0.8、無須裝填 ×1；規則 飛彈 +0、智能 +0.2、制導1 +0.2×1",
+        "calc": "RNG 36、STR 10、D 2、AS 6 × 0.8、無須裝填 ×1；規則 飛彈 +0、智能 +0.2、制導1 +0.2×1；基數加值 地對空 +0",
         "value": ""
       },
       {
@@ -231,8 +231,7 @@
       }
     ],
     "warnings": [
-      "腹部機槍Underbelly Machine Gun：武器特規「180°」資料庫查不到，這次沒算",
-      "地獄火飛彈Hellfire Missiles：武器特規「地對空」資料庫查不到，這次沒算"
+      "腹部機槍Underbelly Machine Gun：武器特規「180°」資料庫查不到，這次沒算"
     ]
   }
 }
