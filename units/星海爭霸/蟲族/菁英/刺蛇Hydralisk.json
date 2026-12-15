@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "蟲族、蟲群、步兵、生物、攀爬、掘地",
+      "keywords": "蟲族、蟲群、步兵、生物、攀爬",
       "stats": {
         "M": "8",
         "STR": "6",
@@ -57,7 +57,6 @@
       "RL": "-"
     }
   ],
-  "optionWeapons": [],
   "options": [
     {
       "text": "此單位可以最多增加3個刺蛇",
@@ -65,7 +64,7 @@
       "sub": false
     }
   ],
-  "savedAt": "2026-12-07T12:00:00.000Z",
+  "optionWeapons": [],
   "result": {
     "total": 225,
     "steps": [
@@ -136,5 +135,6 @@
       }
     ],
     "warnings": []
-  }
+  },
+  "savedAt": "2026-12-15T09:38:26.721Z"
 }
