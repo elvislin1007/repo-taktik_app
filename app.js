@@ -25,6 +25,20 @@
     equipment: { label: '特殊裝備', icon: 'icons/equipment.png' },
   };
   const isShootType = (t) => !t || t === 'ranged' || t === 'grenade';
+  // 武器自動排序：射擊 > 近戰＋射擊 > 近戰 > 盾牌 > 手榴彈 > 特殊裝備（同類保持原本順序）
+  const WORDER = { ranged: 0, multi: 1, melee: 2, shield: 3, grenade: 4, equipment: 5 };
+  const sortByType = (list) => {
+    const rank = (w) => (w.type in WORDER ? WORDER[w.type] : 0);
+    const sorted = list.map((w, i) => [w, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map((x) => x[0]);
+    list.splice(0, list.length, ...sorted);
+  };
+  // 上移／下移一列的按鈕
+  const moveBtns = (list, i, rerender) => [
+    el('button', { type: 'button', title: '往上移一列', 'aria-label': '往上移一列', disabled: i === 0 ? '' : null,
+      onclick: () => { if (i > 0) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; rerender(); } } }, '↑'),
+    el('button', { type: 'button', title: '往下移一列', 'aria-label': '往下移一列', disabled: i === list.length - 1 ? '' : null,
+      onclick: () => { if (i < list.length - 1) { [list[i + 1], list[i]] = [list[i], list[i + 1]]; rerender(); } } }, '↓'),
+  ];
   // 複合武器＝有「功能列」的武器（圖示照樣自己選）；名稱一列＋每個功能一列
   const isComposite = (w) => Array.isArray(w.modes) && w.modes.length > 0;
   const DRAFT_KEY = 'taktik-draft-v1';
@@ -323,7 +337,7 @@
         rerender,
         onSaveLib: () => saveWeaponToLib(w),
         onDelete: () => { card.weapons.splice(i, 1); rerender(); },
-        extra: edit ? [el('button', { type: 'button', title: '從卡上拿下來，放到「選項武器」（不算分）', onclick: () => {
+        extra: edit ? [...moveBtns(card.weapons, i, rerender), el('button', { type: 'button', title: '從卡上拿下來，放到「選項武器」（不算分）', onclick: () => {
           card.optionWeapons = card.optionWeapons || []; card.optionWeapons.push(card.weapons.splice(i, 1)[0]); rerender(); } }, '移到選項')] : null,
       }));
     });
@@ -337,7 +351,7 @@
       optW.forEach((w, i) => ot.append(...weaponRows(w, {
         rerender,
         onDelete: () => { optW.splice(i, 1); rerender(); },
-        extra: [el('button', { type: 'button', title: '放到卡上（會算分）', onclick: () => { card.weapons.push(optW.splice(i, 1)[0]); rerender(); } }, '換上卡片')],
+        extra: [...moveBtns(optW, i, rerender), el('button', { type: 'button', title: '放到卡上（會算分）', onclick: () => { card.weapons.push(optW.splice(i, 1)[0]); rerender(); } }, '換上卡片')],
       })));
       wrap.append(ot);
     }
@@ -345,6 +359,7 @@
       wrap.append(el('div', { class: 'add-row' },
         el('button', { type: 'button', onclick: () => { card.weapons.push(blankWeapon('ranged')); rerender(); focusLast('.ed-wname'); } }, '＋ 新增武器'),
         el('button', { type: 'button', onclick: openWeaponLib }, '＋ 從武器庫加入'),
+        card.weapons.length + optW.length > 1 ? el('button', { type: 'button', title: '由上到下：射擊 > 近戰＋射擊 > 近戰 > 盾牌 > 手榴彈 > 特殊裝備（選項武器也一起排）', onclick: () => { sortByType(card.weapons); sortByType(optW); rerender(); } }, '⇅ 自動排序') : null,
         el('span', { id: 'wlib-msg', class: 'wlib-msg', role: 'status' }),
         card.options.length ? null : el('button', { type: 'button', onclick: () => { card.options.push({ text: '', pts: '', sub: false }); rerender(); focusLast('.ed-opt'); } }, '＋ 新增選項（升級／替換）'),
         card.options.length ? el('button', { type: 'button', onclick: () => { card.options.push({ text: '', pts: '', sub: false }); rerender(); focusLast('.ed-opt'); } }, '＋ 新增選項') : null));
