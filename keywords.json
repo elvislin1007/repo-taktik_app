@@ -4295,6 +4295,26 @@
           }
         }
       ]
+    },
+    {
+      "id": "kwmxpjdexy",
+      "group": "通用關鍵字",
+      "name": "面向-裝甲",
+      "en": "Aspect-Armour",
+      "aliases": [
+        "面向-裝甲",
+        "Aspect-Armour"
+      ],
+      "text": "此單位受到來在該[面向]的攻擊時DEF+X",
+      "scores": [
+        {
+          "key": "後方裝甲",
+          "body": {
+            "v": 0.05,
+            "x": "n"
+          }
+        }
+      ]
     }
   ]
 }
