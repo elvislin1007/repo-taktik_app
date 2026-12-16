@@ -32,7 +32,7 @@
       "text": "掘地"
     },
     {
-      "text": "代謝強化Metabolic Boost：此單位衝刺/衝鋒時CON+1。「5」"
+      "text": "代謝強化Metabolic Boost：此單位衝刺/衝鋒時CON+1。「25」"
     }
   ],
   "weapons": [
@@ -56,7 +56,7 @@
   ],
   "optionWeapons": [],
   "result": {
-    "total": 210,
+    "total": 240,
     "steps": [
       {
         "label": "武器：利爪Claws（近戰）",
@@ -100,21 +100,21 @@
       },
       {
         "label": "能力：代謝強化Metabolic Boost",
-        "calc": "能力後面寫的 5 × 1/5（部隊，每個模型）",
-        "value": 1
+        "calc": "能力後面寫的 25 × 1/5（部隊，每個模型）",
+        "value": 5
       },
       {
         "label": "6個迅猛蟲",
-        "calc": "本體 23.3 + 額外 5.4 + 能力 1 + 武器（利爪 4）= 33.7 → 35；× 6",
-        "value": 210
+        "calc": "本體 23.3 + 額外 5.4 + 能力 5 + 武器（利爪 4）= 37.7 → 40；× 6",
+        "value": 240
       },
       {
         "label": "總分",
-        "calc": "210",
-        "value": 210
+        "calc": "240",
+        "value": 240
       }
     ],
     "warnings": []
   },
-  "savedAt": "2026-12-15T09:36:30.500Z"
+  "savedAt": "2026-12-16T02:00:47.435Z"
 }
