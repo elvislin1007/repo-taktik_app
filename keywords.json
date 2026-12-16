@@ -4315,6 +4315,26 @@
           }
         }
       ]
+    },
+    {
+      "id": "kwmxpjkknc",
+      "group": "通用關鍵字",
+      "name": "操作",
+      "en": "Operation",
+      "aliases": [
+        "操作",
+        "Operation"
+      ],
+      "text": "有此模型時，同單位中的[無人機]單位才可正常啟動。",
+      "scores": [
+        {
+          "key": "操作",
+          "body": {
+            "v": 0.1,
+            "x": ""
+          }
+        }
+      ]
     }
   ]
 }
