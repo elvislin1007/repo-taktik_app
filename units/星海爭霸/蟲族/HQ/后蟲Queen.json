@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "蟲族、蟲群、巨獸、生物、人物、領導(Lv6)、幽能(Lv3)、掘地、遲緩1",
+      "keywords": "蟲族、蟲群、巨獸、生物、人物、領導(Lv6)、幽能(Lv3)、遲緩1",
       "stats": {
         "M": "5",
         "STR": "9",
@@ -53,13 +53,12 @@
       "RNG": "CC1",
       "STR": "+6",
       "D": "2",
-      "AS": "+6",
+      "AS": "+0",
       "RL": "-"
     }
   ],
-  "optionWeapons": [],
   "options": [],
-  "savedAt": "2026-12-07T12:00:00.000Z",
+  "optionWeapons": [],
   "result": {
     "total": 800,
     "steps": [
@@ -75,7 +74,7 @@
       },
       {
         "label": "武器：巨爪Talons（近戰）",
-        "calc": "CC1、STR +6（查 STR 11）、D 2、AS ?；規則 雙持 +0.3",
+        "calc": "CC1、STR +6（查 STR 11）、D 2、AS 中 ×1；規則 雙持 +0.3",
         "value": ""
       },
       {
@@ -139,8 +138,7 @@
         "value": 800
       }
     ],
-    "warnings": [
-      "巨爪Talons：近戰 AS「+6」看不懂（-1、+0、+1、+2、*2～*4、/2、額外近戰 1～4）"
-    ]
-  }
+    "warnings": []
+  },
+  "savedAt": "2026-12-16T01:59:19.272Z"
 }
