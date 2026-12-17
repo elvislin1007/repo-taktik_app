@@ -103,7 +103,7 @@
     '法術': { ind: 15, troop: 3 },                                         // 法術等級：每級；法術(X)、靈能者(LvX) 都算（會的法術另外寫在能力裡，每個 15）
     '抗性': { small: 0.1, big: 0.2 },                                      // 小抗性／大抗性 每級（本體加乘）
     '反-': { k: 5 },                                                       // 武器基數 + k × (7 − X)
-    'HE': { k: 0.5 }, 'HEAT': { k: 0.5 },                                  // 爆炸分數的權重：直擊 ＋ 爆炸 × k
+    'HE': { k: 0.5 }, 'HEAT': { k: 0.5 }, 'APHE': { k: 0.5 },                                  // 爆炸分數的權重：直擊 ＋ 爆炸 × k
   };
   let EXTRA = JSON.parse(JSON.stringify(EXTRA_DEF));
   let EXTRA_ALIAS = {}; // 關鍵字資料庫的別名 → 額外加成的名稱（例：原力、幽能 → 法術）
@@ -426,6 +426,8 @@
       if (he) { heRadius = parseFloat(he[1]); heKind = 'HE'; return; }
       const heat = t.match(/^HEAT\s*(\d+)/i);
       if (heat) { heRadius = parseFloat(heat[1]); heKind = 'HEAT'; return; }
+      const aphe = t.match(/^APHE\s*(\d+)/i);   // APHE 帶半徑：照 HE 一樣算爆炸部分（使用者 2026-12-17）
+      if (aphe) { heRadius = parseFloat(aphe[1]); heKind = 'APHE'; return; }
       if (t in W_RULE) {
         add += W_RULE[t]; addP.push(`${tok} ${fmtSigned(W_RULE[t])}`);
         if (DIRECT_ONLY.includes(t)) directAdd.v += W_RULE[t];
@@ -485,7 +487,7 @@
         total = direct + blast * kb;
       } else if (heRadius && strPair.length < 2) warn.push(`${name}：有 ${heKind} ${heRadius}" 但 STR 只寫一個值（要寫成 直擊/爆炸，例 8/7），爆炸部分沒算`);
       else if (heRadius && dPair.length < 2) warn.push(`${name}：有 ${heKind} ${heRadius}" 但 D 只寫一個值（要寫成 直擊/爆炸，例 2/1），爆炸部分沒算`);
-      else if (strPair.length > 1) warn.push(`${name}：STR 有兩個值但沒有 HE／HEAT 半徑`);
+      else if (strPair.length > 1) warn.push(`${name}：STR 有兩個值但沒有 HE／HEAT／APHE 半徑`);
       out.steps.push({ label: `武器：${name}${type === 'grenade' ? '（手榴彈）' : ''}`, calc: `RNG ${rngV}、STR ${w.STR}、D ${w.D}、AS ${asTxt}、${rlTxt}；規則 ${addP.join('、') || '無'}${baseP.length ? '；基數加值 ' + baseP.join('、') : ''}${modP.length ? '；修正 ' + modP.join('、') : ''}`, value: '' });
     } else {
       const strDash = isDash(w.STR);

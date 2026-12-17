@@ -253,7 +253,7 @@
   ],
   "savedAt": "2026-12-15T12:00:00.000Z",
   "result": {
-    "total": 1040,
+    "total": 1045,
     "steps": [
       {
         "label": "武器：M7S衝鋒槍M7S SMG",
@@ -487,13 +487,13 @@
       },
       {
         "label": "本體特規加成",
-        "calc": "無",
-        "value": 1
+        "calc": "1 + (操作 +0.1)",
+        "value": 1.1
       },
       {
         "label": "本體分數",
-        "calc": "17.2 × 1.3 × 1.3 × 1",
-        "value": 29.07
+        "calc": "17.2 × 1.3 × 1.3 × 1.1",
+        "value": 31.97
       },
       {
         "label": "額外加成：熱視線(24”)（ODST）",
@@ -602,8 +602,8 @@
       },
       {
         "label": "1個特平下士",
-        "calc": "本體 29.07 + 額外 5.4 + 能力 25 + 武器（M7S衝鋒槍 20、戰術刀 1、破片手榴彈 2）= 82.47 → 80；× 1",
-        "value": 80
+        "calc": "本體 31.97 + 額外 5.4 + 能力 25 + 武器（M7S衝鋒槍 20、戰術刀 1、破片手榴彈 2）= 85.37 → 85；× 1",
+        "value": 85
       },
       {
         "label": "1個斯帕克斯準下士",
@@ -617,8 +617,8 @@
       },
       {
         "label": "總分",
-        "calc": "沃恩少校 Major Vaughan 380×1 + 奎茵準尉 Warrant Officer Quinn 175×1 + 格魯斯軍醫 Medic Gruss 110×1 + 特平下士 Corporal Turpin 80×1 + 斯帕克斯準下士 Lance Cpl. Sparks 205×1 + MQ-96”漢克” MQ-96 \"Hank\" 90×1",
-        "value": 1040
+        "calc": "沃恩少校 Major Vaughan 380×1 + 奎茵準尉 Warrant Officer Quinn 175×1 + 格魯斯軍醫 Medic Gruss 110×1 + 特平下士 Corporal Turpin 85×1 + 斯帕克斯準下士 Lance Cpl. Sparks 205×1 + MQ-96”漢克” MQ-96 \"Hank\" 90×1",
+        "value": 1045
       }
     ],
     "warnings": []

@@ -174,7 +174,7 @@
       }
     ],
     "warnings": [
-      "弩砲式榴彈發射器Balistus Grenade Launcher：STR 有兩個值但沒有 HE／HEAT 半徑"
+      "弩砲式榴彈發射器Balistus Grenade Launcher：STR 有兩個值但沒有 HE／HEAT／APHE 半徑"
     ]
   },
   "savedAt": "2026-11-24T17:00:00.000Z"
