@@ -36,6 +36,7 @@
   // 沒有說明的（例：只為了算分建的「算分特規」）不在玩家端顯示、不變成連結
   const kwVisible = (d) => ({ items: ((d && d.items) || []).filter((it) => String(it.text || '').trim() || (it.includes && it.includes.length)) });
   let kwIndex = KW.buildIndex(kwVisible(kwdb));
+  if (kwdb && kwdb.items) C.setScores(kwdb.items); // 算法（護盾算法等）影響資料卡顯示
   async function loadKeywords() {
     try {
       const r = await fetch('../keywords.json', { cache: 'no-cache' });
@@ -43,6 +44,7 @@
       kwdb = await r.json();
       kwIndex = KW.buildIndex(kwVisible(kwdb));
       store.set(KW_KEY, kwdb);
+      if (kwdb && kwdb.items) C.setScores(kwdb.items);
     } catch (e) { /* 沒網路就用上次的 */ }
   }
   const kwById = (id) => (kwIndex.items || []).find((x) => x.id === id);

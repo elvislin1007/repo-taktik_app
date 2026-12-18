@@ -151,7 +151,7 @@
         } else row.append(el('span', { class: 'pname' }, text(p.name)), ' ', el('span', { class: 'kwtag' }, stripBrackets(p.keywords)));
         root.append(row);
       }
-      const shieldOn = /能量護盾/.test(p.keywords || '');
+      const shieldOn = window.TaktikCalc.hasShield(p.keywords || '');
       root.append(el('table', { class: 'stats' },
         el('tr', { class: 'h' }, STAT_KEYS.map((k) => el('td', null, k))),
         el('tr', { class: 'v' }, STAT_KEYS.map((k) => el('td', null,
@@ -1217,6 +1217,11 @@
     'HE': ['HE 武器分數 ＝ 直擊 ＋ 爆炸 × 權重；爆炸 ＝ 爆炸STR基數 × 爆炸D加乘 × 射程 × (1＋規則) × HE半徑 × 攻速 × 裝填 × 修正（STR、D 要寫成 直擊/爆炸，例 8/7、2/1）', { k: '爆炸權重' }],
     'HEAT': ['HEAT 武器分數 ＝ 直擊 ＋ 爆炸 × 權重（算法同 HE；STR、D 要寫成 直擊/爆炸）', { k: '爆炸權重' }],
   };
+  // 算法按鍵：規則不同、算法相同的特規各自選一種算法（不用當別名）
+  const ALGO_INFO = {
+    shield: ['護盾算法', '額外加成 ＝ A × B；A ＝ 護盾DEF（DEF 斜線後的值）的基數，B ＝ 護盾HP（HP 斜線後的值）。資料卡 DEF、HP 要寫成 14/14、7/4；載具照能力值表的 Shield 列算', {}],
+    spell: ['法術算法', '額外加成 ＝ 每級 × 等級（資料卡寫 名稱(X) 或 名稱(LvX)）；會的法術另外寫在能力最後。沒填照「法術」的每級', { ind: '獨立每級', troop: '部隊每級' }],
+  };
   const fmtX = (x) => ({ '': '', n: '×X', '7-': '×(7−X)', '2-': '×(2−X)' }[x || ''] || '');
   const sgn = (v) => (Number(v) >= 0 ? '+' : '') + v;
   function scoreSummary(it) {
@@ -1229,6 +1234,7 @@
       if (s.wbase) p.push(`基數+${s.wbase.v}${s.wbase.x === '1' ? '' : fmtX(s.wbase.x)}`);
       if (s.wmod != null) p.push(typeof s.wmod === 'object' ? `倍率 ${s.wmod.v}${s.wmod.x === '1+n' ? '：1＋值×X' : fmtX(s.wmod.x)}` : `×${s.wmod}`);
       if (s.extra) p.push('公式 ' + Object.values(s.extra).join('／'));
+      if (s.algo && ALGO_INFO[s.algo.type]) p.push(ALGO_INFO[s.algo.type][0] + (s.algo.ind != null ? ` 獨立${s.algo.ind}／部隊${s.algo.troop != null ? s.algo.troop : s.algo.ind / 5}` : ''));
       if (s.bonus) p.push(`額外 獨立${s.bonus.ind}／部隊${s.bonus.troop != null ? s.bonus.troop : s.bonus.ind / 5}${{ n: '×X', 'n-1': '×(X−1)' }[s.bonus.x] || ''}`);
       if (p.length) parts.push(((it.scores.length > 1 || s.key !== it.name) ? s.key + ' ' : '') + p.join(' '));
     });
@@ -1242,6 +1248,19 @@
     const key = el('input', { class: 'sc-key', value: sc.key || '', 'aria-label': '寫法', placeholder: '寫法' });
     row.append(el('div', { class: 'sc-top' }, el('span', { class: 'sc-lbl' }, '寫法'), key,
       el('button', { type: 'button', class: 'sc-del', title: '刪掉這種寫法的分數', onclick: () => row.remove() }, '×')));
+    const ai = sc.algo && ALGO_INFO[sc.algo.type];
+    if (ai) {
+      row.dataset.algo = sc.algo.type;
+      row.classList.add('sc-algo');
+      const grid = el('div', { class: 'sc-grid' }, el('span', { class: 'sc-formula' }, el('b', null, ai[0] + '：'), ai[1]));
+      Object.entries(ai[2]).forEach(([f, lbl]) => {
+        const inp = numIn(sc.algo[f], lbl); inp.dataset.f = f;
+        if (f === 'troop') inp.placeholder = '÷5';
+        grid.append(el('label', { class: 'sc-cell' }, lbl, inp));
+      });
+      row.append(grid);
+      return row;
+    }
     const info = EXTRA_INFO[sc.key];
     if (sc.extra && info) {
       row.dataset.extra = '1';
@@ -1305,6 +1324,11 @@
       if (!key) return;
       const val = (f) => { const i = row.querySelector(`input[data-f="${f}"]`); return i && i.value !== '' && !isNaN(Number(i.value)) ? Number(i.value) : null; };
       const xv = (f) => { const s = row.querySelector(`select[data-f="${f}X"]`); return s ? s.value : ''; };
+      if (row.dataset.algo) {
+        const algo = { type: row.dataset.algo };
+        row.querySelectorAll('input[data-f]').forEach((i) => { if (i.value !== '' && !isNaN(Number(i.value))) algo[i.dataset.f] = Number(i.value); });
+        out.push({ key, algo }); return;
+      }
       if (row.dataset.extra) {
         const extra = {};
         row.querySelectorAll('input[data-f]').forEach((i) => { if (i.value !== '' && !isNaN(Number(i.value))) extra[i.dataset.f] = Number(i.value); });
@@ -1624,6 +1648,11 @@
 
   document.getElementById('kw-q').addEventListener('input', () => kwdb && renderKwList());
   document.getElementById('kw-reload').addEventListener('click', loadKwdb);
+  [['sc-add-shield', 'shield'], ['sc-add-spell', 'spell']].forEach(([id, type]) => kwIn(id).addEventListener('click', () => {
+    const used = new Set([...kwIn('sc-list').querySelectorAll('.sc-key')].map((i) => i.value));
+    const r = scRow({ key: used.has(text(kwIn('name').value)) ? '' : text(kwIn('name').value), algo: { type } });
+    kwIn('sc-list').append(r); r.querySelector('.sc-key').focus();
+  }));
   kwIn('sc-add').addEventListener('click', () => {
     const used = new Set([...kwIn('sc-list').querySelectorAll('.sc-key')].map((i) => i.value));
     const r = scRow({ key: used.has(text(kwIn('name').value)) ? '' : text(kwIn('name').value) });

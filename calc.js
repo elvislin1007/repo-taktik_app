@@ -106,6 +106,12 @@
     'HE': { k: 0.5 }, 'HEAT': { k: 0.5 }, 'APHE': { k: 0.5 },                                  // 爆炸分數的權重：直擊 ＋ 爆炸 × k
   };
   let EXTRA = JSON.parse(JSON.stringify(EXTRA_DEF));
+  // 算法：關鍵字可以選一種現成的算法（規則不同但算法相同的特規共用，不用當別名）
+  //   shield 護盾算法：A ＝ 護盾DEF（DEF 斜線後）的基數，B ＝ 護盾HP（HP 斜線後）；A × B。載具照 Shield 列算
+  //   spell  法術算法：每級 × X（獨立／部隊分開；沒填照「法術」的每級）
+  const ALGO_DEF = { '能量護盾': { type: 'shield' }, '法術': { type: 'spell' }, '靈能者': { type: 'spell' } };
+  let ALGO = JSON.parse(JSON.stringify(ALGO_DEF));
+  const algoOf = (name) => ALGO[name] || null;
   let EXTRA_ALIAS = {}; // 關鍵字資料庫的別名 → 額外加成的名稱（例：原力、幽能 → 法術）
   const ex = (name, f) => (EXTRA[name] && EXTRA[name][f] != null ? EXTRA[name][f] : EXTRA_DEF[name][f]);
 
@@ -121,10 +127,19 @@
   function setScores(items) {
     Object.entries(TABLES).forEach(([n, t]) => { Object.keys(t).forEach((k) => delete t[k]); Object.assign(t, JSON.parse(JSON.stringify(TABLE_DEF[n]))); });
     EXTRA = JSON.parse(JSON.stringify(EXTRA_DEF));
+    ALGO = JSON.parse(JSON.stringify(ALGO_DEF));
     const num0 = (v) => (v === '' || v == null ? NaN : Number(v));
     (items || []).forEach((it) => (it.scores || []).forEach((sc) => {
       const k = normKey(sc.key);
       if (!k) return;
+      if (sc.algo && sc.algo.type) {
+        const a = { type: sc.algo.type };
+        if (!isNaN(num0(sc.algo.ind))) a.ind = num0(sc.algo.ind);
+        if (!isNaN(num0(sc.algo.troop))) a.troop = num0(sc.algo.troop);
+        ALGO[k] = a;
+        if (k === '法術' && a.type === 'spell') { if (a.ind != null) EXTRA['法術'].ind = a.ind; if (a.troop != null) EXTRA['法術'].troop = a.troop; }
+        return;
+      }
       if (sc.extra && EXTRA_DEF[k]) {
         Object.entries(sc.extra).forEach(([f, v]) => { if (!isNaN(num0(v))) EXTRA[k][f] = num0(v); });
         return;
@@ -276,7 +291,8 @@
         else ignored.push(tok + '（類型）');
         return;
       }
-      if (opt.vehicle && (r.name === '能量護盾' || r.name === '射線護盾') && r.arg == null) { out.notes.push(`「${tok}」：載具的護盾照能力值表的 Shield 列算`); return; }
+      const algo = algoOf(r.name);
+      if (opt.vehicle && ((algo && algo.type === 'shield') || r.name === '射線護盾') && r.arg == null) { out.notes.push(`「${tok}」：載具的護盾照能力值表的 Shield 列算`); return; }
       // 類型
       if (TYPE_KEYS.includes(r.name) && (r.arg == null || r.name === '人物')) { ignored.push(tok + '（類型）'); return; }
       // 額外加成（04）
@@ -297,17 +313,23 @@
         extras.push({ name: tok, calc: `${per} × ${x}`, value: per * x });
         return;
       }
-      if (['維修', '醫療', '法術', '靈能者'].includes(r.name) && r.arg != null) {
-        const key = r.name === '靈能者' ? '法術' : r.name;
-        const x = num(String(r.arg).replace(/^\s*Lv\s*/i, '')); const per = independent ? ex(key, 'ind') : ex(key, 'troop');
+      if (['維修', '醫療'].includes(r.name) && r.arg != null) {
+        const x = num(String(r.arg).replace(/^\s*Lv\s*/i, '')); const per = independent ? ex(r.name, 'ind') : ex(r.name, 'troop');
         extras.push({ name: tok, calc: `${per} × ${x}`, value: per * x });
         return;
       }
-      if (r.name === '能量護盾' && r.arg == null) {
+      if (algo && algo.type === 'spell' && r.arg != null) {
+        const x = num(String(r.arg).replace(/^\s*Lv\s*/i, ''));
+        const per = independent ? (algo.ind != null ? algo.ind : ex('法術', 'ind')) : (algo.troop != null ? algo.troop : algo.ind != null ? algo.ind / 5 : ex('法術', 'troop'));
+        if (isNaN(x)) { warn.push(`「${tok}」是法術算法，要寫等級數字（例：${r.name}(3)），這次沒算`); return; }
+        extras.push({ name: tok + tag, calc: `法術算法：${per} × ${x}`, value: per * x });
+        return;
+      }
+      if (algo && algo.type === 'shield' && r.arg == null) {
         const sDef = secondNum(st.DEF); const sHp = secondNum(st.HP);
-        if (isNaN(sDef) || isNaN(sHp)) { warn.push('有「能量護盾」，但 DEF、HP 沒有寫斜線後的護盾值（例：14/14、7/4）'); return; }
+        if (isNaN(sDef) || isNaN(sHp)) { warn.push(`有「${tok}」（護盾算法），但 DEF、HP 沒有寫斜線後的護盾值（例：14/14、7/4）`); return; }
         const a = STR_BASE[sDef - 3];
-        extras.push({ name: tok, calc: `A = 護盾DEF${sDef} 基數 ${a}，B = 護盾HP ${sHp}；A × B`, value: a * sHp });
+        extras.push({ name: tok + tag, calc: `護盾算法：A = 護盾DEF${sDef} 基數 ${a}，B = 護盾HP ${sHp}；A × B`, value: a * sHp });
         return;
       }
       // 關鍵字資料庫填的「額外加分」（跟 戰術家、法術 一樣：每級 × X，獨立／部隊分開）
@@ -941,5 +963,7 @@
     COMPOUND = map;
   }
   const getCompound = () => COMPOUND;
-  global.TaktikCalc = { normKey, setScores, getScoreTables, weaponScore, scoreEquipment, setCompound, getCompound, scoreUnit, parseAbility, meleeX, modeType, round5, STR_BASE, ATTR_BASE, clean, splitList, parseRule, num, firstNum };
+  // 資料卡顯示：關鍵字裡有護盾算法的特規 → DEF、HP 斜線後是護盾值
+  const hasShield = (kw) => /能量護盾/.test(kw || '') || splitList(kw).some((t) => { const a = algoOf(parseRule(t).name); return a && a.type === 'shield'; });
+  global.TaktikCalc = { normKey, setScores, getScoreTables, weaponScore, scoreEquipment, setCompound, getCompound, algoOf, hasShield, scoreUnit, parseAbility, meleeX, modeType, round5, STR_BASE, ATTR_BASE, clean, splitList, parseRule, num, firstNum };
 })(typeof window !== 'undefined' ? window : globalThis);

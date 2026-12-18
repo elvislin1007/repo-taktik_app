@@ -273,3 +273,6 @@ button.mini { padding: 1px 10px; font-size: 12.5px; }
 .ar-btns { display: flex; gap: 2px; }
 .ar-btns button { padding: 2px 7px; }
 .ar-fmt { margin: 0; }
+
+.sc-row.sc-algo { border-color: #1f5f99; }
+.kw-score-head button + button { margin-left: 4px; }

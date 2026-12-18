@@ -190,7 +190,7 @@
     if (!vehicle) card.profiles.forEach((p) => {
       if (!multi) root.append(el('div', { class: 'kw' }, kwText(p.keywords)));
       else root.append(el('div', { class: 'prof-name' }, el('span', { class: 'pname' }, text(p.name)), ' ', el('span', { class: 'kwtag' }, kwText(p.keywords))));
-      const shieldOn = /能量護盾/.test(p.keywords || '');
+      const shieldOn = window.TaktikCalc.hasShield(p.keywords || '');
       root.append(el('table', { class: 'stats' },
         el('tr', { class: 'h' }, STAT_KEYS.map((k) => el('td', null, k))),
         el('tr', { class: 'v' }, STAT_KEYS.map((k) => el('td', null, statView(p.stats[k], k, shieldOn))))));
