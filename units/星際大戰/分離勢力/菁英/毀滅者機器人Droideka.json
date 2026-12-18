@@ -56,7 +56,7 @@
   ],
   "optionWeapons": [],
   "result": {
-    "total": 110,
+    "total": 145,
     "steps": [
       {
         "label": "武器：雙聯爆能槍 Twin-Blaster",
@@ -99,14 +99,19 @@
         "value": 5.4
       },
       {
+        "label": "額外加成：射線護盾",
+        "calc": "護盾算法：A = 護盾DEF11 基數 11.6，B = 護盾HP 3；A × B（部隊）",
+        "value": 34.8
+      },
+      {
         "label": "1個毀滅者機器人Droideka",
-        "calc": "本體 33.2 + 額外 5.4 + 武器（雙聯爆能槍×2 70）= 108.6 → 110；× 1",
-        "value": 110
+        "calc": "本體 33.2 + 額外 40.2 + 武器（雙聯爆能槍×2 70）= 143.4 → 145；× 1",
+        "value": 145
       },
       {
         "label": "總分",
-        "calc": "110",
-        "value": 110
+        "calc": "145",
+        "value": 145
       }
     ],
     "warnings": []
