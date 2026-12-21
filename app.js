@@ -722,6 +722,7 @@
     const kw = C.splitList(state.profiles[0] && state.profiles[0].keywords);
     if (!text(state.faction) && kw[0]) state.faction = kw[0];
     lastResult = C.scoreUnit(state);
+    C.syncOptionPts(state, lastResult);
     document.getElementById('card-result').replaceChildren(window.TaktikCard.render(state, lastResult));
     renderBreakdown(lastResult);
     const msg = document.getElementById('save-msg'); msg.textContent = ''; msg.className = 'save-msg';
@@ -736,6 +737,7 @@
       msg.textContent = '系列、陣營、類別都要填，才能照分類保存（子陣營沒有的話可以空白）。請回上頁填卡片上方的欄位。'; msg.className = 'save-msg err'; return;
     }
     if (!(await pageIsCurrent())) { saveDraft(); msg.textContent = STALE_MSG; msg.className = 'save-msg err'; return; }
+    C.syncOptionPts(state, lastResult); // 「增加 N 個 X，每個 ?pts」→ X 一個模型的分數
     const payload = { ...state, result: { total: lastResult.total, steps: lastResult.steps, warnings: lastResult.warnings }, savedAt: new Date().toISOString() };
     delete payload.savedPath;
     const path = R.unitPath(state);
@@ -1672,15 +1674,17 @@
       list.filter((x) => x && x.path && x.data).forEach((x) => {
         const r = C.scoreUnit(JSON.parse(JSON.stringify(x.data)));
         const old = x.data.result ? x.data.result.total : null;
-        if (old !== r.total) changes.push({ x, r, old });
+        const opt = JSON.parse(JSON.stringify(x.data.options || []));
+        const oc = C.syncOptionPts({ options: opt }, r);
+        if (old !== r.total || oc.length) changes.push({ x, r, old, opt, oc });
       });
-      if (!changes.length) { msg.textContent = `全部 ${list.length} 個單位的分數都沒有變。`; msg.className = 'save-msg ok'; return; }
-      const lines = changes.map((c) => `${c.x.data.name}：${c.old == null ? '—' : c.old} → ${c.r.total}`);
-      if (!confirm(`${changes.length} 個單位的分數會變：\n\n${lines.slice(0, 40).join('\n')}${lines.length > 40 ? `\n…還有 ${lines.length - 40} 個` : ''}\n\n確定要存回 GitHub？`)) { msg.textContent = '沒有存。'; return; }
+      if (!changes.length) { msg.textContent = `全部 ${list.length} 個單位的分數和選項加價都沒有變。`; msg.className = 'save-msg ok'; return; }
+      const lines = changes.map((c) => `${c.x.data.name}：${c.old === c.r.total ? c.r.total : `${c.old == null ? '—' : c.old} → ${c.r.total}`}${c.oc.length ? `（選項 ${c.oc.map((o) => `${o.from}→${o.to}`).join('、')}）` : ''}`);
+      if (!confirm(`${changes.length} 個單位的分數或選項加價會變：\n\n${lines.slice(0, 40).join('\n')}${lines.length > 40 ? `\n…還有 ${lines.length - 40} 個` : ''}\n\n確定要存回 GitHub？`)) { msg.textContent = '沒有存。'; return; }
       let done = 0;
       for (const c of changes) {
         msg.textContent = `存回中… ${done}/${changes.length}`;
-        const data = Object.assign({}, c.x.data, { result: { total: c.r.total, steps: c.r.steps, warnings: c.r.warnings } });
+        const data = Object.assign({}, c.x.data, { options: c.opt, result: { total: c.r.total, steps: c.r.steps, warnings: c.r.warnings } });
         await R.saveFile(c.x.path, data, `重算分數：${c.x.data.name}（${c.old == null ? '—' : c.old} → ${c.r.total}）`);
         done++;
       }

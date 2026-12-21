@@ -867,6 +867,7 @@
     let unit = 0;
     let anyIndependent = false;
     const perProfile = [];
+    const lineModels = []; // 每種模型（單位構成每一行）一個模型的分數：給「增加 N 個 X，每個 ?pts」選項同步用
     const lineOf = (p) => compLines.filter((c) => (multi ? profileKey(p) && c.raw.includes(profileKey(p)) : true));
     // 先算每種模型的本體和能力
     const prof = profiles.map((p, idx) => {
@@ -905,6 +906,7 @@
           const sub = round5(modelR * c.count);
           out.steps.push({ label: `${c.count}個${c.name}`, calc: `本體 ${r2(b.body)} + 額外 ${r2(b.extra)}${abil ? ' + 能力 ' + r2(abil) : ''} + 武器（${c._w.parts.join('、') || '無'}${extraSum ? '、其他 ' + r2(extraSum) : ''}）= ${r2(model)} → ${modelR}；× ${c.count}`, value: sub });
           unit += sub; count += c.count; if (first == null) first = modelR;
+          lineModels.push({ name: clean(c.name), model: modelR });
         });
         perProfile.push({ name: clean(p.name), strValue: b.strV, count, model: first });
       });
@@ -919,6 +921,8 @@
         out.steps.push({ label: '模型數', calc: `依單位構成：${count} 個；${modelR} × ${count}`, value: sub });
         unit += sub;
         perProfile.push({ name: clean(p.name), strValue: b.strV, count, model: modelR });
+        [profileKey(p), ...(multi ? compLines.filter((c) => profileKey(p) && c.raw.includes(profileKey(p))) : compLines).map((c) => c.name)]
+          .filter(Boolean).forEach((n) => lineModels.push({ name: clean(n), model: modelR }));
       });
       if (allW) out.notes.push('單位構成沒有寫「配備：」，武器分數算在每一個模型上');
     }
@@ -948,6 +952,7 @@
     out.steps.push({ label: '總分', calc: multi ? perProfile.map((x) => `${x.name} ${x.model}×${x.count}`).join(' + ') : `${unit}`, value: total });
     out.total = total;
     out.profiles = perProfile;
+    out.lineModels = lineModels;
     out.modelCount = perProfile.reduce((s, x) => s + x.count, 0);
     out.strValue = perProfile.length === 1 ? perProfile[0].strValue : NaN;
     return out;
@@ -963,7 +968,24 @@
     COMPOUND = map;
   }
   const getCompound = () => COMPOUND;
+  // 「此單位可以最多增加 N 個[X]」＋「每個 ?pts」的選項：加價自動等於 X 一個模型的分數（使用者 2026-12-21）
+  // X 要對得到單位構成裡的模型名稱才改（例：幼體蟑螂的「增加屍體蟑螂」對不到，不動）。回傳改了哪些
+  function syncOptionPts(card, res) {
+    const changed = [];
+    const lm = (res && res.lineModels) || [];
+    (card.options || []).forEach((o) => {
+      const m = String(o.text || '').match(/(?:增加|加入)\s*\d+\s*(?:個|名|隻|台|輛)\s*[\[［]?([^\]］，,。、；;\s]+)/);
+      const pm = String(o.pts || '').match(/^\s*每個\s*(\d+(?:\.\d+)?)\s*pts\s*$/i);
+      if (!m || !pm) return;
+      const t = clean(m[1]);
+      const hit = lm.find((x) => x.name === t) || lm.find((x) => x.name && (x.name.startsWith(t) || t.startsWith(x.name)));
+      if (!hit || !(hit.model > 0) || Number(pm[1]) === hit.model) return;
+      changed.push({ text: o.text, from: o.pts, to: `每個${hit.model}pts` });
+      o.pts = `每個${hit.model}pts`;
+    });
+    return changed;
+  }
   // 資料卡顯示：關鍵字裡有護盾算法的特規 → DEF、HP 斜線後是護盾值
   const hasShield = (kw) => /能量護盾/.test(kw || '') || splitList(kw).some((t) => { const a = algoOf(parseRule(t).name); return a && a.type === 'shield'; });
-  global.TaktikCalc = { normKey, setScores, getScoreTables, weaponScore, scoreEquipment, setCompound, getCompound, algoOf, hasShield, scoreUnit, parseAbility, meleeX, modeType, round5, STR_BASE, ATTR_BASE, clean, splitList, parseRule, num, firstNum };
+  global.TaktikCalc = { normKey, setScores, getScoreTables, weaponScore, scoreEquipment, setCompound, getCompound, syncOptionPts, algoOf, hasShield, scoreUnit, parseAbility, meleeX, modeType, round5, STR_BASE, ATTR_BASE, clean, splitList, parseRule, num, firstNum };
 })(typeof window !== 'undefined' ? window : globalThis);
