@@ -93,7 +93,7 @@
     {
       "id": "kw003",
       "group": "通用關鍵字",
-      "name": "範圍影響",
+      "name": "範圍影響(X)",
       "en": "AOE(X)",
       "aliases": [
         "範圍影響",
@@ -133,7 +133,7 @@
     {
       "id": "kw005",
       "group": "通用關鍵字",
-      "name": "先進視覺",
+      "name": "先進視覺(X)",
       "en": "Advanced Vision(X)",
       "aliases": [
         "先進視覺",
@@ -172,7 +172,7 @@
     {
       "id": "kw008",
       "group": "通用關鍵字",
-      "name": "自動裝彈",
+      "name": "自動裝彈(X)",
       "en": "Autoloader(X)",
       "aliases": [
         "自動裝彈",
@@ -236,7 +236,7 @@
     {
       "id": "kw011",
       "group": "通用關鍵字",
-      "name": "主動防禦系統",
+      "name": "主動防禦系統(X)",
       "en": "APS (X)",
       "aliases": [
         "主動防禦系統",
@@ -296,7 +296,7 @@
     {
       "id": "kw014",
       "group": "通用關鍵字",
-      "name": "致盲",
+      "name": "致盲(X)",
       "en": "Blind(X)",
       "aliases": [
         "致盲",
@@ -316,7 +316,7 @@
     {
       "id": "kw015",
       "group": "通用關鍵字",
-      "name": "轟炸",
+      "name": "轟炸(X)",
       "en": "bombardment (X)",
       "aliases": [
         "轟炸",
@@ -336,7 +336,7 @@
     {
       "id": "kw016",
       "group": "通用關鍵字",
-      "name": "狂戰士",
+      "name": "狂戰士(X)",
       "en": "Berserk(X)",
       "aliases": [
         "狂戰士",
@@ -376,7 +376,7 @@
     {
       "id": "kw018",
       "group": "通用關鍵字",
-      "name": "破襲",
+      "name": "破襲(X)",
       "en": "Breaching(X)",
       "aliases": [
         "破襲",
@@ -407,7 +407,7 @@
     {
       "id": "kw020",
       "group": "通用關鍵字",
-      "name": "束縛",
+      "name": "束縛(X)",
       "en": "Binding(X)",
       "aliases": [
         "束縛",
@@ -529,7 +529,7 @@
     {
       "id": "kw026",
       "group": "通用關鍵字",
-      "name": "充能",
+      "name": "充能(X)",
       "en": "Charged(X)",
       "aliases": [
         "充能",
@@ -620,7 +620,7 @@
     {
       "id": "kw031",
       "group": "通用關鍵字",
-      "name": "免傷",
+      "name": "免傷(X)",
       "en": "Damage Reduction(X)",
       "aliases": [
         "免傷",
@@ -895,7 +895,7 @@
     {
       "id": "kw043",
       "group": "通用關鍵字",
-      "name": "能量屏障",
+      "name": "能量屏障(X)",
       "en": "Energy Barrier(X)",
       "aliases": [
         "能量屏障",
@@ -929,7 +929,7 @@
     {
       "id": "kw045",
       "group": "通用關鍵字",
-      "name": "恐懼",
+      "name": "恐懼(X)",
       "en": "Fear(X)",
       "aliases": [
         "恐懼",
@@ -969,7 +969,7 @@
     {
       "id": "kw047",
       "group": "通用關鍵字",
-      "name": "冰凍",
+      "name": "冰凍(X)",
       "en": "Froze(X)",
       "aliases": [
         "冰凍",
@@ -1050,7 +1050,7 @@
     {
       "id": "kw051",
       "group": "通用關鍵字",
-      "name": "制導",
+      "name": "制導(X)",
       "en": "Guided(X)",
       "aliases": [
         "制導",
@@ -1110,7 +1110,7 @@
     {
       "id": "kw054",
       "group": "通用關鍵字",
-      "name": "砲盾/槍盾",
+      "name": "砲盾/槍盾(X)",
       "en": "GunSheld(X)",
       "aliases": [
         "砲盾/槍盾",
@@ -1145,7 +1145,7 @@
     {
       "id": "kw057",
       "group": "通用關鍵字",
-      "name": "高爆",
+      "name": "高爆(X)",
       "en": "HE (X)",
       "aliases": [
         "高爆",
@@ -1165,7 +1165,7 @@
     {
       "id": "kw058",
       "group": "通用關鍵字",
-      "name": "成形裝藥",
+      "name": "成形裝藥(X)",
       "en": "HEAT (X)",
       "aliases": [
         "成形裝藥",
@@ -1211,7 +1211,7 @@
     {
       "id": "kw060",
       "group": "通用關鍵字",
-      "name": "重擊",
+      "name": "重擊(X)",
       "en": "Heavy Attack(X)",
       "aliases": [
         "重擊",
@@ -1231,7 +1231,7 @@
     {
       "id": "kw061",
       "group": "通用關鍵字",
-      "name": "仇恨",
+      "name": "仇恨(X)",
       "en": "Hatred(X)",
       "aliases": [
         "仇恨",
@@ -1252,7 +1252,7 @@
     {
       "id": "kw062",
       "group": "通用關鍵字",
-      "name": "燃燒",
+      "name": "燃燒(X)",
       "en": "Ignite(X)",
       "aliases": [
         "燃燒",
@@ -1359,7 +1359,7 @@
     {
       "id": "kw067",
       "group": "通用關鍵字",
-      "name": "曲射",
+      "name": "曲射(X)",
       "en": "Indirect Fire (X)",
       "aliases": [
         "曲射",
@@ -1386,7 +1386,7 @@
     {
       "id": "kw068",
       "group": "通用關鍵字",
-      "name": "熱視線",
+      "name": "熱視線(X)",
       "en": "IR-Vision (X)",
       "aliases": [
         "熱視線",
@@ -1479,7 +1479,7 @@
     {
       "id": "kw072",
       "group": "通用關鍵字",
-      "name": "領導",
+      "name": "領導(X)",
       "en": "Leader(X)",
       "aliases": [
         "領導",
@@ -1499,7 +1499,7 @@
     {
       "id": "kw073",
       "group": "通用關鍵字",
-      "name": "法力保護",
+      "name": "法力保護(X)",
       "en": "Magic Protection (X)",
       "aliases": [
         "法力保護",
@@ -1519,7 +1519,7 @@
     {
       "id": "kw074",
       "group": "通用關鍵字",
-      "name": "法術武器",
+      "name": "法術武器(X)",
       "en": "Magic Weapon(X)",
       "aliases": [
         "法術武器",
@@ -1539,7 +1539,7 @@
     {
       "id": "kw075",
       "group": "通用關鍵字",
-      "name": "法術視線",
+      "name": "法術視線(X)",
       "en": "Magic View(X)",
       "aliases": [
         "法術視線",
@@ -1558,7 +1558,7 @@
     {
       "id": "kw076",
       "group": "通用關鍵字",
-      "name": "法術",
+      "name": "法術(X)",
       "en": "Magic (X)",
       "aliases": [
         "法術",
@@ -1633,7 +1633,7 @@
     {
       "id": "kw077",
       "group": "通用關鍵字",
-      "name": "禁魔",
+      "name": "禁魔(X)",
       "en": "Magic-Nullifying (X)",
       "aliases": [
         "禁魔",
@@ -1703,7 +1703,7 @@
     {
       "id": "kw080",
       "group": "通用關鍵字",
-      "name": "減傷",
+      "name": "減傷(X)",
       "en": "Mitigation(X)",
       "aliases": [
         "減傷",
@@ -1723,7 +1723,7 @@
     {
       "id": "kw081",
       "group": "通用關鍵字",
-      "name": "致命",
+      "name": "致命(X)",
       "en": "Mortal(X)",
       "aliases": [
         "致命",
@@ -1743,7 +1743,7 @@
     {
       "id": "kw082",
       "group": "通用關鍵字",
-      "name": "夜視",
+      "name": "夜視(X)",
       "en": "Night Vision(X)",
       "aliases": [
         "夜視",
@@ -1766,7 +1766,7 @@
     {
       "id": "kw083",
       "group": "通用關鍵字",
-      "name": "過熱",
+      "name": "過熱(X)",
       "en": "Overheat(X)",
       "aliases": [
         "過熱",
@@ -1894,7 +1894,7 @@
     {
       "id": "kw090",
       "group": "通用關鍵字",
-      "name": "穿甲",
+      "name": "穿甲(X)",
       "en": "Penetrate(X)",
       "aliases": [
         "穿甲",
@@ -1934,7 +1934,7 @@
     {
       "id": "kw092",
       "group": "通用關鍵字",
-      "name": "毒",
+      "name": "毒(X)",
       "en": "Poison(X)",
       "aliases": [
         "毒",
@@ -1958,7 +1958,7 @@
     {
       "id": "kw093",
       "group": "通用關鍵字",
-      "name": "測距儀",
+      "name": "測距儀(X)",
       "en": "Rangefinder (X)",
       "aliases": [
         "測距儀",
@@ -2015,7 +2015,7 @@
     {
       "id": "kw096",
       "group": "通用關鍵字",
-      "name": "速攻",
+      "name": "速攻(X)",
       "en": "Rapid Strike(X)",
       "aliases": [
         "速攻",
@@ -2061,7 +2061,7 @@
     {
       "id": "kw099",
       "group": "通用關鍵字",
-      "name": "維修",
+      "name": "維修(X)",
       "en": "Repair(X)",
       "aliases": [
         "維修",
@@ -2081,7 +2081,7 @@
     {
       "id": "kw100",
       "group": "通用關鍵字",
-      "name": "再生",
+      "name": "再生(X)",
       "en": "Regenerate(X)",
       "aliases": [
         "再生",
@@ -2112,7 +2112,7 @@
     {
       "id": "kw102",
       "group": "通用關鍵字",
-      "name": "走位",
+      "name": "走位(X)",
       "en": "Reposition(X)",
       "aliases": [
         "走位",
@@ -2363,7 +2363,7 @@
     {
       "id": "kw116",
       "group": "通用關鍵字",
-      "name": "煙霧",
+      "name": "煙霧(X)",
       "en": "Smoke (X)",
       "aliases": [
         "煙霧",
@@ -2374,7 +2374,7 @@
     {
       "id": "kw117",
       "group": "通用關鍵字",
-      "name": "煙霧彈幕",
+      "name": "煙霧彈幕(X)",
       "en": "Smoke Barrage (X)",
       "aliases": [
         "煙霧彈幕",
@@ -2385,7 +2385,7 @@
     {
       "id": "kw118",
       "group": "通用關鍵字",
-      "name": "裙甲",
+      "name": "裙甲(X)",
       "en": "Schürzen(X)",
       "aliases": [
         "裙甲",
@@ -2436,7 +2436,7 @@
     {
       "id": "kw121",
       "group": "通用關鍵字",
-      "name": "先攻",
+      "name": "先攻(X)",
       "en": "Strike first(X)",
       "aliases": [
         "先攻",
@@ -2460,7 +2460,7 @@
     {
       "id": "kw122",
       "group": "通用關鍵字",
-      "name": "後攻",
+      "name": "後攻(X)",
       "en": "Strike Last(X)",
       "aliases": [
         "後攻",
@@ -2572,7 +2572,7 @@
     {
       "id": "kw127",
       "group": "通用關鍵字",
-      "name": "壟罩",
+      "name": "壟罩(X)",
       "en": "Shroud(X)",
       "aliases": [
         "壟罩",
@@ -2583,7 +2583,7 @@
     {
       "id": "kw128",
       "group": "通用關鍵字",
-      "name": "小目標",
+      "name": "小目標(X)",
       "en": "Small Target(X)",
       "aliases": [
         "小目標",
@@ -2623,7 +2623,7 @@
     {
       "id": "kw130",
       "group": "通用關鍵字",
-      "name": "戰術家",
+      "name": "戰術家(X)",
       "en": "Tactician (X)",
       "aliases": [
         "戰術家",
@@ -2685,7 +2685,7 @@
     {
       "id": "kw134",
       "group": "通用關鍵字",
-      "name": "醫療",
+      "name": "醫療(X)",
       "en": "Treat(X)",
       "aliases": [
         "醫療",
@@ -4125,9 +4125,11 @@
     {
       "id": "kw-sw-force",
       "group": "通用關鍵字",
-      "name": "原力",
+      "name": "原力(X)",
       "en": "Force(X)",
-      "aliases": [],
+      "aliases": [
+        "原力"
+      ],
       "text": "原力單位視為同等級法術特性，並額外適用以下規則：\n・攻擊偏轉Attack Deflection：原力單位在使用能量劍刃、能量力場武器時，可以格檔射擊攻擊，但無法格檔HE、AOE、噴射攻擊。此外在格檔能量彈擲出爆擊時，可將該命中轉移給18”內的任何敵方單位，轉移的攻擊無法再次被轉移。\n・閃避專精Dodge Mastery：無掩體時被射擊時仍可正常閃避。\n・原力感知Force Sence：原力單位對感知距離內的敵方單位進行任何動作無視任遮擋影響，進入感知距離一半的敵方單位立刻解除隱蔽狀態。\n・原力減傷Force Reduction：原力單位每次受到損傷時，每花費1點MP可讓所受到的損傷減1，可減傷次數等於此單位可增強施法次數。\n・施放原力Cast Force Power：原力(Force Power)撙守法術施放相同的流程，原力的施放無法被非原力單位破除。\n・原力單位無法破除其他法術，但可破除原力效果，對作用於自身的原力效果也無法破除。\n・原力單位和其施放的原力受到任何對原力關鍵字生效的規則影響。",
       "scores": [
         {
@@ -4464,7 +4466,15 @@
         "Lock-on"
       ],
       "text": "受此關鍵字武器攻擊時，AGI視為原數值-X。",
-      "scores": []
+      "scores": [
+        {
+          "key": "鎖定",
+          "weapon": {
+            "v": 0.1,
+            "x": "n"
+          }
+        }
+      ]
     }
   ]
 }
