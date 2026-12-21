@@ -4457,13 +4457,13 @@
     {
       "id": "kwmxwyn407",
       "group": "通用關鍵字",
-      "name": "鎖定",
-      "en": "Lock-on",
+      "name": "鎖定(X)",
+      "en": "Lock-on(X)",
       "aliases": [
-        "鎖定",
+        "鎖定(X)",
         "Lock-on"
       ],
-      "text": "受此關鍵字武器攻擊時，AGI視為原數值-1。",
+      "text": "受此關鍵字武器攻擊時，AGI視為原數值-X。",
       "scores": []
     }
   ]
