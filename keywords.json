@@ -4453,6 +4453,18 @@
           }
         }
       ]
+    },
+    {
+      "id": "kwmxwyn407",
+      "group": "通用關鍵字",
+      "name": "鎖定",
+      "en": "Lock-on",
+      "aliases": [
+        "鎖定",
+        "Lock-on"
+      ],
+      "text": "受此關鍵字武器攻擊時，AGI視為原數值-1。",
+      "scores": []
     }
   ]
 }
