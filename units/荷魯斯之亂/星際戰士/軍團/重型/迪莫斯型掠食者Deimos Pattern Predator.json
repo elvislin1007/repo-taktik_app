@@ -11,8 +11,14 @@
       "stats": {
         "M": "10",
         "STR": "10",
+        "FS": "",
+        "BS": "",
         "CON": "7",
         "AGI": "4(+0)",
+        "PER": "",
+        "INT": "",
+        "WP": "",
+        "DEF": "",
         "HP": "11",
         "WT": "9"
       },
@@ -29,7 +35,13 @@
           "R": "16",
           "T": "15"
         },
-        "shield": {}
+        "shield": {
+          "F": "",
+          "S": "",
+          "R": "",
+          "T": "",
+          "HP": ""
+        }
       }
     }
   ],
@@ -67,6 +79,28 @@
       "subfaction": "軍團",
       "category": "爆彈",
       "savedAt": "2026-11-24T12:00:00.000Z"
+    }
+  ],
+  "options": [
+    {
+      "text": "此模型可以將[掠食者自動砲]替換成[雙聯雷射砲]",
+      "pts": "50pts",
+      "sub": false
+    },
+    {
+      "text": "此模型可以在兩側新增一種以下武器：",
+      "pts": "",
+      "sub": false
+    },
+    {
+      "text": "重爆彈槍",
+      "pts": "200pts",
+      "sub": true
+    },
+    {
+      "text": "雷射砲",
+      "pts": "450pts",
+      "sub": true
     }
   ],
   "optionWeapons": [
@@ -113,7 +147,7 @@
         {
           "icon": "mode",
           "name": "充能Supercharge",
-          "rules": "AOE6”、”過熱2",
+          "rules": "AOE6”、過熱2",
           "RNG": "48",
           "STR": "17",
           "D": "3",
@@ -197,34 +231,12 @@
     {
       "type": "ranged",
       "name": "中子爆裂砲Neutron Blaster",
-      "rules": "重型、能量、過熱2、EMP、擊暈3",
+      "rules": "重型、能量、過熱2、EMP 4+、擊暈3",
       "RNG": "24",
       "STR": "19",
       "D": "4",
       "AS": "1",
       "RL": "1"
-    }
-  ],
-  "options": [
-    {
-      "text": "此模型可以將[掠食者自動砲]替換成[雙聯雷射砲]",
-      "pts": "50pts",
-      "sub": false
-    },
-    {
-      "text": "此模型可以在兩側新增一種以下武器：",
-      "pts": "",
-      "sub": false
-    },
-    {
-      "text": "重爆彈槍",
-      "pts": "200pts",
-      "sub": true
-    },
-    {
-      "text": "雷射砲",
-      "pts": "450pts",
-      "sub": true
     }
   ],
   "kind": "vehicle",
@@ -248,7 +260,6 @@
       }
     }
   ],
-  "savedAt": "2026-12-07T12:00:00.000Z",
   "result": {
     "total": 1370,
     "steps": [
@@ -369,5 +380,6 @@
       }
     ],
     "warnings": []
-  }
+  },
+  "savedAt": "2026-12-21T01:45:49.486Z"
 }
