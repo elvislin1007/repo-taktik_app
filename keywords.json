@@ -427,7 +427,7 @@
     {
       "id": "kw021",
       "group": "通用關鍵字",
-      "name": "反擊",
+      "name": "反擊(X)",
       "en": "Counterattack",
       "aliases": [
         "反擊",
@@ -711,7 +711,7 @@
     {
       "id": "kw037",
       "group": "通用關鍵字",
-      "name": "電磁脈衝",
+      "name": "電磁脈衝(X)",
       "en": "EMP",
       "aliases": [
         "電磁脈衝",
@@ -1975,7 +1975,7 @@
     {
       "id": "kw094",
       "group": "通用關鍵字",
-      "name": "輻射",
+      "name": "輻射(X)",
       "en": "Radiation",
       "aliases": [
         "輻射",
@@ -2123,7 +2123,7 @@
     {
       "id": "kw103",
       "group": "通用關鍵字",
-      "name": "收割",
+      "name": "收割(X)",
       "en": "Reaping",
       "aliases": [
         "收割",
@@ -2183,7 +2183,7 @@
     {
       "id": "kw106",
       "group": "通用關鍵字",
-      "name": "遲緩",
+      "name": "遲緩(X)",
       "en": "Sluggish",
       "aliases": [
         "遲緩",
@@ -2243,7 +2243,7 @@
     {
       "id": "kw110",
       "group": "通用關鍵字",
-      "name": "衝擊",
+      "name": "衝擊(X)",
       "en": "Shock",
       "aliases": [
         "衝擊",
@@ -2343,7 +2343,7 @@
     {
       "id": "kw115",
       "group": "通用關鍵字",
-      "name": "匿蹤",
+      "name": "匿蹤(X)",
       "en": "Stealth",
       "aliases": [
         "匿蹤",
@@ -2544,7 +2544,7 @@
     {
       "id": "kw126",
       "group": "通用關鍵字",
-      "name": "類型-抗性",
+      "name": "類型-抗性(X)",
       "en": "Type Resistance",
       "aliases": [
         "類型-抗性",
@@ -2861,7 +2861,7 @@
     {
       "id": "kw145",
       "group": "法術關鍵字",
-      "name": "精神",
+      "name": "精神(X)",
       "en": "Mental",
       "aliases": [
         "精神",
@@ -3277,7 +3277,7 @@
     {
       "id": "ks018",
       "group": "算分特規",
-      "name": "偽裝",
+      "name": "偽裝(X)",
       "en": "",
       "aliases": [
         "偽裝"
@@ -3296,7 +3296,7 @@
     {
       "id": "ks019",
       "group": "算分特規",
-      "name": "法術保護",
+      "name": "法術保護(X)",
       "en": "",
       "aliases": [
         "法術保護"
@@ -3581,7 +3581,7 @@
     {
       "id": "ks035",
       "group": "算分特規",
-      "name": "鎖鏈",
+      "name": "鎖鏈(X)",
       "en": "",
       "aliases": [
         "鎖鏈"
@@ -3600,7 +3600,7 @@
     {
       "id": "ks036",
       "group": "算分特規",
-      "name": "擊暈",
+      "name": "擊暈(X)",
       "en": "",
       "aliases": [
         "擊暈"
@@ -3619,7 +3619,7 @@
     {
       "id": "ks037",
       "group": "算分特規",
-      "name": "輔助",
+      "name": "輔助(X)",
       "en": "Assist",
       "aliases": [
         "輔助",
@@ -3646,7 +3646,7 @@
     {
       "id": "ks038",
       "group": "算分特規",
-      "name": "至盲",
+      "name": "至盲(X)",
       "en": "",
       "aliases": [
         "至盲"
@@ -3665,7 +3665,7 @@
     {
       "id": "ks039",
       "group": "算分特規",
-      "name": "腐蝕",
+      "name": "腐蝕(X)",
       "en": "",
       "aliases": [
         "腐蝕"
@@ -3748,7 +3748,7 @@
     {
       "id": "ks044",
       "group": "算分特規",
-      "name": "角度",
+      "name": "角度(X)",
       "en": "",
       "aliases": [
         "角度"
@@ -3796,7 +3796,7 @@
     {
       "id": "ks047",
       "group": "算分特規",
-      "name": "反",
+      "name": "反(X)",
       "en": "",
       "aliases": [
         "反"
@@ -3903,7 +3903,7 @@
     {
       "id": "kwmwx0df8c",
       "group": "通用關鍵字",
-      "name": "連擊",
+      "name": "連擊(X)",
       "en": "Combo",
       "aliases": [
         "連擊",
@@ -3930,7 +3930,7 @@
     {
       "id": "kwmwx1cbc0",
       "group": "通用關鍵字",
-      "name": "智能導彈",
+      "name": "智能導彈(X)",
       "en": "Smart Ｍissiles",
       "aliases": [
         "智能導彈",
@@ -3970,7 +3970,7 @@
     {
       "id": "kwmwyou6lb",
       "group": "通用關鍵字",
-      "name": "減速",
+      "name": "減速(X)",
       "en": "Retard",
       "aliases": [
         "減速",
@@ -4057,7 +4057,7 @@
     {
       "id": "kwmx6yy4c5",
       "group": "通用關鍵字",
-      "name": "祭司",
+      "name": "祭司(X)",
       "en": "Priest",
       "aliases": [
         "祭司",
@@ -4379,7 +4379,7 @@
     {
       "id": "kwmxogpquw",
       "group": "通用關鍵字",
-      "name": "類型-弱點",
+      "name": "類型-弱點(X)",
       "en": "Type Weakness",
       "aliases": [
         "類型-弱點",
@@ -4419,7 +4419,7 @@
     {
       "id": "kwmxpjdexy",
       "group": "通用關鍵字",
-      "name": "面向-裝甲",
+      "name": "面向-裝甲(X)",
       "en": "Aspect-Armour",
       "aliases": [
         "面向-裝甲",
