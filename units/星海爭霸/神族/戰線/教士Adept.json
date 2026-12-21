@@ -37,7 +37,7 @@
   ],
   "weapons": [
     {
-      "type": "ranged",
+      "type": "multi",
       "name": "戰刃砲Glaive Cannon",
       "rules": "",
       "RNG": "",
@@ -47,7 +47,7 @@
       "RL": "",
       "modes": [
         {
-          "icon": "mode",
+          "icon": "ranged",
           "name": "射擊Ranged",
           "rules": "能量彈、鎖定1",
           "RNG": "16",
@@ -57,7 +57,7 @@
           "RL": "-"
         },
         {
-          "icon": "mode",
+          "icon": "melee",
           "name": "近戰Melee",
           "rules": "後攻1",
           "RNG": "CC1",
@@ -168,5 +168,5 @@
     ],
     "warnings": []
   },
-  "savedAt": "2026-12-16T03:02:36.459Z"
+  "savedAt": "2026-12-21T08:01:33.274Z"
 }
