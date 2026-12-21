@@ -27,7 +27,14 @@
   "composition": [
     "1個教士配備：戰刃砲"
   ],
-  "abilities": [],
+  "abilities": [
+    {
+      "text": "幽能存在Psionic Presense：此單位6”內友方[神族]單位可以重擲結果1的[命中]。「75」"
+    },
+    {
+      "text": "幽能法術Psionic Power：此單位掌握1個幽能法術（法術表待補）。「15」"
+    }
+  ],
   "weapons": [
     {
       "type": "ranged",
@@ -71,7 +78,7 @@
   ],
   "optionWeapons": [],
   "result": {
-    "total": 165,
+    "total": 180,
     "steps": [
       {
         "label": "武器：戰刃砲Glaive Cannon ▶射擊Ranged",
@@ -139,14 +146,24 @@
         "value": 17.6
       },
       {
+        "label": "能力：幽能存在Psionic Presense",
+        "calc": "能力後面寫的 75 × 1/5（部隊，每個模型）",
+        "value": 15
+      },
+      {
+        "label": "能力：幽能法術Psionic Power",
+        "calc": "能力後面寫的 15 × 1/5（部隊，每個模型）",
+        "value": 3
+      },
+      {
         "label": "1個教士",
-        "calc": "本體 56.45 + 額外 32 + 武器（戰刃砲 75）= 163.45 → 165；× 1",
-        "value": 165
+        "calc": "本體 56.45 + 額外 32 + 能力 18 + 武器（戰刃砲 75）= 181.45 → 180；× 1",
+        "value": 180
       },
       {
         "label": "總分",
-        "calc": "165",
-        "value": 165
+        "calc": "180",
+        "value": 180
       }
     ],
     "warnings": []
