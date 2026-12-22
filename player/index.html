@@ -132,9 +132,12 @@
   <!-- 規則快查表：只能看，可搜尋 -->
   <section id="screen-quickref" class="screen" hidden aria-labelledby="qr-title">
     <div class="pagehead">
+      <a class="icon-btn dark" id="qr-back" href="#/quickref" aria-label="上一層" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
       <h2 id="qr-title">規則快查</h2>
     </div>
-    <div class="toolbar">
+    <div class="toolbar" id="qr-toolbar">
       <form class="search" id="qr-search" role="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="qr-q" type="search" placeholder="搜尋規則：衝鋒、閃避、擦傷、壓制…" autocomplete="off" enterkeyhint="search" aria-label="搜尋規則快查表">

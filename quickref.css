@@ -27,3 +27,28 @@
 .qr-body .kwlink { all: unset; color: var(--accent, #1f5f99); border-bottom: 1.5px dashed currentColor; cursor: pointer; }
 .qr-body .kwlink:focus-visible { outline: 2px solid var(--accent, #1f5f99); }
 .qr-meta { font-size: 13px; color: var(--muted, #666); margin: 2px 0 8px; }
+
+/* 主題頁：可展開的小段 */
+.qr-acc { display: grid; gap: 10px; }
+.qr-part { border-radius: 12px; overflow: hidden; border: 1px solid var(--qr-gold, #b9a46b); background: var(--surface, var(--panel-bg, #fff)); }
+.qr-part > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 14px 16px; cursor: pointer;
+  background: var(--qr-gold, #b9a46b); color: #fff; font-weight: 800; font-size: 16.5px; }
+.qr-part > summary::-webkit-details-marker { display: none; }
+.qr-part > summary span { flex: 1; }
+.qr-part > summary::after { content: ""; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); margin: -4px 4px 0; transition: transform .15s; }
+.qr-part[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.qr-sicon { width: 30px; height: 30px; background: #fff; border-radius: 50%; }
+.qr-pbody { padding: 12px 14px 14px; font-size: 15px; line-height: 1.6; }
+.qr-pbody .qr-p:first-child { margin-top: 0; }
+.qr-pbody .qr-line + .qr-line { margin-top: 6px; }
+.qr-cellbox .qr-icon { margin: 0 0 6px; }
+.qr-pbody .kwlink { all: unset; color: var(--accent, #1f5f99); border-bottom: 1.5px dashed currentColor; cursor: pointer; }
+:root[data-theme="dark"] .qr-part, .qr-part { --qr-gold: #a8925a; }
+.qr-cards { display: grid; gap: 10px; }
+.qr-card { border: 1px solid var(--line, var(--panel-border, #ccc)); border-radius: 10px; padding: 10px 12px; }
+.qr-ctitle { font-weight: 800; font-size: 16px; margin-bottom: 4px; }
+.qr-card dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }
+.qr-card dt { color: var(--muted, #666); font-size: 13.5px; padding-top: 1px; }
+.qr-card dd { margin: 0; }
+.qr-card dd .qr-icon { margin: 0; }
+.qr-cnote { margin: 0 0 8px; font-size: 13.5px; color: var(--muted, #666); }

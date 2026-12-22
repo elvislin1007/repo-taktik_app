@@ -182,17 +182,49 @@
       store.set(QR_KEY, qrdb);
     } catch (e) { /* 沒網路就用上次的 */ }
   }
-  function renderQuickref(q) {
-    if ($('qr-q').value !== (q || '')) $('qr-q').value = q || '';
-    if (!qrdb) { $('qr-count').textContent = '讀取中…'; $('qr-list').replaceChildren(); return; }
-    const r = window.TaktikQR.render($('qr-list'), qrdb, { q, kwInline, iconBase: '../icons/qr/' });
-    $('qr-count').textContent = q && q.trim() ? `找到 ${r.sections} 個主題、${r.rows} 列` : `${qrdb.title || '規則快查表'}・版本 ${qrdb.version || '—'}・${qrdb.sections.length} 個主題`;
+  // #/quickref 分類（可搜尋）  #/quickref/c/<分類> 主題列表  #/quickref/t/<主題> 主題內容（可展開的小段）
+  const qrNav = (href, title, desc) => el('li', null, el('a', { class: 'bz-row', href }, el('div', { class: 'row-main' },
+    el('div', { class: 'row-name' }, title), desc ? el('div', { class: 'row-path' }, desc) : null), el('div', { class: 'hc-go', 'aria-hidden': 'true' }, '›')));
+  function renderQuickref(r) {
+    const q = r.q || '';
+    const Q = window.TaktikQR;
+    const deep = !!r.cat || !!r.topic;
+    $('qr-toolbar').hidden = deep;
+    $('qr-back').hidden = !deep;
+    if ($('qr-q').value !== q) $('qr-q').value = q;
+    let title = '規則快查';
+    if (!qrdb) { $('qr-count').textContent = '讀取中…'; $('qr-list').replaceChildren(); $('qr-title').textContent = title; return title; }
+    const cats = Q.categories(qrdb);
+    const opts = { kwInline, iconBase: '../icons/qr/' };
+    if (r.topic) {
+      const sec = qrdb.sections.find((s) => s.id === r.topic);
+      const cat = cats.find((c) => c.list.includes(sec));
+      $('qr-back').setAttribute('href', cat ? '#/quickref/c/' + cat.id : '#/quickref');
+      if (!sec) { $('qr-list').replaceChildren(el('div', { class: 'empty' }, el('p', null, '找不到這個主題。'))); }
+      else {
+        title = `${cat ? cat.no + '.' + (cat.list.indexOf(sec) + 1) + ' ' : ''}${sec.title}`;
+        Q.renderTopic($('qr-list'), sec, opts);
+      }
+    } else if (r.cat) {
+      const cat = cats.find((c) => c.id === r.cat);
+      $('qr-back').setAttribute('href', '#/quickref');
+      title = cat ? `${cat.no}. ${cat.title}` : '找不到分類';
+      $('qr-list').replaceChildren(cat ? el('ul', { class: 'units bz-list' }, cat.list.map((s, i) => qrNav('#/quickref/t/' + s.id, `${cat.no}.${i + 1} ${s.title}`, s.en))) : el('div', { class: 'empty' }, el('p', null, '找不到這個分類。')));
+    } else if (q.trim()) {
+      const res = Q.render($('qr-list'), qrdb, Object.assign({ q }, opts));
+      $('qr-count').textContent = `找到 ${res.sections} 個主題、${res.rows} 列`;
+    } else {
+      $('qr-count').textContent = `${qrdb.title || '規則快查表'}・版本 ${qrdb.version || '—'}`;
+      $('qr-list').replaceChildren(el('ul', { class: 'units bz-list' }, cats.map((c) => qrNav('#/quickref/c/' + c.id, `${c.no}. ${c.title}`, c.list.map((s) => s.title).join('・')))));
+    }
+    $('qr-title').textContent = title;
+    return title;
   }
   $('qr-search').addEventListener('submit', (e) => { e.preventDefault(); $('qr-q').blur(); });
   $('qr-q').addEventListener('input', () => {
     const q = $('qr-q').value;
     history.replaceState(null, '', '#/quickref' + (q.trim() ? '?q=' + encodeURIComponent(q.trim()) : ''));
-    renderQuickref(q);
+    renderQuickref({ q });
   });
 
   // ---------- 資料 ----------
@@ -281,7 +313,11 @@
     if (h.startsWith('/rules')) return { view: 'rules', q: new URLSearchParams(h.split('?')[1] || '').get('q') || '' };
     if (h.startsWith('/rule/')) return { view: 'rule', id: decodeURIComponent(h.slice(6)) };
     if (h === '/browse' || h.startsWith('/browse/')) return { view: 'browse', p: window.TaktikBrowse ? window.TaktikBrowse.parse(h) : [] };
-    if (h.startsWith('/quickref')) return { view: 'quickref', q: new URLSearchParams(h.split('?')[1] || '').get('q') || '' };
+    if (h.startsWith('/quickref')) {
+      const [path, query] = h.split('?');
+      const seg = path.split('/').filter(Boolean).map(decodeURIComponent); // quickref, c|t, id
+      return { view: 'quickref', q: new URLSearchParams(query || '').get('q') || '', cat: seg[1] === 'c' ? seg[2] : '', topic: seg[1] === 't' ? seg[2] : '' };
+    }
     if (h.startsWith('/keywords')) return { view: 'keywords', q: new URLSearchParams(h.split('?')[1] || '').get('q') || '' };
     const [route0, query] = h.split('?');
     // 舊網址 #/?p=… 也當成單位圖鑑
@@ -443,12 +479,11 @@
       if (back != null) window.scrollTo(0, back);
       else window.scrollTo(0, 0);
     } else if (r.view === 'quickref') {
-      const was = !$('screen-quickref').hidden;
       showScreen('quickref');
-      renderQuickref(r.q);
-      document.title = '規則快查｜Taktik';
+      const t = renderQuickref(r);
+      document.title = `${t || '規則快查'}｜Taktik`;
       renderNav();
-      if (!was) window.scrollTo(0, 0);
+      if (!r.q) window.scrollTo(0, 0);
     } else if (r.view === 'keywords') {
       const wasKw = !$('screen-keywords').hidden;
       showScreen('keywords');

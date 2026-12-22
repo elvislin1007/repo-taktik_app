@@ -32,14 +32,11 @@
     return n;
   }
 
-  function render(host, data, opts) {
+  // 表格／文字的產生器（搜尋結果頁、主題頁共用）
+  function builder(opts) {
     opts = opts || {};
     const kwInline = opts.kwInline || ((s) => document.createTextNode(s));
     const iconBase = opts.iconBase || 'icons/qr/';
-    const ws = words(opts.q);
-    const secs = (data && data.sections) || [];
-    let shownRows = 0, shownSecs = 0;
-
     // 一行文字：「下坡<TAB>+1D6」→ 左右兩欄（修正值靠右）；「成功：…」「暴擊：…」的標頭加粗
     const line = (s) => {
       const parts = String(s).split('\t').map((x) => x.trim()).filter((x) => x !== '');
@@ -64,6 +61,16 @@
       });
       return el('div', { class: 'qr-scroll' }, t);
     }
+    return { kwInline, iconBase, line, cellNode, tableNode };
+  }
+
+  function render(host, data, opts) {
+    opts = opts || {};
+    const { kwInline, tableNode } = builder(opts);
+    const ws = words(opts.q);
+    const secs = (data && data.sections) || [];
+    let shownRows = 0, shownSecs = 0;
+
     // 搜尋時：一張表要留哪些列（符合的列＋往上找它的分組列、表頭；分組標題本身符合就整組留下）
     function keepRows(tb, ws, secHit) {
       if (secHit || !ws.length) return { keep: null, n: tb.rows.filter((r) => !r.k).length };
@@ -137,5 +144,108 @@
     });
   }
 
-  global.TaktikQR = { render, countRows };
+
+  // ---------- 分類（原文件沒有分類，這裡自己分；沒列到的主題放「其他」） ----------
+  const CATS = [
+    { id: 'basics', title: '基本規則', en: 'Basics', secs: ['回合流程', '姿態', '能力測試', '狀態列表'] },
+    { id: 'actions', title: '動作與反應', en: 'Actions & Reactions', secs: ['基礎動作', '反應', '特殊動作'] },
+    { id: 'shooting', title: '攻擊與傷害', en: 'Attacking', secs: ['攻擊修正', '擊中部位表', '造傷擲骰', '特殊擲骰', '特殊攻擊'] },
+    { id: 'melee', title: '衝鋒與近戰', en: 'Assault & Melee', secs: ['衝鋒/近戰', '先攻值修正', '決鬥'] },
+    { id: 'artillery', title: '砲擊與轟炸', en: 'Artillery & Barrage', secs: ['砲擊', '轟炸'] },
+    { id: 'damage', title: '損傷表', en: 'Damage Tables', secs: ['載具損傷表', '巨獸損傷表'] },
+    { id: 'terrain', title: '地形與物件', en: 'Terrain', secs: ['地形&物件'] },
+  ];
+  function categories(data) {
+    const secs = (data && data.sections) || [];
+    const used = new Set();
+    const out = CATS.map((c, i) => {
+      const list = c.secs.map((t) => secs.find((s) => s.title === t)).filter(Boolean);
+      list.forEach((s) => used.add(s.id));
+      return Object.assign({}, c, { no: i + 1, list });
+    }).filter((c) => c.list.length);
+    const other = secs.filter((s) => !used.has(s.id));
+    if (other.length) out.push({ id: 'other', title: '其他', en: 'Other', no: out.length + 1, list: other });
+    return out;
+  }
+
+  // 主題拆成可展開的小段：
+  //   文字段落 → 第一段「概要」；表格有分組列 → 一組一段；
+  //   一列就是一個項目的表（反應、狀態、步驟…）→ 一列一段；其他（擲骰表、地形表）→ 整張表一段
+  const PER_ROW = ['回合流程', '姿態', '狀態列表', '反應', '特殊動作', '特殊擲骰', '攻擊修正', '衝鋒/近戰', '決鬥', '砲擊'];
+  function parts(sec, opts) {
+    const B = builder(opts);
+    const out = [];
+    const paras = sec.blocks.filter((b) => b.p != null);
+    if (paras.length) out.push({ title: '概要', nodes: paras.map((b) => el('p', { class: 'qr-p' }, B.kwInline(b.p))) });
+    sec.blocks.forEach((b) => {
+      if (!b.table) return;
+      const tb = b.table;
+      const head = tb.rows.find((r) => r.k === 'head');
+      if (tb.rows.some((r) => r.k === 'group')) {
+        let cur = null;
+        tb.rows.forEach((r) => {
+          if (r.k === 'group') { cur = { title: r.c.map((c) => c.t.join(' ')).join(' '), rows: [] }; out.push(cur); return; }
+          if (!cur) { cur = { title: sec.title, rows: [] }; out.push(cur); }
+          cur.rows.push(r);
+        });
+        out.forEach((p) => {
+          if (!p.rows) return;
+          const h = p.rows.find((r) => r.k === 'head') || head;
+          p.nodes = [wide(tb) ? cardsNode(B, p.rows, h) : B.tableNode({ cols: tb.cols, rows: p.rows }, null)];
+          // 「主動動作 Targeted Actions(除了施法…)」括號裡的說明移到內容最上面
+          const m = p.title.match(/^([^(（]+)[(（](.+)[)）]\s*$/);
+          if (m) { p.title = m[1].trim(); p.nodes.unshift(el('p', { class: 'qr-cnote' }, m[2])); }
+          delete p.rows;
+        });
+        return;
+      }
+      if (PER_ROW.includes(sec.title)) {
+        tb.rows.forEach((r) => {
+          if (r.k) return;
+          const first = r.c[0];
+          const title = (first.t || []).join(' ').replace(/\s+/g, ' ').trim() || sec.title;
+          let nodes;
+          if (tb.cols === 2 || r.c.length === 2) {
+            nodes = r.c.slice(1).map((c) => B.cellNode('div', c, { class: 'qr-cellbox' }));
+          } else {
+            nodes = [B.tableNode({ cols: tb.cols, rows: head ? [head, r] : [r] }, null)];
+          }
+          out.push({ title, icon: first.icon, nodes });
+        });
+        return;
+      }
+      out.push({ title: sec.title, nodes: [wide(tb) ? cardsNode(B, tb.rows, head) : B.tableNode(tb, null)] });
+    });
+    return out;
+  }
+  // 主題頁：一段一個可展開的框（只有一段就直接展開）
+  // 寬表（5～8 欄，例如基礎動作、地形）在主題頁改成一列一張小卡：名稱＋「表頭：內容」
+  function cardsNode(B, rows, head) {
+    const labels = head ? head.c.map((c) => (c.t || []).join(' ').replace(/\t/g, '／')) : [];
+    return el('div', { class: 'qr-cards' }, rows.map((r) => {
+      if (r.k === 'head') return null;
+      if (r.k === 'note' || r.k === 'group') return el('p', { class: 'qr-cnote' }, B.kwInline(r.c.map((c) => (c.t || []).join(' ')).join(' ')));
+      const [first, ...rest] = r.c;
+      let col = first.span || 1;
+      return el('div', { class: 'qr-card' },
+        el('div', { class: 'qr-ctitle' }, (first.t || []).join(' ')),
+        el('dl', null, rest.map((c) => {
+          const lab = labels[col] || ''; col += c.span || 1;
+          if (!(c.t || []).some((t) => t.trim() && t.trim() !== '-') && !c.table) return null;
+          return [el('dt', null, lab), B.cellNode('dd', c)];
+        })));
+    }));
+  }
+  const wide = (tb) => tb.cols >= 5 && tb.cols <= 8;
+
+  function renderTopic(host, sec, opts) {
+    const ps = parts(sec, opts);
+    const iconBase = (opts && opts.iconBase) || 'icons/qr/';
+    host.replaceChildren(el('div', { class: 'qr-acc' }, ps.map((p) => el('details', { class: 'qr-part', open: ps.length === 1 || null },
+      el('summary', null, p.icon ? el('img', { class: 'qr-sicon', src: iconBase + p.icon + '.png', alt: '' }) : null, el('span', null, p.title)),
+      el('div', { class: 'qr-pbody' }, p.nodes)))));
+    return ps.length;
+  }
+
+  global.TaktikQR = { render, countRows, categories, parts, renderTopic };
 })(window);
