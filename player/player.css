@@ -367,7 +367,7 @@ h4.ar-sec { margin: 22px 0 10px; font-size: 13px; letter-spacing: .06em; color: 
   background: var(--surface-2); border: 1px solid var(--line); font-weight: 800; font-size: 17px; cursor: pointer; }
 .bz-cat > summary::-webkit-details-marker { display: none; }
 .bz-cat > summary span:first-child { flex: 1; }
-.bz-cat > summary::after { content: ""; width: 10px; height: 10px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(-135deg); margin: 4px 4px 0; transition: transform .15s; }
+.bz-cat > summary::after { content: ""; flex: none; width: 10px; height: 10px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(-135deg); margin: 4px 4px 0; transition: transform .15s; }
 .bz-cat:not([open]) > summary::after { transform: rotate(45deg); margin-top: -4px; }
 .bz-n { font-size: 13px; font-weight: 600; color: var(--muted); }
 .bz-cat > .units { margin-top: 8px; }

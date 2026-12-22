@@ -48,7 +48,17 @@
     const cellNode = (tag, c, extra) => {
       const td = el(tag, Object.assign({ colspan: c.span > 1 ? String(c.span) : null }, extra || {}));
       if (c.icon) td.append(el('img', { class: 'qr-icon', src: iconBase + c.icon + '.png', alt: '' }));
-      (c.t || []).forEach((t) => td.append(line(t)));
+      let mods = null;
+      (c.t || []).forEach((t) => {
+        const ps = String(t).split('\t').map((x) => x.trim()).filter((x) => x !== '');
+        if (ps.length > 1) {
+          if (!mods) { mods = el('div', { class: 'qr-mods' }); td.append(mods); }
+          mods.append(el('span', null, kwInline(ps.slice(0, -1).join(' '))), el('b', { class: 'qr-modv' }, ps[ps.length - 1]));
+          return;
+        }
+        mods = null;
+        td.append(line(t));
+      });
       if (c.table) td.append(tableNode(c.table, null));
       return td;
     };
@@ -208,7 +218,7 @@
           if (tb.cols === 2 || r.c.length === 2) {
             nodes = r.c.slice(1).map((c) => B.cellNode('div', c, { class: 'qr-cellbox' }));
           } else {
-            nodes = [B.tableNode({ cols: tb.cols, rows: head ? [head, r] : [r] }, null)];
+            nodes = [head ? rowDl(B, r, headLabels(head), longCols(tb.rows)) : B.tableNode({ cols: tb.cols, rows: [r] }, null)];
           }
           out.push({ title, icon: first.icon, nodes });
         });
@@ -220,20 +230,36 @@
   }
   // 主題頁：一段一個可展開的框（只有一段就直接展開）
   // 寬表（5～8 欄，例如基礎動作、地形）在主題頁改成一列一張小卡：名稱＋「表頭：內容」
+  const headLabels = (head) => (head ? head.c.map((c) => (c.t || []).map((t) => String(t).split('\t')[0].trim()).join(' ')) : []);
+  // 一列 → 「表頭：內容」清單（第一欄是名稱，不重複列；空白或「-」的欄位略過）
+  // 一欄裡只要有一格是長內容，整欄都當長內容（同一張表的卡片排法一致）
+  const isShort = (c) => { const t = (c.t || []).map((x) => String(x).trim()).filter((x) => x && x !== '-'); return !c.table && !c.icon && t.length <= 1 && !(t[0] || '').includes('\t') && (t[0] || '').length <= 6; };
+  function longCols(rows) {
+    const out = new Set();
+    rows.forEach((r) => { if (r.k) return; let col = 0; r.c.forEach((c) => { if (!isShort(c)) out.add(col); col += c.span || 1; }); });
+    return out;
+  }
+  function rowDl(B, r, labels, longs) {
+    const [first, ...rest] = r.c;
+    let col = first.span || 1;
+    const stats = [], long = [];
+    rest.forEach((c) => {
+      const at = col; const lab = labels[col] || ''; col += c.span || 1;
+      const t = (c.t || []).map((x) => String(x).trim()).filter((x) => x && x !== '-');
+      if (!t.length && !c.table) return;
+      // 短的數值（M、CON、3、STR 4…）排成一行小格子；長的說明照「表頭：內容」往下列
+      if (!(longs ? longs.has(at) : !isShort(c))) stats.push(el('span', { class: 'qr-stat' }, el('small', null, lab), el('b', null, B.kwInline(t[0]))));
+      else long.push(el('dt', null, lab), B.cellNode('dd', c));
+    });
+    return el('div', { class: 'qr-row' }, stats.length ? el('div', { class: 'qr-stats' }, stats) : null, long.length ? el('dl', { class: 'qr-dl' }, long) : null);
+  }
   function cardsNode(B, rows, head) {
-    const labels = head ? head.c.map((c) => (c.t || []).join(' ').replace(/\t/g, '／')) : [];
+    const labels = headLabels(head);
+    const longs = longCols(rows);
     return el('div', { class: 'qr-cards' }, rows.map((r) => {
       if (r.k === 'head') return null;
       if (r.k === 'note' || r.k === 'group') return el('p', { class: 'qr-cnote' }, B.kwInline(r.c.map((c) => (c.t || []).join(' ')).join(' ')));
-      const [first, ...rest] = r.c;
-      let col = first.span || 1;
-      return el('div', { class: 'qr-card' },
-        el('div', { class: 'qr-ctitle' }, (first.t || []).join(' ')),
-        el('dl', null, rest.map((c) => {
-          const lab = labels[col] || ''; col += c.span || 1;
-          if (!(c.t || []).some((t) => t.trim() && t.trim() !== '-') && !c.table) return null;
-          return [el('dt', null, lab), B.cellNode('dd', c)];
-        })));
+      return el('div', { class: 'qr-card' }, el('div', { class: 'qr-ctitle' }, (r.c[0].t || []).join(' ')), rowDl(B, r, labels, longs));
     }));
   }
   const wide = (tb) => tb.cols >= 5 && tb.cols <= 8;
