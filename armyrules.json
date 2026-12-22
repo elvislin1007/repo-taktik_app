@@ -1071,6 +1071,16 @@
       "intro": "#勢力\n[勢力]：此關鍵字可以替換成任何玩家所選擇的勢力，選擇後可以使用該勢力的獨特能力、單位、升級和戰術。\n・星盟Covenant\n・向斐力歐之劍Swords of Sanghelios（神風烈士為最高領導，不可包含任何[鬼面獸Brutes]單位）\n・朱爾·穆達瑪星盟Jul 'Mdama's Covenant（UNSC秘密扶植的星盟復權派）\n・放逐者The Banished（鬼面獸為領導階級，可使用部分人類單位和一個四期斯巴達英雄-伊爾莎·贊恩Ilsa Zane）",
       "abilities": [],
       "tactics": []
+    },
+    {
+      "id": "ar-mxy21b05",
+      "series": "星海爭霸",
+      "faction": "神族",
+      "subfaction": "",
+      "name": "神族Protoss",
+      "intro": "政權\n政權：此關鍵字可以替換成任何玩家所選擇的政權，選擇後可以使用該勢力的獨特能力、單位、升級和戰術。\n\n卡萊 (Khalai)\n達拉姆 (Daelaam)\n奈拉辛 (Nerazim)\n塔達林 (Tal’darim)\n淨化者 (Purifiers)\n聖堂武士階級 (Templar Caste)",
+      "abilities": [],
+      "tactics": []
     }
   ]
 }
