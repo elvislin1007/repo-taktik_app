@@ -71,3 +71,4 @@
 .qr-pbody .qr-tbl.qr-wide th:first-child { background: var(--surface-2, #ececea); }
 .qr-pbody .qr-tbl.qr-wide tr.qr-note td:first-child { position: static; }
 .qr-pbody > .qr-scroll + .qr-scroll, .qr-pbody > .qr-cnote + .qr-scroll { margin-top: 0; }
+.qr-part { scroll-margin-top: 72px; }

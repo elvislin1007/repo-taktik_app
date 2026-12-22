@@ -212,10 +212,12 @@
     return out;
   }
   // 主題頁：一段一個可展開的框（只有一段就直接展開）
+  // opts.part：要打開哪一段（側邊選單點進來的），其他收起來；沒給就照預設（一兩段時全開）
   function renderTopic(host, sec, opts) {
     const ps = parts(sec, opts);
     const iconBase = (opts && opts.iconBase) || 'icons/qr/';
-    host.replaceChildren(el('div', { class: 'qr-acc' }, ps.map((p) => el('details', { class: 'qr-part', open: ps.length <= 2 || null },
+    const pick = opts && opts.part != null && opts.part !== '' ? Number(opts.part) : null;
+    host.replaceChildren(el('div', { class: 'qr-acc' }, ps.map((p, i) => el('details', { class: 'qr-part', id: 'qr-part-' + i, open: (pick != null ? i === pick : ps.length <= 2) || null },
       el('summary', null, p.icon ? el('img', { class: 'qr-sicon', src: iconBase + p.icon + '.png', alt: '' }) : null, el('span', null, p.title)),
       el('div', { class: 'qr-pbody' }, p.nodes)))));
     return ps.length;

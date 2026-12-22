@@ -203,7 +203,8 @@
       if (!sec) { $('qr-list').replaceChildren(el('div', { class: 'empty' }, el('p', null, '找不到這個主題。'))); }
       else {
         title = `${cat ? cat.no + '.' + (cat.list.indexOf(sec) + 1) + ' ' : ''}${sec.title}`;
-        Q.renderTopic($('qr-list'), sec, opts);
+        Q.renderTopic($('qr-list'), sec, Object.assign({ part: r.part }, opts));
+        if (r.part) setTimeout(() => { const d = $('qr-part-' + r.part); if (d) d.scrollIntoView({ block: 'start' }); }, 0);
       }
     } else if (r.cat) {
       const cat = cats.find((c) => c.id === r.cat);
@@ -316,7 +317,7 @@
     if (h.startsWith('/quickref')) {
       const [path, query] = h.split('?');
       const seg = path.split('/').filter(Boolean).map(decodeURIComponent); // quickref, c|t, id
-      return { view: 'quickref', q: new URLSearchParams(query || '').get('q') || '', cat: seg[1] === 'c' ? seg[2] : '', topic: seg[1] === 't' ? seg[2] : '' };
+      return { view: 'quickref', q: new URLSearchParams(query || '').get('q') || '', cat: seg[1] === 'c' ? seg[2] : '', topic: seg[1] === 't' ? seg[2] : '', part: seg[1] === 't' ? (seg[3] || '') : '' };
     }
     if (h.startsWith('/keywords')) return { view: 'keywords', q: new URLSearchParams(h.split('?')[1] || '').get('q') || '' };
     const [route0, query] = h.split('?');
@@ -532,10 +533,21 @@
   // ---------- 側邊選單 ----------
   // 之後新增功能（規則、武器圖鑑…）就在 MENU 加一項；children 回傳子項目（可以再有 children，一層層展開）
   const seriesList = () => [...new Set(units.map((u) => u.segs[0]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+  // 規則快查：分類 › 主題 › 展開段（主題只有一段就不再往下）
+  function qrMenu() {
+    if (!qrdb || !window.TaktikQR) return [];
+    const Q = window.TaktikQR;
+    return Q.categories(qrdb).map((c) => ({ id: 'qr/c/' + c.id, label: `${c.no}. ${c.title}`, href: '#/quickref/c/' + c.id,
+      children: () => c.list.map((s, i) => {
+        const ps = Q.parts(s, { kwInline: (x) => document.createTextNode(x) });
+        return { id: 'qr/t/' + s.id, label: `${c.no}.${i + 1} ${s.title}`, href: '#/quickref/t/' + s.id,
+          children: ps.length > 1 ? () => ps.map((p, j) => ({ id: `qr/t/${s.id}/${j}`, label: p.title, href: `#/quickref/t/${s.id}/${j}` })) : null };
+      }) }));
+  }
   const MENU = [
     { id: 'home', label: '首頁', href: '#/' },
     { id: 'browse', label: '單位與陣營', href: '#/browse', children: () => (window.TaktikBrowse ? window.TaktikBrowse.menuTree() : []) },
-    { id: 'quickref', label: '規則快查', href: '#/quickref' },
+    { id: 'quickref', label: '規則快查', href: '#/quickref', children: qrMenu },
     { id: 'keywords', label: '關鍵字', href: '#/keywords' },
     { id: 'armies', label: '組軍表', href: '#/armies' },
   ];
@@ -561,7 +573,7 @@
   function renderNav() {
     const r = parseHash();
     // 目前所在的資料夾也標示出來
-    const activeId = r.view === 'home' ? 'home' : r.view === 'keywords' ? 'keywords' : r.view === 'quickref' ? 'quickref' : (r.view === 'rules' || r.view === 'rule') ? 'browse' : r.view === 'browse' ? (r.p.length ? 'browse/' + r.p.slice(0, 3).join('/') : 'browse') : (r.view === 'armies' || r.view === 'army') ? 'armies' : 'browse';
+    const activeId = r.view === 'home' ? 'home' : r.view === 'keywords' ? 'keywords' : r.view === 'quickref' ? (r.part ? `qr/t/${r.topic}/${r.part}` : r.topic ? 'qr/t/' + r.topic : r.cat ? 'qr/c/' + r.cat : 'quickref') : (r.view === 'rules' || r.view === 'rule') ? 'browse' : r.view === 'browse' ? (r.p.length ? 'browse/' + r.p.slice(0, 3).join('/') : 'browse') : (r.view === 'armies' || r.view === 'army') ? 'armies' : 'browse';
     $('menu').replaceChildren(...menuItems(MENU, 0, activeId));
     renderHome();
   }
