@@ -201,7 +201,7 @@
         out.forEach((p) => {
           if (!p.rows) return;
           const h = p.rows.find((r) => r.k === 'head') || head;
-          p.nodes = [wide(tb) ? cardsNode(B, p.rows, h) : B.tableNode({ cols: tb.cols, rows: p.rows }, null)];
+          p.nodes = [B.tableNode({ cols: tb.cols, rows: h && !p.rows.includes(h) ? [h, ...p.rows] : p.rows }, null)];
           // 「主動動作 Targeted Actions(除了施法…)」括號裡的說明移到內容最上面
           const m = p.title.match(/^([^(（]+)[(（](.+)[)）]\s*$/);
           if (m) { p.title = m[1].trim(); p.nodes.unshift(el('p', { class: 'qr-cnote' }, m[2])); }
@@ -224,14 +224,11 @@
         });
         return;
       }
-      out.push({ title: sec.title, nodes: [wide(tb) ? cardsNode(B, tb.rows, head) : B.tableNode(tb, null)] });
+      out.push({ title: sec.title, nodes: [B.tableNode(tb, null)] });
     });
     return out;
   }
   // 主題頁：一段一個可展開的框（只有一段就直接展開）
-  // 寬表（5～8 欄，例如基礎動作、地形）在主題頁改成一列一張小卡：名稱＋「表頭：內容」
-  const headLabels = (head) => (head ? head.c.map((c) => (c.t || []).map((t) => String(t).split('\t')[0].trim()).join(' ')) : []);
-  // 一列 → 「表頭：內容」清單（第一欄是名稱，不重複列；空白或「-」的欄位略過）
   // 一欄裡只要有一格是長內容，整欄都當長內容（同一張表的卡片排法一致）
   const isShort = (c) => { const t = (c.t || []).map((x) => String(x).trim()).filter((x) => x && x !== '-'); return !c.table && !c.icon && t.length <= 1 && !(t[0] || '').includes('\t') && (t[0] || '').length <= 6; };
   function longCols(rows) {
@@ -253,16 +250,6 @@
     });
     return el('div', { class: 'qr-row' }, stats.length ? el('div', { class: 'qr-stats' }, stats) : null, long.length ? el('dl', { class: 'qr-dl' }, long) : null);
   }
-  function cardsNode(B, rows, head) {
-    const labels = headLabels(head);
-    const longs = longCols(rows);
-    return el('div', { class: 'qr-cards' }, rows.map((r) => {
-      if (r.k === 'head') return null;
-      if (r.k === 'note' || r.k === 'group') return el('p', { class: 'qr-cnote' }, B.kwInline(r.c.map((c) => (c.t || []).join(' ')).join(' ')));
-      return el('div', { class: 'qr-card' }, el('div', { class: 'qr-ctitle' }, (r.c[0].t || []).join(' ')), rowDl(B, r, labels, longs));
-    }));
-  }
-  const wide = (tb) => tb.cols >= 5 && tb.cols <= 8;
 
   function renderTopic(host, sec, opts) {
     const ps = parts(sec, opts);

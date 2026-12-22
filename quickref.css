@@ -66,3 +66,8 @@
   .qr-card { padding: 10px; }
   .qr-part > summary { padding: 12px 14px; font-size: 16px; }
 }
+/* 寬表：手機左右滑時第一欄（名稱）固定在左邊 */
+.qr-pbody .qr-tbl.qr-wide th:first-child, .qr-pbody .qr-tbl.qr-wide td:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface, var(--panel-bg, #fff)); }
+.qr-pbody .qr-tbl.qr-wide th:first-child { background: var(--surface-2, #ececea); }
+.qr-pbody .qr-tbl.qr-wide tr.qr-note td:first-child { position: static; }
+.qr-pbody > .qr-scroll + .qr-scroll, .qr-pbody > .qr-cnote + .qr-scroll { margin-top: 0; }
