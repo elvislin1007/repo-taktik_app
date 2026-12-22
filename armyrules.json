@@ -1081,6 +1081,25 @@
       "intro": "政權\n政權：此關鍵字可以替換成任何玩家所選擇的政權，選擇後可以使用該勢力的獨特能力、單位、升級和戰術。\n\n卡萊 (Khalai)\n達拉姆 (Daelaam)\n奈拉辛 (Nerazim)\n塔達林 (Tal’darim)\n淨化者 (Purifiers)\n聖堂武士階級 (Templar Caste)",
       "abilities": [],
       "tactics": []
+    },
+    {
+      "id": "ar-mxy2n1og",
+      "series": "星海爭霸",
+      "faction": "神族",
+      "subfaction": "達拉姆",
+      "name": "達拉姆(Daelaam)",
+      "intro": "",
+      "abilities": [
+        {
+          "name": "濟弱扶傾Dae’uhl",
+          "text": "友方達拉姆單位獲得減傷(1)。"
+        },
+        {
+          "name": "群體召回Mass Recall",
+          "text": "每場戰鬥一次，回合結束時，在場上任意位置放置標記，標記6”內友方達拉姆單位全部返回預備隊。"
+        }
+      ],
+      "tactics": []
     }
   ]
 }
