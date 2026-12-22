@@ -703,7 +703,7 @@
   }
 
   // ---------- 畫面切換 ----------
-  const views = ['edit', 'result', 'list', 'weapons', 'keywords', 'rules'];
+  const views = ['edit', 'result', 'list', 'weapons', 'keywords', 'rules', 'quickref'];
   function show(v) { views.forEach((x) => { document.getElementById('view-' + x).hidden = x !== v; }); window.scrollTo(0, 0); }
 
   function rerender() {
@@ -1472,6 +1472,39 @@
       if (e.status === 0 || e.status === 401 || e.status === 403) openSettings();
     }
   }
+  // ---------- 規則快查（quickref.json，只能看）：搜尋；[關鍵字] 點了跳到關鍵字頁 ----------
+  let qrdb = null, qrIdx = null, qrIdxOf = null;
+  function qrKwInline(str) {
+    const frag = document.createDocumentFragment();
+    if (kwdb && qrIdxOf !== kwdb) { qrIdx = KWX.buildIndex(kwdb); qrIdxOf = kwdb; }
+    String(str || '').split(/(\[[^\]]+\])/).forEach((part) => {
+      const m = part.match(/^\[([^\]]+)\]$/);
+      if (!m) { if (part) frag.append(part); return; }
+      const it = qrIdx ? KWX.lookup(qrIdx, m[1]) : null;
+      frag.append(it ? el('button', { type: 'button', class: 'kwlink', title: `看「${it.name}」`, onclick: async () => {
+        show('keywords'); if (!kwdb) await loadKwdb();
+        document.getElementById('kw-q').value = ''; editKw(it.id);
+      } }, m[1]) : el('span', { class: 'kwref' }, m[1]));
+    });
+    return frag;
+  }
+  function renderQr() {
+    const q = document.getElementById('qr-q').value;
+    const cnt = document.getElementById('qr-count');
+    if (!qrdb) { cnt.textContent = '讀取中…'; return; }
+    const r = window.TaktikQR.render(document.getElementById('qr-list'), qrdb, { q, kwInline: qrKwInline, iconBase: 'icons/qr/' });
+    cnt.textContent = q.trim() ? `找到 ${r.sections} 個主題、${r.rows} 列` : `${qrdb.title || '規則快查表'}・版本 ${qrdb.version || '—'}・${qrdb.sections.length} 個主題（只能看；要改請改 quickref.json 或給我新的 Word 檔）`;
+  }
+  document.getElementById('btn-quickref').addEventListener('click', async () => {
+    show('quickref');
+    renderQr();
+    ensureKwdb().then(() => { qrIdxOf = null; renderQr(); });
+    if (!qrdb) {
+      try { const r = await fetch('quickref.json', { cache: 'no-cache' }); if (r.ok) qrdb = await r.json(); } catch (e) { /* 沒網路 */ }
+      renderQr();
+    }
+  });
+  document.getElementById('qr-q').addEventListener('input', renderQr);
   document.getElementById('btn-keywords').addEventListener('click', async () => { show('keywords'); if (!kwdb) await loadKwdb(); });
   // ---------- 陣營／子陣營規則與戰術技能（armyrules.json）：玩家端可查 ----------
   // 一筆＝一個陣營（子陣營空白）或一個子陣營：前言、能力（含指揮官能力）、戰術技能；系列空白＝所有系列共用

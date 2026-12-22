@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Noto+Serif+TC:wght@400;700&display=swap">
 <link rel="stylesheet" href="card.css?v=__BUILD__">
 <link rel="stylesheet" href="style.css?v=__BUILD__">
+<link rel="stylesheet" href="quickref.css?v=__BUILD__">
 </head>
 <body>
 <header class="topbar">
@@ -20,6 +21,7 @@
     <button type="button" id="btn-weapons">武器庫</button>
     <button type="button" id="btn-keywords">關鍵字</button>
     <button type="button" id="btn-rules">陣營／戰術</button>
+    <button type="button" id="btn-quickref">規則快查</button>
     <button type="button" id="btn-settings">GitHub 設定</button>
     <a class="navlink" href="player/">單位圖鑑</a>
   </nav>
@@ -206,6 +208,15 @@
       </form>
     </div>
   </section>
+  <section id="view-quickref" class="view" hidden>
+    <h2>規則快查</h2>
+    <div class="qr-wrap">
+      <input id="qr-q" type="search" placeholder="搜尋規則：衝鋒、閃避、擦傷、壓制…" autocomplete="off" aria-label="搜尋規則快查表">
+      <p id="qr-count" class="hint" role="status"></p>
+      <div id="qr-list"></div>
+    </div>
+  </section>
+
   <section id="view-keywords" class="view" hidden>
     <h2>關鍵字資料庫</h2>
     <div class="kw-layout">
@@ -266,6 +277,7 @@
 <script src="calc.js?v=__BUILD__"></script>
 <script src="repo.js?v=__BUILD__"></script>
 <script src="cardview.js?v=__BUILD__"></script>
+<script src="quickref.js?v=__BUILD__"></script>
 <script src="app.js?v=__BUILD__"></script>
 </body>
 </html>

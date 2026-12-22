@@ -1,0 +1,29 @@
+/* 規則快查表（圖鑑、設計端共用）。顏色沿用各自頁面的變數 */
+.qr-toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+.qr-chip { font: inherit; font-size: 14px; padding: 5px 11px; border-radius: 16px; cursor: pointer;
+  border: 1px solid var(--line, var(--panel-border, #ccc)); background: var(--surface, var(--panel-bg, #fff)); color: inherit; }
+.qr-chip:hover, .qr-chip:focus-visible { border-color: var(--accent, #1f5f99); color: var(--accent, #1f5f99); }
+.qr-sec { margin: 0 0 16px; padding: 12px 14px 14px; border-radius: 10px; scroll-margin-top: 70px;
+  background: var(--surface, var(--panel-bg, #fff)); border: 1px solid var(--line, var(--panel-border, #ccc)); }
+.qr-h { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
+.qr-en { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--muted, #666); }
+.qr-p { margin: 8px 0; font-size: 14.5px; }
+.qr-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.qr-tbl { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+.qr-tbl.qr-wide { min-width: 640px; }
+.qr-tbl th, .qr-tbl td { border: 1px solid var(--line, var(--panel-border, #ccc)); padding: 5px 7px; vertical-align: top; text-align: left; }
+.qr-tbl th { background: var(--surface-2, rgba(127,127,127,.12)); font-weight: 700; white-space: nowrap; }
+.qr-tbl td:first-child { font-weight: 700; }
+.qr-tbl tr.qr-group td { background: var(--accent-soft, rgba(31,95,153,.12)); color: var(--accent, #1f5f99); font-weight: 800; font-size: 15px; }
+.qr-tbl tr.qr-note td { font-weight: 400; font-size: 13px; color: var(--muted, #666); background: transparent; }
+.qr-tbl .qr-tbl { margin-top: 6px; font-size: 13.5px; }
+.qr-line + .qr-line { margin-top: 2px; }
+.qr-mod { display: flex; justify-content: space-between; gap: 10px; }
+.qr-modv { font-weight: 700; white-space: nowrap; }
+.qr-icon { display: block; width: 44px; height: 44px; margin: 0 auto 4px; }
+.qr-tbl td:first-child .qr-icon + .qr-line { text-align: center; }
+.qr-empty { color: var(--muted, #666); padding: 16px 0; }
+.qr-body mark { background: #ffe066; color: #000; border-radius: 2px; padding: 0 1px; }
+.qr-body .kwlink { all: unset; color: var(--accent, #1f5f99); border-bottom: 1.5px dashed currentColor; cursor: pointer; }
+.qr-body .kwlink:focus-visible { outline: 2px solid var(--accent, #1f5f99); }
+.qr-meta { font-size: 13px; color: var(--muted, #666); margin: 2px 0 8px; }
