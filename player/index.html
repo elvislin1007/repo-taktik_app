@@ -51,9 +51,27 @@
     <div class="hero">
       <h1 id="home-title" class="hero-brand"><span class="b1">TAK</span><span class="b2">TIK</span></h1>
       <p class="hero-sub">Taktik 戰棋單位資料庫</p>
-      <a class="cta" href="#/units">瀏覽單位圖鑑</a>
+      <a class="cta" href="#/browse">瀏覽單位與陣營</a>
     </div>
     <div class="home-sections" id="home-sections"></div>
+  </section>
+
+  <!-- 單位與陣營：系列 › 陣營 › 子陣營 › 目錄 › 單位／規則／戰術 -->
+  <section id="screen-browse" class="screen" hidden aria-labelledby="bz-title">
+    <div class="pagehead">
+      <a class="icon-btn dark" id="bz-back" href="#/" aria-label="上一層">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <h2 id="bz-title">單位與陣營</h2>
+    </div>
+    <div class="toolbar">
+      <p class="scope bz-path" id="bz-path"></p>
+      <form class="search" id="bz-search" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="bz-q" type="search" placeholder="在這裡搜尋單位…" autocomplete="off" enterkeyhint="search" aria-label="搜尋單位">
+      </form>
+    </div>
+    <div class="list" id="bz-list"></div>
   </section>
 
   <!-- 單位圖鑑：列表 -->
@@ -239,5 +257,6 @@
 <script src="player.js?v=__BUILD__"></script>
 <script src="army.js?v=__BUILD__"></script>
 <script src="rules.js?v=__BUILD__"></script>
+<script src="browse.js?v=__BUILD__"></script>
 </body>
 </html>

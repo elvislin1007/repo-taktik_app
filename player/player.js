@@ -280,6 +280,7 @@
     if (h.startsWith('/army/')) return { view: 'army', id: decodeURIComponent(h.slice(6)) };
     if (h.startsWith('/rules')) return { view: 'rules', q: new URLSearchParams(h.split('?')[1] || '').get('q') || '' };
     if (h.startsWith('/rule/')) return { view: 'rule', id: decodeURIComponent(h.slice(6)) };
+    if (h === '/browse' || h.startsWith('/browse/')) return { view: 'browse', p: window.TaktikBrowse ? window.TaktikBrowse.parse(h) : [] };
     if (h.startsWith('/quickref')) return { view: 'quickref', q: new URLSearchParams(h.split('?')[1] || '').get('q') || '' };
     if (h.startsWith('/keywords')) return { view: 'keywords', q: new URLSearchParams(h.split('?')[1] || '').get('q') || '' };
     const [route0, query] = h.split('?');
@@ -405,14 +406,14 @@
   if ('ResizeObserver' in window) new ResizeObserver(fitCard).observe($('card-frame'));
 
   // ---------- 畫面切換 ----------
-  const SCREENS = ['home', 'list', 'unit', 'keywords', 'armies', 'army', 'rules', 'rule', 'quickref'];
+  const SCREENS = ['home', 'list', 'unit', 'keywords', 'armies', 'army', 'rules', 'rule', 'quickref', 'browse'];
   function showScreen(name) { SCREENS.forEach((x) => { $('screen-' + x).hidden = x !== name; }); }
   function route() {
     closeDrawer(false);
     const r = parseHash();
     if (r.view === 'unit') {
       if (!$('screen-unit').hidden) { renderUnit(r.path); return; }
-      if (!$('screen-list').hidden) listScroll = window.scrollY;
+      if (!$('screen-list').hidden || !$('screen-browse').hidden) listScroll = window.scrollY;
       showScreen('unit');
       renderUnit(r.path);
       document.title = `${$('unit-title').textContent}｜Taktik`;
@@ -433,6 +434,14 @@
       document.title = r.view === 'rules' ? '陣營規則｜Taktik' : `${$('rule-title').textContent}｜Taktik`;
       renderNav();
       if (!was || r.view === 'rule') window.scrollTo(0, 0);
+    } else if (r.view === 'browse') {
+      const back = $('screen-unit').hidden ? null : listScroll;
+      showScreen('browse');
+      const t = window.TaktikBrowse ? window.TaktikBrowse.render(r.p) : '';
+      document.title = `${t || '單位與陣營'}｜Taktik`;
+      renderNav();
+      if (back != null) window.scrollTo(0, back);
+      else window.scrollTo(0, 0);
     } else if (r.view === 'quickref') {
       const was = !$('screen-quickref').hidden;
       showScreen('quickref');
@@ -476,7 +485,10 @@
   let openedFromList = false;
   $('btn-back').addEventListener('click', () => {
     if (openedFromList) { openedFromList = false; history.back(); }
-    else go(listHash(listState), true);
+    else {
+      const u = units.find((x) => x.path === parseHash().path);
+      go(u && window.TaktikBrowse ? window.TaktikBrowse.unitsHash(u.segs) : '#/browse', true);
+    }
   });
 
   $('sort').addEventListener('change', (e) => go(listHash({ ...listState, s: e.target.value }), true));
@@ -485,24 +497,11 @@
   // ---------- 側邊選單 ----------
   // 之後新增功能（規則、武器圖鑑…）就在 MENU 加一項；children 回傳子項目（可以再有 children，一層層展開）
   const seriesList = () => [...new Set(units.map((u) => u.segs[0]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
-  // 依 units/ 的資料夾長出選單樹：系列 › 陣營 › 子陣營
-  function folderTree(prefix) {
-    const depth = prefix.length;
-    const next = [...new Set(units.filter((u) => prefix.every((g, i) => u.segs[i] === g) && u.segs.length > depth).map((u) => u.segs[depth]))]
-      .sort((a, b) => a.localeCompare(b, 'zh-Hant'));
-    return next.map((g) => {
-      const path = [...prefix, g];
-      const node = { id: 'units/' + path.join('/'), label: g, href: listHash({ p: path }) };
-      if (path.length < 3) node.children = () => folderTree(path); // 子陣營是最後一層
-      return node;
-    });
-  }
   const MENU = [
     { id: 'home', label: '首頁', href: '#/' },
-    { id: 'units', label: '單位圖鑑', href: '#/units', children: () => folderTree([]) },
+    { id: 'browse', label: '單位與陣營', href: '#/browse', children: () => (window.TaktikBrowse ? window.TaktikBrowse.menuTree() : []) },
     { id: 'quickref', label: '規則快查', href: '#/quickref' },
     { id: 'keywords', label: '關鍵字', href: '#/keywords' },
-    { id: 'rules', label: '陣營規則與戰術', href: '#/rules' },
     { id: 'armies', label: '組軍表', href: '#/armies' },
   ];
   const openSub = new Set();
@@ -527,7 +526,7 @@
   function renderNav() {
     const r = parseHash();
     // 目前所在的資料夾也標示出來
-    const activeId = r.view === 'home' ? 'home' : r.view === 'keywords' ? 'keywords' : r.view === 'quickref' ? 'quickref' : (r.view === 'rules' || r.view === 'rule') ? 'rules' : (r.view === 'armies' || r.view === 'army') ? 'armies' : (r.view === 'list' && r.p.length && !r.q ? 'units/' + r.p.join('/') : 'units');
+    const activeId = r.view === 'home' ? 'home' : r.view === 'keywords' ? 'keywords' : r.view === 'quickref' ? 'quickref' : (r.view === 'rules' || r.view === 'rule') ? 'browse' : r.view === 'browse' ? (r.p.length ? 'browse/' + r.p.slice(0, 3).join('/') : 'browse') : (r.view === 'armies' || r.view === 'army') ? 'armies' : 'browse';
     $('menu').replaceChildren(...menuItems(MENU, 0, activeId));
     renderHome();
   }
@@ -536,9 +535,10 @@
     const box = $('home-sections');
     if (!box) return;
     const n = units.length;
-    box.replaceChildren(el('a', { class: 'home-card', href: '#/units' },
-      el('div', { class: 'hc-title' }, '單位圖鑑'),
-      el('div', { class: 'hc-desc' }, status === 'loading' && !n ? '讀取中…' : `${n} 個單位・${seriesList().length} 個系列`),
+    const AR = window.TaktikRules;
+    box.replaceChildren(el('a', { class: 'home-card', href: '#/browse' },
+      el('div', { class: 'hc-title' }, '單位與陣營'),
+      el('div', { class: 'hc-desc' }, status === 'loading' && !n ? '讀取中…' : `${seriesList().length} 個系列・${n} 個單位${AR && AR.count() ? `・${AR.tacticCount()} 個戰術` : ''}`),
       el('div', { class: 'hc-go', 'aria-hidden': 'true' }, '›')),
     el('a', { class: 'home-card', href: '#/quickref' },
       el('div', { class: 'hc-title' }, '規則快查'),
@@ -547,10 +547,6 @@
     el('a', { class: 'home-card', href: '#/keywords' },
       el('div', { class: 'hc-title' }, '關鍵字'),
       el('div', { class: 'hc-desc' }, kwdb && kwdb.items ? `${kwVisible(kwdb).items.length} 個關鍵字・可搜尋` : '讀取中…'),
-      el('div', { class: 'hc-go', 'aria-hidden': 'true' }, '›')),
-    el('a', { class: 'home-card', href: '#/rules' },
-      el('div', { class: 'hc-title' }, '陣營規則與戰術'),
-      el('div', { class: 'hc-desc' }, window.TaktikRules && window.TaktikRules.count() ? `${window.TaktikRules.count()} 個陣營／子陣營・${window.TaktikRules.tacticCount()} 個戰術技能` : '讀取中…'),
       el('div', { class: 'hc-go', 'aria-hidden': 'true' }, '›')),
     el('a', { class: 'home-card', href: '#/armies' },
       el('div', { class: 'hc-title' }, '組軍表'),
@@ -596,14 +592,14 @@
   }
 
   // 組軍表（army.js）用的共用工具
-  window.__playerAPI = { el, store, CARD, catIndex, go, kwInline, get units() { return units; }, get catList() { return catList; } };
+  window.__playerAPI = { el, store, CARD, catIndex, go, kwInline, listHash, get units() { return units; }, get catList() { return catList; } };
 
   // ---------- 開始 ----------
   useBundle(store.get(BUNDLE_KEY, null));
   if (!location.hash) history.replaceState(null, '', '#/');
   renderNav();
   route();
-  sync().then(() => { const v = parseHash().view; if (v === 'unit' || v === 'army' || v === 'armies') route(); });
+  sync().then(() => { const v = parseHash().view; if (v === 'unit' || v === 'army' || v === 'armies' || v === 'browse') route(); });
   loadQuickref().then(() => { renderHome(); if (parseHash().view === 'quickref') route(); });
   loadKeywords().then(() => { renderHome(); const v = parseHash().view; if (v === 'unit' || v === 'keywords') route(); });
 
@@ -612,8 +608,8 @@
   window.addEventListener('DOMContentLoaded', () => {
     if (!window.TaktikRules) return;
     const v = parseHash().view;
-    if (v === 'rules' || v === 'rule') route();
-    window.TaktikRules.load().then(() => { renderHome(); const v2 = parseHash().view; if (v2 === 'rules' || v2 === 'rule' || v2 === 'unit') route(); });
+    if (v === 'rules' || v === 'rule' || v === 'browse') route();
+    window.TaktikRules.load().then(() => { renderHome(); const v2 = parseHash().view; if (v2 === 'rules' || v2 === 'rule' || v2 === 'unit' || v2 === 'browse') route(); });
   });
   window.addEventListener('load', () => { const v = parseHash().view; if (v === 'army' || v === 'armies') route(); renderHome(); });
 })();

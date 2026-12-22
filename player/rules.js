@@ -141,5 +141,5 @@
     history.replaceState(null, '', '#/rules' + (q.trim() ? '?q=' + encodeURIComponent(q.trim()) : ''));
     renderList(q);
   });
-  window.TaktikRules = { load, renderList, renderRule, forUnit, count: () => items().length, tacticCount: () => items().reduce((n, x) => n + (x.tactics || []).length, 0), factions: () => groups() };
+  window.TaktikRules = { rich, tacticCard, items, label, load, renderList, renderRule, forUnit, count: () => items().length, tacticCount: () => items().reduce((n, x) => n + (x.tactics || []).length, 0), factions: () => groups() };
 })();
