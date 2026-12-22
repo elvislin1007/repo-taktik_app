@@ -210,10 +210,19 @@
   </section>
   <section id="view-quickref" class="view" hidden>
     <h2>規則快查</h2>
-    <div class="qr-wrap">
-      <input id="qr-q" type="search" placeholder="搜尋規則：衝鋒、閃避、擦傷、壓制…" autocomplete="off" aria-label="搜尋規則快查表">
-      <p id="qr-count" class="hint" role="status"></p>
-      <div id="qr-list"></div>
+    <div class="kw-layout qr-layout">
+      <div class="kw-side">
+        <input id="qr-q" type="search" placeholder="搜尋規則：衝鋒、閃避、擦傷、壓制…" autocomplete="off" aria-label="搜尋規則快查表">
+        <div class="kw-side-actions">
+          <button type="button" id="qr-edit-cats">編輯分類</button>
+        </div>
+        <p id="qr-count" class="hint" role="status"></p>
+        <ul id="qr-tree" class="kw-list"></ul>
+      </div>
+      <div class="qr-main">
+        <h3 id="qr-main-title"></h3>
+        <div id="qr-list"></div>
+      </div>
     </div>
   </section>
 

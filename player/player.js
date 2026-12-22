@@ -174,13 +174,19 @@
   // ---------- 規則快查（quickref.json）：只能看，可搜尋 ----------
   const QR_KEY = 'taktik-quickref-v1';
   let qrdb = store.get(QR_KEY, null);
+  // 分類（設計端「編輯分類」存的 quickrefcats.json）
+  const QRC_KEY = 'taktik-quickrefcats-v1';
+  const applyQrCats = (c) => { if (c && window.TaktikQR) window.TaktikQR.setCats(c.cats); };
+  applyQrCats(store.get(QRC_KEY, null));
   async function loadQuickref() {
+    const cats = fetch('../quickrefcats.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((c) => { if (c) { store.set(QRC_KEY, c); applyQrCats(c); } }).catch(() => {});
     try {
       const r = await fetch('../quickref.json', { cache: 'no-cache' });
       if (!r.ok) throw new Error(r.status);
       qrdb = await r.json();
       store.set(QR_KEY, qrdb);
     } catch (e) { /* 沒網路就用上次的 */ }
+    await cats;
   }
   // #/quickref 分類（可搜尋）  #/quickref/c/<分類> 主題列表  #/quickref/t/<主題> 主題內容（可展開的小段）
   const qrNav = (href, title, desc) => el('li', null, el('a', { class: 'bz-row', href }, el('div', { class: 'row-main' },

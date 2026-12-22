@@ -155,16 +155,11 @@
   }
 
 
-  // ---------- 分類（原文件沒有分類，這裡自己分；沒列到的主題放「其他」） ----------
-  const CATS = [
-    { id: 'basics', title: '基本規則', en: 'Basics', secs: ['回合流程', '姿態', '能力測試', '狀態列表'] },
-    { id: 'actions', title: '動作與反應', en: 'Actions & Reactions', secs: ['基礎動作', '反應', '特殊動作'] },
-    { id: 'shooting', title: '攻擊與傷害', en: 'Attacking', secs: ['攻擊修正', '擊中部位表', '造傷擲骰', '特殊擲骰', '特殊攻擊'] },
-    { id: 'melee', title: '衝鋒與近戰', en: 'Assault & Melee', secs: ['衝鋒/近戰', '先攻值修正', '決鬥'] },
-    { id: 'artillery', title: '砲擊與轟炸', en: 'Artillery & Barrage', secs: ['砲擊', '轟炸'] },
-    { id: 'damage', title: '損傷表', en: 'Damage Tables', secs: ['載具損傷表', '巨獸損傷表'] },
-    { id: 'terrain', title: '地形與物件', en: 'Terrain', secs: ['地形&物件'] },
-  ];
+  // ---------- 分類（原文件沒有分類，自己分；沒列到的主題放「其他」）。主題用標題對應，Word 重新轉檔也不會亂 ----------
+  // 預設分類；quickrefcats.json（設計端「編輯分類」保存）讀到後用 setCats 換掉
+  let CATS = [{'id': 'basics', 'title': '基本規則', 'en': 'Basics', 'secs': ['回合流程', '姿態', '能力測試', '狀態列表']}, {'id': 'actions', 'title': '動作與反應', 'en': 'Actions & Reactions', 'secs': ['基礎動作', '反應', '特殊動作']}, {'id': 'shooting', 'title': '攻擊與傷害', 'en': 'Attacking', 'secs': ['攻擊修正', '擊中部位表', '造傷擲骰', '特殊擲骰', '特殊攻擊']}, {'id': 'melee', 'title': '衝鋒與近戰', 'en': 'Assault & Melee', 'secs': ['衝鋒/近戰', '先攻值修正', '決鬥']}, {'id': 'artillery', 'title': '砲擊與轟炸', 'en': 'Artillery & Barrage', 'secs': ['砲擊', '轟炸']}, {'id': 'damage', 'title': '損傷表', 'en': 'Damage Tables', 'secs': ['載具損傷表', '巨獸損傷表']}, {'id': 'terrain', 'title': '地形與物件', 'en': 'Terrain', 'secs': ['地形&物件']}];
+  function setCats(list) { if (Array.isArray(list) && list.length) CATS = list; }
+  const getCats = () => JSON.parse(JSON.stringify(CATS));
   function categories(data) {
     const secs = (data && data.sections) || [];
     const used = new Set();
@@ -223,5 +218,5 @@
     return ps.length;
   }
 
-  global.TaktikQR = { render, countRows, categories, parts, renderTopic };
+  global.TaktikQR = { render, countRows, categories, parts, renderTopic, setCats, getCats };
 })(window);

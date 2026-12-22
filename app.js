@@ -1472,8 +1472,8 @@
       if (e.status === 0 || e.status === 401 || e.status === 403) openSettings();
     }
   }
-  // ---------- 規則快查（quickref.json，只能看）：搜尋；[關鍵字] 點了跳到關鍵字頁 ----------
-  let qrdb = null, qrIdx = null, qrIdxOf = null;
+  // ---------- 規則快查（quickref.json 內容只能看）：左邊分類 › 主題、右邊展開段；搜尋；[關鍵字] 點了跳到關鍵字頁 ----------
+  let qrdb = null, qrIdx = null, qrIdxOf = null, qrSel = null;
   function qrKwInline(str) {
     const frag = document.createDocumentFragment();
     if (kwdb && qrIdxOf !== kwdb) { qrIdx = KWX.buildIndex(kwdb); qrIdxOf = kwdb; }
@@ -1492,19 +1492,140 @@
     const q = document.getElementById('qr-q').value;
     const cnt = document.getElementById('qr-count');
     if (!qrdb) { cnt.textContent = '讀取中…'; return; }
-    const r = window.TaktikQR.render(document.getElementById('qr-list'), qrdb, { q, kwInline: qrKwInline, iconBase: 'icons/qr/' });
-    cnt.textContent = q.trim() ? `找到 ${r.sections} 個主題、${r.rows} 列` : `${qrdb.title || '規則快查表'}・版本 ${qrdb.version || '—'}・${qrdb.sections.length} 個主題（只能看；要改請改 quickref.json 或給我新的 Word 檔）`;
+    renderQrTree();
+    if (qrEditing) return;
+    const main = document.getElementById('qr-list');
+    const head = document.getElementById('qr-main-title');
+    const opts = { kwInline: qrKwInline, iconBase: 'icons/qr/' };
+    if (q.trim()) {
+      const r = window.TaktikQR.render(main, qrdb, Object.assign({ q }, opts));
+      head.textContent = '搜尋結果';
+      cnt.textContent = `找到 ${r.sections} 個主題、${r.rows} 列`;
+      return;
+    }
+    cnt.textContent = `${qrdb.title || '規則快查表'}・版本 ${qrdb.version || '—'}・${qrdb.sections.length} 個主題`;
+    const cats = window.TaktikQR.categories(qrdb);
+    const sec = qrdb.sections.find((s) => s.id === qrSel);
+    if (!sec) {
+      head.textContent = '從左邊選一個主題';
+      main.replaceChildren(el('p', { class: 'hint' }, '左邊依分類列出所有主題；上方搜尋會直接列出符合的表格列。按「編輯分類」可以新增、改名、排序分類，或把主題移到別的分類（圖鑑也會跟著變）。'));
+      return;
+    }
+    const cat = cats.find((c) => c.list.includes(sec));
+    head.textContent = `${cat ? `${cat.no}.${cat.list.indexOf(sec) + 1} ` : ''}${sec.title}`;
+    window.TaktikQR.renderTopic(main, sec, opts);
   }
+  // 左邊：分類 › 主題
+  function renderQrTree() {
+    const ul = document.getElementById('qr-tree');
+    const q = document.getElementById('qr-q').value.trim();
+    ul.replaceChildren();
+    window.TaktikQR.categories(qrdb).forEach((c) => {
+      ul.append(el('li', { class: 'qr-tcat' }, `${c.no}. ${c.title}`));
+      c.list.forEach((s, i) => ul.append(el('li', null, el('button', { type: 'button', class: 'kw-item' + (s.id === qrSel && !q && !qrEditing ? ' current' : ''), onclick: () => {
+        qrSel = s.id; qrEditing = false; document.getElementById('qr-q').value = ''; renderQr();
+      } }, `${c.no}.${i + 1} ${s.title}`))));
+    });
+  }
+
+  // ---------- 編輯分類（存在 quickrefcats.json；主題用標題對應） ----------
+  const QRC_PATH = 'quickrefcats.json';
+  let qrEditing = false, qrCatsDraft = null;
+  async function fetchQrCats() {
+    let d = null;
+    try { d = await R.loadUnit(QRC_PATH); } catch (e) {
+      try { const r = await fetch(QRC_PATH, { cache: 'no-cache' }); if (r.ok) d = await r.json(); } catch (e2) { /* 用預設 */ }
+    }
+    return d && Array.isArray(d.cats) ? d : null;
+  }
+  function openQrCats() {
+    qrEditing = true;
+    qrCatsDraft = window.TaktikQR.getCats();
+    document.getElementById('qr-q').value = '';
+    renderQrTree();
+    renderQrCats();
+  }
+  function renderQrCats() {
+    const main = document.getElementById('qr-list');
+    document.getElementById('qr-main-title').textContent = '編輯分類';
+    const titles = qrdb.sections.map((s) => s.title);
+    const used = new Set(qrCatsDraft.flatMap((c) => c.secs));
+    const unassigned = titles.filter((t) => !used.has(t));
+    const move = (arr, i, d) => { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; renderQrCats(); };
+    // 主題的「移到」選單：其他分類，或「不分類」
+    const moveSel = (fromCat, t) => {
+      const sel = el('select', { 'aria-label': `把「${t}」移到`, onchange: () => {
+        const to = sel.value;
+        if (fromCat) fromCat.secs = fromCat.secs.filter((x) => x !== t);
+        if (to !== '') qrCatsDraft[Number(to)].secs.push(t);
+        renderQrCats();
+      } }, el('option', { value: '__' }, '移到…'), qrCatsDraft.map((c, i) => (c === fromCat ? null : el('option', { value: String(i) }, `${i + 1}. ${c.title || '（未命名）'}`))), fromCat ? el('option', { value: '' }, '不分類（放「其他」）') : null);
+      return sel;
+    };
+    const box = el('div', { class: 'qrc' });
+    qrCatsDraft.forEach((c, ci) => {
+      const card = el('div', { class: 'qrc-cat' },
+        el('div', { class: 'qrc-head' },
+          el('span', { class: 'qrc-no' }, `${ci + 1}.`),
+          el('input', { value: c.title, placeholder: '分類名稱', 'aria-label': '分類名稱', oninput: (e) => { c.title = e.target.value; } }),
+          el('input', { value: c.en || '', placeholder: 'English（可空白）', 'aria-label': '英文名稱', class: 'qrc-en', oninput: (e) => { c.en = e.target.value; } }),
+          el('button', { type: 'button', title: '往上', onclick: () => move(qrCatsDraft, ci, -1) }, '↑'),
+          el('button', { type: 'button', title: '往下', onclick: () => move(qrCatsDraft, ci, 1) }, '↓'),
+          el('button', { type: 'button', title: '刪除這個分類（裡面的主題變成不分類）', onclick: () => { if (!c.secs.length || confirm(`刪除「${c.title}」？裡面的主題會變成不分類（放在「其他」）。`)) { qrCatsDraft.splice(ci, 1); renderQrCats(); } } }, '刪除')),
+        el('ul', { class: 'qrc-secs' }, c.secs.map((t, si) => el('li', null,
+          el('span', { class: 'qrc-t' + (titles.includes(t) ? '' : ' missing') }, `${ci + 1}.${si + 1} ${t}`, titles.includes(t) ? null : '（快查表裡已經沒有這個主題）'),
+          el('button', { type: 'button', title: '往上', onclick: () => move(c.secs, si, -1) }, '↑'),
+          el('button', { type: 'button', title: '往下', onclick: () => move(c.secs, si, 1) }, '↓'),
+          moveSel(c, t)))),
+        c.secs.length ? null : el('p', { class: 'hint' }, '這個分類還沒有主題：用其他分類主題旁的「移到…」放進來。'));
+      box.append(card);
+    });
+    box.append(el('button', { type: 'button', class: 'qrc-add', onclick: () => {
+      qrCatsDraft.push({ id: 'c-' + Date.now().toString(36), title: '新分類', en: '', secs: [] });
+      renderQrCats();
+      const ins = main.querySelectorAll('.qrc-head input:not(.qrc-en)'); const last = ins[ins.length - 1]; if (last) { last.focus(); last.select(); }
+    } }, '＋ 新增分類'));
+    if (unassigned.length) box.append(el('div', { class: 'qrc-cat qrc-un' }, el('div', { class: 'qrc-head' }, el('b', null, '不分類（圖鑑裡放在最後的「其他」）')),
+      el('ul', { class: 'qrc-secs' }, unassigned.map((t) => el('li', null, el('span', { class: 'qrc-t' }, t), moveSel(null, t))))));
+    const msg = el('span', { class: 'save-msg', role: 'status' });
+    box.append(el('div', { class: 'qrc-actions' },
+      el('button', { type: 'button', class: 'primary', onclick: () => saveQrCats(msg) }, '保存分類'),
+      el('button', { type: 'button', onclick: () => { qrEditing = false; renderQr(); } }, '取消'), ' ', msg));
+    main.replaceChildren(box);
+  }
+  async function saveQrCats(msg) {
+    const fail = (t) => { msg.textContent = t; msg.className = 'save-msg err'; };
+    const cats = qrCatsDraft.map((c) => ({ id: c.id || 'c-' + Math.random().toString(36).slice(2, 8), title: text(c.title), en: text(c.en), secs: c.secs.slice() }));
+    if (cats.some((c) => !c.title)) return fail('每個分類都要有名稱。');
+    if (!(await pageIsCurrent())) return fail(STALE_MSG.replace('；你填的內容已存成草稿，重新整理後按上方「繼續上次草稿」就會回來', ''));
+    msg.textContent = '保存中…'; msg.className = 'save-msg';
+    try {
+      const res = await R.saveFile(QRC_PATH, { version: 1, cats }, `規則快查分類：${cats.map((c) => c.title).join('、')}`);
+      window.TaktikQR.setCats(cats);
+      qrEditing = false;
+      renderQr();
+      const m2 = document.getElementById('qr-count');
+      m2.replaceChildren('分類已保存（圖鑑約 1 分鐘後更新） ', res.commitUrl ? el('a', { href: res.commitUrl, target: '_blank', rel: 'noopener' }, '看這次 commit') : '');
+    } catch (e) {
+      fail(`保存失敗：${e.message}`);
+      if (e.status === 0 || e.status === 401 || e.status === 403) openSettings();
+    }
+  }
+  document.getElementById('qr-edit-cats').addEventListener('click', () => { if (qrdb) openQrCats(); });
   document.getElementById('btn-quickref').addEventListener('click', async () => {
     show('quickref');
     renderQr();
-    ensureKwdb().then(() => { qrIdxOf = null; renderQr(); });
+    ensureKwdb().then(() => { qrIdxOf = null; if (!qrEditing) renderQr(); });
     if (!qrdb) {
-      try { const r = await fetch('quickref.json', { cache: 'no-cache' }); if (r.ok) qrdb = await r.json(); } catch (e) { /* 沒網路 */ }
+      const [d, c] = await Promise.all([
+        fetch('quickref.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        fetchQrCats()]);
+      if (c) window.TaktikQR.setCats(c.cats);
+      qrdb = d;
       renderQr();
     }
   });
-  document.getElementById('qr-q').addEventListener('input', renderQr);
+  document.getElementById('qr-q').addEventListener('input', () => { qrEditing = false; renderQr(); });
   document.getElementById('btn-keywords').addEventListener('click', async () => { show('keywords'); if (!kwdb) await loadKwdb(); });
   // ---------- 陣營／子陣營規則與戰術技能（armyrules.json）：玩家端可查 ----------
   // 一筆＝一個陣營（子陣營空白）或一個子陣營：前言、能力（含指揮官能力）、戰術技能；系列空白＝所有系列共用
