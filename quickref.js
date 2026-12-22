@@ -178,10 +178,8 @@
     return out;
   }
 
-  // 主題拆成可展開的小段：
-  //   文字段落 → 第一段「概要」；表格有分組列 → 一組一段；
-  //   一列就是一個項目的表（反應、狀態、步驟…）→ 一列一段；其他（擲骰表、地形表）→ 整張表一段
-  const PER_ROW = ['回合流程', '姿態', '狀態列表', '反應', '特殊動作', '特殊擲骰', '攻擊修正', '衝鋒/近戰', '決鬥', '砲擊'];
+  // 主題拆成可展開的小段：文字段落 → 第一段「概要」；表格有分組列（基礎動作）→ 一組一段；其他表格 → 整張表一段
+  const NO_SPLIT = ['姿態']; // 分組只是一項一項的（姿態），整張表放一起
   function parts(sec, opts) {
     const B = builder(opts);
     const out = [];
@@ -191,7 +189,7 @@
       if (!b.table) return;
       const tb = b.table;
       const head = tb.rows.find((r) => r.k === 'head');
-      if (tb.rows.some((r) => r.k === 'group')) {
+      if (!NO_SPLIT.includes(sec.title) && tb.rows.some((r) => r.k === 'group')) {
         let cur = null;
         tb.rows.forEach((r) => {
           if (r.k === 'group') { cur = { title: r.c.map((c) => c.t.join(' ')).join(' '), rows: [] }; out.push(cur); return; }
@@ -209,52 +207,15 @@
         });
         return;
       }
-      if (PER_ROW.includes(sec.title)) {
-        tb.rows.forEach((r) => {
-          if (r.k) return;
-          const first = r.c[0];
-          const title = (first.t || []).join(' ').replace(/\s+/g, ' ').trim() || sec.title;
-          let nodes;
-          if (tb.cols === 2 || r.c.length === 2) {
-            nodes = r.c.slice(1).map((c) => B.cellNode('div', c, { class: 'qr-cellbox' }));
-          } else {
-            nodes = [head ? rowDl(B, r, headLabels(head), longCols(tb.rows)) : B.tableNode({ cols: tb.cols, rows: [r] }, null)];
-          }
-          out.push({ title, icon: first.icon, nodes });
-        });
-        return;
-      }
       out.push({ title: sec.title, nodes: [B.tableNode(tb, null)] });
     });
     return out;
   }
   // 主題頁：一段一個可展開的框（只有一段就直接展開）
-  // 一欄裡只要有一格是長內容，整欄都當長內容（同一張表的卡片排法一致）
-  const isShort = (c) => { const t = (c.t || []).map((x) => String(x).trim()).filter((x) => x && x !== '-'); return !c.table && !c.icon && t.length <= 1 && !(t[0] || '').includes('\t') && (t[0] || '').length <= 6; };
-  function longCols(rows) {
-    const out = new Set();
-    rows.forEach((r) => { if (r.k) return; let col = 0; r.c.forEach((c) => { if (!isShort(c)) out.add(col); col += c.span || 1; }); });
-    return out;
-  }
-  function rowDl(B, r, labels, longs) {
-    const [first, ...rest] = r.c;
-    let col = first.span || 1;
-    const stats = [], long = [];
-    rest.forEach((c) => {
-      const at = col; const lab = labels[col] || ''; col += c.span || 1;
-      const t = (c.t || []).map((x) => String(x).trim()).filter((x) => x && x !== '-');
-      if (!t.length && !c.table) return;
-      // 短的數值（M、CON、3、STR 4…）排成一行小格子；長的說明照「表頭：內容」往下列
-      if (!(longs ? longs.has(at) : !isShort(c))) stats.push(el('span', { class: 'qr-stat' }, el('small', null, lab), el('b', null, B.kwInline(t[0]))));
-      else long.push(el('dt', null, lab), B.cellNode('dd', c));
-    });
-    return el('div', { class: 'qr-row' }, stats.length ? el('div', { class: 'qr-stats' }, stats) : null, long.length ? el('dl', { class: 'qr-dl' }, long) : null);
-  }
-
   function renderTopic(host, sec, opts) {
     const ps = parts(sec, opts);
     const iconBase = (opts && opts.iconBase) || 'icons/qr/';
-    host.replaceChildren(el('div', { class: 'qr-acc' }, ps.map((p) => el('details', { class: 'qr-part', open: ps.length === 1 || null },
+    host.replaceChildren(el('div', { class: 'qr-acc' }, ps.map((p) => el('details', { class: 'qr-part', open: ps.length <= 2 || null },
       el('summary', null, p.icon ? el('img', { class: 'qr-sicon', src: iconBase + p.icon + '.png', alt: '' }) : null, el('span', null, p.title)),
       el('div', { class: 'qr-pbody' }, p.nodes)))));
     return ps.length;
