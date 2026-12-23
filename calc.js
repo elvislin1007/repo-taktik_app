@@ -191,6 +191,9 @@
     tok = tok.replace(/（/g, '(').replace(/）/g, ')').trim();
     let m = tok.match(/^(.+?)\((.*)\)$/);
     if (m) return { name: m[1].trim(), arg: m[2].trim(), raw: tok };
+    // 「曲射-1」→ 名稱「曲射-」、X＝1（關鍵字表的 key 帶「-」）
+    m = tok.match(/^(.*[^\d\s+\-]-)\s*(\d+)$/);
+    if (m) return { name: m[1].trim(), arg: m[2], raw: tok, bare: true };
     m = tok.match(/^(.*?[^\d\s+\-])\s*(\d+\+?)[”"]?$/);
     if (m && m[1]) return { name: m[1].trim(), arg: m[2].trim(), raw: tok, bare: true };
     return { name: tok, arg: null, raw: tok };
