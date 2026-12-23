@@ -1111,7 +1111,7 @@
 
 
   // ---------- 系列／陣營／子陣營：可以打字，也可以按 ▾ 從已有的選（避免錯字）----------
-  let knownKeys = null; // [[系列, 陣營, 子陣營]]：已存單位＋已存武器＋武器種類清單
+  let knownKeys = null; // [[系列, 陣營, 子陣營]]：已存單位＋已存武器＋武器種類清單＋陣營規則
   async function loadKnownKeys() {
     if (!cats) await loadCats();
     if (!libItems) await loadLib(false);
@@ -1121,7 +1121,10 @@
       const segs = u.path.replace(/^units\//, '').split('/'); const d = u.data || {};
       return [d.series || segs[0], d.faction || segs[1], d.subfaction != null ? d.subfaction : segs[2]];
     });
+    let ar = ardb;
+    if (!ar) { try { ar = await fetchAr(); } catch (e) { /* 讀不到就不加 */ } }
     knownKeys = [...fromUnits, ...(libItems || []).map((x) => [x.series, x.faction, x.subfaction]),
+      ...((ar && ar.items) || []).filter((x) => x.faction).map((x) => [x.series, x.faction, x.subfaction]),
       ...Object.keys((cats && cats.weapons) || {}).map((k) => k.split('/'))].map((a) => a.map(text));
   }
   function comboValues(level, parents) {
@@ -1666,8 +1669,10 @@
   // 系列／陣營／子陣營的建議清單（武器分類、這個檔案裡已有的）：陣營只列這個系列的、子陣營只列這個系列＋陣營的
   function fillArDatalists() {
     if (!ardb) return;
-    const keys = Object.keys((cats && cats.weapons) || {}).map((k) => k.split('/'));
+    // 和單位編輯的 ▾ 同一份來源：已存單位、武器庫、武器種類清單，再加上陣營規則
+    const keys = (knownKeys || []).slice().concat(Object.keys((cats && cats.weapons) || {}).map((k) => k.split('/')));
     ardb.items.forEach((it) => keys.push([it.series, it.faction, it.subfaction]));
+    if (!knownKeys) loadKnownKeys().then(fillArDatalists).catch(() => {});
     const ser = text(arIn('series').value), fac = text(arIn('faction').value);
     const pick = (i, f) => [...new Set(keys.filter(f).map((k) => k[i]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
     arIn('series').list.replaceChildren(...pick(0, () => true).map((v) => el('option', { value: v })));
