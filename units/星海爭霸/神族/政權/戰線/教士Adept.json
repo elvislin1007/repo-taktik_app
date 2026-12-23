@@ -1,0 +1,172 @@
+{
+  "series": "星海爭霸",
+  "faction": "神族",
+  "subfaction": "政權",
+  "category": "戰線",
+  "name": "教士Adept",
+  "profiles": [
+    {
+      "name": "",
+      "keywords": "神族、政權、步兵、生物、戰線、幽能(Lv3)、能量護盾",
+      "stats": {
+        "M": "8",
+        "STR": "5",
+        "FS": "4",
+        "BS": "4",
+        "CON": "4",
+        "AGI": "3",
+        "PER": "4",
+        "INT": "4",
+        "WP": "5",
+        "DEF": "11/11",
+        "HP": "3/2",
+        "WT": "3"
+      }
+    }
+  ],
+  "composition": [
+    "1個教士配備：戰刃砲"
+  ],
+  "abilities": [
+    {
+      "text": "幽能存在Psionic Presense：此單位6”內友方[神族]單位可以重擲結果1的[命中]。「75」"
+    },
+    {
+      "text": "幽能法術Psionic Power：此單位掌握1個幽能法術（法術表待補）。「15」"
+    }
+  ],
+  "weapons": [
+    {
+      "type": "multi",
+      "name": "戰刃砲Glaive Cannon",
+      "rules": "",
+      "RNG": "",
+      "STR": "",
+      "D": "",
+      "AS": "",
+      "RL": "",
+      "modes": [
+        {
+          "icon": "ranged",
+          "name": "射擊Ranged",
+          "rules": "能量彈、鎖定1",
+          "RNG": "16",
+          "STR": "10",
+          "D": "1",
+          "AS": "2",
+          "RL": "-"
+        },
+        {
+          "icon": "melee",
+          "name": "近戰Melee",
+          "rules": "後攻1",
+          "RNG": "CC1",
+          "STR": "+6",
+          "D": "2",
+          "AS": "-1",
+          "RL": "-"
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "text": "此單位可以最多增加3個教士",
+      "pts": "每個195pts",
+      "sub": false
+    }
+  ],
+  "optionWeapons": [],
+  "result": {
+    "total": 195,
+    "steps": [
+      {
+        "label": "武器：戰刃砲Glaive Cannon ▶射擊Ranged",
+        "calc": "RNG 16、STR 10、D 1、AS ×2、無須裝填 ×1；規則 能量彈 +0.2、鎖定1 +0.1×1",
+        "value": ""
+      },
+      {
+        "label": "　算式",
+        "calc": "(18.4 + 0) × 1 × 0.8 × 1.3 × 2 × 1 × 1 = 38.27 → 取整",
+        "value": 40
+      },
+      {
+        "label": "武器：戰刃砲Glaive Cannon ▶近戰Melee（近戰）",
+        "calc": "CC1、STR +6（查 STR 11）、D 2、AS 稍慢 ×0.7；規則 後攻1 −0.2×1",
+        "value": ""
+      },
+      {
+        "label": "　算式",
+        "calc": "(22.4 + 0) × 2 × 1.3 × 1 × 0.8 × 0.7 × 1 = 32.61 → 取整",
+        "value": 35
+      },
+      {
+        "label": "　戰刃砲Glaive Cannon 合計",
+        "calc": "射擊取最高 40 ＋ 近戰取最高 35",
+        "value": 75
+      },
+      {
+        "label": "本體基數總和",
+        "calc": "STR5=4.4 + FS4=1.6 + BS4=1.6 + CON4=1.6 + AGI3=0.8 + PER4=1.6 + INT4=1.6 + WP5=3.2 + DEF11=11.6",
+        "value": 28
+      },
+      {
+        "label": "血量加乘",
+        "calc": "1 + (3 − 1) × 0.3",
+        "value": 1.6
+      },
+      {
+        "label": "速度加乘",
+        "calc": "1 + 8 × 0.05",
+        "value": 1.4
+      },
+      {
+        "label": "本體特規加成",
+        "calc": "無",
+        "value": 1
+      },
+      {
+        "label": "本體分數",
+        "calc": "28 × 1.6 × 1.4 × 1",
+        "value": 62.72
+      },
+      {
+        "label": "額外加成：法術視線24\"（神族）",
+        "calc": "X = 24 − 6 = 18；0.3 × 18（部隊）",
+        "value": 5.4
+      },
+      {
+        "label": "額外加成：幽能(Lv3)",
+        "calc": "法術算法：3 × 3（部隊）",
+        "value": 9
+      },
+      {
+        "label": "額外加成：能量護盾",
+        "calc": "護盾算法：A = 護盾DEF11 基數 11.6，B = 護盾HP 2；A × B（部隊）",
+        "value": 23.2
+      },
+      {
+        "label": "能力：幽能存在Psionic Presense",
+        "calc": "能力後面寫的 75 × 1/5（部隊，每個模型）",
+        "value": 15
+      },
+      {
+        "label": "能力：幽能法術Psionic Power",
+        "calc": "能力後面寫的 15 × 1/5（部隊，每個模型）",
+        "value": 3
+      },
+      {
+        "label": "1個教士",
+        "calc": "本體 62.72 + 額外 37.6 + 能力 18 + 武器（戰刃砲 75）= 193.32 → 195；× 1",
+        "value": 195
+      },
+      {
+        "label": "總分",
+        "calc": "195",
+        "value": 195
+      }
+    ],
+    "warnings": []
+  },
+  "savedAt": "2026-12-22T12:24:54.718Z"
+}

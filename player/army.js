@@ -17,7 +17,11 @@
   const save = () => store.set(KEY, armies);
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const findArmy = (id) => armies.find((a) => a.id === id);
-  const unitOf = (path) => P.units.find((u) => u.path === path);
+  // 單位搬過資料夾（例如補上子陣營）時，舊軍表用「同系列、同陣營、同檔名」找回來
+  const unitOf = (path) => P.units.find((u) => u.path === path) || (() => {
+    const a = String(path || '').split('/'); const file = a[a.length - 1];
+    return P.units.find((u) => { const b = u.path.split('/'); return b[b.length - 1] === file && b[1] === a[1] && b[2] === a[2]; });
+  })();
 
   // 選項 → 可以選的項目
   //   models：「此單位可以最多增加5個[X]」＋「每個150pts」→ 加人數（0～5）

@@ -1,0 +1,15 @@
+{
+  "type": "grenade",
+  "name": "破片手榴彈Frag Grenade",
+  "rules": "HE 3”",
+  "RNG": "8",
+  "STR": "7/7",
+  "D": "3/1",
+  "AS": "1",
+  "RL": "-",
+  "series": "光環",
+  "faction": "人類",
+  "subfaction": "勢力",
+  "category": "手榴彈",
+  "savedAt": "2026-12-07T12:00:00.000Z"
+}

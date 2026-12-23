@@ -24,14 +24,16 @@
     ...rules().filter((r) => r.series === s).map((r) => r.faction)]);
   const realSubs = (s, f) => uniq([...api.units.filter((u) => u.segs[0] === s && u.segs[1] === f).map((u) => u.segs[2]),
     ...rules().filter((r) => r.faction === f && (!r.series || r.series === s)).map((r) => r.subfaction)]);
-  // 子陣營清單：有陣營共用的單位（或陣營沒有任何子陣營）就多一項「陣營共用」放最前面
+  // 通用子陣營（使用者定義）：組軍時才選定的代號，放最前面並註明
+  const GENERIC = ['戰團', '軍團', '盾衛團', '萬夫團', '陰謀團', '王朝', '勢力', '蟲群', '政權'];
+  // 子陣營清單：通用子陣營排最前；有子陣營空白的單位（或陣營沒有任何子陣營）就多一項「陣營共用」
   function subList(s, f) {
-    const subs = realSubs(s, f);
+    const subs = realSubs(s, f).sort((a, b) => (GENERIC.includes(a) ? 0 : 1) - (GENERIC.includes(b) ? 0 : 1) || zh(a, b));
     const shared = api.units.some((u) => u.segs[0] === s && u.segs[1] === f && !u.segs[2]);
     return shared || !subs.length ? [SHARED, ...subs] : subs;
   }
-  // 子陣營可以用：自己的單位＋陣營共用的單位
-  const unitsOf = (s, f, sf) => api.units.filter((u) => u.segs[0] === s && u.segs[1] === f && (!u.segs[2] || u.segs[2] === sf));
+  // 每個子陣營只列自己資料夾的單位（通用子陣營的單位不混進實際子陣營）
+  const unitsOf = (s, f, sf) => api.units.filter((u) => u.segs[0] === s && u.segs[1] === f && (sf === SHARED ? !u.segs[2] : u.segs[2] === sf));
   const unitsIn = (pre) => api.units.filter((u) => pre.every((g, i) => u.segs[i] === g));
   const rulesOf = (s, f, sf) => (AR() ? AR().forUnit([s, f, sf === SHARED ? '' : sf]) : []);
 
@@ -49,7 +51,7 @@
     el('div', { class: 'row-name' }, title), desc ? el('div', { class: 'row-path' }, desc) : null), chev()));
   const unitRow = (u, sf) => el('li', null, el('a', { class: 'unit-row', href: '#/unit/' + encodeURIComponent(u.path) },
     el('div', { class: 'row-main' },
-      el('div', { class: 'row-name' }, u.name, sf && sf !== SHARED && !u.segs[2] ? el('span', { class: 'bz-tag' }, '陣營共用') : null),
+      el('div', { class: 'row-name' }, u.name),
       u.keywords ? el('div', { class: 'row-kw' }, u.keywords) : null),
     el('div', { class: 'row-pts' }, u.total != null ? el('span', null, String(u.total), el('small', null, 'pts')) : '—')));
 
@@ -90,7 +92,7 @@
         const own = rules().filter((r) => r.faction === p[1] && (!r.series || r.series === p[0]) && (sf === SHARED ? !r.subfaction : r.subfaction === sf));
         const bits = [`${n} 個單位`];
         if (own.length) bits.push('有陣營規則');
-        ul.append(navRow(enc([p[0], p[1], sf]), subLabel(sf), sf === SHARED ? `所有子陣營都能用・${bits.join('・')}` : bits.join('・')));
+        ul.append(navRow(enc([p[0], p[1], sf]), subLabel(sf), sf === SHARED ? `子陣營空白的單位・${bits.join('・')}` : GENERIC.includes(sf) ? `通用子陣營（組軍時再選定）・${bits.join('・')}` : bits.join('・')));
       });
     } else if (p.length === 3) {
       const [s, f, sf] = p;
