@@ -83,7 +83,7 @@
     const box = $('armies-list');
     box.replaceChildren();
     if (!armies.length) {
-      box.append(el('div', { class: 'empty' }, el('h2', null, '還沒有軍表'), el('p', null, '按「＋ 新增軍表」開始組軍。軍表只存在這台裝置。')));
+      box.append(el('div', { class: 'empty' }, el('h2', null, '還沒有軍表')));
       return;
     }
     const ul = el('ul', { class: 'units' });

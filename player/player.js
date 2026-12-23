@@ -92,7 +92,6 @@
           const node = hit ? el('button', { type: 'button', class: 'kwlink', 'data-kw': hit.id }, x) : el('span', { class: 'kwref' }, x);
           return i ? ['、', node] : [node];
         })));
-      if (!String(it.text || '').trim()) body.push(el('p', { class: 'kws-note' }, '此單位適用以上關鍵字（算分時照這些特規算）。'));
     }
     $('kws-body').replaceChildren(...body, kwRich(it.text));
     $('kws-group').textContent = it.group || '';
@@ -430,10 +429,7 @@
     const AR = window.TaktikRules;
     const rules = AR ? AR.forUnit(u.segs) : [];
     if (rules.length) $('unit-meta').append(el('span', { class: 'unit-rules' }, '陣營規則：',
-      ...rules.flatMap((x, i) => [i ? '、' : '', el('a', { href: '#/rule/' + encodeURIComponent(x.id) }, x.subfaction || (x.faction ? `${x.faction}（陣營共用）` : x.series ? `${x.series}通用規則` : '通用戰術'))])), el('br'));
-    const saved = u.data.savedAt ? new Date(u.data.savedAt) : null;
-    // 玩家端只能看，不放任何編輯入口
-    if (saved) $('unit-meta').append(`最後保存：${saved.toLocaleDateString('zh-TW')}`);
+      ...rules.flatMap((x, i) => [i ? '、' : '', el('a', { href: '#/rule/' + encodeURIComponent(x.id) }, x.subfaction || (x.faction ? `${x.faction}（陣營共用）` : x.series ? `${x.series}通用規則` : '通用戰術'))])));
   }
   // 資料卡原本 540px 寬；手機上把卡片的寬度和字級變數（--card-w、--s）一起按比例縮小。
   // 不用 CSS zoom：iPhone Safari 的 zoom 只縮框不縮字，字會擠成一團。
@@ -595,15 +591,15 @@
       el('div', { class: 'hc-go', 'aria-hidden': 'true' }, '›')),
     el('a', { class: 'home-card', href: '#/quickref' },
       el('div', { class: 'hc-title' }, '規則快查'),
-      el('div', { class: 'hc-desc' }, qrdb && qrdb.sections ? `${qrdb.sections.length} 個主題・姿態、動作、測試、損傷表…可搜尋` : '讀取中…'),
+      el('div', { class: 'hc-desc' }, qrdb && qrdb.sections ? `${qrdb.sections.length} 個主題` : '讀取中…'),
       el('div', { class: 'hc-go', 'aria-hidden': 'true' }, '›')),
     el('a', { class: 'home-card', href: '#/keywords' },
       el('div', { class: 'hc-title' }, '關鍵字'),
-      el('div', { class: 'hc-desc' }, kwdb && kwdb.items ? `${kwVisible(kwdb).items.length} 個關鍵字・可搜尋` : '讀取中…'),
+      el('div', { class: 'hc-desc' }, kwdb && kwdb.items ? `${kwVisible(kwdb).items.length} 個關鍵字` : '讀取中…'),
       el('div', { class: 'hc-go', 'aria-hidden': 'true' }, '›')),
     el('a', { class: 'home-card', href: '#/armies' },
       el('div', { class: 'hc-title' }, '組軍表'),
-      el('div', { class: 'hc-desc' }, window.TaktikArmy && window.TaktikArmy.count() ? `${window.TaktikArmy.count()} 份軍表・存在這台裝置` : '挑單位組軍、算總分、匯出 PDF'),
+      el('div', { class: 'hc-desc' }, window.TaktikArmy && window.TaktikArmy.count() ? `${window.TaktikArmy.count()} 份軍表` : '還沒有軍表'),
       el('div', { class: 'hc-go', 'aria-hidden': 'true' }, '›')));
   }
 

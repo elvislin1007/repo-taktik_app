@@ -92,14 +92,14 @@
         const own = rules().filter((r) => r.faction === p[1] && (!r.series || r.series === p[0]) && (sf === SHARED ? !r.subfaction : r.subfaction === sf));
         const bits = [`${n} 個單位`];
         if (own.length) bits.push('有陣營規則');
-        ul.append(navRow(enc([p[0], p[1], sf]), subLabel(sf), sf === SHARED ? `子陣營空白的單位・${bits.join('・')}` : GENERIC.includes(sf) ? `通用子陣營（組軍時再選定）・${bits.join('・')}` : bits.join('・')));
+        ul.append(navRow(enc([p[0], p[1], sf]), subLabel(sf), GENERIC.includes(sf) ? `通用子陣營・${bits.join('・')}` : bits.join('・')));
       });
     } else if (p.length === 3) {
       const [s, f, sf] = p;
       title = sf === SHARED ? f : sf;
       const us = unitsOf(s, f, sf), rs = rulesOf(s, f, sf);
       const nA = rs.reduce((n, r) => n + (r.abilities || []).length, 0), nT = rs.reduce((n, r) => n + (r.tactics || []).length, 0);
-      ul.append(navRow(enc([...p, 'units']), '單位', `${us.length} 個單位・照類別分開`));
+      ul.append(navRow(enc([...p, 'units']), '單位', `${us.length} 個單位`));
       ul.append(navRow(enc([...p, 'abilities']), '陣營規則', `${nA} 個能力・${rs.filter((r) => (r.abilities || []).length).map(ruleLabel).join('、')}`));
       ul.append(navRow(enc([...p, 'tactics']), '戰術技能', `${nT} 個戰術`));
     } else {
