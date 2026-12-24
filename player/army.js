@@ -1,7 +1,7 @@
 // 組軍表（玩家端）：軍表存在這台裝置（localStorage），可以有很多份。
 // 單位不限系列／陣營；每個單位可以調人數（OPTIONS 的「最多增加N個…每個Xpts」）和勾選選項（分數自動加總）。
 // 規則檢查：分數上限、類別數量上下限（預設不限）、同一個「人物(獨特)」只能一個。
-// 匯出 PDF：開啟列印畫面（軍表＋每個單位的資料卡），用瀏覽器的「儲存為 PDF」。
+// 匯出：簡易版／詳細版（mine.js），開啟列印畫面用瀏覽器的「儲存為 PDF」。
 (function () {
   'use strict';
   const P = window.__playerAPI;
@@ -165,15 +165,9 @@
     if (a.series) row.append(sel('陣營', 'faction', L.factionList(a.series), '選擇陣營'));
     if (a.faction) { const subs = L.subs(a.series, a.faction); if (subs.length) row.append(sel('子陣營', 'subfaction', subs, '不選')); }
     const kids = [row];
-    const rs = armyRules(a);
-    if (a.faction && rs.length) {
-      const AR = window.TaktikRules;
-      kids.push(el('details', { class: 'af-rules' }, el('summary', null, `陣營規則（${rs.map(AR.label).join('、')}）`),
-        ...rs.map((r) => el('div', { class: 'af-rule' },
-          el('h4', null, AR.label(r), r.name ? el('span', { class: 'af-rname' }, `　${r.name}`) : null),
-          ...(r.abilities || []).map((x) => el('section', { class: 'ar-abil kws-body' }, el('h5', null, x.name), AR.rich(x.text))),
-          (r.tactics || []).length ? el('div', { class: 'ar-tacs' }, r.tactics.map(AR.tacticCard)) : null,
-          el('a', { class: 'unit-link', href: '#/rule/' + encodeURIComponent(r.id) }, '看完整規則')))));
+    const secs = a.faction && window.TaktikMine ? window.TaktikMine.ruleSections(a, 'h5') : [];
+    if (secs.length) {
+      secs.forEach((x) => kids.push(el('details', { class: 'af-rules' }, el('summary', null, x.title), el('div', { class: 'af-rule' }, ...x.nodes))));
     } else if (!a.faction) kids.push(el('p', { class: 'af-hint' }, '先選系列和陣營，加入單位時就只列這個陣營的單位。'));
     box.replaceChildren(...kids);
   }
@@ -363,44 +357,9 @@
   $('pick-q').addEventListener('input', drawPicker);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('pick-wrap').hidden) closePicker(); });
 
-  // ---------- 匯出 PDF（列印） ----------
-  function buildPrint() {
-    const a = cur;
-    const root = $('print-root');
-    root.replaceChildren();
-    const total = armyPts(a);
-    root.append(el('h1', { class: 'pr-title' }, a.name || '軍表'),
-      el('p', { class: 'pr-sub' }, `${a.faction ? `${a.series} › ${a.faction}${a.subfaction ? ' › ' + a.subfaction : ''}・` : ''}總分 ${fmt(total)} pts${a.cap ? ` ／ 上限 ${a.cap}` : ''}・${a.entries.length} 個單位・${new Date().toLocaleDateString('zh-TW')}`));
-    const probs = checks(a);
-    if (probs.length) root.append(el('ul', { class: 'pr-warn' }, probs.map((p) => el('li', null, '⚠ ' + p))));
-    const tbl = el('table', { class: 'pr-table' }, el('thead', null, el('tr', null, el('th', null, '類別'), el('th', null, '單位'), el('th', null, '選擇'), el('th', { class: 'n' }, 'pts'))));
-    const tb = el('tbody');
-    a.entries.slice().sort((x, y) => P.catIndex((unitOf(x.path) || {}).category) - P.catIndex((unitOf(y.path) || {}).category)).forEach((e) => {
-      const u = unitOf(e.path);
-      tb.append(el('tr', null, el('td', null, (u && u.category) || ''), el('td', null, u ? u.name : e.name), el('td', null, u ? summary(e, u).replace(u.segs.slice(0, 3).join(' › '), '') : ''), el('td', { class: 'n' }, fmt(entryPts(e) || 0))));
-    });
-    tb.append(el('tr', { class: 'pr-sum' }, el('td', { colspan: '3' }, '合計'), el('td', { class: 'n' }, fmt(total))));
-    tbl.append(tb);
-    root.append(tbl);
-    // 陣營規則（軍表選的系列／陣營／子陣營）
-    const rs = armyRules(a);
-    if (rs.length) {
-      const AR = window.TaktikRules;
-      root.append(el('div', { class: 'pr-rules' }, el('h2', null, '陣營規則'),
-        ...rs.map((r) => el('div', { class: 'pr-rule' }, el('h3', null, AR.label(r), r.name ? `　${r.name}` : ''),
-          ...(r.abilities || []).map((x) => el('section', { class: 'ar-abil kws-body' }, el('h5', null, x.name), AR.rich(x.text))),
-          (r.tactics || []).length ? el('div', { class: 'ar-tacs' }, r.tactics.map(AR.tacticCard)) : null))));
-    }
-    // 每個單位的資料卡（同一個單位只印一次）
-    const done = new Set();
-    a.entries.slice().sort((x, y) => P.catIndex((unitOf(x.path) || {}).category) - P.catIndex((unitOf(y.path) || {}).category)).forEach((e) => {
-      if (done.has(e.path)) return; done.add(e.path);
-      const u = unitOf(e.path);
-      if (!u) return;
-      root.append(el('div', { class: 'pr-card' }, CARD.render(u.data, null, { iconBase: '../icons/', total: u.total, showOptionWeapons: true })));
-    });
-  }
-  $('army-pdf-full').addEventListener('click', () => { if (cur && window.TaktikMine) window.TaktikMine.printDetailed(cur); });
+  // ---------- 匯出（列印）：簡易版／詳細版都在 mine.js ----------
+  $('army-pdf').addEventListener('click', () => { if (cur && window.TaktikMine) window.TaktikMine.printArmy(cur, false); });
+  $('army-pdf-full').addEventListener('click', () => { if (cur && window.TaktikMine) window.TaktikMine.printArmy(cur, true); });
   // 我的軍表：存進去（之後在「我的軍表」用電子版查閱）
   function drawMineBtn() {
     const b = $('army-mine');
@@ -412,15 +371,6 @@
     if (!cur) return;
     if (cur.mine) { P.go('#/mine/' + cur.id); return; }
     cur.mine = true; touch(cur); drawMineBtn();
-  });
-  $('army-pdf').addEventListener('click', () => {
-    if (!cur) return;
-    buildPrint();
-    document.body.classList.add('printing');
-    const done = () => { document.body.classList.remove('printing'); window.removeEventListener('afterprint', done); };
-    window.addEventListener('afterprint', done);
-    const go = () => { try { window.print(); } finally { setTimeout(() => { if (!matchMedia('print').matches) done(); }, 1000); } };
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(go, 200));
   });
 
   window.TaktikArmy = {

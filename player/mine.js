@@ -73,47 +73,113 @@
     return hit;
   }
 
-  // 一個軍表單位 → 換上選項後的資料卡
+  // ---------- 配備：選項改進單位構成 ----------
+  const itemBase = (s) => zhName(s).replace(/[(（*×].*$/, '');
+  const sameItem = (a, b) => { const x = itemBase(a), y = itemBase(b); return !!x && !!y && (x === y || (x.length >= 2 && y.length >= 2 && (x.startsWith(y) || y.startsWith(x)) && Math.abs(x.length - y.length) <= 2)); };
+  const lineCount = (l) => { const m = String(l).match(/^\s*(\d+)/); return m ? parseInt(m[1], 10) : 1; };
+  const equipOf = (l) => { const i = String(l).search(/配備\s*[：:]/); return i < 0 ? [] : String(l).slice(i).replace(/^配備\s*[：:]\s*/, '').split('、').map(text).filter(Boolean); };
+  const withEquip = (l, list) => { const i = String(l).search(/配備\s*[：:]/); return i < 0 ? `${l}配備：${list.join('、')}` : String(l).slice(0, i) + '配備：' + list.join('、'); };
+  // 選項標題 →（誰、換掉什麼、最多幾個）
+  function parseHead(h) {
+    h = text(h);
+    const rm = h.match(/(?:將|把)\s*(.+?)\s*替換/);
+    let olds = [], all = false;
+    if (rm) { olds = brackets(rm[1]); if (!olds.length) olds = [rm[1]]; all = /和/.test(rm[1]); }
+    const into = (h.match(/替換成\s*\[([^\]]+)\]\s*$/) || [])[1] || '';
+    const add = !rm ? ((h.match(/(?:配備|裝備)\s*\[([^\]]+)\]\s*(?:每個|$)/) || [])[1] || '') : '';
+    let pre = h.split(/可以|可將|可選|可配|都可/)[0];
+    pre = pre.replace(/此單位每有\s*\d+\s*個模型\s*[，,]?/, '');
+    const carrying = (pre.match(/配備\s*\[([^\]]+)\]\s*的模型/) || [])[1] || '';
+    pre = pre.replace(/(未|沒有)?(裝備|配備)\s*\[[^\]]+\]([和或]\[[^\]]+\])*(武器)?的?/g, '');
+    const who = brackets(pre)[0] || '';
+    const lim = (pre.match(/(?:最多)?\s*(\d+)\s*個/) || [])[1];
+    const every = /每個|任意|任何|每個模型都|此單位內每個|此模型/.test(pre) && !/每有/.test(pre);
+    return { olds, all, into, add, who, carrying, lim: lim ? parseInt(lim, 10) : null, every, isGear: !!rm || /配備|裝備|選擇/.test(h) };
+  }
+  // 把 k 個模型的配備換掉（一行人數比 k 多就拆成兩行）
+  function editGear(card, hd, item, k) {
+    const comp = card.composition;
+    let idx = -1;
+    const cand = comp.map((l, i) => i).filter((i) => {
+      const l = comp[i];
+      if (hd.who) return l.includes(itemBase(hd.who)) || l.includes(zhName(hd.who));
+      if (hd.carrying) return equipOf(l).some((x) => sameItem(x, hd.carrying));
+      if (hd.olds.length) return equipOf(l).some((x) => hd.olds.some((o) => sameItem(x, o)));
+      return /配備/.test(l);
+    });
+    if (!cand.length) return false;
+    idx = cand.reduce((b, i) => (lineCount(comp[i]) > lineCount(comp[b]) ? i : b), cand[0]);
+    const line = comp[idx];
+    let list = equipOf(line);
+    const olds = hd.all ? hd.olds : hd.olds.filter((o) => list.some((x) => sameItem(x, o))).slice(0, 1);
+    if (olds.length) {
+      let put = false;
+      list = list.flatMap((x) => { if (!olds.some((o) => sameItem(x, o))) return [x]; if (put) return []; put = true; return [item]; });
+      if (!put) list.push(item);
+    } else list.push(item);
+    const n = lineCount(line);
+    const nk = Math.min(k == null ? n : k, n);
+    const changed = withEquip(line, list);
+    if (nk >= n || !/^\s*\d+/.test(line)) comp[idx] = changed;
+    else { comp[idx] = line.replace(/^\s*\d+/, String(n - nk)); comp.splice(idx + 1, 0, changed.replace(/^\s*\d+/, String(nk))); }
+    return olds;
+  }
+
+  // 一個軍表單位 → 定案的資料卡（人數、配備、升級都改進卡裡，不留 OPTIONS）
   function appliedCard(e, u) {
     const card = JSON.parse(JSON.stringify(CARD.normalize(u.data)));
     const opts = A()._opts(u);
     const sel = e.sel || {};
     const raw = card.options;
-    const chosen = [];
-    const notes = []; // 套不上去的升級（寫進能力）
+    const notes = []; // 改不進數值／配備的（寫進能力）
+    const gone = []; // 被換掉的武器
     opts.forEach((o) => {
       const v = sel[o.i];
       if (!v || o.kind === 'head') return;
       const src = raw[o.i] || {};
+      const t = text(src.text);
       // 人數：單位構成那行的數字加上去
       if (o.kind === 'models') {
         const who = brackets(o.text)[0] || (o.text.match(/增加\s*\d+\s*個\s*([^\s，。]+)/) || [])[1] || '';
         const k = Math.max(0, card.composition.findIndex((c) => who && c.includes(zhName(who))));
         if (card.composition.length && /^\s*\d+/.test(card.composition[k])) card.composition[k] = card.composition[k].replace(/^\s*(\d+)/, (m, n) => String(parseInt(n, 10) + v));
-        else card.composition.push(`＋${v}個${who}`);
-        chosen.push({ text: `${text(o.text)}：＋${v}個`, pts: `${fmt(o.val * v)}pts`, sub: false });
+        else card.composition.push(`${v}個${who}`);
         return;
       }
-      // 選項標題（「士官可以將[爆彈手槍]替換成一個以下選項：」）跟著列出
-      if (o.sub) {
-        const head = raw[o.group];
-        if (head && !chosen.some((x) => x._g === o.group)) chosen.push({ text: text(head.text), pts: '', sub: false, _g: o.group });
-      }
-      const ptsTxt = o.kind === 'qty' ? `×${v}　${fmt(o.val * v)}pts` : (o.val ? `${fmt(o.val)}pts` : '免費');
-      chosen.push({ text: text(src.text), pts: ptsTxt, sub: !!o.sub });
       // 武器：選項名稱對到選項武器 → 加進武器表
-      const t = text(src.text);
       const name = t.split(/[：:]/)[0];
-      const cands = [name, ...brackets(name)].map(zhName).filter(Boolean);
+      const hd = parseHead(o.sub ? (raw[o.group] || {}).text : t);
+      const item = o.sub ? name.replace(/[。，]$/, '') : (hd.into || hd.add || brackets(name).slice(-1)[0] || '');
+      const cands = [name, item, ...brackets(name)].map(zhName).filter(Boolean);
       const ws = card.optionWeapons.filter((w) => { const z = zhName(w.name); return z && cands.some((c) => c === z || c.endsWith(z) || z === c.replace(/[(（].*$/, '')); });
       ws.forEach((w) => { if (!card.weapons.some((x) => zhName(x.name) === zhName(w.name))) card.weapons.push(JSON.parse(JSON.stringify(w))); });
-      // 升級：「名稱：效果」→ 能套的改數值／特規，套不上的寫進能力
+      // 升級：「名稱：效果」→ 能套的改數值／特規
       const eff = t.includes('：') ? t.slice(t.indexOf('：') + 1) : t;
-      const done = applyEffect(card, eff);
-      if (!done && !ws.length && t.includes('：')) notes.push(`【升級】${t}`);
+      if (t.includes('：') && applyEffect(card, eff)) return;
+      // 配備：改單位構成
+      if (hd.isGear && item && !t.includes('：')) {
+        const k = o.kind === 'qty' ? v : hd.lim != null ? hd.lim : hd.every ? null : 1;
+        const olds = editGear(card, hd, item, k);
+        if (olds) { gone.push(...olds); return; }
+      }
+      if (ws.length) return;
+      notes.push(t.includes('：') ? `【升級】${t}` : `【選項】${o.sub ? `${text((raw[o.group] || {}).text)}${t}` : t}`);
     });
+    // 換掉的武器：單位裡已經沒人拿 → 從武器表拿掉
+    gone.forEach((old) => {
+      if (card.composition.some((l) => equipOf(l).some((x) => sameItem(x, old)))) return;
+      card.weapons = card.weapons.filter((w) => !sameItem(w.name, old));
+    });
+    // 配備一樣的行合併（1個＋1個 → 2個）
+    const merged = [];
+    card.composition.forEach((l) => {
+      const rest = String(l).replace(/^\s*\d+/, '');
+      const j = /^\s*\d+/.test(l) ? merged.findIndex((x) => /^\s*\d+/.test(x) && x.replace(/^\s*\d+/, '') === rest) : -1;
+      if (j >= 0) merged[j] = String(lineCount(merged[j]) + lineCount(l)) + rest; else merged.push(l);
+    });
+    card.composition = merged;
     card.abilities = [...card.abilities, ...notes.map((x) => ({ text: x }))];
-    card.options = chosen.map(({ _g, ...x }) => x);
+    card.options = [];
     card.optionWeapons = [];
     return card;
   }
@@ -134,14 +200,23 @@
     return f;
   }
   const sorted = (a) => a.entries.slice().sort((x, y) => P.catIndex((A()._unitOf(x.path) || {}).category) - P.catIndex((A()._unitOf(y.path) || {}).category));
-  // 陣營規則區塊
-  function rulesBlock(a, Tag) {
+  // 規則分開放：通用規則、陣營規則、子陣營規則、戰術（通用／陣營／子陣營的戰術都放戰術）
+  function ruleSections(a, Tag) {
     const AR = window.TaktikRules;
-    return A()._rules(a).map((r) => el('div', { class: 'af-rule' },
-      el(Tag, null, AR.label(r), r.name ? el('span', { class: 'af-rname' }, `　${r.name}`) : null),
-      text(r.intro) ? el('div', { class: 'ar-intro kws-body' }, AR.rich(r.intro)) : null,
-      ...(r.abilities || []).map((x) => el('section', { class: 'ar-abil kws-body' }, el('h5', null, x.name), AR.rich(x.text))),
-      (r.tactics || []).length ? el('div', { class: 'ar-tacs' }, r.tactics.map(AR.tacticCard)) : null));
+    const rs = A()._rules(a);
+    const abil = (r) => !(r.abilities || []).length ? [] : [text(r.intro) ? el('div', { class: 'ar-intro kws-body' }, AR.rich(r.intro)) : null,
+      ...(r.abilities || []).map((x) => el('section', { class: 'ar-abil kws-body' }, el('h5', null, x.name), AR.rich(x.text)))].filter(Boolean);
+    const out = [];
+    const block = (key, title, list) => {
+      const nodes = list.flatMap((r) => { const b = abil(r); return b.length ? [...(list.length > 1 ? [el(Tag, { class: 'af-src' }, AR.label(r))] : []), ...b] : []; });
+      if (nodes.length) out.push({ key, title, nodes });
+    };
+    block('series', '通用規則', rs.filter((r) => !r.faction));
+    block('faction', `陣營規則：${a.faction}`, rs.filter((r) => r.faction && !r.subfaction));
+    block('sub', `子陣營規則：${a.subfaction}`, rs.filter((r) => r.subfaction));
+    const tacs = rs.filter((r) => (r.tactics || []).length).flatMap((r) => [el(Tag, { class: 'af-src' }, AR.label(r)), el('div', { class: 'ar-tacs' }, r.tactics.map(AR.tacticCard))]);
+    if (tacs.length) out.push({ key: 'tactics', title: '戰術', nodes: tacs });
+    return out;
   }
   // 用到的關鍵字（從畫好的資料卡、陣營規則裡的連結收集，連「包含」的也收）
   function glossary(nodes) {
@@ -159,8 +234,8 @@
     it.includes && it.includes.length ? el('p', { class: 'kws-inc' }, el('b', null, '包含：'), it.includes.join('、')) : null,
     P.kwRich(it.text));
 
-  // ---------- 詳細版（列印） ----------
-  function buildDetailed(a) {
+  // ---------- 匯出（列印）：簡易版＝總表＋定案的單位卡；詳細版＝再加上規則、戰術、關鍵字說明 ----------
+  function buildPrint(a, detailed) {
     const root = $('print-root');
     root.replaceChildren();
     const Ar = A();
@@ -179,13 +254,14 @@
     const cards = el('div', { class: 'pr-cards' }, el('h2', null, '單位'));
     sorted(a).forEach((e) => { const u = Ar._unitOf(e.path); if (u) cards.append(cardFrame(e, u, true)); });
     root.append(cards);
-    const rules = el('div', { class: 'pr-rules' }, el('h2', null, '陣營規則'), ...rulesBlock(a, 'h3'));
-    if (A()._rules(a).length) root.append(rules);
-    const kws = glossary([cards, rules]);
-    if (kws.length) root.append(el('div', { class: 'pr-rules pr-kws' }, el('h2', null, '關鍵字'), ...kws.map(kwEntry)));
+    if (!detailed) return;
+    const secs = ruleSections(a, 'h3').map((x) => el('div', { class: 'pr-rules pr-sec-' + x.key }, el('h2', null, x.title), ...x.nodes));
+    root.append(...secs);
+    const kws = glossary([cards, ...secs]);
+    if (kws.length) root.append(el('div', { class: 'pr-rules pr-kws' }, el('h2', null, '關鍵字說明'), ...kws.map(kwEntry)));
   }
-  function printDetailed(a) {
-    buildDetailed(a);
+  function printArmy(a, detailed) {
+    buildPrint(a, detailed);
     document.body.classList.add('printing');
     const done = () => { document.body.classList.remove('printing'); window.removeEventListener('afterprint', done); };
     window.addEventListener('afterprint', done);
@@ -224,7 +300,8 @@
         el('div', { class: 'mine-total' }, el('b', null, fmt(total)), a.cap ? ` / ${a.cap}` : '', el('small', null, ' pts'), `・${a.entries.length} 個單位`)),
       el('div', { class: 'army-btns' },
         el('a', { class: 'btn', href: '#/army/' + a.id }, '到組軍表修改'),
-        el('button', { type: 'button', onclick: () => printDetailed(a) }, '匯出 PDF')));
+        el('button', { type: 'button', onclick: () => printArmy(a, false) }, '匯出簡易版'),
+        el('button', { type: 'button', onclick: () => printArmy(a, true) }, '匯出詳細版')));
     const kids = [head];
     if (probs.length) kids.push(el('div', { class: 'notice army-warn' }, el('ul', null, probs.map((p) => el('li', null, p)))));
     // 單位：照類別，每個可以展開看套用選項後的資料卡
@@ -249,18 +326,19 @@
         el('button', { type: 'button', onclick: () => units.querySelectorAll('details').forEach((x) => { x.open = true; }) }, '全部展開'),
         el('button', { type: 'button', onclick: () => units.querySelectorAll('details').forEach((x) => { x.open = false; }) }, '全部收合')),
       units);
-    // 陣營規則
-    const rs = Ar._rules(a);
-    if (rs.length) kids.push(el('h2', { class: 'mine-sec' }, '陣營規則'), el('details', { class: 'af-rules' }, el('summary', null, rs.map(window.TaktikRules.label).join('、')), ...rulesBlock(a, 'h4')));
+    // 規則：通用、陣營、子陣營、戰術 各自一區（可收合）
+    const secs = ruleSections(a, 'h4');
+    if (secs.length) kids.push(el('h2', { class: 'mine-sec' }, '規則'));
+    secs.forEach((x) => kids.push(el('details', { class: 'af-rules' }, el('summary', null, x.key === 'tactics' ? `戰術（${x.nodes.filter((n) => n.classList.contains('ar-tacs')).reduce((s, n) => s + n.children.length, 0)}）` : x.title), el('div', { class: 'af-rule' }, ...x.nodes))));
     // 用到的關鍵字（點了看說明）
     const tmp = el('div');
     sorted(a).forEach((e) => { const u = Ar._unitOf(e.path); if (u) tmp.append(CARD.render(appliedCard(e, u), null, { iconBase: '../icons/', keywords: P.cardKeywords() })); });
-    tmp.append(...rulesBlock(a, 'h4'));
+    ruleSections(a, 'h4').forEach((x) => tmp.append(...x.nodes));
     const kws = glossary([tmp]);
     if (kws.length) kids.push(el('h2', { class: 'mine-sec' }, `關鍵字（${kws.length}）`),
       el('div', { class: 'mine-kwlist' }, kws.map((it) => el('button', { type: 'button', class: 'kwlink chip', 'data-kw': it.id }, it.name))));
     body.replaceChildren(...kids);
   }
 
-  window.TaktikMine = { renderList, renderView, appliedCard, printDetailed, _build: buildDetailed, count: () => mine().length };
+  window.TaktikMine = { renderList, renderView, appliedCard, printArmy, ruleSections, _build: buildPrint, count: () => mine().length };
 })();

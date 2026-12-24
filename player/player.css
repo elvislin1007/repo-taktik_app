@@ -413,4 +413,6 @@ h3.mine-cat { font-size: 14px; margin: 14px 0 6px; }
 .mine-kwlist { display: flex; flex-wrap: wrap; gap: 6px; }
 .mine-kwlist .kwlink.chip { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; background: var(--surface); text-decoration: none; }
 #army-mine.on { background: var(--accent-soft); }
-@media print { .pr-cards { break-before: page; } .pr-cards h2, .pr-kws h2 { font-size: 14pt; margin: 0 0 3mm; } .mine-kw { break-inside: avoid; margin: 0 0 3mm; font-size: 10pt; } .mine-kw h5 { margin: 0 0 1mm; font-size: 11pt; } .pr-kws { break-before: page; } .af-rule { border: 0; padding: 0; } }
+@media print { .pr-cards { break-before: page; } .pr-cards h2, .pr-kws h2 { font-size: 14pt; margin: 0 0 3mm; } .mine-kw { break-inside: avoid; margin: 0 0 3mm; font-size: 10pt; } .mine-kw h5 { margin: 0 0 1mm; font-size: 11pt; } .pr-kws { break-before: page; } .pr-rules { break-before: page; } .pr-rules .af-src { font-size: 11pt; margin: 3mm 0 2mm; } .af-rule { border: 0; padding: 0; } }
+.af-src { font-size: 13px; color: var(--muted); margin: 12px 0 6px; letter-spacing: .04em; }
+.af-rules + .af-rules { margin-top: 6px; }
