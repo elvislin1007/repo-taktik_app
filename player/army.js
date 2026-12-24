@@ -115,7 +115,7 @@
         el('a', { class: 'unit-row', href: '#/army/' + a.id, 'data-army': '1' },
           el('div', { class: 'row-main' },
             el('div', { class: 'row-name' }, a.name || '未命名軍表'),
-            el('div', { class: 'row-path' }, `${a.entries.length} 個單位${a.cap ? `・上限 ${a.cap}` : ''}${bad ? `・⚠ ${bad} 個問題` : ''}`)),
+            el('div', { class: 'row-path' }, `${a.faction ? `${a.faction}${a.subfaction ? '・' + a.subfaction : ''}・` : ''}${a.entries.length} 個單位${a.cap ? `・上限 ${a.cap}` : ''}${bad ? `・⚠ ${bad} 個問題` : ''}`)),
           el('div', { class: 'row-pts' + (a.cap && total > a.cap ? ' over' : '') }, el('span', null, fmt(total), el('small', null, 'pts')))),
         el('div', { class: 'army-li-actions' },
           el('button', { type: 'button', onclick: () => { const c = JSON.parse(JSON.stringify(a)); c.id = newId(); c.name = (a.name || '軍表') + '（複製）'; c.updatedAt = Date.now(); armies.push(c); save(); renderList(); } }, '複製'),
@@ -140,7 +140,40 @@
     $('army-name').value = cur.name || '';
     $('army-cap').value = cur.cap || '';
     renderLimits();
+    renderFaction();
     drawArmy();
+  }
+  // ---------- 陣營：系列 › 陣營 › 子陣營（軍表用的陣營規則；加單位時只列這個陣營） ----------
+  const LISTS = () => (window.TaktikBrowse && window.TaktikBrowse.lists) || null;
+  const armyRules = (a) => (a.faction && window.TaktikRules ? window.TaktikRules.forUnit([a.series, a.faction, a.subfaction || '']) : []);
+  function renderFaction() {
+    const box = $('army-faction');
+    const a = cur, L = LISTS();
+    if (!L) { box.replaceChildren(); return; }
+    const sel = (label, key, list, none) => {
+      const s = el('select', { 'aria-label': label, onchange: (ev) => {
+        a[key] = ev.target.value || '';
+        if (key === 'series') { a.faction = ''; a.subfaction = ''; }
+        if (key === 'faction') a.subfaction = '';
+        touch(a); renderFaction(); drawArmy();
+      } }, el('option', { value: '' }, none), ...list.map((x) => el('option', { value: x, selected: a[key] === x ? true : null }, x + (key === 'subfaction' && L.GENERIC.includes(x) ? '（通用）' : ''))));
+      return el('label', { class: 'af-sel' }, el('span', null, label), s);
+    };
+    const row = el('div', { class: 'af-row' }, sel('系列', 'series', L.seriesList(), '選擇系列'));
+    if (a.series) row.append(sel('陣營', 'faction', L.factionList(a.series), '選擇陣營'));
+    if (a.faction) { const subs = L.subs(a.series, a.faction); if (subs.length) row.append(sel('子陣營', 'subfaction', subs, '不選')); }
+    const kids = [row];
+    const rs = armyRules(a);
+    if (a.faction && rs.length) {
+      const AR = window.TaktikRules;
+      kids.push(el('details', { class: 'af-rules' }, el('summary', null, `陣營規則（${rs.map(AR.label).join('、')}）`),
+        ...rs.map((r) => el('div', { class: 'af-rule' },
+          el('h4', null, AR.label(r), r.name ? el('span', { class: 'af-rname' }, `　${r.name}`) : null),
+          ...(r.abilities || []).map((x) => el('section', { class: 'ar-abil kws-body' }, el('h5', null, x.name), AR.rich(x.text))),
+          (r.tactics || []).length ? el('div', { class: 'ar-tacs' }, r.tactics.map(AR.tacticCard)) : null,
+          el('a', { class: 'unit-link', href: '#/rule/' + encodeURIComponent(r.id) }, '看完整規則')))));
+    } else if (!a.faction) kids.push(el('p', { class: 'af-hint' }, '先選系列和陣營，加入單位時就只列這個陣營的單位。'));
+    box.replaceChildren(...kids);
   }
   function drawArmy() {
     const a = cur;
@@ -172,7 +205,7 @@
     const isOpen = open.has(e.uid);
     const head = el('div', { class: 'ae-head' },
       el('button', { type: 'button', class: 'ae-toggle', 'aria-expanded': String(isOpen), onclick: () => { if (open.has(e.uid)) open.delete(e.uid); else open.add(e.uid); drawArmy(); } },
-        el('span', { class: 'ae-name' }, u ? u.name : e.name), el('span', { class: 'ae-sum' }, summary(e, u))),
+        el('span', { class: 'ae-name' }, u ? u.name : e.name, u && u.segs[2] && u.segs[2] !== cur.subfaction ? el('span', { class: 'pick-sub other' }, u.segs[2]) : null), el('span', { class: 'ae-sum' }, summary(e, u))),
       el('span', { class: 'ae-pts' }, pts == null ? '—' : fmt(pts), el('small', null, 'pts')));
     const box = el('div', { class: 'army-entry' + (u ? '' : ' missing') }, head);
     if (isOpen && u) box.append(entryEditor(e, u));
@@ -270,17 +303,21 @@
       cur.entries.push({ uid: newId(), path: u.path, name: u.name, sel: {} }); touch(cur); drawPicker();
       $('pick-msg').textContent = `已加入：${u.name}`;
     } },
-    el('span', { class: 'pick-name' }, u.name, n ? el('span', { class: 'pick-n' }, ` ×${n}`) : null),
+    el('span', { class: 'pick-name' }, u.name, n ? el('span', { class: 'pick-n' }, ` ×${n}`) : null, u.segs[2] ? el('span', { class: 'pick-sub' + (cur.subfaction && u.segs[2] !== cur.subfaction ? ' other' : '') }, u.segs[2]) : null),
     el('span', { class: 'pick-pts' }, u.total != null ? `${u.total}pts` : '—'),
     el('span', { class: 'pick-add', 'aria-hidden': 'true' }, '＋')));
   }
   function drawPicker() {
+    // 軍表選了陣營 → 直接列這個陣營全部的單位（不分子陣營）；沒選 → 一層層點到陣營
+    if (cur.faction) pickPath = [cur.series, cur.faction];
+    else pickPath = pickPath.slice(0, 2);
     // 範圍若已經沒有單位（例如資料變了）就退回上一層
     while (pickPath.length && !P.units.some((u) => inPath(u, pickPath))) pickPath = pickPath.slice(0, -1);
     const q = $('pick-q').value.toLowerCase().split(/\s+/).filter(Boolean);
     // 麵包屑：全部 › 系列 › 陣營 › 子陣營（點哪一層就回到哪一層）
     const crumbs = $('pick-crumbs');
-    crumbs.replaceChildren(el('button', { type: 'button', class: 'crumb' + (pickPath.length ? '' : ' on'), onclick: () => { pickPath = []; drawPicker(); } }, '全部'),
+    if (cur.faction) crumbs.replaceChildren(el('span', { class: 'crumb on' }, `${cur.series} › ${cur.faction}${cur.subfaction ? `（${cur.subfaction}）` : ''}`));
+    else crumbs.replaceChildren(el('button', { type: 'button', class: 'crumb' + (pickPath.length ? '' : ' on'), onclick: () => { pickPath = []; drawPicker(); } }, '全部'),
       ...pickPath.flatMap((g, i) => [el('span', { class: 'crumb-sep', 'aria-hidden': 'true' }, '›'),
         el('button', { type: 'button', class: 'crumb' + (i === pickPath.length - 1 ? ' on' : ''), onclick: () => { pickPath = pickPath.slice(0, i + 1); drawPicker(); } }, g)]));
     const body = $('pick-body');
@@ -290,7 +327,7 @@
     $('pick-catbar').hidden = !pickCat;
     const LEVEL = ['系列', '陣營', '子陣營'];
     const next = [...new Set(inScope.map((u) => u.segs[pickPath.length]).filter(Boolean))].sort((x, y) => x.localeCompare(y, 'zh-Hant'));
-    if (!q.length && pickPath.length < 3 && next.length) {
+    if (!q.length && pickPath.length < 2 && next.length) {
       // 還沒到子陣營：列出下一層的資料夾；沒有子陣營的單位（只有系列 › 陣營）直接列在下面
       const direct = inScope.filter((u) => u.segs.length === pickPath.length)
         .sort((x, y) => P.catIndex(x.category) - P.catIndex(y.category) || x.name.localeCompare(y.name, 'zh-Hant'));
@@ -302,12 +339,14 @@
         })), ...(direct.length ? [el('p', { class: 'pick-level' }, '沒有子陣營的單位'), el('ul', { class: 'pick-list' }, direct.map(unitRow))] : []));
     } else {
       // 子陣營（或有搜尋）：列出單位，照類別分組
+      // 照類別分組；陣營內的子陣營寫在單位旁邊（軍表選的子陣營排前面）
+      const subRank = (u) => (!u.segs[2] ? 1 : u.segs[2] === cur.subfaction ? 0 : 2);
       const hits = inScope.filter((u) => q.every((w) => u.hay.includes(w)))
-        .sort((x, y) => x.segs.slice(0, 3).join('/').localeCompare(y.segs.slice(0, 3).join('/'), 'zh-Hant') || P.catIndex(x.category) - P.catIndex(y.category) || x.name.localeCompare(y.name, 'zh-Hant'));
+        .sort((x, y) => x.segs.slice(0, 2).join('/').localeCompare(y.segs.slice(0, 2).join('/'), 'zh-Hant') || P.catIndex(x.category) - P.catIndex(y.category) || subRank(x) - subRank(y) || (x.segs[2] || '').localeCompare(y.segs[2] || '', 'zh-Hant') || x.name.localeCompare(y.name, 'zh-Hant'));
       const ul = el('ul', { class: 'pick-list' });
       let lastHead = null;
       hits.forEach((u) => {
-        const where = pickPath.length >= 3 ? '' : u.segs.slice(pickPath.length, 3).join(' › ') + '　';
+        const where = pickPath.length >= 2 ? '' : u.segs.slice(pickPath.length, 2).join(' › ') + '　';
         const head = `${where}${u.category || '未分類'}`;
         if (head !== lastHead) { lastHead = head; ul.append(el('li', { class: 'cat-head' }, head)); }
         ul.append(unitRow(u));
@@ -329,7 +368,7 @@
     root.replaceChildren();
     const total = armyPts(a);
     root.append(el('h1', { class: 'pr-title' }, a.name || '軍表'),
-      el('p', { class: 'pr-sub' }, `總分 ${fmt(total)} pts${a.cap ? ` ／ 上限 ${a.cap}` : ''}・${a.entries.length} 個單位・${new Date().toLocaleDateString('zh-TW')}`));
+      el('p', { class: 'pr-sub' }, `${a.faction ? `${a.series} › ${a.faction}${a.subfaction ? ' › ' + a.subfaction : ''}・` : ''}總分 ${fmt(total)} pts${a.cap ? ` ／ 上限 ${a.cap}` : ''}・${a.entries.length} 個單位・${new Date().toLocaleDateString('zh-TW')}`));
     const probs = checks(a);
     if (probs.length) root.append(el('ul', { class: 'pr-warn' }, probs.map((p) => el('li', null, '⚠ ' + p))));
     const tbl = el('table', { class: 'pr-table' }, el('thead', null, el('tr', null, el('th', null, '類別'), el('th', null, '單位'), el('th', null, '選擇'), el('th', { class: 'n' }, 'pts'))));
@@ -341,6 +380,15 @@
     tb.append(el('tr', { class: 'pr-sum' }, el('td', { colspan: '3' }, '合計'), el('td', { class: 'n' }, fmt(total))));
     tbl.append(tb);
     root.append(tbl);
+    // 陣營規則（軍表選的系列／陣營／子陣營）
+    const rs = armyRules(a);
+    if (rs.length) {
+      const AR = window.TaktikRules;
+      root.append(el('div', { class: 'pr-rules' }, el('h2', null, '陣營規則'),
+        ...rs.map((r) => el('div', { class: 'pr-rule' }, el('h3', null, AR.label(r), r.name ? `　${r.name}` : ''),
+          ...(r.abilities || []).map((x) => el('section', { class: 'ar-abil kws-body' }, el('h5', null, x.name), AR.rich(x.text))),
+          (r.tactics || []).length ? el('div', { class: 'ar-tacs' }, r.tactics.map(AR.tacticCard)) : null))));
+    }
     // 每個單位的資料卡（同一個單位只印一次）
     const done = new Set();
     a.entries.slice().sort((x, y) => P.catIndex((unitOf(x.path) || {}).category) - P.catIndex((unitOf(y.path) || {}).category)).forEach((e) => {

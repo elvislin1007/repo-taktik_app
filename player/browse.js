@@ -171,5 +171,5 @@
     api.go(api.listHash({ p, q, s: 'cat' }));
   });
 
-  window.TaktikBrowse = { render, menuTree, unitsHash, parse: (h) => h.replace(/^\/browse\/?/, '').split('?')[0].split('/').filter(Boolean).map(decodeURIComponent) };
+  window.TaktikBrowse = { render, menuTree, unitsHash, lists: { seriesList, factionList, subs: (s, f) => realSubs(s, f).sort((a, b) => (GENERIC.includes(a) ? 0 : 1) - (GENERIC.includes(b) ? 0 : 1) || zh(a, b)), GENERIC }, parse: (h) => h.replace(/^\/browse\/?/, '').split('?')[0].split('/').filter(Boolean).map(decodeURIComponent) };
 })();

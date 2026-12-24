@@ -302,9 +302,9 @@ body.kw-open { overflow: hidden; }
 }
 .ae-opt input.one { border-radius: 50%; }
 /* 組軍表頁的內容跟其他頁一樣留左右邊距、限制寬度 */
-#screen-army > .army-bar, #screen-army > .army-rules, #screen-army > .army-warn, #screen-army > #army-body {
+#screen-army > .army-bar, #screen-army > .army-faction, #screen-army > .army-rules, #screen-army > .army-warn, #screen-army > #army-body {
   max-width: calc(var(--maxw) - 32px); margin-left: max(16px, env(safe-area-inset-left)); margin-right: max(16px, env(safe-area-inset-right)); }
-@media (min-width: 852px) { #screen-army > .army-bar, #screen-army > .army-rules, #screen-army > .army-warn, #screen-army > #army-body { margin-left: auto; margin-right: auto; } }
+@media (min-width: 852px) { #screen-army > .army-bar, #screen-army > .army-faction, #screen-army > .army-rules, #screen-army > .army-warn, #screen-army > #army-body { margin-left: auto; margin-right: auto; } }
 #screen-army > #army-body { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
 
 /* 加入單位：一層層點 */
@@ -377,3 +377,18 @@ h4.ar-sec { margin: 22px 0 10px; font-size: 13px; letter-spacing: .06em; color: 
 .bz-src .ar-name { margin-top: 0; }
 .bz-src .ar-name a { color: inherit; text-decoration: none; }
 .bz-from { margin: -4px 0 10px; color: var(--muted); font-size: 13px; }
+
+/* 組軍表：陣營 */
+.army-faction { margin: 10px 0; }
+.af-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.af-sel { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.af-sel select { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; min-width: 9em; }
+.af-hint { color: var(--muted); font-size: 13.5px; margin: 6px 0 0; }
+.af-rules { margin-top: 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.af-rules > summary { cursor: pointer; padding: 10px 12px; font-weight: 700; }
+.af-rule { padding: 4px 12px 12px; border-top: 1px solid var(--line); }
+.af-rule h4 { margin: 10px 0 8px; font-size: 16px; }
+.af-rname { color: var(--muted); font-weight: 400; font-size: 14px; }
+.pick-sub { display: inline-block; margin-left: 6px; font-size: 12px; padding: 1px 6px; border-radius: 6px; background: var(--surface-2); color: var(--muted); font-weight: 400; vertical-align: middle; }
+.pick-sub.other { background: var(--accent-soft); color: var(--fg); }
+@media print { .pr-rules { break-before: page; } .pr-rules h2 { font-size: 14pt; margin: 0 0 3mm; } .pr-rule h3 { font-size: 12pt; margin: 4mm 0 2mm; } }
