@@ -899,12 +899,42 @@
       "en": "Energy Barrier(X)",
       "aliases": [
         "能量屏障",
-        "Energy Barrier",
-        "粒子屏障",
-        "射線屏障",
-        "法術屏障"
+        "Energy Barrier"
       ],
-      "text": "依照屏障的發出點是模型或是指示物，X內範圍適用能量護盾特性。\n粒子護盾Particle Shield：視為能量護盾，並適用以下額外修正。\n可以無視非能量武器的擦傷結果。\n能量、能量彈、能量力場/劍刃攻擊視為直接穿透，即使S未高於護盾。\n粒子屏障(Particle Barrier) :破壞前屏障範圍內不允許單位通過。\n射線護盾Ray Shield：視為能量護盾，並適用以下額外修正。\n可以無視能量、能量彈、能量力場/劍刃的擦傷結果。\n非能量武器攻擊視為直接穿透，即使S未高於護盾。\n射線屏障(Ray Barrier) :破壞前屏障通過範圍移動-2”。\n法術護盾Magic Shield：通過法術施放的護盾，並適用以下額外修正。\n可以無視非法術攻擊的擦傷結果。\n法術護盾無法自我修復，每次對其維持恢復護盾1HP。\n法術屏障(Magic Barrier) : 破壞前屏障範圍內不允許敵方單位通過。"
+      "text": "依照屏障的發出點是模型或是指示物，完全X內範圍適用[能量護盾]特性。"
+    },
+    {
+      "id": "kw-particle-barrier",
+      "group": "通用關鍵字",
+      "name": "粒子屏障(X)",
+      "en": "Particle Barrier(X)",
+      "aliases": [
+        "粒子屏障",
+        "Particle Barrier"
+      ],
+      "text": "依照屏障的發出點是模型或是指示物，完全X內範圍適用[粒子護盾]特性。\n・破壞前屏障範圍內不允許單位通過。"
+    },
+    {
+      "id": "kw-ray-barrier",
+      "group": "通用關鍵字",
+      "name": "射線屏障(X)",
+      "en": "Ray Barrier(X)",
+      "aliases": [
+        "射線屏障",
+        "Ray Barrier"
+      ],
+      "text": "依照屏障的發出點是模型或是指示物，完全X內範圍適用[射線護盾]特性。\n・破壞前屏障通過範圍移動-2”。"
+    },
+    {
+      "id": "kw-magic-barrier",
+      "group": "通用關鍵字",
+      "name": "法術屏障(X)",
+      "en": "Magic Barrier(X)",
+      "aliases": [
+        "法術屏障",
+        "Magic Barrier"
+      ],
+      "text": "依照屏障的發出點是模型或是指示物，完全X內範圍適用[法術護盾]特性。\n・破壞前屏障範圍內不允許敵方單位通過。"
     },
     {
       "id": "kw044",
