@@ -25,7 +25,7 @@
     }
   ],
   "composition": [
-    "1個教士配備：戰刃砲"
+    "4個教士配備：戰刃砲"
   ],
   "abilities": [
     {
@@ -78,7 +78,7 @@
   ],
   "optionWeapons": [],
   "result": {
-    "total": 395,
+    "total": 905,
     "steps": [
       {
         "label": "武器：戰刃砲Glaive Cannon ▶射擊Ranged",
@@ -141,9 +141,9 @@
         "value": 23.2
       },
       {
-        "label": "1個教士",
-        "calc": "本體 62.72 + 額外 28.6 + 武器（戰刃砲 80）= 171.32 → 170；× 1",
-        "value": 170
+        "label": "4個教士",
+        "calc": "本體 62.72 + 額外 28.6 + 武器（戰刃砲 80）= 171.32 → 170；× 4",
+        "value": 680
       },
       {
         "label": "能力：幽能存在Psionic Presense",
@@ -157,8 +157,8 @@
       },
       {
         "label": "總分",
-        "calc": "170 + 能力 225",
-        "value": 395
+        "calc": "680 + 能力 225",
+        "value": 905
       }
     ],
     "warnings": []
