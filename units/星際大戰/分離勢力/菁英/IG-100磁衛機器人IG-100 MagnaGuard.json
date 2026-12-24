@@ -72,7 +72,7 @@
   "options": [
     {
       "text": "此單位可以最多增加5個[IG-100磁衛機器人]",
-      "pts": "每個175pts",
+      "pts": "每個170pts",
       "sub": false
     },
     {
@@ -93,7 +93,7 @@
   ],
   "savedAt": "2026-12-07T12:00:00.000Z",
   "result": {
-    "total": 175,
+    "total": 180,
     "steps": [
       {
         "label": "武器：精準雷射飛鏢Precision Laser Dart",
@@ -146,19 +146,19 @@
         "value": 5.4
       },
       {
-        "label": "能力：光劍偏轉Lightsaber Deflectio",
-        "calc": "能力後面寫的 10 × 1/5（部隊，每個模型）",
-        "value": 2
+        "label": "1個IG-100磁衛機器人",
+        "calc": "本體 81.12 + 額外 5.4 + 武器（精準雷射飛鏢 15、電杖 70）= 171.52 → 170；× 1",
+        "value": 170
       },
       {
-        "label": "1個IG-100磁衛機器人",
-        "calc": "本體 81.12 + 額外 5.4 + 能力 2 + 武器（精準雷射飛鏢 15、電杖 70）= 173.52 → 175；× 1",
-        "value": 175
+        "label": "能力：光劍偏轉Lightsaber Deflectio",
+        "calc": "能力後面寫的 10（整個單位一次）",
+        "value": 10
       },
       {
         "label": "總分",
-        "calc": "175",
-        "value": 175
+        "calc": "170 + 能力 10",
+        "value": 180
       }
     ],
     "warnings": [

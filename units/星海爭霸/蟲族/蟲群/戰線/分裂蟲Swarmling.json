@@ -50,13 +50,13 @@
   "options": [
     {
       "text": "此單位可以最多增加12個分裂蟲",
-      "pts": "每個30pts",
+      "pts": "每個25pts",
       "sub": false
     }
   ],
   "optionWeapons": [],
   "result": {
-    "total": 180,
+    "total": 175,
     "steps": [
       {
         "label": "武器：利爪Claws（近戰）",
@@ -99,19 +99,19 @@
         "value": 5.4
       },
       {
-        "label": "能力：代謝強化Metabolic Boost",
-        "calc": "能力後面寫的 25 × 1/5（部隊，每個模型）",
-        "value": 5
+        "label": "6個分裂蟲",
+        "calc": "本體 16.17 + 額外 5.4 + 武器（利爪 4）= 25.57 → 25；× 6",
+        "value": 150
       },
       {
-        "label": "6個分裂蟲",
-        "calc": "本體 16.17 + 額外 5.4 + 能力 5 + 武器（利爪 4）= 30.57 → 30；× 6",
-        "value": 180
+        "label": "能力：代謝強化Metabolic Boost",
+        "calc": "能力後面寫的 25（整個單位一次）",
+        "value": 25
       },
       {
         "label": "總分",
-        "calc": "180",
-        "value": 180
+        "calc": "150 + 能力 25",
+        "value": 175
       }
     ],
     "warnings": []

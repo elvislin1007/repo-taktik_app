@@ -50,13 +50,13 @@
   "options": [
     {
       "text": "此單位可以最多增加12個迅猛蟲",
-      "pts": "每個40pts",
+      "pts": "每個35pts",
       "sub": false
     }
   ],
   "optionWeapons": [],
   "result": {
-    "total": 240,
+    "total": 235,
     "steps": [
       {
         "label": "武器：利爪Claws（近戰）",
@@ -99,19 +99,19 @@
         "value": 5.4
       },
       {
-        "label": "能力：代謝強化Metabolic Boost",
-        "calc": "能力後面寫的 25 × 1/5（部隊，每個模型）",
-        "value": 5
+        "label": "6個迅猛蟲",
+        "calc": "本體 25.09 + 額外 5.4 + 武器（利爪 4）= 34.49 → 35；× 6",
+        "value": 210
       },
       {
-        "label": "6個迅猛蟲",
-        "calc": "本體 25.09 + 額外 5.4 + 能力 5 + 武器（利爪 4）= 39.49 → 40；× 6",
-        "value": 240
+        "label": "能力：代謝強化Metabolic Boost",
+        "calc": "能力後面寫的 25（整個單位一次）",
+        "value": 25
       },
       {
         "label": "總分",
-        "calc": "240",
-        "value": 240
+        "calc": "210 + 能力 25",
+        "value": 235
       }
     ],
     "warnings": []

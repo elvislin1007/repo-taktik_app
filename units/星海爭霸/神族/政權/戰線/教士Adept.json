@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "神族、政權、步兵、生物、戰線、幽能(Lv3)、能量護盾、龐大3",
+      "keywords": "神族、政權、步兵、生物、戰線、能量護盾、龐大3",
       "stats": {
         "M": "8",
         "STR": "5",
@@ -72,13 +72,13 @@
   "options": [
     {
       "text": "此單位可以最多增加3個教士",
-      "pts": "每個225pts",
+      "pts": "每個170pts",
       "sub": false
     }
   ],
   "optionWeapons": [],
   "result": {
-    "total": 225,
+    "total": 395,
     "steps": [
       {
         "label": "武器：戰刃砲Glaive Cannon ▶射擊Ranged",
@@ -136,34 +136,29 @@
         "value": 5.4
       },
       {
-        "label": "額外加成：幽能(Lv3)",
-        "calc": "法術算法：3 × 3（部隊）",
-        "value": 9
-      },
-      {
         "label": "額外加成：能量護盾",
         "calc": "護盾算法：A = 護盾DEF11 基數 11.6，B = 護盾HP 2；A × B（部隊）",
         "value": 23.2
       },
       {
+        "label": "1個教士",
+        "calc": "本體 62.72 + 額外 28.6 + 武器（戰刃砲 80）= 171.32 → 170；× 1",
+        "value": 170
+      },
+      {
         "label": "能力：幽能存在Psionic Presense",
-        "calc": "能力後面寫的 75 × 1/5（部隊，每個模型）",
-        "value": 15
+        "calc": "能力後面寫的 75（整個單位一次）",
+        "value": 75
       },
       {
         "label": "能力：幽能轉移Psionic Transfer",
-        "calc": "能力後面寫的 150 × 1/5（部隊，每個模型）",
-        "value": 30
-      },
-      {
-        "label": "1個教士",
-        "calc": "本體 62.72 + 額外 37.6 + 能力 45 + 武器（戰刃砲 80）= 225.32 → 225；× 1",
-        "value": 225
+        "calc": "能力後面寫的 150（整個單位一次）",
+        "value": 150
       },
       {
         "label": "總分",
-        "calc": "225",
-        "value": 225
+        "calc": "170 + 能力 225",
+        "value": 395
       }
     ],
     "warnings": []

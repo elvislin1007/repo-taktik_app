@@ -253,7 +253,7 @@
   ],
   "savedAt": "2026-12-15T12:00:00.000Z",
   "result": {
-    "total": 1045,
+    "total": 940,
     "steps": [
       {
         "label": "武器：M7S衝鋒槍M7S SMG",
@@ -371,11 +371,6 @@
         "value": 120
       },
       {
-        "label": "能力：破矛行動Operation: SPEARBREA",
-        "calc": "能力後面寫的 25（獨立）",
-        "value": 25
-      },
-      {
         "label": "〔奎茵準尉 Warrant Officer Quinn〕",
         "calc": "",
         "value": ""
@@ -414,11 +409,6 @@
         "label": "額外加成：領導(Lv2)",
         "calc": "Lv1 不算，30 × (2 − 1)（獨立）",
         "value": 30
-      },
-      {
-        "label": "能力：破矛行動Operation: SPEARBREA",
-        "calc": "能力後面寫的 25（獨立）",
-        "value": 25
       },
       {
         "label": "〔格魯斯軍醫 Medic Gruss〕",
@@ -461,11 +451,6 @@
         "value": 30
       },
       {
-        "label": "能力：破矛行動Operation: SPEARBREA",
-        "calc": "能力後面寫的 25（獨立）",
-        "value": 25
-      },
-      {
         "label": "〔特平下士 Corporal Turpin〕",
         "calc": "",
         "value": ""
@@ -499,11 +484,6 @@
         "label": "額外加成：熱視線(24”)（ODST）",
         "calc": "X = 24 − 6 = 18；0.3 × 18（獨立）",
         "value": 5.4
-      },
-      {
-        "label": "能力：破矛行動Operation: SPEARBREA",
-        "calc": "能力後面寫的 25（獨立）",
-        "value": 25
       },
       {
         "label": "〔斯帕克斯準下士 Lance Cpl. Sparks〕",
@@ -541,11 +521,6 @@
         "value": 5.4
       },
       {
-        "label": "能力：破矛行動Operation: SPEARBREA",
-        "calc": "能力後面寫的 25（獨立）",
-        "value": 25
-      },
-      {
         "label": "〔MQ-96”漢克” MQ-96 \"Hank\"〕",
         "calc": "",
         "value": ""
@@ -581,44 +556,44 @@
         "value": 5.4
       },
       {
-        "label": "能力：破矛行動Operation: SPEARBREA",
-        "calc": "能力後面寫的 25 × 1/5（部隊，每個模型）",
-        "value": 5
-      },
-      {
         "label": "1個沃恩少校",
-        "calc": "本體 67.5 + 額外 125.4 + 能力 25 + 武器（M7S衝鋒槍 20、M41 SPNKr 140、戰術刀 1、破片手榴彈 2）= 380.9 → 380；× 1",
-        "value": 380
+        "calc": "本體 67.5 + 額外 125.4 + 武器（M7S衝鋒槍 20、M41 SPNKr 140、戰術刀 1、破片手榴彈 2）= 355.9 → 355；× 1",
+        "value": 355
       },
       {
         "label": "1個奎茵準尉",
-        "calc": "本體 40.77 + 額外 35.4 + 能力 25 + 武器（M6C/SOCOM 20、戰術刀 1、破片手榴彈 2、目標定位器 50）= 174.17 → 175；× 1",
-        "value": 175
+        "calc": "本體 40.77 + 額外 35.4 + 武器（M6C/SOCOM 20、戰術刀 1、破片手榴彈 2、目標定位器 50）= 149.17 → 150；× 1",
+        "value": 150
       },
       {
         "label": "1個格魯斯軍醫",
-        "calc": "本體 29.07 + 額外 35.4 + 能力 25 + 武器（M7S衝鋒槍 20、戰術刀 1、破片手榴彈 2）= 112.47 → 110；× 1",
-        "value": 110
-      },
-      {
-        "label": "1個特平下士",
-        "calc": "本體 31.97 + 額外 5.4 + 能力 25 + 武器（M7S衝鋒槍 20、戰術刀 1、破片手榴彈 2）= 85.37 → 85；× 1",
+        "calc": "本體 29.07 + 額外 35.4 + 武器（M7S衝鋒槍 20、戰術刀 1、破片手榴彈 2）= 87.47 → 85；× 1",
         "value": 85
       },
       {
+        "label": "1個特平下士",
+        "calc": "本體 31.97 + 額外 5.4 + 武器（M7S衝鋒槍 20、戰術刀 1、破片手榴彈 2）= 60.37 → 60；× 1",
+        "value": 60
+      },
+      {
         "label": "1個斯帕克斯準下士",
-        "calc": "本體 30.42 + 額外 5.4 + 能力 25 + 武器（M99 SASR 140、戰術刀 1、破片手榴彈 2）= 203.82 → 205；× 1",
-        "value": 205
+        "calc": "本體 30.42 + 額外 5.4 + 武器（M99 SASR 140、戰術刀 1、破片手榴彈 2）= 178.82 → 180；× 1",
+        "value": 180
       },
       {
         "label": "1個MQ-96”漢克”",
-        "calc": "本體 56.58 + 額外 5.4 + 能力 5 + 武器（高能鐳射 25）= 91.98 → 90；× 1",
-        "value": 90
+        "calc": "本體 56.58 + 額外 5.4 + 武器（高能鐳射 25）= 86.98 → 85；× 1",
+        "value": 85
+      },
+      {
+        "label": "能力：破矛行動Operation: SPEARBREA",
+        "calc": "能力後面寫的 25（整個單位一次）",
+        "value": 25
       },
       {
         "label": "總分",
-        "calc": "沃恩少校 Major Vaughan 380×1 + 奎茵準尉 Warrant Officer Quinn 175×1 + 格魯斯軍醫 Medic Gruss 110×1 + 特平下士 Corporal Turpin 85×1 + 斯帕克斯準下士 Lance Cpl. Sparks 205×1 + MQ-96”漢克” MQ-96 \"Hank\" 90×1",
-        "value": 1045
+        "calc": "沃恩少校 Major Vaughan 355×1 + 奎茵準尉 Warrant Officer Quinn 150×1 + 格魯斯軍醫 Medic Gruss 85×1 + 特平下士 Corporal Turpin 60×1 + 斯帕克斯準下士 Lance Cpl. Sparks 180×1 + MQ-96”漢克” MQ-96 \"Hank\" 85×1 + 能力 25",
+        "value": 940
       }
     ],
     "warnings": []

@@ -66,7 +66,7 @@
   ],
   "optionWeapons": [],
   "result": {
-    "total": 355,
+    "total": 370,
     "steps": [
       {
         "label": "武器：酸性唾液Acid Saliva",
@@ -119,19 +119,19 @@
         "value": 5.4
       },
       {
-        "label": "能力：蟑螂再生Roach Regeneration",
-        "calc": "能力後面寫的 15 × 1/5（部隊，每個模型）",
-        "value": 3
+        "label": "1個蟑螂",
+        "calc": "本體 123.01 + 額外 5.4 + 武器（酸性唾液 185、利爪 40）= 353.41 → 355；× 1",
+        "value": 355
       },
       {
-        "label": "1個蟑螂",
-        "calc": "本體 123.01 + 額外 5.4 + 能力 3 + 武器（酸性唾液 185、利爪 40）= 356.41 → 355；× 1",
-        "value": 355
+        "label": "能力：蟑螂再生Roach Regeneration",
+        "calc": "能力後面寫的 15（整個單位一次）",
+        "value": 15
       },
       {
         "label": "總分",
-        "calc": "355",
-        "value": 355
+        "calc": "355 + 能力 15",
+        "value": 370
       }
     ],
     "warnings": []

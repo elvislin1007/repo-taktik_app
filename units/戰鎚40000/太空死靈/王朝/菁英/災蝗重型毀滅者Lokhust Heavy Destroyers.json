@@ -62,7 +62,7 @@
   "options": [
     {
       "text": "此單位可以最多增加2個[災蝗重型毀滅者]",
-      "pts": "每個505pts",
+      "pts": "每個495pts",
       "sub": false
     },
     {
@@ -72,7 +72,7 @@
     }
   ],
   "result": {
-    "total": 505,
+    "total": 545,
     "steps": [
       {
         "label": "武器：高斯毀滅砲Gauss Destructor",
@@ -115,19 +115,19 @@
         "value": 10.8
       },
       {
-        "label": "能力：毀滅天性Hardwired for Destru",
-        "calc": "能力後面寫的 50 × 1/5（部隊，每個模型）",
-        "value": 10
+        "label": "1個災蝗重型毀滅者",
+        "calc": "本體 140.45 + 額外 10.8 + 武器（高斯毀滅砲 345）= 496.25 → 495；× 1",
+        "value": 495
       },
       {
-        "label": "1個災蝗重型毀滅者",
-        "calc": "本體 140.45 + 額外 10.8 + 能力 10 + 武器（高斯毀滅砲 345）= 506.25 → 505；× 1",
-        "value": 505
+        "label": "能力：毀滅天性Hardwired for Destru",
+        "calc": "能力後面寫的 50（整個單位一次）",
+        "value": 50
       },
       {
         "label": "總分",
-        "calc": "505",
-        "value": 505
+        "calc": "495 + 能力 50",
+        "value": 545
       }
     ],
     "warnings": []

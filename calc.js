@@ -632,6 +632,17 @@
     else v = scoreWeapon(w.type === 'multi' ? Object.assign({}, w, { type: modeType(w) }) : w, null, out);
     return { score: v, warnings: out.warnings };
   }
+  // 能力分數：整個單位只加一次
+  function unitAbilities(card, out) {
+    let sum = 0;
+    (card.abilities || []).forEach((a) => {
+      const pa = parseAbility(a);
+      if (isNaN(pa.score) || !pa.score) return;
+      sum += pa.score;
+      out.steps.push({ label: `能力：${pa.text.split('：')[0].slice(0, 24)}`, calc: `能力後面寫的 ${pa.score}（整個單位一次）`, value: pa.score });
+    });
+    return sum;
+  }
   function parseAbility(a) {
     const raw = String((a && a.text) || '');
     const m = raw.match(ABIL_SCORE);
@@ -780,13 +791,8 @@
       else if (b.barrier) { const v = a * hp * b.barrier.m; model += v; out.steps.push({ label: `額外加成：護盾＋${b.barrier.tok}`, calc: `屏障算法：A = 護盾 4 面基數平均 (${vs.map(r2).join('+')})/4 = ${r2(a)}，B = 護盾HP ${hp}；A × B × (1 + ${b.barrier.x}/10)`, value: r2(v) }); }
       else { model += a * hp; out.steps.push({ label: '額外加成：護盾', calc: `A = 護盾 4 面基數平均 (${vs.map(r2).join('+')})/4 = ${r2(a)}，B = 護盾HP ${hp}；A × B`, value: r2(a * hp) }); }
     }
-    // 能力：載具算獨立，照寫的分數
-    (card.abilities || []).forEach((a) => {
-      const pa = parseAbility(a);
-      if (isNaN(pa.score) || !pa.score) return;
-      model += pa.score;
-      out.steps.push({ label: `能力：${pa.text.split('：')[0].slice(0, 24)}`, calc: `能力後面寫的 ${pa.score}（獨立）`, value: pa.score });
-    });
+    // 能力：整個單位算一次（使用者 2026-12-25），不乘台數
+    const vAbil = unitAbilities(card, out);
     // 組員：每名照步兵算式、先取整，× 人數；領導(LvX) 照部隊 6 × (X − 1)；全部 × 0.5
     let crewSum = 0;
     const crewDesc = [];
@@ -856,9 +862,9 @@
     model += wSum;
     const vkey = zhKey(card.name);
     const cnt = lineCount(card.composition, vkey, /^(\d+)\s*[台輛架門]/) || 1;
-    out.steps.push({ label: '每台', calc: `本體 ${r2(b.body)} + 額外 ${r2(b.extra)} + 其他（護盾、能力、組員）+ 武器 ${wSum}`, value: r2(model) });
-    const total = round5(model * cnt);
-    out.steps.push({ label: '總分', calc: cnt > 1 ? `${r2(model)} × ${cnt} 台` : `${r2(model)}`, value: total });
+    out.steps.push({ label: '每台', calc: `本體 ${r2(b.body)} + 額外 ${r2(b.extra)} + 其他（護盾、組員）+ 武器 ${wSum}`, value: r2(model) });
+    const total = round5(model * cnt + vAbil);
+    out.steps.push({ label: '總分', calc: `${cnt > 1 ? `${r2(model)} × ${cnt} 台` : `${r2(model)}`}${vAbil ? ` + 能力 ${r2(vAbil)}` : ''}`, value: total });
     out.total = total;
     out.profiles = [{ name: clean(p.name), strValue: b.strV, count: cnt, model: round5(model) }];
     out.modelCount = cnt;
@@ -916,16 +922,8 @@
       if (multi) out.steps.push({ label: `〔${clean(p.name) || '模型 ' + (idx + 1)}〕`, calc: '', value: '' });
       const b = scoreBody({ stats: p.stats || {}, keywords: p.keywords }, out);
       anyIndependent = anyIndependent || b.independent;
-      // 能力：輸入的是獨立模型的分數；部隊每個模型算 1/5（同額外加成 30X／6X），算進每個模型
-      let abil = 0;
-      const abilK = b.independent ? 1 : 0.2;
-      (card.abilities || []).forEach((a) => {
-        const pa = parseAbility(a);
-        const v = pa.score;
-        if (isNaN(v) || !v) return;
-        abil += v * abilK;
-        out.steps.push({ label: `能力：${pa.text.split('：')[0].slice(0, 24)}`, calc: b.independent ? `能力後面寫的 ${v}（獨立）` : `能力後面寫的 ${v} × 1/5（部隊，每個模型）`, value: r2(v * abilK) });
-      });
+      // 能力不算進每個模型：整個單位加一次（見下方 unitAbilities）
+      const abil = 0;
       return { p, b, abil };
     });
     if (perLine) {
@@ -990,8 +988,11 @@
       });
     });
 
+    // 能力：整個單位算一次（使用者 2026-12-25：5 人單位有 100 分能力＝加 100，不是 500；不分獨立／部隊）
+    const uAbil = unitAbilities(card, out);
+    unit += uAbil;
     const total = round5(unit);
-    out.steps.push({ label: '總分', calc: multi ? perProfile.map((x) => `${x.name} ${x.model}×${x.count}`).join(' + ') : `${unit}`, value: total });
+    out.steps.push({ label: '總分', calc: (multi ? perProfile.map((x) => `${x.name} ${x.model}×${x.count}`).join(' + ') : `${unit - uAbil}`) + (uAbil ? ` + 能力 ${r2(uAbil)}` : ''), value: total });
     out.total = total;
     out.profiles = perProfile;
     out.lineModels = lineModels;
