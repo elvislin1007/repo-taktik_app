@@ -1010,9 +1010,31 @@
       changed.push({ text: o.text, from: o.pts, to: `每個${hit.model}pts` });
       o.pts = `每個${hit.model}pts`;
     });
+    // 屏障裝備（使用者 2026-12-24：算出來的分數不一樣就直接改）：說明最後的「N」和同名選項的 pts 改成算出來的分數
+    [...(card.weapons || []), ...(card.optionWeapons || [])].forEach((w) => {
+      const v = barrierPts(w);
+      if (v == null) return;
+      const t = String(w.text || ''); const m = t.match(ABIL_SCORE);
+      if (!m || Number(m[1]) !== v) { const nt = (m ? t.slice(0, m.index) : t).replace(/\s+$/, '') + ` 「${v}」`; changed.push({ text: clean(w.name), from: m ? m[1] : '（沒寫）', to: String(v) }); w.text = nt; }
+      const key = zhKey(w.name);
+      (card.options || []).forEach((o) => {
+        if (!key || zhKey(o.text) !== key) return;
+        const pm = String(o.pts || '').match(/^\s*(\d+(?:\.\d+)?)\s*pts\s*$/i);
+        if (!pm || Number(pm[1]) === v) return;
+        changed.push({ text: o.text, from: o.pts, to: `${v}pts` });
+        o.pts = `${v}pts`;
+      });
+    });
     return changed;
+  }
+  // 屏障裝備的分數（取到 5 的倍數）；不是屏障或讀不到數值 → null
+  function barrierPts(w) {
+    if (!w || w.type !== 'equipment') return null;
+    const o = { steps: [], warnings: [] };
+    if (!barrierOf(w, o, clean(w.name))) return null;
+    return round5(scoreEquipment(w, o));
   }
   // 資料卡顯示：關鍵字裡有護盾算法的特規 → DEF、HP 斜線後是護盾值
   const hasShield = (kw) => /能量護盾/.test(kw || '') || splitList(kw).some((t) => { const a = algoOf(parseRule(t).name); return a && a.type === 'shield'; });
-  global.TaktikCalc = { normKey, setScores, getScoreTables, weaponScore, scoreEquipment, setCompound, getCompound, syncOptionPts, algoOf, hasShield, scoreUnit, parseAbility, meleeX, modeType, round5, STR_BASE, ATTR_BASE, clean, splitList, parseRule, num, firstNum };
+  global.TaktikCalc = { normKey, setScores, getScoreTables, weaponScore, scoreEquipment, setCompound, getCompound, syncOptionPts, barrierPts, algoOf, hasShield, scoreUnit, parseAbility, meleeX, modeType, round5, STR_BASE, ATTR_BASE, clean, splitList, parseRule, num, firstNum };
 })(typeof window !== 'undefined' ? window : globalThis);

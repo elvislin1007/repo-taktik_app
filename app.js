@@ -1037,6 +1037,7 @@
     const path = R.weaponPath(wstate.series, wstate.faction, wstate.subfaction, wstate.category, w.name);
     const item = copyWeapon(w, true);
     Object.assign(item, { series: text(wstate.series), faction: text(wstate.faction), subfaction: text(wstate.subfaction), category: text(wstate.category), savedAt: new Date().toISOString() });
+    C.syncOptionPts({ weapons: [item] }); // 屏障裝備：說明最後的分數改成算出來的
     const btn = document.getElementById('w-save');
     btn.disabled = true; msg.textContent = '保存中…'; msg.className = 'save-msg';
     try {
@@ -1834,9 +1835,9 @@
       list.filter((x) => x && x.path && x.data).forEach((x) => {
         const r = C.scoreUnit(JSON.parse(JSON.stringify(x.data)));
         const old = x.data.result ? x.data.result.total : null;
-        const opt = JSON.parse(JSON.stringify(x.data.options || []));
-        const oc = C.syncOptionPts({ options: opt }, r);
-        if (old !== r.total || oc.length) changes.push({ x, r, old, opt, oc });
+        const syn = JSON.parse(JSON.stringify({ options: x.data.options || [], weapons: x.data.weapons || [], optionWeapons: x.data.optionWeapons || [] }));
+        const oc = C.syncOptionPts(syn, r);
+        if (old !== r.total || oc.length) changes.push({ x, r, old, opt: syn.options, syn, oc });
       });
       if (!changes.length) { msg.textContent = `全部 ${list.length} 個單位的分數和選項加價都沒有變。`; msg.className = 'save-msg ok'; return; }
       const lines = changes.map((c) => `${c.x.data.name}：${c.old === c.r.total ? c.r.total : `${c.old == null ? '—' : c.old} → ${c.r.total}`}${c.oc.length ? `（選項 ${c.oc.map((o) => `${o.from}→${o.to}`).join('、')}）` : ''}`);
@@ -1844,7 +1845,7 @@
       let done = 0;
       for (const c of changes) {
         msg.textContent = `存回中… ${done}/${changes.length}`;
-        const data = Object.assign({}, c.x.data, { options: c.opt, result: { total: c.r.total, steps: c.r.steps, warnings: c.r.warnings } });
+        const data = Object.assign({}, c.x.data, { options: c.opt, ...(c.x.data.weapons ? { weapons: c.syn.weapons } : {}), ...(c.x.data.optionWeapons ? { optionWeapons: c.syn.optionWeapons } : {}), result: { total: c.r.total, steps: c.r.steps, warnings: c.r.warnings } });
         await R.saveFile(c.x.path, data, `重算分數：${c.x.data.name}（${c.old == null ? '—' : c.old} → ${c.r.total}）`);
         done++;
       }
