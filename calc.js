@@ -121,7 +121,7 @@
   const TABLES = { BODY_FIXED, BODY_NOUN, BODY_TIER, W_RULE, W_TIER, W_BASEADD, W_MOD, W_MOD_TIER, W_BASEFIX, BONUS };
   const TABLE_DEF = JSON.parse(JSON.stringify(TABLES));
   // items[].scores = [{ key, body:{v,x}, bodyNoun, weapon:{v,x}, wbase:{v,x}, wmod, extra:{...} }]
-  //   x：'' 固定、'n' ×X、'7-' ×(7−X)、'2-' ×(2−X)；資料庫有寫到的 key 以資料庫為準（沒填的部分＝不算分）
+  //   x：'' 固定、'n' ×X、'7-' ×(7−X)、'2-' ×(2−X)、'n+1' ×(X+1)（只寫名稱＝X 0）；資料庫有寫到的 key 以資料庫為準（沒填的部分＝不算分）
   // 寫法：「免傷6+」「先攻(X)」「免傷(5+)」→「免傷」「先攻」（數字是資料卡上的值，不是寫法的一部分）
   function normKey(s) {
     return String(s || '').trim().replace(/\s*[（(]\s*X\s*[)）]\s*$/i, '').replace(/\s*[（(]?\s*\d+(?:\.\d+)?\s*\+?\s*[)）]?\s*$/, '').trim();
@@ -205,6 +205,7 @@
     if (isNaN(v)) return NaN;
     if (kind === '7-') return 7 - v;
     if (kind === '2-') return 2 - v;
+    if (kind === 'n+1') return v + 1;
     return v;
   }
   const dist = (arg) => num(String(arg).replace(/[”"″]/g, ''));
@@ -360,6 +361,8 @@
         }
       }
       // 本體特規（03）
+      // ×(X+1) 的階級特規（不可阻擋）：只寫名稱＝(0)，算第 1 階
+      if (r.arg == null && r.name in BODY_TIER && BODY_TIER[r.name][1] === 'n+1') { const [k] = BODY_TIER[r.name]; mult += k; multParts.push(`${tok}${tag} ${fmtSigned(k)}×1`); return; }
       if (r.arg == null && r.name in BODY_FIXED) { mult += BODY_FIXED[r.name]; multParts.push(`${tok}${tag} ${fmtSigned(BODY_FIXED[r.name])}`); return; }
       if (r.arg != null && !r.bare && r.name in BODY_NOUN && isNaN(num(r.arg))) { mult += BODY_NOUN[r.name]; multParts.push(`${tok}${tag} ${fmtSigned(BODY_NOUN[r.name])}`); return; }
       if (r.arg != null && r.name in BODY_TIER) {
