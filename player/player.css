@@ -223,7 +223,7 @@ body.kw-open { overflow: hidden; }
 .army-li-actions button, .ae-actions button, .ae-actions a, #army-pdf, #army-limits-reset {
   min-height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; }
 .army-li-actions .danger, .ae-actions .danger { color: var(--err); }
-.row-pts.over, .army-total .over { color: var(--err); }
+.row-pts.over, .army-total .over, .ae-label.over { color: var(--err); }
 #screen-armies .toolbar { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .army-name { flex: 1; min-width: 0; font-size: 20px; font-weight: 800; border: 1px solid transparent; border-radius: 8px; padding: 6px 8px; background: transparent; }
 .army-name:hover, .army-name:focus { border-color: var(--line); background: var(--surface); outline: none; }

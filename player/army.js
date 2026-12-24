@@ -25,7 +25,7 @@
 
   // 選項 → 可以選的項目
   //   models：「此單位可以最多增加5個[X]」＋「每個150pts」→ 加人數（0～5）
-  //   qty：「每個50pts」→ 填數量；check：「50pts」「免費」→ 勾選；head：沒有分數的標題列（只顯示）
+  //   qty：「每個50pts」→ 填數量；perModel：「5pts/模型」→ 選幾個模型用（要等於單位人數）；check：「50pts」「免費」→ 勾選；head：沒有分數的標題列（只顯示）
   function parseOptions(card) {
     let group = -1, single = false; // 「…替換成一個以下選項：」底下的勾選項只能選一個
     return (card.options || []).map((o, i) => {
@@ -34,14 +34,29 @@
       const t = text(o.text), pts = text(o.pts);
       const n = (pts.match(/-?\s*\d+(?:\.\d+)?/) || [])[0];
       const val = pts === '免費' ? 0 : n != null ? parseFloat(n.replace(/\s/g, '')) : null;
-      const per = /每個/.test(pts);
+      const perModel = /[\/／]\s*模型|每個模型/.test(pts);
+      const per = perModel || /每個/.test(pts);
       const mm = t.match(/增加\s*(\d+)\s*個/);
       if (mm && val != null) return { i, kind: 'models', text: t, max: parseInt(mm[1], 10), val, sub: !!o.sub, ...g };
       if (val == null) return { i, kind: 'head', text: t, sub: !!o.sub, ...g };
-      return { i, kind: per ? 'qty' : 'check', text: t, val, pts, sub: !!o.sub, ...g };
+      return { i, kind: per ? 'qty' : 'check', perModel, text: t, val, pts, sub: !!o.sub, ...g };
     });
   }
   const optsOf = (u) => parseOptions(CARD.normalize(u.data));
+  // 單位人數：單位構成每行開頭的數字加起來（載具算台數），再加上選的「增加 N 個」
+  function modelCount(e, u) {
+    const d = CARD.normalize(u.data);
+    let n = 0;
+    (d.composition || []).forEach((c) => {
+      const m = String(c).match(/^\s*(\d+)\s*[個名隻台輛架位]/);
+      if (!m) return;
+      if (d.kind === 'vehicle' && !/配備/.test(c)) return; // 載具：組員那行不算
+      n += parseInt(m[1], 10);
+    });
+    optsOf(u).forEach((o) => { if (o.kind === 'models') n += (e.sel || {})[o.i] || 0; });
+    return n || 1;
+  }
+  const optName = (t) => String(t).split(/[：:]/)[0];
   const fmt = (n) => (Math.round(n * 100) / 100).toString();
 
   function entryPts(e) {
@@ -74,6 +89,12 @@
     a.entries.forEach((e) => { const u = unitOf(e.path); if (isUnique(u)) seen[u.name] = (seen[u.name] || 0) + 1; });
     Object.entries(seen).forEach(([n, k]) => { if (k > 1) out.push(`「${n}」是人物(獨特)，只能放 1 個（目前 ${k}）`); });
     a.entries.forEach((e) => { if (!unitOf(e.path)) out.push(`找不到「${e.name}」（資料庫裡可能改名或刪除了）`); });
+    // 每個模型的升級：選了就要整個單位都升級（數量＝單位人數）
+    a.entries.forEach((e) => {
+      const u = unitOf(e.path); if (!u) return;
+      const n = modelCount(e, u);
+      optsOf(u).forEach((o) => { const v = (e.sel || {})[o.i] || 0; if (o.perModel && v && v !== n) out.push(`「${u.name}」的「${optName(o.text)}」選了 ${v} 個模型，單位有 ${n} 個模型，數量要一樣`); });
+    });
     return out;
   }
   const touch = (a) => { a.updatedAt = Date.now(); save(); };
@@ -164,7 +185,7 @@
       const v = (e.sel || {})[o.i];
       if (!v) return;
       if (o.kind === 'models') bits.push(`+${v} 個`);
-      else if (o.kind === 'qty') bits.push(`${o.text}×${v}`);
+      else if (o.kind === 'qty') bits.push(`${o.perModel ? optName(o.text) : o.text}×${v}`);
       else if (o.kind === 'check') bits.push(o.text);
     });
     return bits.length ? bits.join('、') : u.segs.slice(0, 3).join(' › ');
@@ -189,7 +210,8 @@
           el('label', { for: id }, o.text), el('span', { class: 'ae-val' }, o.val ? `${o.val > 0 ? '+' : ''}${fmt(o.val)}` : '免費'));
       } else {
         const max = o.kind === 'models' ? o.max : 99;
-        row.append(el('span', { class: 'ae-label' }, o.kind === 'models' ? `${o.text}（每個 ${fmt(o.val)}）` : `${o.text}（每個 ${fmt(o.val)}）`),
+        const bad = o.perModel && v && v !== modelCount(e, u);
+        row.append(el('span', { class: 'ae-label' + (bad ? ' over' : '') }, o.perModel ? `${o.text}（${fmt(o.val)} pts/模型${bad ? `，要選 ${modelCount(e, u)} 個` : ''}）` : `${o.text}（每個 ${fmt(o.val)}）`),
           el('span', { class: 'stepper' },
             el('button', { type: 'button', 'aria-label': '減少', disabled: v <= 0 ? true : null, onclick: () => setv(o.i, Math.max(0, v - 1)) }, '−'),
             el('span', { class: 'stepper-n', 'aria-live': 'polite' }, String(v)),

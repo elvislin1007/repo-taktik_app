@@ -82,12 +82,12 @@
     },
     {
       "text": "共鳴戰刃Resonating Glaives：此單位[戰刃砲]射擊模式AS+1。",
-      "pts": "40pts",
+      "pts": "10pts/模型",
       "sub": true
     },
     {
       "text": "導引Guidance：此單位[戰刃砲]獲得[鎖定(2)]。",
-      "pts": "20pts",
+      "pts": "5pts/模型",
       "sub": true
     }
   ],
