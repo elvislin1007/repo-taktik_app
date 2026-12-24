@@ -275,6 +275,9 @@
     // 同一種視覺寫了好幾次（例：阿斯塔特帶的 先進視覺(24”) ＋ 卡上的 先進視覺72”）→ 只算最遠的
     const VISION = ['熱視線', '夜視', '先進視覺', '法術視線', '法術視覺'];
     const bestVision = {};
+    // 屏障(X)：本體的護盾變成 X 吋屏障 → 護盾分數 × (1 + X/10)
+    let barrier = null;
+    expanded.forEach(({ tok }) => { const r = parseRule(tok); const a = algoOf(r.name); if (a && a.type === 'barrier' && r.arg != null && !barrier) { const x = dist(r.arg); if (!isNaN(x)) barrier = { tok, x, m: 1 + x / 10 }; } });
     expanded.forEach(({ tok }) => { const r = parseRule(tok); if (VISION.includes(r.name) && r.arg != null) { const d = dist(r.arg); if (!(bestVision[r.name] >= d)) bestVision[r.name] = d; } });
     const usedVision = new Set();
     expanded.forEach(({ tok, from }) => {
@@ -297,6 +300,11 @@
         return;
       }
       const algo = algoOf(r.name);
+      if (algo && algo.type === 'barrier') {
+        if (r.arg == null || isNaN(dist(r.arg))) warn.push(`「${tok}」是屏障算法，要寫吋數（例：${r.name}(6)），這次沒算`);
+        else out.notes.push(`「${tok}」：護盾分數 × ${r2(1 + dist(r.arg) / 10)}（屏障算法）`);
+        return;
+      }
       if (opt.vehicle && ((algo && algo.type === 'shield') || r.name === '射線護盾') && r.arg == null) { out.notes.push(`「${tok}」：載具的護盾照能力值表的 Shield 列算`); return; }
       // 類型
       if (TYPE_KEYS.includes(r.name) && (r.arg == null || r.name === '人物')) { ignored.push(tok + '（類型）'); return; }
@@ -334,7 +342,8 @@
         const sDef = secondNum(st.DEF); const sHp = secondNum(st.HP);
         if (isNaN(sDef) || isNaN(sHp)) { warn.push(`有「${tok}」（護盾算法），但 DEF、HP 沒有寫斜線後的護盾值（例：14/14、7/4）`); return; }
         const a = STR_BASE[sDef - 3];
-        extras.push({ name: tok + tag, calc: `護盾算法：A = 護盾DEF${sDef} 基數 ${a}，B = 護盾HP ${sHp}；A × B`, value: a * sHp });
+        if (barrier) extras.push({ name: `${tok}＋${barrier.tok}${tag}`, calc: `屏障算法：A = 護盾DEF${sDef} 基數 ${a}，B = 護盾HP ${sHp}；A × B × (1 + ${barrier.x}/10)`, value: a * sHp * barrier.m });
+        else extras.push({ name: tok + tag, calc: `護盾算法：A = 護盾DEF${sDef} 基數 ${a}，B = 護盾HP ${sHp}；A × B`, value: a * sHp });
         return;
       }
       // 關鍵字資料庫填的「額外加分」（跟 戰術家、法術 一樣：每級 × X，獨立／部隊分開）
@@ -385,7 +394,8 @@
 
     let extraSum = 0;
     extras.forEach((e) => { extraSum += e.value; steps.push({ label: `額外加成：${e.name}`, calc: e.calc + (independent ? '（獨立）' : '（部隊）'), value: r2(e.value) }); });
-    return { body, extra: extraSum, independent, strV };
+    if (barrier && !opt.vehicle && !extras.some((e) => e.name.includes(barrier.tok))) warn.push(`有「${barrier.tok}」，但沒有護盾（DEF、HP 斜線後的值）可以乘，屏障沒算`);
+    return { body, extra: extraSum, independent, strV, barrier };
   }
 
   // 近戰 STR 填 +X；也接受資料卡上的寫法「13(+6)」→ 取括號裡的 +6
@@ -758,11 +768,13 @@
     const st = p.stats || {};
     let model = b.body + b.extra;
     // 護盾：A ＝ 護盾 4 面 DEF 基數的平均（「-」那面＝0），B ＝ 護盾 HP；加 A × B
+    if (b.barrier && !hasRow(armor.shield)) out.warnings.push(`有「${b.barrier.tok}」，但能力值表沒有 Shield 列，屏障沒算`);
     if (hasRow(armor.shield)) {
       const vs = FACES.map((f) => { const v = faceNum(armor.shield[f]); return isNaN(v) || !((v - 3) in STR_BASE) ? 0 : STR_BASE[v - 3]; });
       const a = vs.reduce((x, y) => x + y, 0) / 4;
       const hp = firstNum(armor.shield.HP);
       if (isNaN(hp)) out.warnings.push('Shield 列沒有寫護盾 HP，護盾沒算');
+      else if (b.barrier) { const v = a * hp * b.barrier.m; model += v; out.steps.push({ label: `額外加成：護盾＋${b.barrier.tok}`, calc: `屏障算法：A = 護盾 4 面基數平均 (${vs.map(r2).join('+')})/4 = ${r2(a)}，B = 護盾HP ${hp}；A × B × (1 + ${b.barrier.x}/10)`, value: r2(v) }); }
       else { model += a * hp; out.steps.push({ label: '額外加成：護盾', calc: `A = 護盾 4 面基數平均 (${vs.map(r2).join('+')})/4 = ${r2(a)}，B = 護盾HP ${hp}；A × B`, value: r2(a * hp) }); }
     }
     // 能力：載具算獨立，照寫的分數
