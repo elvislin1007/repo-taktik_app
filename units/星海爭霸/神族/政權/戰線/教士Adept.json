@@ -81,8 +81,8 @@
       "sub": false
     },
     {
-      "text": "共鳴戰刃Resonating Glaives：此單位[戰刃砲]AS+1。",
-      "pts": "80pts",
+      "text": "共鳴戰刃Resonating Glaives：此單位[戰刃砲]射擊模式AS+1。",
+      "pts": "40pts",
       "sub": true
     },
     {
