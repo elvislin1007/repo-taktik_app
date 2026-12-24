@@ -109,7 +109,9 @@
   // 算法：關鍵字可以選一種現成的算法（規則不同但算法相同的特規共用，不用當別名）
   //   shield 護盾算法：A ＝ 護盾DEF（DEF 斜線後）的基數，B ＝ 護盾HP（HP 斜線後）；A × B。載具照 Shield 列算
   //   spell  法術算法：每級 × X（獨立／部隊分開；沒填照「法術」的每級）
-  const ALGO_DEF = { '能量護盾': { type: 'shield' }, '法術': { type: 'spell' }, '靈能者': { type: 'spell' } };
+  //   barrier 屏障算法（使用者 2026-12-24）：能量護盾公式 × (1 + X/10)，X＝屏障吋數；DEF、HP、吋數從裝備說明讀
+  const ALGO_DEF = { '能量護盾': { type: 'shield' }, '法術': { type: 'spell' }, '靈能者': { type: 'spell' },
+    '能量屏障': { type: 'barrier' }, '粒子屏障': { type: 'barrier' }, '射線屏障': { type: 'barrier' }, '法術屏障': { type: 'barrier' } };
   let ALGO = JSON.parse(JSON.stringify(ALGO_DEF));
   const algoOf = (name) => ALGO[name] || null;
   let EXTRA_ALIAS = {}; // 關鍵字資料庫的別名 → 額外加成的名稱（例：原力、幽能 → 法術）
@@ -579,8 +581,30 @@
   // 避免把「WP+1」這種內文當成分數。輸出資料卡時隱藏。
   const ABIL_SCORE = /(?:[\s　]+[「\[［]?\s*|[「\[［]\s*)(\d+(?:\.\d+)?)\s*(?:分|pts?)?\s*[」\]］]?\s*$/i;
   // 特殊裝備：沒有數值，分數像能力一樣寫在說明最後（「50」），使用者自訂
+  // 屏障：說明或特規裡有屏障關鍵字＋「DEF15/HP6」＋「6”內」（或特規「能量屏障 6”」）
+  function barrierOf(w, out, name) {
+    const names = Object.keys(ALGO).filter((k) => ALGO[k].type === 'barrier');
+    const txt = String(w.text || '') + '、' + String(w.rules || '');
+    const kw = names.find((k) => txt.includes(k));
+    if (!kw) return null;
+    const dh = txt.match(/DEF\s*(\d+)\s*[\/／，,、]?\s*HP\s*(\d+)\s*(X)?/i);
+    let inch = NaN;
+    splitList(w.rules).forEach((t) => { const r = parseRule(t); if (r.name === kw && r.arg != null && isNaN(inch)) inch = dist(r.arg); });
+    if (isNaN(inch)) { const m = txt.match(/(\d+(?:\.\d+)?)\s*[”"″]\s*內\s*(?:視為|適用|獲得)/); if (m) inch = parseFloat(m[1]); }
+    if (!dh || dh[3] || isNaN(inch) || !((+dh[1] - 3) in STR_BASE)) {
+      out.warnings.push(`「${name}」有[${kw}]，但說明裡讀不到 ${!dh ? 'DEF、HP' : dh[3] ? '固定的 HP（寫成 HP3X 這種要照人數算，還沒支援）' : '吋數'}，屏障先照說明最後寫的分數`);
+      return null;
+    }
+    return { kw, def: +dh[1], hp: +dh[2], inch };
+  }
   function scoreEquipment(w, out) {
     const name = clean(w.name) || '（未命名裝備）';
+    const bar = barrierOf(w, out, name);
+    if (bar) {
+      const a = STR_BASE[bar.def - 3]; const m = 1 + bar.inch / 10; const v = r2(a * bar.hp * m);
+      out.steps.push({ label: `特殊裝備：${name}（${bar.kw}）`, calc: `屏障算法：護盾 DEF${bar.def} 基數 ${a} × HP ${bar.hp} × (1 + ${bar.inch}/10)`, value: v });
+      return v;
+    }
     const pa = parseAbility({ text: w.text });
     if (isNaN(pa.score)) { out.warnings.push(`特殊裝備「${name}」說明最後沒有寫分數（例如「50」），這次算 0`); return 0; }
     out.steps.push({ label: `特殊裝備：${name}`, calc: '自訂分數', value: pa.score });
