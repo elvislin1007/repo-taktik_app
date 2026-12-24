@@ -220,7 +220,7 @@ body.kw-open { overflow: hidden; }
 /* ---------- 組軍表 ---------- */
 .army-li { display: flex; flex-direction: column; gap: 6px; }
 .army-li-actions { display: flex; gap: 8px; justify-content: flex-end; }
-.army-li-actions button, .ae-actions button, .ae-actions a, #army-pdf, #army-limits-reset {
+.army-li-actions button, .ae-actions button, .ae-actions a, #army-pdf, #army-pdf-full, #army-mine, .mine-head .btn, .mine-head button, .mine-tools button, #army-limits-reset {
   min-height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; }
 .army-li-actions .danger, .ae-actions .danger { color: var(--err); }
 .row-pts.over, .army-total .over, .ae-label.over { color: var(--err); }
@@ -231,7 +231,7 @@ body.kw-open { overflow: hidden; }
   padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: 10px; }
 .army-total { font-size: 15px; color: var(--muted); }
 .army-total b { font-size: 26px; color: var(--fg); font-variant-numeric: tabular-nums; }
-.army-btns { display: flex; gap: 8px; }
+.army-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 .army-btns .primary { min-height: 40px; }
 .army-rules { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 10px; }
 .army-rules summary { cursor: pointer; font-weight: 700; }
@@ -392,3 +392,25 @@ h4.ar-sec { margin: 22px 0 10px; font-size: 13px; letter-spacing: .06em; color: 
 .pick-sub { display: inline-block; margin-left: 6px; font-size: 12px; padding: 1px 6px; border-radius: 6px; background: var(--surface-2); color: var(--muted); font-weight: 400; vertical-align: middle; }
 .pick-sub.other { background: var(--accent-soft); color: var(--fg); }
 @media print { .pr-rules { break-before: page; } .pr-rules h2 { font-size: 14pt; margin: 0 0 3mm; } .pr-rule h3 { font-size: 12pt; margin: 4mm 0 2mm; } }
+
+/* 我的軍表（電子版） */
+.mine-page { max-width: calc(var(--maxw) - 32px); margin: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+@media (min-width: 852px) { .mine-page { margin-left: auto; margin-right: auto; } }
+.mine-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 8px 0 12px; }
+.mine-fac { color: var(--muted); font-size: 14px; }
+.mine-total b { font-size: 26px; font-variant-numeric: tabular-nums; }
+.mine-head .btn, .mine-tools button { display: inline-flex; align-items: center; text-decoration: none; }
+h2.mine-sec { font-size: 15px; letter-spacing: .04em; color: var(--muted); margin: 22px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.mine-tools { display: flex; gap: 8px; margin-bottom: 8px; }
+h3.mine-cat { font-size: 14px; margin: 14px 0 6px; }
+.mine-unit { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 8px; }
+.mine-unit > summary { cursor: pointer; padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.mine-unit[open] > summary { border-bottom: 1px solid var(--line); }
+.mine-unit .card-frame { padding: 10px; box-sizing: border-box; }
+.mu-name { font-weight: 700; flex: 1 1 auto; }
+.mu-sum { color: var(--muted); font-size: 13px; order: 3; flex-basis: 100%; }
+.mu-pts { font-weight: 800; font-variant-numeric: tabular-nums; }
+.mine-kwlist { display: flex; flex-wrap: wrap; gap: 6px; }
+.mine-kwlist .kwlink.chip { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; background: var(--surface); text-decoration: none; }
+#army-mine.on { background: var(--accent-soft); }
+@media print { .pr-cards { break-before: page; } .pr-cards h2, .pr-kws h2 { font-size: 14pt; margin: 0 0 3mm; } .mine-kw { break-inside: avoid; margin: 0 0 3mm; font-size: 10pt; } .mine-kw h5 { margin: 0 0 1mm; font-size: 11pt; } .pr-kws { break-before: page; } .af-rule { border: 0; padding: 0; } }

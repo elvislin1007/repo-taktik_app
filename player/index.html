@@ -174,6 +174,23 @@
     </div>
   </section>
 
+  <!-- 我的軍表：存好的軍表（電子版，只能看） -->
+  <section id="screen-mine" class="screen" hidden aria-labelledby="mine-list-title">
+    <div class="pagehead">
+      <h2 id="mine-list-title">我的軍表</h2>
+    </div>
+    <div class="list" id="mine-list"></div>
+  </section>
+  <section id="screen-mineview" class="screen" hidden aria-labelledby="mine-title">
+    <div class="pagehead">
+      <a class="icon-btn dark" href="#/mine" aria-label="返回我的軍表">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <h2 id="mine-title"></h2>
+    </div>
+    <div class="mine-page" id="mine-body"></div>
+  </section>
+
   <!-- 組軍表：清單 -->
   <section id="screen-armies" class="screen" hidden aria-labelledby="armies-title">
     <div class="pagehead">
@@ -198,7 +215,9 @@
       <div class="army-total" id="army-total" role="status"></div>
       <div class="army-btns">
         <button type="button" class="primary" id="army-add">＋ 加入單位</button>
+        <button type="button" id="army-mine">存到我的軍表</button>
         <button type="button" id="army-pdf">匯出 PDF</button>
+        <button type="button" id="army-pdf-full">匯出詳細版</button>
       </div>
     </div>
     <section class="army-faction" id="army-faction" aria-label="陣營"></section>
@@ -259,6 +278,7 @@
 <script src="../quickref.js?v=__BUILD__"></script>
 <script src="player.js?v=__BUILD__"></script>
 <script src="army.js?v=__BUILD__"></script>
+<script src="mine.js?v=__BUILD__"></script>
 <script src="rules.js?v=__BUILD__"></script>
 <script src="browse.js?v=__BUILD__"></script>
 </body>

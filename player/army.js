@@ -118,7 +118,8 @@
             el('div', { class: 'row-path' }, `${a.faction ? `${a.faction}${a.subfaction ? '・' + a.subfaction : ''}・` : ''}${a.entries.length} 個單位${a.cap ? `・上限 ${a.cap}` : ''}${bad ? `・⚠ ${bad} 個問題` : ''}`)),
           el('div', { class: 'row-pts' + (a.cap && total > a.cap ? ' over' : '') }, el('span', null, fmt(total), el('small', null, 'pts')))),
         el('div', { class: 'army-li-actions' },
-          el('button', { type: 'button', onclick: () => { const c = JSON.parse(JSON.stringify(a)); c.id = newId(); c.name = (a.name || '軍表') + '（複製）'; c.updatedAt = Date.now(); armies.push(c); save(); renderList(); } }, '複製'),
+          el('button', { type: 'button', onclick: () => { const c = JSON.parse(JSON.stringify(a)); c.id = newId(); c.name = (a.name || '軍表') + '（複製）'; c.mine = false; c.updatedAt = Date.now(); armies.push(c); save(); renderList(); } }, '複製'),
+          a.mine ? el('button', { type: 'button', onclick: () => { a.mine = false; touch(a); renderList(); } }, '移出我的軍表') : null,
           el('button', { type: 'button', class: 'danger', onclick: () => { if (confirm(`刪除軍表「${a.name || '未命名軍表'}」？刪除後不能復原。`)) { armies = armies.filter((x) => x !== a); save(); renderList(); } } }, '刪除'))));
     });
     box.append(ul);
@@ -141,6 +142,7 @@
     $('army-cap').value = cur.cap || '';
     renderLimits();
     renderFaction();
+    drawMineBtn();
     drawArmy();
   }
   // ---------- 陣營：系列 › 陣營 › 子陣營（軍表用的陣營規則；加單位時只列這個陣營） ----------
@@ -219,7 +221,7 @@
       if (!v) return;
       if (o.kind === 'models') bits.push(`+${v} 個`);
       else if (o.kind === 'qty') bits.push(`${o.perModel ? optName(o.text) : o.text}×${v}`);
-      else if (o.kind === 'check') bits.push(o.text);
+      else if (o.kind === 'check') bits.push(/[：:]/.test(o.text) ? optName(o.text) : o.text);
     });
     return bits.length ? bits.join('、') : u.segs.slice(0, 3).join(' › ');
   }
@@ -398,6 +400,19 @@
       root.append(el('div', { class: 'pr-card' }, CARD.render(u.data, null, { iconBase: '../icons/', total: u.total, showOptionWeapons: true })));
     });
   }
+  $('army-pdf-full').addEventListener('click', () => { if (cur && window.TaktikMine) window.TaktikMine.printDetailed(cur); });
+  // 我的軍表：存進去（之後在「我的軍表」用電子版查閱）
+  function drawMineBtn() {
+    const b = $('army-mine');
+    if (!cur) return;
+    b.textContent = cur.mine ? '已存到我的軍表 ›' : '存到我的軍表';
+    b.classList.toggle('on', !!cur.mine);
+  }
+  $('army-mine').addEventListener('click', () => {
+    if (!cur) return;
+    if (cur.mine) { P.go('#/mine/' + cur.id); return; }
+    cur.mine = true; touch(cur); drawMineBtn();
+  });
   $('army-pdf').addEventListener('click', () => {
     if (!cur) return;
     buildPrint();
@@ -412,6 +427,6 @@
     renderList, renderArmy,
     get armies() { return armies; },
     count: () => armies.length,
-    _pts: armyPts, _checks: checks, _opts: optsOf,
+    _pts: armyPts, _checks: checks, _opts: optsOf, _entryPts: entryPts, _unitOf: unitOf, _summary: summary, _rules: armyRules,
   };
 })();
