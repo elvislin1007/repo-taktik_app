@@ -32,7 +32,7 @@
       "text": "幽能存在Psionic Presense：此單位6”內友方[神族]單位可以重擲結果1的[命中]。「75」"
     },
     {
-      "text": "幽能轉移Psionic Transfer：此單位啟動時，能將一個虛影標記放置在完全位於此單位12\"內的任意位置，回合結束時將此單位轉移至該標記位置。「150」"
+      "text": "幽能轉移Psionic Transfer：此單位啟動時，能將一個虛影標記放置在完全位於此單位12\"內的任意位置，回合結束時將此單位轉移至該標記位置。「100」"
     }
   ],
   "weapons": [
@@ -78,7 +78,7 @@
   ],
   "optionWeapons": [],
   "result": {
-    "total": 905,
+    "total": 855,
     "steps": [
       {
         "label": "武器：戰刃砲Glaive Cannon ▶射擊Ranged",
@@ -152,13 +152,13 @@
       },
       {
         "label": "能力：幽能轉移Psionic Transfer",
-        "calc": "能力後面寫的 150（整個單位一次）",
-        "value": 150
+        "calc": "能力後面寫的 100（整個單位一次）",
+        "value": 100
       },
       {
         "label": "總分",
-        "calc": "680 + 能力 225",
-        "value": 905
+        "calc": "680 + 能力 175",
+        "value": 855
       }
     ],
     "warnings": []
