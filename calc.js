@@ -209,6 +209,25 @@
     return v;
   }
   const dist = (arg) => num(String(arg).replace(/[”"″]/g, ''));
+  // 同名特規不疊加、取最高（使用者 2026-12-25：速攻1＋速攻2＝速攻2，不是 3）
+  //   tables：照順序查 [係數, kind] 的階級表；只寫名稱的 ×(X+1) 特規算 X＝0；同名完全相同的只留一個
+  function bestOf(list, tables, out, get) {
+    get = get || ((x) => x);
+    const keep = []; const best = new Map();
+    list.forEach((it) => {
+      const tok = get(it); const r = parseRule(tok);
+      const tier = tables.map((t) => t[r.name]).find(Boolean);
+      let v = NaN;
+      if (tier) v = r.arg == null ? (tier[1] === 'n+1' ? 1 : NaN) : solveX(r.arg, tier[1]);
+      if (isNaN(v)) { if (!keep.some((k) => get(k) === tok)) keep.push(it); return; }
+      const b = best.get(r.name);
+      if (!b) { best.set(r.name, { it, v, idx: keep.length }); keep.push(it); return; }
+      const lose = v > b.v ? get(b.it) : tok;
+      if (v > b.v) { keep[b.idx] = it; b.it = it; b.v = v; }
+      if (out) out.notes.push(`同名特規取最高：「${lose}」不算`);
+    });
+    return keep;
+  }
 
   // ---------- 本體 ----------
   // opt.vehicle：載具的裝甲 { turret, hull, shield }（本體基數改用載具算式）。能力值寫「-」＝那格基數 0（HP「-」＝1、M「-」＝0），不警告
@@ -269,6 +288,8 @@
       if (!seen.has(t)) { seen.add(t); expanded.push({ tok: t }); }
     });
 
+    const best = bestOf(expanded, [BODY_TIER], out, (x) => x.tok);
+    expanded.length = 0; expanded.push(...best);
     let mult = 0;
     const multParts = [];
     const extras = [];
@@ -453,7 +474,7 @@
     const warn = out.warnings;
     const name = clean(w.name) || '（未命名武器）';
     const type = w.type || 'ranged';
-    const rules = splitList(w.rules);
+    const rules = bestOf(splitList(w.rules), [W_TIER, W_BASEADD, W_MOD_TIER], out);
     // 規則分類
     let add = 0, baseAdd = 0, mod = 1;
     const addP = [], baseP = [], modP = [];

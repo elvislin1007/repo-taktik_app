@@ -49,6 +49,31 @@
       "text": "此單位可以最多增加3個狂戰士",
       "pts": "每個225pts",
       "sub": false
+    },
+    {
+      "text": "此單位可以獲得以下升級：",
+      "pts": "",
+      "sub": false
+    },
+    {
+      "text": "腿部強化Leg Enhancements：此單位M+2。",
+      "pts": "15pts",
+      "sub": true
+    },
+    {
+      "text": "狂熱之環Zealous Round：若此單位在未啟動時受到攻擊，可以獲得[減傷(2)]並視為啟動結束。",
+      "pts": "50pts",
+      "sub": true
+    },
+    {
+      "text": "我為艾爾而生My Life for Aiur：此單位獲得[不可阻擋(1)]。",
+      "pts": "15pts",
+      "sub": true
+    },
+    {
+      "text": "我們並肩作戰We Stand as One：若此單位的近戰攻擊目標同時與友方[神族]單位接戰，此單位近戰時可重擲任意命中。",
+      "pts": "50pts",
+      "sub": true
     }
   ],
   "optionWeapons": [],

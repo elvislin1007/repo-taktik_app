@@ -74,6 +74,21 @@
       "text": "此單位可以最多增加4個教士",
       "pts": "每個170pts",
       "sub": false
+    },
+    {
+      "text": "此單位可以獲得以下升級：",
+      "pts": "",
+      "sub": false
+    },
+    {
+      "text": "共鳴戰刃Resonating Glaives：此單位[戰刃砲]AS+1。",
+      "pts": "80pts",
+      "sub": true
+    },
+    {
+      "text": "導引Guidance：此單位[戰刃砲]獲得[鎖定(2)]。",
+      "pts": "20pts",
+      "sub": true
     }
   ],
   "optionWeapons": [],

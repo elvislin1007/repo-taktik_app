@@ -69,7 +69,23 @@
       "RL": "-"
     }
   ],
-  "options": [],
+  "options": [
+    {
+      "text": "此模型可以獲得以下升級：",
+      "pts": "",
+      "sub": false
+    },
+    {
+      "text": "加強投射器Enhanced Projector：此模型使用[力場投射器]能力時能多放置一個力場標記。",
+      "pts": "50pts",
+      "sub": true
+    },
+    {
+      "text": "幻象Hallucination：敵方單位射擊此模型4\"內友方[神族]單位時以BS-1進行射擊。",
+      "pts": "75pts",
+      "sub": true
+    }
+  ],
   "kind": "vehicle",
   "crew": [
     {
