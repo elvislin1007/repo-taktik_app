@@ -1041,11 +1041,12 @@
     const lm = (res && res.lineModels) || [];
     (card.options || []).forEach((o) => {
       const m = String(o.text || '').match(/(?:增加|加入)\s*\d+\s*(?:個|名|隻|台|輛)\s*[\[［]?([^\]］，,。、；;\s]+)/);
-      const pm = String(o.pts || '').match(/^\s*每個\s*(\d+(?:\.\d+)?)\s*pts\s*$/i);
+      // 分數可以先不填：「每個pts」「每個?pts」「每個pts」或整格空白都會自動填
+      const pm = String(o.pts || '').match(/^\s*(?:每個\s*(\d+(?:\.\d+)?|[?？]*)\s*(?:pts)?|[?？]*)\s*$/i);
       if (!m || !pm) return;
       const t = clean(m[1]);
       const hit = lm.find((x) => x.name === t) || lm.find((x) => x.name && (x.name.startsWith(t) || t.startsWith(x.name)));
-      if (!hit || !(hit.model > 0) || Number(pm[1]) === hit.model) return;
+      if (!hit || !(hit.model > 0) || (pm[1] && Number(pm[1]) === hit.model)) return;
       changed.push({ text: o.text, from: o.pts, to: `每個${hit.model}pts` });
       o.pts = `每個${hit.model}pts`;
     });

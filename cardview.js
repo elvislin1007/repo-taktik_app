@@ -262,12 +262,12 @@
     const zh = (s) => text(s).replace(/\s+/g, '').replace(/[A-Za-z].*$/, '');
     const names = vehicle ? [zh(card.name), ...card.crew.map((c) => zh(c.name))].filter(Boolean)
       : multi ? card.profiles.map((p) => text(p.name).split(' ')[0]).filter(Boolean) : [];
-    root.append(el('ul', { class: 'bul' }, card.composition.filter((x) => text(x)).map((x) => el('li', null, blueTags(x, names)))));
+    const comp = card.composition.filter((x) => text(x));
+    if (comp.length) root.append(el('ul', { class: 'bul' }, comp.map((x) => el('li', null, blueTags(x, names)))));
+    else root.lastChild.remove(); // 沒有內容就連標題也不顯示
 
-    root.append(el('div', { class: 'gray' }, 'ABILITIES'));
-    root.append(el('ul', { class: 'bul' }, card.abilities
-      .map((a) => C.parseAbility(a).text) // 能力後面寫的分數輸出時隱藏
-      .filter((t) => text(t)).map((t) => el('li', null, abilityView(t)))));
+    const abil = card.abilities.map((a) => C.parseAbility(a).text).filter((t) => text(t)); // 能力後面寫的分數輸出時隱藏
+    if (abil.length) root.append(el('div', { class: 'gray' }, 'ABILITIES'), el('ul', { class: 'bul' }, abil.map((t) => el('li', null, abilityView(t)))));
 
     const tbl = el('table', { class: 'wg' },
       el('colgroup', null, ['name', 'rng', 'str', 'd', 'as', 'rl'].map((c) => el('col', { class: 'c-' + c }))),
@@ -312,7 +312,7 @@
       if (text(w.text)) tbl.append(el('tr', { class: 'eq-desc' }, el('td', { colspan: '6' }, abilityView(C.parseAbility({ text: w.text }).text))));
     };
     card.weapons.forEach((w) => addW(tbl, w));
-    root.append(tbl);
+    if (tbl.querySelectorAll('tr').length > 1) root.append(tbl); // 沒有武器就不顯示 WARGEARS
     // 法術：SPELLS 表（SC 放在 RL 那格）＋效果一列；可以挑的寫額度和法術系
     const sp = card.spells;
     if (sp && (sp.list.length || sp.schools.length)) {
@@ -335,9 +335,10 @@
       root.append(ot);
     }
 
-    if (card.options.length) {
+    const optList = card.options.filter((o) => text(o.text));
+    if (optList.length) {
       root.append(el('div', { class: 'gray' }, 'OPTIONS'));
-      root.append(el('ul', { class: 'bul opts' }, card.options.map((o) => {
+      root.append(el('ul', { class: 'bul opts' }, optList.map((o) => {
         const li = el('li', { class: o.sub ? 'sub' : 'main' }, el('span', { class: 'otext' }, strip(o.text)));
         if (text(o.pts)) li.append(el('span', { class: 'leader' }), el('span', { class: 'opts-pts' }, o.pts));
         return li;
