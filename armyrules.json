@@ -1113,6 +1113,25 @@
         }
       ],
       "tactics": []
+    },
+    {
+      "id": "ar-my33peaq",
+      "series": "星海爭霸",
+      "faction": "神族",
+      "subfaction": "卡萊",
+      "name": "卡萊Khalai",
+      "intro": "",
+      "abilities": [
+        {
+          "name": "水晶塔折躍Pylon Warp-In",
+          "text": "回合開始時，若場上沒有友方水晶塔，將水晶塔部署在距離任意敵方單位10”外的位置。"
+        },
+        {
+          "name": "因卡拉而相連Bound by the Khala",
+          "text": "一回合一次，一個友方卡萊單位啟動結束時，可以立即啟動另一個友方卡萊單位。"
+        }
+      ],
+      "tactics": []
     }
   ]
 }
