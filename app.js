@@ -78,6 +78,8 @@
       return { text: sc && !hasNum ? `${t} ${sc}` : t };
     });
     if (!card.abilities.length) card.abilities = [{ text: '' }];
+    const sp = TC.normSpells(c.spells);
+    if (sp) card.spells = sp; else delete card.spells;
     return card;
   }
 
@@ -176,6 +178,8 @@
 
     // 武器
     root.append(weaponTable(card, edit, result));
+    // 法術（和武器分開，不算分）
+    if (edit) root.append(spellEditor(card));
 
     // 選項
     if (card.options.length || edit) {
@@ -364,6 +368,63 @@
         card.options.length ? null : el('button', { type: 'button', onclick: () => { card.options.push({ text: '', pts: '', sub: false }); rerender(); focusLast('.ed-opt'); } }, '＋ 新增選項（升級／替換）'),
         card.options.length ? el('button', { type: 'button', onclick: () => { card.options.push({ text: '', pts: '', sub: false }); rerender(); focusLast('.ed-opt'); } }, '＋ 新增選項') : null));
     }
+    return wrap;
+  }
+
+  // ---------- 資料卡的法術區（SPELLS） ----------
+  // 可挑選：可掌握數量＝法術等級，下面列的是固定會的（占額度），其餘玩家在組軍表從法術系挑
+  // 固定：只會下面這些（數量可以少於法術等級）
+  const SP_MODES = [['', '沒有法術'], ['pick', '可挑選（總數＝法術等級，固定的也占額度）'], ['fixed', '固定（只會下面這些，不能挑）']];
+  const SP_NUMS = ['RNG', 'STR', 'D', 'AS', 'SC'];
+  function spellEditor(card) {
+    const wrap = el('div', { class: 'sp-ed' });
+    const sp = card.spells;
+    const sel = el('select', { 'aria-label': '法術種類' }, SP_MODES.map(([v, t]) => el('option', { value: v }, t)));
+    sel.value = sp ? sp.mode : '';
+    sel.addEventListener('change', () => {
+      if (!sel.value) {
+        if (sp && sp.list.length && !confirm(`刪掉這張卡上的 ${sp.list.length} 個法術？`)) { sel.value = sp.mode; return; }
+        delete card.spells;
+      } else card.spells = Object.assign(card.spells || { schools: [], list: [] }, { mode: sel.value });
+      rerender();
+    });
+    const head = el('div', { class: 'sp-head' }, el('b', null, '法術'), sel);
+    if (sp && sp.mode === 'pick') head.append('可挑選的法術系：',
+      editable(sp.schools.join('、'), (v) => { sp.schools = v.split(/[、，,]/).map(text).filter(Boolean); }, { class: 'sp-schools', ph: '例：邪害系、焚焰系（法術庫的法術系名稱）' }));
+    wrap.append(head);
+    if (!sp) return wrap;
+    const q = TC.spellQuota(card);
+    let qmsg = '', bad = false;
+    if (!q.level) { qmsg = '關鍵字裡找不到法術等級（法術(X)／靈能者(LvX)／原力(LvX)／幽能(LvX)）'; bad = true; }
+    else if (sp.mode === 'pick') {
+      const left = q.level - sp.list.length;
+      qmsg = `法術等級 ${q.level} → 可掌握 ${q.level} 個：固定 ${sp.list.length} 個，玩家再挑 ${Math.max(0, left)} 個`;
+      if (left < 0) { qmsg += `（固定的比法術等級多 ${-left} 個）`; bad = true; }
+      if (left > 0 && !sp.schools.length) { qmsg += '（還沒寫可挑選的法術系）'; bad = true; }
+    } else {
+      qmsg = `法術等級 ${q.level}，只會下面 ${sp.list.length} 個`;
+      if (sp.list.length > q.level) { qmsg += `（比法術等級多 ${sp.list.length - q.level} 個）`; bad = true; }
+    }
+    wrap.append(el('div', { class: 'sp-quota' + (bad ? ' err' : '') }, qmsg));
+    const tbl = el('table', { class: 'wg sp-wg' },
+      el('colgroup', null, ['name', 'rng', 'str', 'd', 'as', 'rl'].map((c) => el('col', { class: 'c-' + c }))),
+      el('tr', { class: 'h' }, el('td', null, sp.mode === 'pick' ? 'SPELLS（固定會的）' : 'SPELLS'), ['RNG(”)', 'STR', 'D', 'AS', 'SC'].map((h) => el('td', { class: 'n' }, h))));
+    sp.list.forEach((s, i) => {
+      tbl.append(el('tr', null,
+        el('td', { class: 'row-ctrl-anchor' }, el('img', { class: 'icon', src: 'icons/spell.png', alt: '法術' }), ' ',
+          editable(s.name, (v) => { s.name = v; }, { class: 'wname ed-spname', ph: '法術名稱 English' }), ' ',
+          editable(s.rules, (v) => { s.rules = v; }, { class: 'wrules', ph: '特性（精神、維持）' })),
+        ...SP_NUMS.map((k) => el('td', { class: 'n' }, editable(s[k], (v) => { s[k] = v; }, { tag: 'div', ph: k === 'SC' ? '1' : '-' }),
+          k === 'SC' ? el('span', { class: 'ctrl' }, ...moveBtns(sp.list, i, rerender),
+            el('button', { type: 'button', title: '存進法術庫（系列照這張卡，法術系另外問）', onclick: () => saveSpellToLib(s) }, '存入法術庫'),
+            el('button', { type: 'button', title: '刪除這個法術', 'aria-label': '刪除這個法術', onclick: () => { sp.list.splice(i, 1); rerender(); } }, '×')) : null))));
+      tbl.append(el('tr', { class: 'eq-desc' }, el('td', { colspan: '6' },
+        editable(s.text, (v) => { s.text = v; }, { tag: 'div', ph: '效果說明（✶每次增強施法…）', multiline: true }))));
+    });
+    wrap.append(tbl, el('div', { class: 'add-row' },
+      el('button', { type: 'button', onclick: () => { sp.list.push(TC.blankSpell()); rerender(); focusLast('.ed-spname'); } }, '＋ 新增法術'),
+      el('button', { type: 'button', onclick: openSpellLib }, '＋ 從法術庫加入'),
+      el('span', { id: 'splib-msg', class: 'wlib-msg', role: 'status' })));
     return wrap;
   }
 
@@ -703,7 +764,7 @@
   }
 
   // ---------- 畫面切換 ----------
-  const views = ['edit', 'result', 'list', 'weapons', 'keywords', 'rules', 'quickref'];
+  const views = ['edit', 'result', 'list', 'weapons', 'keywords', 'rules', 'quickref', 'spells'];
   function show(v) { views.forEach((x) => { document.getElementById('view-' + x).hidden = x !== v; }); window.scrollTo(0, 0); }
 
   function rerender() {
@@ -1478,6 +1539,166 @@
       if (e.status === 0 || e.status === 401 || e.status === 403) openSettings();
     }
   }
+  // ---------- 法術庫（spells.json）：{ version, items:[{ id, series, faction, school, name, rules, RNG, STR, D, AS, SC, text }] } ----------
+  // 保存時先讀 repo 上最新的，只改這一筆
+  const SP_PATH = 'spells.json';
+  const SP_FIELDS = ['series', 'faction', 'school', 'name', 'rules', 'RNG', 'STR', 'D', 'AS', 'SC', 'text'];
+  let spdb = null, spSel = null;
+  async function fetchSpdb() {
+    let d = null;
+    try { d = await R.loadUnit(SP_PATH); } catch (e) {
+      if (e.status !== 404) { try { const r = await fetch(SP_PATH, { cache: 'no-cache' }); if (r.ok) d = await r.json(); } catch (e2) { /* 用空的 */ } }
+    }
+    d = d || {};
+    return { version: d.version || 1, items: Array.isArray(d.items) ? d.items : [] };
+  }
+  const spKey = (x) => [x.series || '', x.faction || '', x.school || '', x.name || ''].join('\u0001');
+  // 系列、陣營照名稱排；法術系照檔案裡第一次出現的順序；同一系照檔案順序（新的加在後面）
+  function spSort(a, b) {
+    const all = (spdb && spdb.items) || [];
+    const c = (a.series || '').localeCompare(b.series || '', 'zh-Hant') || (a.faction || '').localeCompare(b.faction || '', 'zh-Hant');
+    if (c) return c;
+    const first = (x) => all.findIndex((y) => y.series === x.series && y.faction === x.faction && y.school === x.school);
+    return first(a) - first(b) || all.indexOf(a) - all.indexOf(b);
+  }
+  const spGroup = (x) => [x.series || '（未分類）', x.faction || '共用', x.school || '（未分系）'].join(' › ');
+  const spIn = (k) => document.getElementById('sp-' + k);
+  async function loadSpdb() { spIn('count').textContent = '讀取中…'; spdb = await fetchSpdb(); renderSpList(); }
+  function renderSpList() {
+    const q = text(spIn('q').value).toLowerCase();
+    const items = spdb.items.filter((x) => !q || SP_FIELDS.some((k) => String(x[k] || '').toLowerCase().includes(q))).sort(spSort);
+    spIn('count').textContent = `${items.length} / ${spdb.items.length} 個法術`;
+    const ul = spIn('list'); ul.replaceChildren();
+    let g = null;
+    items.forEach((x) => {
+      if (spGroup(x) !== g) { g = spGroup(x); ul.append(el('li', { class: 'ar-group' }, g)); }
+      ul.append(el('li', null, el('button', { type: 'button', class: 'kw-item' + (x.id === spSel ? ' current' : ''), onclick: () => editSp(x.id) },
+        el('span', { class: 'kw-item-name' }, x.name), el('span', { class: 'kw-item-group' }, `SC${x.SC || '?'}`))));
+    });
+    const dl = (id, vals) => document.getElementById(id).replaceChildren(...[...new Set(vals.filter(Boolean))].sort().map((v) => el('option', { value: v })));
+    dl('dl-sp-series', spdb.items.map((x) => x.series)); dl('dl-sp-faction', spdb.items.map((x) => x.faction)); dl('dl-sp-school', spdb.items.map((x) => x.school));
+  }
+  function fillSpForm(x) {
+    SP_FIELDS.forEach((k) => { spIn(k).value = x[k] || ''; });
+    spIn('fields').hidden = false;
+    spIn('delete').disabled = !spSel || spSel === 'new';
+    spIn('msg').textContent = ''; spIn('msg').className = 'save-msg';
+  }
+  function editSp(id) {
+    spSel = id;
+    const x = spdb.items.find((y) => y.id === id);
+    spIn('form-title').textContent = x ? `編輯：${x.name}` : '新增法術';
+    fillSpForm(x || {});
+    renderSpList();
+  }
+  function newSp(preset) {
+    const last = spdb.items.find((y) => y.id === spSel) || {};
+    spSel = 'new';
+    spIn('form-title').textContent = '新增法術';
+    fillSpForm(Object.assign({ series: last.series || '', STR: '-', D: '-', AS: '-' }, preset || {}));
+    renderSpList();
+  }
+  const readSpForm = () => Object.fromEntries(SP_FIELDS.map((k) => [k, k === 'text' ? spIn(k).value.trim() : text(spIn(k).value)]));
+  async function saveSpItem(form, id, remove) {
+    if (!(await pageIsCurrent())) throw new Error(STALE_MSG);
+    const latest = await fetchSpdb();
+    const i = latest.items.findIndex((x) => x.id === id);
+    if (remove) { if (i >= 0) latest.items.splice(i, 1); }
+    else if (i >= 0) latest.items[i] = Object.assign({ id }, form);
+    else latest.items.push(Object.assign({ id }, form));
+    const res = await R.saveFile(SP_PATH, latest, `法術庫${remove ? '刪除' : i >= 0 ? '更新' : '新增'}：${form.name}`);
+    spdb = latest;
+    return res;
+  }
+  async function saveSp(remove) {
+    const msg = spIn('msg');
+    const fail = (t) => { msg.textContent = t; msg.className = 'save-msg err'; };
+    if (!spSel) return fail('先從左邊選一個法術，或按「＋ 新增法術」。');
+    const form = readSpForm();
+    if (!remove && (!form.name || !form.series || !form.school)) return fail('系列、法術系、法術名稱都要填。');
+    if (remove && !confirm(`刪除法術「${form.name}」？\n（檔案歷史裡還找得到）`)) return;
+    const id = spSel === 'new' ? 'sp' + Date.now().toString(36) : spSel;
+    if (!remove) {
+      const dup = spdb.items.find((x) => x.id !== id && spKey(x) === spKey(form));
+      if (dup && !confirm(`「${spGroup(form)}」裡已經有「${form.name}」，還是要保存？`)) return;
+    }
+    msg.textContent = '保存中…'; msg.className = 'save-msg';
+    try {
+      const res = await saveSpItem(form, id, remove);
+      spSel = remove ? null : id;
+      renderSpList();
+      if (remove) { spIn('form-title').textContent = '已刪除，從左邊再選一個'; spIn('fields').hidden = true; }
+      else spIn('form-title').textContent = `編輯：${form.name}`;
+      spIn('delete').disabled = !spSel;
+      msg.replaceChildren(`已${remove ? '刪除' : '保存'}（玩家端約 1 分鐘後更新） `, res.commitUrl ? el('a', { href: res.commitUrl, target: '_blank', rel: 'noopener' }, '看這次 commit') : '');
+      msg.className = 'save-msg ok';
+    } catch (e) {
+      fail(`保存失敗：${e.message}`);
+      if (e.status === 0 || e.status === 401 || e.status === 403) openSettings();
+    }
+  }
+  // 資料卡上的法術 → 法術庫（系列＝卡片的系列；法術系用問的）
+  async function saveSpellToLib(s) {
+    const msgEl = () => document.getElementById('splib-msg');
+    const say = (t, err) => { const m = msgEl(); if (m) { m.textContent = t; m.className = 'wlib-msg' + (err ? ' err' : ''); } };
+    if (!text(s.name)) return say('法術名稱是空的', true);
+    if (!text(state.series)) return say('卡片上方的系列要先填', true);
+    const sch = text(prompt(`「${text(s.name)}」要放在哪個法術系？`, (state.spells && state.spells.schools[0]) || ''));
+    if (!sch) return;
+    try {
+      if (!spdb) spdb = await fetchSpdb();
+      const form = Object.assign({ series: text(state.series), faction: '', school: sch }, Object.fromEntries(['name', 'rules', 'RNG', 'STR', 'D', 'AS', 'SC', 'text'].map((k) => [k, k === 'text' ? String(s[k] || '').trim() : text(s[k])])));
+      const dup = spdb.items.find((x) => spKey(x) === spKey(form));
+      if (dup && !confirm(`法術庫的「${spGroup(form)}」已經有「${form.name}」，要用這張卡上的蓋掉嗎？`)) return;
+      say('保存中…');
+      await saveSpItem(form, dup ? dup.id : 'sp' + Date.now().toString(36), false);
+      say(`已存入法術庫：${spGroup(form)}`);
+    } catch (e) { say(`保存失敗：${e.message}`, true); }
+  }
+  // 從法術庫加入：放進卡上的法術（可挑選的卡＝固定會的）
+  const spdlg = document.getElementById('dlg-spells');
+  let splibSeries = '', splibSchool = '';
+  async function openSpellLib() {
+    if (!spdlg.open) spdlg.showModal();
+    if (!spdb) { document.getElementById('splib-list').replaceChildren(el('li', null, '讀取中…')); spdb = await fetchSpdb(); }
+    splibSeries = spdb.items.some((x) => x.series === text(state.series)) ? text(state.series) : '';
+    splibSchool = '';
+    renderSpellLib();
+  }
+  function renderSpellLib() {
+    const opts = (sel, vals, cur, all) => { sel.replaceChildren(el('option', { value: '' }, all), ...[...new Set(vals.filter(Boolean))].sort().map((v) => el('option', { value: v }, v))); sel.value = cur; };
+    opts(document.getElementById('splib-series'), spdb.items.map((x) => x.series), splibSeries, '全部系列');
+    opts(document.getElementById('splib-school'), spdb.items.filter((x) => !splibSeries || x.series === splibSeries).map((x) => x.school), splibSchool, '全部法術系');
+    const q = text(document.getElementById('splib-q').value).toLowerCase();
+    const items = spdb.items.filter((x) => (!splibSeries || x.series === splibSeries) && (!splibSchool || x.school === splibSchool)
+      && (!q || SP_FIELDS.some((k) => String(x[k] || '').toLowerCase().includes(q)))).sort(spSort);
+    const ul = document.getElementById('splib-list');
+    const add = (x) => {
+      if (!state.spells) state.spells = { mode: 'fixed', schools: [], list: [] };
+      state.spells.list.push(Object.assign(TC.blankSpell(), Object.fromEntries(['name', 'rules', 'RNG', 'STR', 'D', 'AS', 'SC', 'text'].map((k) => [k, x[k] || '']))));
+      spdlg.close(); rerender();
+    };
+    ul.replaceChildren(...(items.length ? items.map((x) => el('li', null,
+      el('img', { class: 'icon', src: 'icons/spell.png', alt: '法術' }),
+      el('div', { class: 'wl-main' },
+        el('div', { class: 'wl-name' }, x.name, ' ', el('span', { class: 'wl-rules' }, x.rules || '')),
+        el('div', { class: 'wl-stats' }, `RNG ${x.RNG || '-'}　STR ${x.STR || '-'}　D ${x.D || '-'}　AS ${x.AS || '-'}　SC ${x.SC || '-'}`),
+        el('div', { class: 'wl-where' }, spGroup(x))),
+      el('div', { class: 'wl-btns' }, el('button', { type: 'button', class: 'primary', onclick: () => add(x) }, '加入'))))
+      : [el('li', { class: 'empty' }, spdb.items.length ? '沒有符合的法術' : '法術庫是空的')]));
+  }
+  document.getElementById('splib-series').addEventListener('change', (e) => { splibSeries = e.target.value; splibSchool = ''; renderSpellLib(); });
+  document.getElementById('splib-school').addEventListener('change', (e) => { splibSchool = e.target.value; renderSpellLib(); });
+  document.getElementById('splib-q').addEventListener('input', renderSpellLib);
+  document.getElementById('splib-close').addEventListener('click', () => spdlg.close());
+  document.getElementById('btn-spells').addEventListener('click', async () => { show('spells'); if (!spdb) await loadSpdb(); else renderSpList(); });
+  spIn('q').addEventListener('input', () => spdb && renderSpList());
+  spIn('new').addEventListener('click', () => spdb && newSp());
+  spIn('reload').addEventListener('click', loadSpdb);
+  spIn('save').addEventListener('click', () => saveSp(false));
+  spIn('delete').addEventListener('click', () => saveSp(true));
+  spIn('form').addEventListener('submit', (e) => e.preventDefault());
+
   // ---------- 規則快查（quickref.json 內容只能看）：左邊分類 › 主題、右邊展開段；搜尋；[關鍵字] 點了跳到關鍵字頁 ----------
   let qrdb = null, qrIdx = null, qrIdxOf = null, qrSel = null;
   function qrKwInline(str) {
@@ -1944,7 +2165,7 @@
   loadCats().then(() => fillCatSelect(document.getElementById('in-category'), unitCatOpt()));
   // 刷新前在哪個畫面就回哪個
   if (resume && resume.view && resume.view !== 'edit') {
-    const btn = { list: 'btn-list', weapons: 'btn-weapons', keywords: 'btn-keywords', rules: 'btn-rules', quickref: 'btn-quickref' }[resume.view];
+    const btn = { list: 'btn-list', weapons: 'btn-weapons', keywords: 'btn-keywords', rules: 'btn-rules', quickref: 'btn-quickref', spells: 'btn-spells' }[resume.view];
     if (resume.view === 'result') confirmScore();
     else if (btn) document.getElementById(btn).click();
   }

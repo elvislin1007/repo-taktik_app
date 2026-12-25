@@ -416,3 +416,16 @@ h3.mine-cat { font-size: 14px; margin: 14px 0 6px; }
 @media print { .pr-cards { break-before: page; } .pr-cards h2, .pr-kws h2 { font-size: 14pt; margin: 0 0 3mm; } .mine-kw { break-inside: avoid; margin: 0 0 3mm; font-size: 10pt; } .mine-kw h5 { margin: 0 0 1mm; font-size: 11pt; } .pr-kws { break-before: page; } .pr-rules { break-before: page; } .pr-rules .af-src { font-size: 11pt; margin: 3mm 0 2mm; } .af-rule { border: 0; padding: 0; } }
 .af-src { font-size: 13px; color: var(--muted); margin: 12px 0 6px; letter-spacing: .04em; }
 .af-rules + .af-rules { margin-top: 6px; }
+
+/* 法術庫 */
+.sp-page { padding: 0 12px 24px; }
+.sp-page .sp-group { font-size: 15px; margin: 18px auto 6px; max-width: 540px; }
+.sp-page .card-frame { margin-bottom: 8px; }
+.sp-only a { margin-left: 4px; }
+.card .splink { color: inherit; font-weight: 700; text-decoration: underline dotted; }
+/* 組軍表：挑法術 */
+.ae-spells { border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 6px; }
+.ae-spells .ae-sp-head { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.ae-spells .ae-sp-head.over { color: #b00020; }
+.ae-spells .ae-sp-school { font-size: 12px; color: var(--muted); margin: 6px 0 2px; }
+.ae-spells .ae-sp-fixed { font-size: 13px; color: var(--muted); margin-bottom: 4px; }

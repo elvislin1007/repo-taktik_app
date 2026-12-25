@@ -28,6 +28,35 @@
   }
 
   const blankStats = () => Object.fromEntries(STAT_KEYS.map((k) => [k, '']));
+  // ---------- 法術（SPELLS 表） ----------
+  // card.spells = { mode, schools, list }
+  //   mode 'pick'：可掌握的數量＝法術等級；list 是固定會的（占額度），其餘從 schools（法術庫的法術系）挑
+  //   mode 'fixed'：只會 list 裡的法術，不能挑（數量可以少於法術等級）
+  //   mode 'final'：組軍表定案後（挑好的已經放進 list）
+  const blankSpell = () => ({ name: '', rules: '', RNG: '', STR: '-', D: '-', AS: '-', SC: '', text: '' });
+  function normSpells(s) {
+    if (!s || typeof s !== 'object') return null;
+    const mode = ['pick', 'fixed', 'final'].includes(s.mode) ? s.mode : 'fixed';
+    const schools = (Array.isArray(s.schools) ? s.schools : String(s.schools || '').split(/[、，,]/)).map((x) => text(x)).filter(Boolean);
+    const list = (Array.isArray(s.list) ? s.list : []).map((x) => Object.assign(blankSpell(), x));
+    return { mode, schools, list };
+  }
+  // 法術等級：關鍵字裡的 法術(X)、靈能者(LvX)、原力(LvX)、幽能(LvX)、靈能(X)、星神之力(X)（取最高）
+  const SPELL_KW = /(法術|靈能者|靈能|原力|幽能|星神之力)\s*[(（]?\s*(?:Lv)?\s*(\d+)/g;
+  function spellLevel(card) {
+    const kws = [...(card.profiles || []).map((p) => p.keywords || ''), ...(card.crew || []).map((c) => c.keywords || ''), ...(card.composition || [])].join('、');
+    let lv = 0;
+    for (const m of kws.matchAll(SPELL_KW)) lv = Math.max(lv, parseInt(m[2], 10));
+    return lv;
+  }
+  // 能掌握幾個：total 總數、fixed 固定的、pick 要挑的
+  function spellQuota(card) {
+    const s = normSpells(card.spells);
+    if (!s) return null;
+    const lv = spellLevel(card);
+    if (s.mode === 'pick') return { level: lv, total: lv, fixed: s.list.length, pick: Math.max(0, lv - s.list.length), schools: s.schools };
+    return { level: lv, total: s.list.length, fixed: s.list.length, pick: 0, schools: [] };
+  }
   // ---------- 載具卡（11_資料卡格式「單位卡（載具）」） ----------
   const V_STAT_KEYS = ['M', 'STR', 'CON', 'AGI', 'HP', 'WT'];
   const ARMOR_ROWS = [['turret', 'Turret'], ['hull', 'Hull'], ['shield', 'Shield']];
@@ -93,6 +122,7 @@
       weapons: Array.isArray(c.weapons) ? c.weapons : [],
       optionWeapons: Array.isArray(c.optionWeapons) ? c.optionWeapons : [],
       options: Array.isArray(c.options) ? c.options : [],
+      spells: normSpells(c.spells),
     };
     card.profiles = Array.isArray(c.profiles) && c.profiles.length
       ? c.profiles.map((p) => ({ name: p.name || '', keywords: p.keywords || '', stats: Object.assign(blankStats(), p.stats || {}) }))
@@ -150,6 +180,38 @@
     const i = s.indexOf('：');
     if (i < 0) return s;
     return el('span', null, el('b', null, s.slice(0, i + 1)), s.slice(i + 1));
+  }
+  // SPELLS 表：每個法術一列（圖示｜名稱 [特性]｜RNG STR D AS SC）＋效果一列
+  function spellRows(list, iconBase) {
+    const st = el('table', { class: 'wg sp-wg' },
+      el('colgroup', null, ['name', 'rng', 'str', 'd', 'as', 'rl'].map((c) => el('col', { class: 'c-' + c }))),
+      el('tr', { class: 'h' }, el('td', null, 'SPELLS'), ['RNG(”)', 'STR', 'D', 'AS', 'SC'].map((h) => el('td', { class: 'n' }, h))));
+    (list || []).forEach((s) => {
+      if (!text(s.name)) return;
+      st.append(el('tr', null,
+        el('td', null, el('img', { class: 'icon', src: (iconBase || 'icons/') + 'spell.png', alt: '法術' }), el('span', { class: 'wname' }, text(s.name)), ' ', el('span', { class: 'wrules' }, kwText(s.rules))),
+        ...['RNG', 'STR', 'D', 'AS', 'SC'].map((k) => el('td', { class: 'n' }, el('span', null, text(s[k]) || '-')))));
+      if (text(s.text)) st.append(el('tr', { class: 'eq-desc' }, el('td', { colspan: '6' }, spellText(s.text))));
+    });
+    return st;
+  }
+  // 法術庫頁用：一張只有 SPELLS 表的卡
+  function spellTable(list, opts = {}) {
+    KW = opts.keywords || null;
+    const root = el('div', { class: 'card sp-card' }, spellRows(list, opts.iconBase));
+    KW = null;
+    return root;
+  }
+  // 法術效果：[ ] 裡查得到的變成關鍵字連結，其他拿掉括號
+  function spellText(s) {
+    const span = el('span');
+    String(s || '').split(/(\[[^\]]+\])/).forEach((part) => {
+      const m = part.match(/^\[([^\]]+)\]$/);
+      if (!m) { if (part) span.append(part); return; }
+      const it = KW ? KW.lookup(m[1]) : null;
+      span.append(it ? el('button', { type: 'button', class: 'kwlink', 'data-kw': it.id, title: `看「${it.name}」的說明` }, m[1]) : m[1]);
+    });
+    return span;
   }
   // 近戰 STR 顯示成 合計(+X)；多種模型時只寫 +X
   function meleeStr(s, strValue) {
@@ -251,6 +313,19 @@
     };
     card.weapons.forEach((w) => addW(tbl, w));
     root.append(tbl);
+    // 法術：SPELLS 表（SC 放在 RL 那格）＋效果一列；可以挑的寫額度和法術系
+    const sp = card.spells;
+    if (sp && (sp.list.length || sp.schools.length)) {
+      const st = spellRows(sp.list, iconBase);
+      const q = spellQuota(card);
+      if (sp.mode === 'pick' && q) {
+        const sch = sp.schools.flatMap((x, i) => [i ? '、' : '', KW ? el('a', { class: 'splink', href: '#/spells?s=' + encodeURIComponent(x), title: `看「${x}」的法術` }, x) : el('b', null, x)]);
+        st.append(el('tr', { class: 'eq-desc sp-quota' }, el('td', { colspan: '6' },
+          `可掌握 ${q.total} 個法術（法術等級 ${q.level}）`, q.fixed ? `：上面 ${q.fixed} 個固定，` : '：',
+          q.pick ? ['其餘 ', String(q.pick), ' 個從 ', ...sch, ' 挑選'] : '已經沒有可以挑的額度')));
+      }
+      root.append(st);
+    }
     // 選項武器（替換用，玩家端顯示）
     if (opts.showOptionWeapons && card.optionWeapons.length) {
       const ot = el('table', { class: 'wg opt-wg' },
@@ -272,5 +347,5 @@
     return root;
   }
 
-  global.TaktikCard = { render, normalize, STAT_KEYS, WTYPES, vehicleStats, crewStats, blankArmor, normArmor, blankCrew, normCrew };
+  global.TaktikCard = { render, normalize, normSpells, spellTable, blankSpell, spellLevel, spellQuota, STAT_KEYS, WTYPES, vehicleStats, crewStats, blankArmor, normArmor, blankCrew, normCrew };
 })(window);

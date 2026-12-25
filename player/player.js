@@ -326,6 +326,7 @@
       const seg = path.split('/').filter(Boolean).map(decodeURIComponent); // quickref, c|t, id
       return { view: 'quickref', q: new URLSearchParams(query || '').get('q') || '', cat: seg[1] === 'c' ? seg[2] : '', topic: seg[1] === 't' ? seg[2] : '', part: seg[1] === 't' ? (seg[3] || '') : '' };
     }
+    if (h.startsWith('/spells')) { const qs = new URLSearchParams(h.split('?')[1] || ''); return { view: 'spells', q: qs.get('q') || '', school: qs.get('s') || '' }; }
     if (h.startsWith('/keywords')) return { view: 'keywords', q: new URLSearchParams(h.split('?')[1] || '').get('q') || '' };
     const [route0, query] = h.split('?');
     // 舊網址 #/?p=… 也當成單位圖鑑
@@ -447,7 +448,7 @@
   if ('ResizeObserver' in window) new ResizeObserver(fitCard).observe($('card-frame'));
 
   // ---------- 畫面切換 ----------
-  const SCREENS = ['home', 'list', 'unit', 'keywords', 'armies', 'army', 'mine', 'mineview', 'rules', 'rule', 'quickref', 'browse'];
+  const SCREENS = ['home', 'list', 'unit', 'keywords', 'armies', 'army', 'mine', 'mineview', 'rules', 'rule', 'quickref', 'browse', 'spells'];
   function showScreen(name) { SCREENS.forEach((x) => { $('screen-' + x).hidden = x !== name; }); }
   function route() {
     closeDrawer(false);
@@ -459,6 +460,13 @@
       renderUnit(r.path);
       document.title = `${$('unit-title').textContent}｜Taktik`;
       window.scrollTo(0, 0);
+    } else if (r.view === 'spells') {
+      const wasHidden = $('screen-spells').hidden;
+      showScreen('spells');
+      if (window.TaktikSpells) window.TaktikSpells.renderPage(r.q, r.school);
+      document.title = '法術庫｜Taktik';
+      renderNav();
+      if (wasHidden) window.scrollTo(0, 0);
     } else if (r.view === 'mine' || r.view === 'mineview') {
       const M = window.TaktikMine;
       const same = r.view === 'mineview' && !$('screen-mineview').hidden && $('screen-mineview').dataset.id === r.id;
@@ -561,6 +569,7 @@
     { id: 'browse', label: '單位與陣營', href: '#/browse', children: () => (window.TaktikBrowse ? window.TaktikBrowse.menuTree() : []) },
     { id: 'quickref', label: '規則快查', href: '#/quickref', children: qrMenu },
     { id: 'keywords', label: '關鍵字', href: '#/keywords' },
+    { id: 'spells', label: '法術庫', href: '#/spells' },
     { id: 'mine', label: '我的軍表', href: '#/mine' },
     { id: 'armies', label: '組軍表', href: '#/armies' },
   ];
@@ -586,7 +595,7 @@
   function renderNav() {
     const r = parseHash();
     // 目前所在的資料夾也標示出來
-    const activeId = r.view === 'home' ? 'home' : r.view === 'keywords' ? 'keywords' : r.view === 'quickref' ? (r.part ? `qr/t/${r.topic}/${r.part}` : r.topic ? 'qr/t/' + r.topic : r.cat ? 'qr/c/' + r.cat : 'quickref') : (r.view === 'rules' || r.view === 'rule') ? 'browse' : r.view === 'browse' ? (r.p.length ? 'browse/' + r.p.slice(0, 3).join('/') : 'browse') : (r.view === 'armies' || r.view === 'army') ? 'armies' : (r.view === 'mine' || r.view === 'mineview') ? 'mine' : 'browse';
+    const activeId = r.view === 'home' ? 'home' : r.view === 'keywords' ? 'keywords' : r.view === 'spells' ? 'spells' : r.view === 'quickref' ? (r.part ? `qr/t/${r.topic}/${r.part}` : r.topic ? 'qr/t/' + r.topic : r.cat ? 'qr/c/' + r.cat : 'quickref') : (r.view === 'rules' || r.view === 'rule') ? 'browse' : r.view === 'browse' ? (r.p.length ? 'browse/' + r.p.slice(0, 3).join('/') : 'browse') : (r.view === 'armies' || r.view === 'army') ? 'armies' : (r.view === 'mine' || r.view === 'mineview') ? 'mine' : 'browse';
     $('menu').replaceChildren(...menuItems(MENU, 0, activeId));
     renderHome();
   }

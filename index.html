@@ -20,6 +20,7 @@
     <button type="button" id="btn-list">已存單位</button>
     <button type="button" id="btn-weapons">武器庫</button>
     <button type="button" id="btn-keywords">關鍵字</button>
+    <button type="button" id="btn-spells">法術庫</button>
     <button type="button" id="btn-rules">陣營／戰術</button>
     <button type="button" id="btn-quickref">規則快查</button>
     <button type="button" id="btn-settings">GitHub 設定</button>
@@ -161,6 +162,64 @@
     <p id="wl-status" class="dlg-status" role="status"></p>
     <ul id="wl-list" class="wlib-list w-page-list"></ul>
   </section>
+
+  <!-- 法術庫（spells.json）：依 系列 › 陣營 › 法術系 分類；資料卡「可挑選」的單位從這裡挑 -->
+  <section id="view-spells" class="view" hidden>
+    <h2>法術庫</h2>
+    <div class="kw-layout">
+      <div class="kw-side">
+        <input id="sp-q" type="search" placeholder="搜尋法術名稱、法術系、效果…" autocomplete="off" aria-label="搜尋法術">
+        <div class="kw-side-actions">
+          <button type="button" id="sp-new">＋ 新增法術</button>
+          <button type="button" id="sp-reload" title="讀 repo 上最新的">重新讀取</button>
+        </div>
+        <p id="sp-count" class="hint" role="status"></p>
+        <ul id="sp-list" class="kw-list"></ul>
+      </div>
+      <form id="sp-form" class="kw-form" autocomplete="off">
+        <h3 id="sp-form-title">從左邊選一個法術來編輯，或按「＋ 新增法術」</h3>
+        <div id="sp-fields" hidden>
+          <div class="kw-row">
+            <label>系列 <input id="sp-series" list="dl-sp-series"></label>
+            <label>陣營（整個系列共用就留白） <input id="sp-faction" list="dl-sp-faction"></label>
+            <label>法術系 <input id="sp-school" list="dl-sp-school" placeholder="例：黑暗原力、邪害系"></label>
+          </div>
+          <div class="kw-row">
+            <label>法術名稱 English <input id="sp-name"></label>
+            <label>特性（用「、」分隔） <input id="sp-rules" placeholder="例：精神、維持"></label>
+            <span></span>
+          </div>
+          <div class="kw-row sp-nums">
+            <label>RNG(”) <input id="sp-RNG" placeholder="12／Self"></label>
+            <label>STR <input id="sp-STR" placeholder="-"></label>
+            <label>D <input id="sp-D" placeholder="-"></label>
+            <label>AS <input id="sp-AS" placeholder="-"></label>
+            <label>SC <input id="sp-SC" placeholder="1"></label>
+          </div>
+          <label>效果（[ ] 裡的關鍵字在玩家端可以點） <textarea id="sp-text" rows="5"></textarea></label>
+          <p class="hint">法術目前不算分（攻擊法術怎麼算分還沒定）。</p>
+        </div>
+        <datalist id="dl-sp-series"></datalist><datalist id="dl-sp-faction"></datalist><datalist id="dl-sp-school"></datalist>
+        <div class="actions">
+          <button type="button" class="primary" id="sp-save">保存</button>
+          <button type="button" id="sp-delete" disabled>刪除</button>
+          <span id="sp-msg" class="save-msg" role="status"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 從法術庫加入（資料卡編輯用） -->
+  <dialog id="dlg-spells" class="wlib" aria-labelledby="splib-title">
+    <h2 id="splib-title">從法術庫加入</h2>
+    <div class="wlib-filters">
+      <label>系列 <select id="splib-series"></select></label>
+      <label>法術系 <select id="splib-school"></select></label>
+      <label class="wlib-q">搜尋 <input id="splib-q" type="search" autocomplete="off"></label>
+    </div>
+    <ul id="splib-list" class="wlib-list"></ul>
+    <div class="actions"><button type="button" id="splib-close">關閉</button></div>
+  </dialog>
 
   <!-- 關鍵字資料庫 -->
   <!-- 陣營／子陣營規則與戰術技能（armyrules.json） -->

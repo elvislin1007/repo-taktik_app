@@ -153,19 +153,7 @@
       "RL": "-"
     }
   ],
-  "optionWeapons": [
-    {
-      "type": "ranged",
-      "name": "心靈鎖鏈Telepathetic Chains",
-      "rules": "精神",
-      "RNG": "-",
-      "STR": "-",
-      "D": "-",
-      "AS": "-",
-      "RL": "3",
-      "text": "施法成功後，選擇一個目標模型進行，若其抵抗失敗，使其立即執行一次近戰、射擊或施法行動並獲得其控制權直到回合結束。"
-    }
-  ],
+  "optionWeapons": [],
   "options": [],
   "result": {
     "total": 1830,
@@ -373,5 +361,24 @@
     ],
     "warnings": []
   },
-  "savedAt": "2026-11-24T16:00:00.000Z"
+  "savedAt": "2026-11-24T16:00:00.000Z",
+  "spells": {
+    "mode": "pick",
+    "schools": [
+      "邪害系",
+      "焚焰系"
+    ],
+    "list": [
+      {
+        "name": "心靈鎖鏈Telepathetic Chains",
+        "rules": "精神",
+        "RNG": "-",
+        "STR": "-",
+        "D": "-",
+        "AS": "-",
+        "SC": "3",
+        "text": "施法成功後，選擇一個目標模型進行，若其抵抗失敗，使其立即執行一次近戰、射擊或施法行動並獲得其控制權直到回合結束。"
+      }
+    ]
+  }
 }

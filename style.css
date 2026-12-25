@@ -199,6 +199,14 @@ button.mini { padding: 1px 10px; font-size: 12.5px; }
 .kw-form input, .kw-form textarea { font: inherit; font-size: 15px; color: var(--page-fg); background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 4px; padding: 6px 8px; }
 .kw-form textarea { resize: vertical; line-height: 1.5; }
 .kw-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.kw-row.sp-nums { grid-template-columns: repeat(5, 1fr); }
+.sp-ed { margin-top: 4px; }
+.sp-ed .sp-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 12px; padding: 4px 0; }
+.sp-ed .sp-head select { font: inherit; }
+.sp-ed .sp-schools { min-width: 12em; border-bottom: 1px dashed #999; padding: 0 4px; }
+.sp-ed .sp-quota { font-size: 12px; color: #555; padding: 2px 0 4px; }
+.sp-ed .sp-quota.err { color: #b00020; }
+.card .sp-ed tr.eq-desc td [contenteditable] { display: block; min-height: 1.2em; }
 @media (max-width: 560px) { .kw-row { grid-template-columns: 1fr; } }
 .kw-actions { justify-content: flex-start; }
 

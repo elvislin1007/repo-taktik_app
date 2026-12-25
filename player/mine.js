@@ -179,6 +179,12 @@
     });
     card.composition = merged;
     card.abilities = [...card.abilities, ...notes.map((x) => ({ text: x }))];
+    // 法術：固定會的＋組軍表挑的，全部放進 SPELLS 表（定案，不再顯示額度）
+    if (card.spells) {
+      const info = A()._spellInfo(u);
+      const picked = info ? A()._chosenSpells(e, info).map((n) => window.TaktikSpells.spellOf(info.lib.find((x) => x.name === n))) : [];
+      card.spells = { mode: 'final', schools: [], list: [...card.spells.list, ...picked] };
+    }
     card.options = [];
     card.optionWeapons = [];
     return card;

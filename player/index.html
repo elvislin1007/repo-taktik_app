@@ -129,6 +129,21 @@
     <div class="list" id="kw-list"></div>
   </section>
 
+  <!-- 法術庫：只能看，可搜尋 -->
+  <section id="screen-spells" class="screen" hidden aria-labelledby="sp-title">
+    <div class="pagehead">
+      <h2 id="sp-title">法術庫</h2>
+    </div>
+    <div class="toolbar">
+      <form class="search" id="sp-search" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="sp-q" type="search" placeholder="搜尋法術名稱、法術系、效果…" autocomplete="off" enterkeyhint="search" aria-label="搜尋法術">
+      </form>
+      <div class="listhead"><span id="sp-count" role="status"></span> <span id="sp-school" class="sp-only" hidden></span></div>
+    </div>
+    <div class="sp-page" id="sp-list"></div>
+  </section>
+
   <!-- 規則快查表：只能看，可搜尋 -->
   <section id="screen-quickref" class="screen" hidden aria-labelledby="qr-title">
     <div class="pagehead">
@@ -279,6 +294,7 @@
 <script src="player.js?v=__BUILD__"></script>
 <script src="army.js?v=__BUILD__"></script>
 <script src="mine.js?v=__BUILD__"></script>
+<script src="spells.js?v=__BUILD__"></script>
 <script src="rules.js?v=__BUILD__"></script>
 <script src="browse.js?v=__BUILD__"></script>
 </body>

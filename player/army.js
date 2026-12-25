@@ -57,6 +57,16 @@
     return n || 1;
   }
   const optName = (t) => String(t).split(/[：:]/)[0];
+  // 可挑選法術的單位：{ sp, q, lib }；q.pick＝要挑幾個；lib＝法術庫裡可以挑的（已經固定會的不列）
+  function spellInfo(u) {
+    const d = CARD.normalize(u.data);
+    if (!d.spells || d.spells.mode !== 'pick') return null;
+    const q = CARD.spellQuota(d);
+    const fixed = new Set(d.spells.list.map((s) => text(s.name)));
+    const lib = window.TaktikSpells ? window.TaktikSpells.forUnit(u, d.spells.schools).filter((x) => !fixed.has(text(x.name))) : [];
+    return { sp: d.spells, q, lib };
+  }
+  const chosenSpells = (e, info) => (e.spells || []).filter((n) => info.lib.some((x) => x.name === n));
   const fmt = (n) => (Math.round(n * 100) / 100).toString();
 
   function entryPts(e) {
@@ -92,6 +102,12 @@
     // 每個模型的升級：選了就要整個單位都升級（數量＝單位人數）
     a.entries.forEach((e) => {
       const u = unitOf(e.path); if (!u) return;
+      const info = spellInfo(u);
+      if (info && info.q.pick) {
+        const k = chosenSpells(e, info).length;
+        if (!info.lib.length) out.push(`「${u.name}」可以挑 ${info.q.pick} 個法術，但法術庫還沒有「${info.sp.schools.join('、')}」的法術`);
+        else if (k !== info.q.pick) out.push(`「${u.name}」要挑 ${info.q.pick} 個法術（目前 ${k} 個）`);
+      }
       const n = modelCount(e, u);
       optsOf(u).forEach((o) => { const v = (e.sel || {})[o.i] || 0; if (o.perModel && v && v !== n) out.push(`「${u.name}」的「${optName(o.text)}」選了 ${v} 個模型，單位有 ${n} 個模型，數量要一樣`); });
     });
@@ -217,6 +233,8 @@
       else if (o.kind === 'qty') bits.push(`${o.perModel ? optName(o.text) : o.text}×${v}`);
       else if (o.kind === 'check') bits.push(/[：:]/.test(o.text) ? optName(o.text) : o.text);
     });
+    const info = spellInfo(u);
+    if (info && info.q.pick) bits.push(`法術 ${chosenSpells(e, info).length}/${info.q.pick}`);
     return bits.length ? bits.join('、') : u.segs.slice(0, 3).join(' › ');
   }
   function entryEditor(e, u) {
@@ -224,7 +242,8 @@
     const opts = optsOf(u);
     const box = el('div', { class: 'ae-edit' });
     const setv = (i, v) => { if (v) e.sel[i] = v; else delete e.sel[i]; touch(cur); drawArmy(); };
-    if (!opts.length) box.append(el('p', { class: 'ae-none' }, '這個單位沒有可選的選項。'));
+    const info = spellInfo(u);
+    if (!opts.length && !(info && info.q.pick)) box.append(el('p', { class: 'ae-none' }, '這個單位沒有可選的選項。'));
     opts.forEach((o) => {
       const v = e.sel[o.i] || 0;
       const row = el('div', { class: 'ae-opt' + (o.sub ? ' sub' : '') + (o.kind === 'head' ? ' head' : '') });
@@ -248,10 +267,35 @@
       }
       box.append(row);
     });
+    if (info && info.q.pick) box.append(spellPicker(e, info));
     box.append(el('div', { class: 'ae-actions' },
       el('a', { href: '#/unit/' + encodeURIComponent(e.path), class: 'unit-link' }, '看資料卡'),
       el('button', { type: 'button', onclick: () => { const c = JSON.parse(JSON.stringify(e)); c.uid = newId(); cur.entries.splice(cur.entries.indexOf(e) + 1, 0, c); touch(cur); drawArmy(); } }, '再加一個'),
       el('button', { type: 'button', class: 'danger', onclick: () => { cur.entries = cur.entries.filter((x) => x !== e); open.delete(e.uid); touch(cur); drawArmy(); } }, '移除')));
+    return box;
+  }
+  // 挑法術：資料卡寫的法術系裡挑，數量＝法術等級−固定會的
+  function spellPicker(e, info) {
+    const chosen = chosenSpells(e, info);
+    const box = el('div', { class: 'ae-spells' },
+      el('div', { class: 'ae-sp-head' + (chosen.length > info.q.pick ? ' over' : '') }, `法術：挑 ${chosen.length}/${info.q.pick} 個（法術等級 ${info.q.level}）`));
+    if (info.sp.list.length) box.append(el('div', { class: 'ae-sp-fixed' }, '固定會：' + info.sp.list.map((s) => text(s.name).replace(/[A-Za-z].*$/, '')).join('、')));
+    if (!info.lib.length) { box.append(el('p', { class: 'ae-none' }, `法術庫還沒有「${info.sp.schools.join('、')}」的法術。`)); return box; }
+    let school = null;
+    info.lib.forEach((x) => {
+      if (x.school !== school) { school = x.school; box.append(el('div', { class: 'ae-sp-school' }, school)); }
+      const id = `sp-${e.uid}-${x.school}-${x.name}`;
+      const on = chosen.includes(x.name);
+      box.append(el('div', { class: 'ae-opt' },
+        el('input', { type: 'checkbox', id, checked: on ? true : null, onchange: (ev) => {
+          const set = new Set(chosenSpells(e, info));
+          if (ev.target.checked) set.add(x.name); else set.delete(x.name);
+          e.spells = [...set]; if (!e.spells.length) delete e.spells;
+          touch(cur); drawArmy();
+        } }),
+        el('label', { for: id }, text(x.name).replace(/[A-Za-z].*$/, ''), x.rules ? ` [${x.rules}]` : ''),
+        el('span', { class: 'ae-val' }, `SC${x.SC || '-'}`)));
+    });
     return box;
   }
   $('army-name').addEventListener('input', (ev) => { if (cur) { cur.name = ev.target.value; touch(cur); } });
@@ -377,6 +421,6 @@
     renderList, renderArmy,
     get armies() { return armies; },
     count: () => armies.length,
-    _pts: armyPts, _checks: checks, _opts: optsOf, _entryPts: entryPts, _unitOf: unitOf, _summary: summary, _rules: armyRules,
+    _spellInfo: spellInfo, _chosenSpells: chosenSpells, _pts: armyPts, _checks: checks, _opts: optsOf, _entryPts: entryPts, _unitOf: unitOf, _summary: summary, _rules: armyRules,
   };
 })();
