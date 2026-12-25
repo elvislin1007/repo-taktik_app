@@ -125,6 +125,9 @@
     return olds;
   }
 
+  // 擔任指揮官時才加進武器表的選項武器（不算分）；目前只有亞坦尼斯的亞頓之矛
+  const CMD_WEAPONS = { 亞坦尼斯: ['淨化光束', '抑制脈衝'] };
+  const CMD_RE = /[(（]\s*Cmd\.?\s*[)）]/i;
   // 一個軍表單位 → 定案的資料卡（人數、配備、升級都改進卡裡，不留 OPTIONS）
   function appliedCard(e, u) {
     const card = JSON.parse(JSON.stringify(CARD.normalize(u.data)));
@@ -184,6 +187,17 @@
       const info = A()._spellInfo(u);
       const picked = info ? A()._chosenSpells(e, info).map((n) => window.TaktikSpells.spellOf(info.lib.find((x) => x.name === n))) : [];
       card.spells = { mode: 'final', schools: [], list: [...card.spells.list, ...picked] };
+    }
+    // 指揮官：不是指揮官就拿掉 (Cmd.) 能力；是指揮官就加上專屬武器
+    const army = A().armies.find((x) => x.entries.includes(e));
+    const isCmd = !!army && A()._commander(army) === e;
+    if (!isCmd) card.abilities = card.abilities.filter((ab) => !CMD_RE.test(text(ab.text).split(/[：:]/)[0]));
+    else {
+      const key = Object.keys(CMD_WEAPONS).find((k) => zhName(u.name).startsWith(k) || zhName(card.name).startsWith(k));
+      (key ? CMD_WEAPONS[key] : []).forEach((n) => {
+        const w = card.optionWeapons.find((x) => zhName(x.name).startsWith(n));
+        if (w && !card.weapons.some((x) => zhName(x.name) === zhName(w.name))) card.weapons.push(JSON.parse(JSON.stringify(w)));
+      });
     }
     card.options = [];
     card.optionWeapons = [];
@@ -253,7 +267,7 @@
     const tb = el('tbody');
     sorted(a).forEach((e) => {
       const u = Ar._unitOf(e.path);
-      tb.append(el('tr', null, el('td', null, (u && u.category) || ''), el('td', null, u ? u.name : e.name), el('td', null, u ? Ar._summary(e, u).replace(u.segs.slice(0, 3).join(' › '), '') : ''), el('td', { class: 'n' }, fmt(Ar._entryPts(e) || 0))));
+      tb.append(el('tr', null, el('td', null, (u && u.category) || ''), el('td', null, u ? u.name : e.name), el('td', null, u ? Ar._summary(e, u, a).replace(u.segs.slice(0, 3).join(' › '), '') : ''), el('td', { class: 'n' }, fmt(Ar._entryPts(e) || 0))));
     });
     tb.append(el('tr', { class: 'pr-sum' }, el('td', { colspan: '3' }, '合計'), el('td', { class: 'n' }, fmt(total))));
     root.append(el('table', { class: 'pr-table' }, el('thead', null, el('tr', null, el('th', null, '類別'), el('th', null, '單位'), el('th', null, '選擇'), el('th', { class: 'n' }, 'pts'))), tb));
@@ -319,7 +333,7 @@
       if (cat !== last) { last = cat; units.append(el('h3', { class: 'mine-cat' }, cat)); }
       if (!u) { units.append(el('div', { class: 'mine-unit missing' }, `找不到「${e.name}」`)); return; }
       const d = el('details', { class: 'mine-unit' });
-      const sum = Ar._summary(e, u).replace(u.segs.slice(0, 3).join(' › '), '');
+      const sum = Ar._summary(e, u, a).replace(u.segs.slice(0, 3).join(' › '), '');
       d.append(el('summary', null,
         el('span', { class: 'mu-name' }, u.name, u.segs[2] && u.segs[2] !== a.subfaction ? el('span', { class: 'pick-sub other' }, u.segs[2]) : null),
         sum ? el('span', { class: 'mu-sum' }, sum) : null,

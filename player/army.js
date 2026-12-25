@@ -84,8 +84,17 @@
   const armyPts = (a) => a.entries.reduce((s, e) => s + (entryPts(e) || 0), 0);
   const isUnique = (u) => u && CARD.normalize(u.data).profiles.some((p) => /人物\s*[(（]\s*獨特/.test(p.keywords || ''));
 
+  // 指揮官：軍表裡選一個 HQ 當指揮官（只有 1 個 HQ 就是它）；只有指揮官的 (Cmd.) 能力有效
+  const isHQ = (u) => !!u && u.category === 'HQ';
+  function commanderOf(a) {
+    const hqs = a.entries.filter((e) => isHQ(unitOf(e.path)));
+    const c = hqs.find((e) => e.uid === a.commander);
+    return c || (hqs.length === 1 ? hqs[0] : null);
+  }
   function checks(a) {
     const out = [];
+    const hqN = a.entries.filter((e) => isHQ(unitOf(e.path))).length;
+    if (hqN > 1 && !commanderOf(a)) out.push(`有 ${hqN} 個 HQ，要選一個當指揮官`);
     const total = armyPts(a);
     if (a.cap > 0 && total > a.cap) out.push(`總分 ${fmt(total)} 超過上限 ${a.cap}（多 ${fmt(total - a.cap)}）`);
     const cnt = {};
@@ -223,9 +232,11 @@
     if (isOpen && u) box.append(entryEditor(e, u));
     return box;
   }
-  function summary(e, u) {
+  function summary(e, u, a) {
     if (!u) return '找不到這個單位';
     const bits = [];
+    const ar = a || cur;
+    if (ar && commanderOf(ar) === e) bits.push('指揮官');
     optsOf(u).forEach((o) => {
       const v = (e.sel || {})[o.i];
       if (!v) return;
@@ -243,7 +254,16 @@
     const box = el('div', { class: 'ae-edit' });
     const setv = (i, v) => { if (v) e.sel[i] = v; else delete e.sel[i]; touch(cur); drawArmy(); };
     const info = spellInfo(u);
-    if (!opts.length && !(info && info.q.pick)) box.append(el('p', { class: 'ae-none' }, '這個單位沒有可選的選項。'));
+    const hq = isHQ(u);
+    if (hq) {
+      const id = `cmd-${e.uid}`;
+      const on = commanderOf(cur) === e;
+      box.append(el('div', { class: 'ae-opt ae-cmd' },
+        el('input', { type: 'checkbox', id, checked: on ? true : null, onchange: (ev) => { if (ev.target.checked) cur.commander = e.uid; else if (cur.commander === e.uid) cur.commander = null; touch(cur); drawArmy(); } }),
+        el('label', { for: id }, '擔任指揮官（解鎖 (Cmd.) 能力）'),
+        el('span', { class: 'ae-val' }, on && cur.commander !== e.uid ? '唯一的 HQ' : '')));
+    }
+    if (!opts.length && !(info && info.q.pick) && !hq) box.append(el('p', { class: 'ae-none' }, '這個單位沒有可選的選項。'));
     opts.forEach((o) => {
       const v = e.sel[o.i] || 0;
       const row = el('div', { class: 'ae-opt' + (o.sub ? ' sub' : '') + (o.kind === 'head' ? ' head' : '') });
@@ -421,6 +441,6 @@
     renderList, renderArmy,
     get armies() { return armies; },
     count: () => armies.length,
-    _spellInfo: spellInfo, _chosenSpells: chosenSpells, _pts: armyPts, _checks: checks, _opts: optsOf, _entryPts: entryPts, _unitOf: unitOf, _summary: summary, _rules: armyRules,
+    _spellInfo: spellInfo, _chosenSpells: chosenSpells, _pts: armyPts, _checks: checks, _opts: optsOf, _entryPts: entryPts, _unitOf: unitOf, _summary: summary, _commander: commanderOf, _rules: armyRules,
   };
 })();
