@@ -1120,11 +1120,15 @@
       "faction": "神族",
       "subfaction": "卡萊",
       "name": "卡萊Khalai",
-      "intro": "選擇此子陣營時能免費加入水晶塔，且只要水晶塔在場上，",
+      "intro": "",
       "abilities": [
         {
           "name": "因卡拉而相連Bound by the Khala",
           "text": "一回合一次，一個友方卡萊單位啟動結束時，可以立即啟動另一個友方卡萊單位。"
+        },
+        {
+          "name": "瞬間躍傳Instant Warp-In",
+          "text": "免費獲得1個水晶塔，友方卡萊單位可以在第一回合透過水晶塔之空間航道能力從預備隊進場。"
         }
       ],
       "tactics": []
