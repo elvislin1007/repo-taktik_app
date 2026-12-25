@@ -11,8 +11,14 @@
       "stats": {
         "M": "10",
         "STR": "10",
+        "FS": "",
+        "BS": "",
         "CON": "8",
         "AGI": "1(+0)",
+        "PER": "",
+        "INT": "",
+        "WP": "",
+        "DEF": "",
         "HP": "14",
         "WT": "6"
       },
@@ -40,49 +46,74 @@
     }
   ],
   "composition": [
-    ""
+    "1台不朽者配備：光子碎裂砲*2",
+    "1個聖骸艙"
   ],
   "abilities": [
     {
-      "text": ""
+      "text": "集中火力Concentrated Fire：此模型裝備的每把光子碎裂砲射擊時只能消滅一個模型，且射擊超過24\"以外目標時BS-1。「-150」"
+    },
+    {
+      "text": "毀滅衝鋒Devastating Charge：此模型衝撞時STR+2。「50」"
+    },
+    {
+      "text": "改良護盾Improved Shield：一回合一次，擁有護盾的此模型被選為攻擊目標時，能將該次攻擊的武器D值降低為1。「200」"
     }
   ],
   "weapons": [
     {
       "type": "ranged",
-      "name": "",
-      "rules": "",
-      "RNG": "",
-      "STR": "",
-      "D": "",
-      "AS": "",
+      "name": "光子碎裂砲Photon Disruptor",
+      "rules": "能量彈",
+      "RNG": "32",
+      "STR": "17",
+      "D": "2",
+      "AS": "4",
       "RL": "-"
     }
   ],
-  "options": [],
+  "options": [
+    {
+      "text": "此模型可以將任意光子碎裂砲替換為相位碎裂砲",
+      "pts": "每把40pts",
+      "sub": false
+    }
+  ],
   "kind": "vehicle",
   "crew": [
     {
       "name": "聖骸艙Reliquary Pod",
       "keywords": "神族、政權、組員",
       "stats": {
-        "M": "",
-        "STR": "",
-        "FS": "",
-        "BS": "",
-        "CON": "",
-        "AGI": "",
-        "PER": "",
-        "INT": "",
-        "WP": "",
-        "DEF": "",
-        "HP": "",
-        "WT": ""
+        "M": "-",
+        "STR": "-",
+        "FS": "5",
+        "BS": "4",
+        "CON": "-",
+        "AGI": "1",
+        "PER": "4",
+        "INT": "4",
+        "WP": "5",
+        "DEF": "-",
+        "HP": "-",
+        "WT": "-"
       }
     }
   ],
+  "optionWeapons": [
+    {
+      "type": "ranged",
+      "name": "相位碎裂砲Phase Disruptor",
+      "rules": "能量彈",
+      "RNG": "24",
+      "STR": "17",
+      "D": "3",
+      "AS": "4",
+      "RL": "-"
+    }
+  ],
   "result": {
-    "total": 1065,
+    "total": 2050,
     "steps": [
       {
         "label": "本體基數總和",
@@ -120,24 +151,39 @@
         "value": 424
       },
       {
+        "label": "能力：集中火力Concentrated Fire",
+        "calc": "能力後面寫的 -150（整個單位一次）",
+        "value": -150
+      },
+      {
+        "label": "能力：毀滅衝鋒Devastating Charge",
+        "calc": "能力後面寫的 50（整個單位一次）",
+        "value": 50
+      },
+      {
+        "label": "能力：改良護盾Improved Shield",
+        "calc": "能力後面寫的 200（整個單位一次）",
+        "value": 200
+      },
+      {
         "label": "〔組員：聖骸艙Reliquary Pod〕",
         "calc": "",
         "value": ""
       },
       {
         "label": "本體基數總和",
-        "calc": "",
-        "value": 0
+        "calc": "STR - = 0 + FS5=3.2 + BS4=1.6 + CON - = 0 + AGI1=0 + PER4=1.6 + INT4=1.6 + WP5=3.2 + DEF - = 0",
+        "value": 11.2
       },
       {
         "label": "血量加乘",
-        "calc": "1 + (NaN − 1) × 0.3",
-        "value": null
+        "calc": "1 + (1 − 1) × 0.3",
+        "value": 1
       },
       {
         "label": "速度加乘",
-        "calc": "1 + NaN × 0.05",
-        "value": null
+        "calc": "1 + 0 × 0.05",
+        "value": 1
       },
       {
         "label": "本體特規加成",
@@ -146,8 +192,8 @@
       },
       {
         "label": "本體分數",
-        "calc": "0 × NaN × NaN × 1",
-        "value": null
+        "calc": "11.2 × 1 × 1 × 1",
+        "value": 11.2
       },
       {
         "label": "額外加成：法術視線24\"（神族）",
@@ -156,34 +202,41 @@
       },
       {
         "label": "組員每名",
-        "calc": "NaN → NaN；1 個",
-        "value": null
+        "calc": "16.6 → 15；1 個",
+        "value": 15
+      },
+      {
+        "label": "組員合計",
+        "calc": "(15×1) × 0.5",
+        "value": "7.5 → 8"
+      },
+      {
+        "label": "武器：光子碎裂砲Photon Disruptor",
+        "calc": "RNG 32、STR 17、D 2、AS 4 × 0.8、無須裝填 ×1；規則 能量彈 +0.2",
+        "value": ""
+      },
+      {
+        "label": "　算式",
+        "calc": "(54.8 + 0) × 1.3 × 1.6 × 1.2 × 3.2 × 1 × 1 = 437.7 → 取整",
+        "value": 440
+      },
+      {
+        "label": "　光子碎裂砲",
+        "calc": "440 × 2 把",
+        "value": 880
       },
       {
         "label": "每台",
-        "calc": "本體 635.04 + 額外 5.4 + 其他（護盾、組員）+ 武器 0",
-        "value": 1064.44
+        "calc": "本體 635.04 + 額外 5.4 + 其他（護盾、組員）+ 武器 880",
+        "value": 1952.44
       },
       {
         "label": "總分",
-        "calc": "1064.44",
-        "value": 1065
+        "calc": "1952.44 + 能力 100",
+        "value": 2050
       }
     ],
-    "warnings": [
-      "STR「」查不到基數",
-      "FS「」查不到基數（屬性 1–9）",
-      "BS「」查不到基數（屬性 1–9）",
-      "CON「」查不到基數（屬性 1–9）",
-      "AGI「」查不到基數（屬性 1–9）",
-      "PER「」查不到基數（屬性 1–9）",
-      "INT「」查不到基數（屬性 1–9）",
-      "WP「」查不到基數（屬性 1–9）",
-      "DEF「」查不到基數",
-      "HP 沒有數字",
-      "M 沒有數字",
-      "單位構成裡找不到「聖骸艙」的人數（要寫成「N個聖骸艙：…」），先當 1 個算"
-    ]
+    "warnings": []
   },
-  "savedAt": "2026-12-25T02:48:19.432Z"
+  "savedAt": "2026-12-25T03:56:27.036Z"
 }
