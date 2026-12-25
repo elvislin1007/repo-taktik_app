@@ -59,7 +59,7 @@
         '（協作者要用 classic 權杖勾 public_repo，並先接受協作邀請）';
     }
     if (status === 404) return `在 ${where} 找不到這個檔案`;
-    if (status === 409) return '有人剛改過這個檔案，請重新開啟後再保存';
+    if (status === 409) return '這個檔案剛被改過（GitHub 一直回舊版本），等一分鐘再按一次保存';
     if (status === 422) return `GitHub 拒絕：${msg}`;
     return `${status} ${msg}`;
   }
@@ -125,32 +125,51 @@
     const cfg = getConfig();
     if (!cfg.token) { const e = new Error('還沒填 GitHub 權杖'); e.status = 0; throw e; }
     const { owner, repo, branch } = cfg;
-    let sha;
-    try {
-      const r = await gh(`/repos/${owner}/${repo}/contents/${encPath(path)}?ref=${encodeURIComponent(branch)}`);
-      sha = (await r.json()).sha;
-    } catch (e) { if (e.status === 404) return false; throw e; }
-    await gh(`/repos/${owner}/${repo}/contents/${encPath(path)}`, {
-      method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message, branch, sha }),
-    });
-    return true;
+    for (let i = 0; ; i++) {
+      const sha = await currentSha(path);
+      if (!sha) return false;
+      try {
+        await gh(`/repos/${owner}/${repo}/contents/${encPath(path)}`, {
+          method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message, branch, sha }),
+        });
+        return true;
+      } catch (e) {
+        if (!shaMismatch(e) || i >= 3) throw e;
+        await wait(1500 * (i + 1));
+      }
+    }
   }
+  // 檔案目前的 sha：剛有人（或自己）保存過時，GitHub 偶爾還回舊的，所以加時間參數、不用快取
+  async function currentSha(path) {
+    const { owner, repo, branch } = getConfig();
+    try {
+      const r = await gh(`/repos/${owner}/${repo}/contents/${encPath(path)}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`);
+      return (await r.json()).sha;
+    } catch (e) { if (e.status === 404) return undefined; throw e; }
+  }
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  // sha 對不上（409，或 422 說 sha 不對）＝GitHub 給的是舊 sha：等一下重抓再存，最多試 4 次
+  const shaMismatch = (e) => e.status === 409 || (e.status === 422 && /sha/i.test(e.message));
   async function saveUnit(path, obj, message) {
     const cfg = getConfig();
     if (!cfg.token) { const e = new Error('還沒填 GitHub 權杖，請先到「GitHub 設定」'); e.status = 0; throw e; }
     const { owner, repo, branch } = cfg;
-    let sha;
-    try {
-      const r = await gh(`/repos/${owner}/${repo}/contents/${encPath(path)}?ref=${encodeURIComponent(branch)}`);
-      sha = (await r.json()).sha;
-    } catch (e) { if (e.status !== 404) throw e; }
-    const body = { message, branch, content: b64utf8(JSON.stringify(obj, null, 2) + '\n') };
-    if (sha) body.sha = sha;
-    const r = await gh(`/repos/${owner}/${repo}/contents/${encPath(path)}`, {
-      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
-    });
-    const j = await r.json();
-    return { path, created: !sha, commitUrl: j.commit && j.commit.html_url };
+    const content = b64utf8(JSON.stringify(obj, null, 2) + '\n');
+    for (let i = 0; ; i++) {
+      const sha = await currentSha(path);
+      const body = { message, branch, content };
+      if (sha) body.sha = sha;
+      try {
+        const r = await gh(`/repos/${owner}/${repo}/contents/${encPath(path)}`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+        });
+        const j = await r.json();
+        return { path, created: !sha, commitUrl: j.commit && j.commit.html_url };
+      } catch (e) {
+        if (!shaMismatch(e) || i >= 3) throw e;
+        await wait(1500 * (i + 1));
+      }
+    }
   }
 
   // 測試：讀得到 repo、權杖有沒有寫入權限

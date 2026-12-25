@@ -14,7 +14,7 @@
       return (await r.json()).build === BUILD;
     } catch (e) { return true; } // 沒網路時交給後面的保存去報錯
   }
-  const STALE_MSG = '網頁已經更新，這個頁面是舊版，先不要保存。請按 Ctrl+F5 重新整理；你填的內容已存成草稿，重新整理後按上方「繼續上次草稿」就會回來。';
+  const STALE_MSG = '網頁程式已經更新，這個頁面是舊版，先不要保存。請按上方「刷新」：正在編輯的資料卡會留著，刷新後直接繼續。';
   const STAT_KEYS = ['M', 'STR', 'FS', 'BS', 'CON', 'AGI', 'PER', 'INT', 'WP', 'DEF', 'HP', 'WT'];
   const WTYPES = {
     ranged: { label: '射擊', icon: 'icons/ranged.png' },
@@ -1915,10 +1915,26 @@
     state = blankCard(); rerender(); show('edit');
   });
 
-  // 開啟時：一律從空白卡開始（使用者要求）；有上次的草稿就多一個按鈕可以載回來
+  // 刷新：先把正在編輯的資料卡存成草稿、記住在哪個畫面，再用新網址重新載入（不會拿到瀏覽器快取的舊網頁）
+  const RESUME_KEY = 'taktik-resume-v1';
+  document.getElementById('btn-refresh').addEventListener('click', () => {
+    const view = views.find((x) => !document.getElementById('view-' + x).hidden) || 'edit';
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); sessionStorage.setItem(RESUME_KEY, JSON.stringify({ view, at: Date.now() })); } catch (e) { /* 存不了就照常刷新 */ }
+    const u = new URL(location.href);
+    u.searchParams.delete('load'); u.searchParams.delete('view');
+    u.searchParams.set('r', Date.now().toString(36));
+    location.replace(u.toString());
+  });
+  let resume = null;
+  try { resume = JSON.parse(sessionStorage.getItem(RESUME_KEY) || 'null'); sessionStorage.removeItem(RESUME_KEY); } catch (e) { resume = null; }
+  if (resume && Date.now() - (resume.at || 0) > 10 * 60 * 1000) resume = null;
+  if (resume) { const u = new URL(location.href); if (u.searchParams.has('r')) { u.searchParams.delete('r'); history.replaceState(null, '', u.toString()); } }
+
+  // 開啟時：一律從空白卡開始（使用者要求）；有上次的草稿就多一個按鈕可以載回來（按「刷新」進來的直接接著編輯）
   const draft = loadDraft();
   state = blankCard();
-  if (draft && (text(draft.name) || draft.profiles.some((p) => text(p.keywords)))) {
+  if (resume && draft) state = draft;
+  else if (draft && (text(draft.name) || draft.profiles.some((p) => text(p.keywords)))) {
     const b = el('button', { type: 'button', onclick: () => { state = draft; b.remove(); rerender(); show('edit'); } }, `繼續上次草稿：${text(draft.name) || '未命名'}`);
     document.querySelector('.topbar nav').prepend(b);
   }
@@ -1926,6 +1942,12 @@
   show('edit');
   booted = true;
   loadCats().then(() => fillCatSelect(document.getElementById('in-category'), unitCatOpt()));
+  // 刷新前在哪個畫面就回哪個
+  if (resume && resume.view && resume.view !== 'edit') {
+    const btn = { list: 'btn-list', weapons: 'btn-weapons', keywords: 'btn-keywords', rules: 'btn-rules', quickref: 'btn-quickref' }[resume.view];
+    if (resume.view === 'result') confirmScore();
+    else if (btn) document.getElementById(btn).click();
+  }
 
   // 網址 ?load=units/…json 直接打開已存單位；加 &view=result 直接顯示計分結果
   const qs = new URLSearchParams(location.search);
