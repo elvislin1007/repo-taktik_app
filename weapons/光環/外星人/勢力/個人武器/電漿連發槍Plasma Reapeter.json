@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "電漿連發槍Plasma Reapeter",
-  "rules": "能量彈、突擊、速射、過熱1",
+  "rules": "能量彈、突擊、速射、過熱(1)",
   "RNG": "24",
   "STR": "7",
   "D": "1",

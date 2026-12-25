@@ -1,7 +1,7 @@
 {
   "type": "grenade",
   "name": "離子手榴彈Ion Grenade",
-  "rules": "AOE 3”、EMP 3+、使用1",
+  "rules": "AOE(3”)、EMP(3+)、使用(1)",
   "RNG": "STR+3",
   "STR": "-",
   "D": "-",

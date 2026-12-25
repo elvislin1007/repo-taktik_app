@@ -46,7 +46,7 @@
     {
       "type": "melee",
       "name": "攔截騎槍Interceptor lance",
-      "rules": "能量力場、破襲1",
+      "rules": "能量力場、破襲(1)",
       "RNG": "CC3",
       "STR": "+7",
       "D": "2",

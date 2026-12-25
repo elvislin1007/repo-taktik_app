@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "人類帝國(30K)、阿斯塔特、軍團、步兵、生物、人物(獨特)、領導(Lv5)、能量護盾、龐大2",
+      "keywords": "人類帝國(30K)、阿斯塔特、軍團、步兵、生物、人物(獨特)、領導(Lv5)、能量護盾、龐大(2)",
       "stats": {
         "M": "7",
         "STR": "6",
@@ -59,7 +59,7 @@
     {
       "type": "grenade",
       "name": "破片手榴彈Frag grenade",
-      "rules": "HE3”",
+      "rules": "HE(3”)",
       "RNG": "8",
       "STR": "7/7",
       "D": "2/1",
@@ -69,7 +69,7 @@
     {
       "type": "grenade",
       "name": "穿甲手榴彈Krak grenade",
-      "rules": "HEAT 2”",
+      "rules": "HEAT(2”)",
       "RNG": "8",
       "STR": "12/4",
       "D": "2/1",

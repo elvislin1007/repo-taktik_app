@@ -11,7 +11,7 @@
     {
       "icon": "mode",
       "name": "展鷹翼Raptor Spreads its wings",
-      "rules": "速攻2",
+      "rules": "速攻(2)",
       "RNG": "CC1",
       "STR": "+6",
       "D": "2",

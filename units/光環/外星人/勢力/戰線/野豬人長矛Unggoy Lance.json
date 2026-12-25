@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "向斐力歐新兵 Sangheili Minor",
-      "keywords": "外星人、勢力、向斐力歐人、步兵、生物、領導(Lv1)、能量護盾、戰線、龐大2",
+      "keywords": "外星人、勢力、向斐力歐人、步兵、生物、領導(Lv1)、能量護盾、戰線、龐大(2)",
       "stats": {
         "M": "6",
         "STR": "6",
@@ -65,7 +65,7 @@
         {
           "icon": "mode",
           "name": "連發Burst",
-          "rules": "過熱1",
+          "rules": "過熱(1)",
           "RNG": "12",
           "STR": "7",
           "D": "1",
@@ -75,7 +75,7 @@
         {
           "icon": "mode",
           "name": "充能Charged",
-          "rules": "HE 2”、過熱2",
+          "rules": "HE(2”)、過熱(2)",
           "RNG": "12",
           "STR": "9/7",
           "D": "2/1",
@@ -87,7 +87,7 @@
     {
       "type": "grenade",
       "name": "電漿手榴彈Plasma Grenade",
-      "rules": "HE 2”、✶沾黏",
+      "rules": "HE(2”)、✶沾黏",
       "RNG": "8",
       "STR": "8/6",
       "D": "2/1",

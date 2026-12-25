@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "M7057火焰噴射器M7057 Flamethrower",
-  "rules": "噴射、燃燒2、無視掩體",
+  "rules": "噴射、燃燒(2)、無視掩體",
   "RNG": "12",
   "STR": "10",
   "D": "1",

@@ -1,7 +1,7 @@
 {
   "type": "grenade",
   "name": "熱能炸彈Thermal Detonator",
-  "rules": "AOE 4”、使用1",
+  "rules": "AOE(4”)、使用(1)",
   "RNG": "STR+3",
   "STR": "14",
   "D": "4",

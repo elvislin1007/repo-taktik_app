@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "死翼宣誓者 Deathwing Oathbearer",
-      "keywords": "人類帝國(30K)、阿斯塔特、黑暗天使、死翼、步兵、生物、領導(Lv1)、護衛、決鬥士、能量護盾、龐大2",
+      "keywords": "人類帝國(30K)、阿斯塔特、黑暗天使、死翼、步兵、生物、領導(Lv1)、護衛、決鬥士、能量護盾、龐大(2)",
       "stats": {
         "M": "7",
         "STR": "6",
@@ -25,7 +25,7 @@
     },
     {
       "name": "死翼伴衛 Deathwing Companions",
-      "keywords": "人類帝國(30K)、阿斯塔特、黑暗天使、死翼、步兵、生物、護衛、決鬥士、龐大2",
+      "keywords": "人類帝國(30K)、阿斯塔特、黑暗天使、死翼、步兵、生物、護衛、決鬥士、龐大(2)",
       "stats": {
         "M": "7",
         "STR": "6",
@@ -85,7 +85,7 @@
     {
       "type": "grenade",
       "name": "破片手榴彈Frag grenade",
-      "rules": "HE3”",
+      "rules": "HE(3”)",
       "RNG": "8",
       "STR": "7/7",
       "D": "2/1",
@@ -95,7 +95,7 @@
     {
       "type": "grenade",
       "name": "穿甲手榴彈Krak grenade",
-      "rules": "HEAT 2”",
+      "rules": "HEAT(2”)",
       "RNG": "8",
       "STR": "12/4",
       "D": "2/1",
@@ -148,7 +148,7 @@
     {
       "type": "ranged",
       "name": "手持火焰槍Hand Flamer",
-      "rules": "手槍、噴射、燃燒1",
+      "rules": "手槍、噴射、燃燒(1)",
       "RNG": "6",
       "STR": "7",
       "D": "1",
@@ -178,7 +178,7 @@
         {
           "icon": "mode",
           "name": "充能Supercharge",
-          "rules": "AOE 2”、過熱2",
+          "rules": "AOE(2”)、過熱(2)",
           "RNG": "12",
           "STR": "16",
           "D": "2",

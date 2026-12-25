@@ -58,7 +58,7 @@
     {
       "type": "ranged",
       "name": "雙聯輕爆能砲Twin Light Blaster Cannon",
-      "rules": "能量彈、HE2”、重型",
+      "rules": "能量彈、HE(2”)、重型",
       "RNG": "36",
       "STR": "10/5",
       "D": "2/1",
@@ -78,7 +78,7 @@
     {
       "type": "ranged",
       "name": "震盪榴彈發射器Concussion Grenade Launcher",
-      "rules": "HE 3”、發射物、曲射",
+      "rules": "HE(3”)、發射物、曲射",
       "RNG": "6-40",
       "STR": "7/7",
       "D": "2/1",
@@ -91,7 +91,7 @@
     {
       "type": "ranged",
       "name": "導彈發射器Missile Launcher",
-      "rules": "智能導彈1、HEAT 3”、防空、重型",
+      "rules": "智能導彈(1)、HEAT(3”)、防空、重型",
       "RNG": "48",
       "STR": "14/6",
       "D": "3/1",

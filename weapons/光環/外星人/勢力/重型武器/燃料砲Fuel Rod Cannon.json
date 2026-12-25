@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "燃料砲Fuel Rod Cannon",
-  "rules": "榴彈、HE 3”、曲射-1、重型",
+  "rules": "榴彈、HE(3”)、曲射(-1)、重型",
   "RNG": "6-24",
   "STR": "13/11",
   "D": "3/1",

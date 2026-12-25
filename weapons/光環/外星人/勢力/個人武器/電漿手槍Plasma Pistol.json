@@ -11,7 +11,7 @@
     {
       "icon": "mode",
       "name": "連發Burst",
-      "rules": "過熱1",
+      "rules": "過熱(1)",
       "RNG": "12",
       "STR": "7",
       "D": "1",
@@ -21,7 +21,7 @@
     {
       "icon": "mode",
       "name": "充能Charged",
-      "rules": "HE 2”、過熱2",
+      "rules": "HE(2”)、過熱(2)",
       "RNG": "12",
       "STR": "9/7",
       "D": "2/1",

@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "晶刺槍Needler",
-  "rules": "速射、手槍、制導1",
+  "rules": "速射、手槍、制導(1)",
   "RNG": "18",
   "STR": "6",
   "D": "1",

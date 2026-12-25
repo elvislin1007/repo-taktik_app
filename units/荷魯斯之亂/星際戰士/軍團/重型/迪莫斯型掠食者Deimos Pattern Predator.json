@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "人類帝國(30K)、阿斯塔特、軍團、機魂、載具(履帶)、先進視覺48”、煙霧發射器",
+      "keywords": "人類帝國(30K)、阿斯塔特、軍團、機魂、載具(履帶)、先進視覺(48”)、煙霧發射器",
       "stats": {
         "M": "10",
         "STR": "10",
@@ -58,7 +58,7 @@
     {
       "type": "ranged",
       "name": "掠食者自動砲Predator Autocannon",
-      "rules": "重型、✶穿甲2",
+      "rules": "重型、✶穿甲(2)",
       "RNG": "48",
       "STR": "14",
       "D": "3",
@@ -117,7 +117,7 @@
     {
       "type": "ranged",
       "name": "烈焰風暴砲Flamestorm Cannon",
-      "rules": "重型、噴射、無視掩體、燃燒1",
+      "rules": "重型、噴射、無視掩體、燃燒(1)",
       "RNG": "18",
       "STR": "13",
       "D": "2",
@@ -137,7 +137,7 @@
         {
           "icon": "mode",
           "name": "標準Standard",
-          "rules": "AOE5”",
+          "rules": "AOE(5”)",
           "RNG": "48",
           "STR": "15",
           "D": "2",
@@ -147,7 +147,7 @@
         {
           "icon": "mode",
           "name": "充能Supercharge",
-          "rules": "AOE6”、過熱2",
+          "rules": "AOE(6”)、過熱(2)",
           "RNG": "48",
           "STR": "17",
           "D": "3",
@@ -159,7 +159,7 @@
     {
       "type": "ranged",
       "name": "重型轉換光束砲Heavy Conversion Beam Cannon",
-      "rules": "重型、能量、AOE5”、致盲1",
+      "rules": "重型、能量、AOE(5”)、致盲(1)",
       "RNG": "",
       "STR": "",
       "D": "",
@@ -211,7 +211,7 @@
     {
       "type": "ranged",
       "name": "重力砲Graviton Cannon",
-      "rules": "重型、能量、AOE5”、重力、擊暈1",
+      "rules": "重型、能量、AOE(5”)、重力、擊暈(1)",
       "RNG": "36",
       "STR": "14",
       "D": "2",
@@ -231,7 +231,7 @@
     {
       "type": "ranged",
       "name": "中子爆裂砲Neutron Blaster",
-      "rules": "重型、能量、過熱2、EMP 4+、擊暈3",
+      "rules": "重型、能量、過熱(2)、EMP(4+)、擊暈(3)",
       "RNG": "24",
       "STR": "19",
       "D": "4",

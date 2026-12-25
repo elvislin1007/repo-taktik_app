@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "人類帝國(30K)、阿斯塔特、荷魯斯之子、步兵、生物、人物(獨特)、領導(Lv6)、能量護盾、✶精準、反擊1、減傷1、龐大2",
+      "keywords": "人類帝國(30K)、阿斯塔特、荷魯斯之子、步兵、生物、人物(獨特)、領導(Lv6)、能量護盾、✶精準、反擊(1)、減傷(1)、龐大(2)",
       "stats": {
         "M": "7",
         "STR": "6",
@@ -51,7 +51,7 @@
     {
       "type": "ranged",
       "name": "災星齊射Banestrike Fusilade",
-      "rules": "手槍、✶穿甲2",
+      "rules": "手槍、✶穿甲(2)",
       "RNG": "10",
       "STR": "10",
       "D": "1",
@@ -61,7 +61,7 @@
     {
       "type": "melee",
       "name": "巨蛇之斧The Axe Serpentis",
-      "rules": "能量力場、先攻1、✶即死",
+      "rules": "能量力場、先攻(1)、✶即死",
       "RNG": "CC1",
       "STR": "+6",
       "D": "2",
@@ -71,7 +71,7 @@
     {
       "type": "grenade",
       "name": "破片手榴彈Frag grenade",
-      "rules": "HE3”",
+      "rules": "HE(3”)",
       "RNG": "8",
       "STR": "7/7",
       "D": "2/1",
@@ -81,7 +81,7 @@
     {
       "type": "grenade",
       "name": "穿甲手榴彈Krak grenade",
-      "rules": "HEAT 2”",
+      "rules": "HEAT(2”)",
       "RNG": "8",
       "STR": "12/4",
       "D": "2/1",

@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "地獄烈火矛Infernus Firepike",
-  "rules": "噴射、重型、無視掩體、燃燒1",
+  "rules": "噴射、重型、無視掩體、燃燒(1)",
   "RNG": "12",
   "STR": "12",
   "D": "1",

@@ -189,10 +189,19 @@
     return p.length > 1 ? num(p[1]) : NaN;
   };
   // 解析 名稱(值) 或 名稱值（例：免傷(5+)、遲緩1、先進視覺(24”)）
+  const hasKey = (k) => Object.values(TABLES).some((t) => k in t) || k in EXTRA || k in ALGO;
   function parseRule(tok) {
     tok = tok.replace(/（/g, '(').replace(/）/g, ')').trim();
     let m = tok.match(/^(.+?)\((.*)\)$/);
-    if (m) return { name: m[1].trim(), arg: m[2].trim(), raw: tok };
+    if (m) {
+      const name = m[1].trim(), arg = m[2].trim();
+      // 括號寫法對到帶尾巴的 key：法術武器(Lv2) → 「法術武器Lv」X＝2；曲射(-1) → 「曲射-」X＝1
+      const lv = arg.match(/^Lv\s*(\d+(?:\.\d+)?)$/i);
+      if (lv && hasKey(name + 'Lv')) return { name: name + 'Lv', arg: lv[1], raw: tok, bare: true };
+      const neg = arg.match(/^[-−]\s*(\d+(?:\.\d+)?)$/);
+      if (neg && hasKey(name + '-')) return { name: name + '-', arg: neg[1], raw: tok, bare: true };
+      return { name, arg, raw: tok };
+    }
     // 「曲射-1」→ 名稱「曲射-」、X＝1（關鍵字表的 key 帶「-」）
     m = tok.match(/^(.*[^\d\s+\-]-)\s*(\d+)$/);
     if (m) return { name: m[1].trim(), arg: m[2], raw: tok, bare: true };
@@ -483,11 +492,11 @@
     rules.forEach((tok) => {
       const t = W_ALIAS[tok] || tok;
       if (type === 'grenade' && (t === '手榴彈' || t === '一次性')) { modP.push(`${tok}（手榴彈類型已乘 ×0.2，不重複）`); return; }
-      const he = t.match(/^HE\s*(\d+(?:\.\d+)?)\s*[”"]?$/i) || t.match(/^HE\((\d+)/i);
+      const he = t.match(/^HE\s*(\d+(?:\.\d+)?)\s*[”"]?$/i) || t.match(/^HE\s*[(（]\s*(\d+(?:\.\d+)?)/i);
       if (he) { heRadius = parseFloat(he[1]); heKind = 'HE'; return; }
-      const heat = t.match(/^HEAT\s*(\d+)/i);
+      const heat = t.match(/^HEAT\s*[(（]?\s*(\d+)/i);
       if (heat) { heRadius = parseFloat(heat[1]); heKind = 'HEAT'; return; }
-      const aphe = t.match(/^APHE\s*(\d+)/i);   // APHE 帶半徑：照 HE 一樣算爆炸部分（使用者 2026-12-17）
+      const aphe = t.match(/^APHE\s*[(（]?\s*(\d+)/i);   // APHE 帶半徑：照 HE 一樣算爆炸部分（使用者 2026-12-17）
       if (aphe) { heRadius = parseFloat(aphe[1]); heKind = 'APHE'; return; }
       if (t in W_RULE) {
         add += W_RULE[t]; addP.push(`${tok} ${fmtSigned(W_RULE[t])}`);
@@ -1067,6 +1076,39 @@
     });
     return changed;
   }
+  // 特規後面的數字統一用括號（使用者 2026-12-25）：HE3” → HE(3”)、免傷5+ → 免傷(5+)、幽能Lv5 → 幽能(Lv5)、曲射-1 → 曲射(-1)
+  // 關鍵字列、武器／法術特規整格處理；能力、單位構成、選項、說明只改 [ ] 裡面的
+  const PAREN_TOK = /^([✶*]?)([^\d()（）\s\[\]][^()（）\[\]]*?)\s*(Lv\s*\d+|[-−]?\d+(?:\.\d+)?\s*\+?\s*[”"]?|X\+?)$/i;
+  const PAREN_EN = ['HE', 'HEAT', 'AOE', 'EMP', 'APHE'];
+  function parenTok(t) {
+    const s = t.trim(); const m = s.match(PAREN_TOK);
+    if (!m) return t;
+    const name = m[2].trim();
+    if (!/[A-Za-z\u4e00-\u9fff]/.test(name)) return t;
+    if (!/[\u4e00-\u9fff]/.test(name) && /[A-Za-z]$/.test(name) && /^[-−]?\d/.test(m[3]) && !PAREN_EN.includes(name.toUpperCase())) return t; // 英文型號（B1、T-800）不動
+    let arg = m[3].replace(/\s+/g, '').replace(/−/g, '-');
+    if (/^lv/i.test(arg)) arg = 'Lv' + arg.slice(2);
+    return t.slice(0, t.length - t.trimStart().length) + `${m[1]}${name}(${arg})` + t.slice(t.trimEnd().length);
+  }
+  const parenList = (s) => (typeof s === 'string' ? s.replace(/[^、，,]+/g, parenTok) : s);
+  const parenBr = (s) => (typeof s === 'string' ? s.replace(/\[([^\[\]]+)\]/g, (m, x) => '[' + parenList(x) + ']') : s);
+  function parenWeapon(w) {
+    if (!w) return w;
+    if ('rules' in w) w.rules = parenList(w.rules);
+    if ('text' in w) w.text = parenBr(w.text);
+    (w.modes || []).forEach((m) => { if ('rules' in m) m.rules = parenList(m.rules); });
+    return w;
+  }
+  function parenCard(card) {
+    (card.profiles || []).forEach((p) => { p.keywords = parenList(p.keywords); });
+    (card.crew || []).forEach((c) => { c.keywords = parenList(c.keywords); });
+    [...(card.weapons || []), ...(card.optionWeapons || [])].forEach(parenWeapon);
+    ((card.spells && card.spells.list) || []).forEach((s) => { s.rules = parenList(s.rules); s.text = parenBr(s.text); });
+    if (Array.isArray(card.composition)) card.composition = card.composition.map(parenBr);
+    (card.abilities || []).forEach((a) => { a.text = parenBr(a.text); });
+    (card.options || []).forEach((o) => { o.text = parenBr(o.text); });
+    return card;
+  }
   // 屏障裝備的分數（取到 5 的倍數）；不是屏障或讀不到數值 → null
   function barrierPts(w) {
     if (!w || w.type !== 'equipment') return null;
@@ -1076,5 +1118,5 @@
   }
   // 資料卡顯示：關鍵字裡有護盾算法的特規 → DEF、HP 斜線後是護盾值
   const hasShield = (kw) => /能量護盾/.test(kw || '') || splitList(kw).some((t) => { const a = algoOf(parseRule(t).name); return a && a.type === 'shield'; });
-  global.TaktikCalc = { normKey, setScores, getScoreTables, weaponScore, scoreEquipment, setCompound, getCompound, syncOptionPts, barrierPts, algoOf, hasShield, scoreUnit, parseAbility, meleeX, modeType, round5, STR_BASE, ATTR_BASE, clean, splitList, parseRule, num, firstNum };
+  global.TaktikCalc = { parenCard, parenWeapon, parenList, parenBr, normKey, setScores, getScoreTables, weaponScore, scoreEquipment, setCompound, getCompound, syncOptionPts, barrierPts, algoOf, hasShield, scoreUnit, parseAbility, meleeX, modeType, round5, STR_BASE, ATTR_BASE, clean, splitList, parseRule, num, firstNum };
 })(typeof window !== 'undefined' ? window : globalThis);

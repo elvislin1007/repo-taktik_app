@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "叛亂軍團(30K)、阿斯塔特、懷言者、步兵、腐化者1、生物、人物(獨特)、領導(Lv7)、靈能者(Lv6)、祭司(Lv3)、無懼、仇恨(人類帝國)、巡路者、龐大2",
+      "keywords": "叛亂軍團(30K)、阿斯塔特、懷言者、步兵、腐化者(1)、生物、人物(獨特)、領導(Lv7)、靈能者(Lv6)、祭司(Lv3)、無懼、仇恨(人類帝國)、巡路者、龐大(2)",
       "stats": {
         "M": "7",
         "STR": "6",
@@ -74,7 +74,7 @@
         {
           "icon": "mode",
           "name": "充能Supercharge",
-          "rules": "過熱2",
+          "rules": "過熱(2)",
           "RNG": "12(6-18)",
           "STR": "16",
           "D": "2",
@@ -86,7 +86,7 @@
     {
       "type": "melee",
       "name": "恐怖惡意Crux Malifica",
-      "rules": "能量力場、擊暈2、後攻2",
+      "rules": "能量力場、擊暈(2)、後攻(2)",
       "RNG": "CC1",
       "STR": "+8",
       "D": "3",
@@ -96,7 +96,7 @@
     {
       "type": "grenade",
       "name": "破片手榴彈Frag grenade",
-      "rules": "HE3”",
+      "rules": "HE(3”)",
       "RNG": "8",
       "STR": "7/7",
       "D": "2/1",
@@ -106,7 +106,7 @@
     {
       "type": "grenade",
       "name": "穿甲手榴彈Krak grenade",
-      "rules": "HEAT 2”",
+      "rules": "HEAT(2”)",
       "RNG": "8",
       "STR": "12/4",
       "D": "2/1",

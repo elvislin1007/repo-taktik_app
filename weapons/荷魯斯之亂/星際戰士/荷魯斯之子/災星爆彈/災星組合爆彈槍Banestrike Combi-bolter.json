@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "災星組合爆彈槍Banestrike Combi-bolter",
-  "rules": "速射、✶穿甲2",
+  "rules": "速射、✶穿甲(2)",
   "RNG": "18",
   "STR": "10",
   "D": "1",

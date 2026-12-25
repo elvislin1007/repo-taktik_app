@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "導彈發射器Missile Launcher",
-  "rules": "重型、智能導彈1",
+  "rules": "重型、智能導彈(1)",
   "RNG": "",
   "STR": "",
   "D": "",
@@ -11,7 +11,7 @@
     {
       "icon": "mode",
       "name": "破片彈Frag Missile",
-      "rules": "HE 4”",
+      "rules": "HE(4”)",
       "RNG": "48",
       "STR": "8/7",
       "D": "4/2",
@@ -21,7 +21,7 @@
     {
       "icon": "mode",
       "name": "穿甲彈Krak Missile",
-      "rules": "HEAT 3”",
+      "rules": "HEAT(3”)",
       "RNG": "48",
       "STR": "15/6",
       "D": "3/1",
@@ -31,7 +31,7 @@
     {
       "icon": "mode",
       "name": "對空彈Flak Missile",
-      "rules": "HEAT 3”、防空",
+      "rules": "HEAT(3”)、防空",
       "RNG": "48",
       "STR": "14/5",
       "D": "3/1",

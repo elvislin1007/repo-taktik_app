@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "人類帝國(30K)、阿斯塔特、黑暗天使、恐翼、步兵、生物、堅毅、反擊1、獨行、龐大2",
+      "keywords": "人類帝國(30K)、阿斯塔特、黑暗天使、恐翼、步兵、生物、堅毅、反擊(1)、獨行、龐大(2)",
       "stats": {
         "M": "7",
         "STR": "6",
@@ -47,7 +47,7 @@
         {
           "icon": "mode",
           "name": "標準火力Standard Fire",
-          "rules": "燃燒1",
+          "rules": "燃燒(1)",
           "RNG": "12",
           "STR": "12",
           "D": "1",
@@ -57,7 +57,7 @@
         {
           "icon": "mode",
           "name": "最大火力Maximal Fire",
-          "rules": "燃燒1、過熱2",
+          "rules": "燃燒(1)、過熱(2)",
           "RNG": "12",
           "STR": "14",
           "D": "2",
@@ -89,7 +89,7 @@
     {
       "type": "grenade",
       "name": "破片手榴彈Frag grenade",
-      "rules": "HE3”",
+      "rules": "HE(3”)",
       "RNG": "8",
       "STR": "7/7",
       "D": "2/1",
@@ -99,7 +99,7 @@
     {
       "type": "grenade",
       "name": "穿甲手榴彈Krak grenade",
-      "rules": "HEAT 2”",
+      "rules": "HEAT(2”)",
       "RNG": "8",
       "STR": "12/4",
       "D": "2/1",
@@ -141,7 +141,7 @@
     {
       "type": "ranged",
       "name": "手持火焰槍Hand Flamer",
-      "rules": "手槍、噴射、燃燒1",
+      "rules": "手槍、噴射、燃燒(1)",
       "RNG": "6",
       "STR": "7",
       "D": "1",
@@ -171,7 +171,7 @@
         {
           "icon": "mode",
           "name": "充能Supercharge",
-          "rules": "AOE 2”、過熱2",
+          "rules": "AOE(2”)、過熱(2)",
           "RNG": "12",
           "STR": "16",
           "D": "2",

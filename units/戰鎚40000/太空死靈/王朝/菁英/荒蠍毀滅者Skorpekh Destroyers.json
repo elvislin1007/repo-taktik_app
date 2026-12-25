@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "異形、太空死靈、王朝、毀滅者教派、步兵、機械、龐大3",
+      "keywords": "異形、太空死靈、王朝、毀滅者教派、步兵、機械、龐大(3)",
       "stats": {
         "M": "8",
         "STR": "8",
@@ -51,7 +51,7 @@
     {
       "type": "melee",
       "name": "相位收割刃Hyperphase Reap-Blasde",
-      "rules": "能量力場、後攻2",
+      "rules": "能量力場、後攻(2)",
       "RNG": "CC1",
       "STR": "+8",
       "D": "3",

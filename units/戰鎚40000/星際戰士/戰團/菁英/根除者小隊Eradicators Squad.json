@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "人類帝國(40K)、阿斯塔特、戰團、步兵、生物、龐大3",
+      "keywords": "人類帝國(40K)、阿斯塔特、戰團、步兵、生物、龐大(3)",
       "stats": {
         "M": "6",
         "STR": "7",
@@ -67,7 +67,7 @@
     {
       "type": "grenade",
       "name": "破片手榴彈Frag grenade",
-      "rules": "HE3”",
+      "rules": "HE(3”)",
       "RNG": "8",
       "STR": "7/7",
       "D": "2/1",
@@ -77,7 +77,7 @@
     {
       "type": "grenade",
       "name": "穿甲手榴彈Krak grenade",
-      "rules": "HEAT 2”",
+      "rules": "HEAT(2”)",
       "RNG": "8",
       "STR": "12/4",
       "D": "2/1",

@@ -1,7 +1,7 @@
 {
   "type": "melee",
   "name": "查納巴爾長柄刀Charnabal glaive",
-  "rules": "✶穿甲3、先攻2、雙手",
+  "rules": "✶穿甲(3)、先攻(2)、雙手",
   "RNG": "CC2",
   "STR": "+4",
   "D": "1",

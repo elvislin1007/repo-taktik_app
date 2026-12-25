@@ -1,7 +1,7 @@
 {
   "type": "melee",
   "name": "凱索蘭動力斧Carsoran Power Axe",
-  "rules": "能量力場、✶穿甲1",
+  "rules": "能量力場、✶穿甲(1)",
   "RNG": "CC1",
   "STR": "+6",
   "D": "1",

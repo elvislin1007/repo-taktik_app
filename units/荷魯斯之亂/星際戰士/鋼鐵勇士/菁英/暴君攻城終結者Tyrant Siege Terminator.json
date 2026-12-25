@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "人類帝國(30K)、阿斯塔特、鋼鐵勇士、步兵、生物、終結者、重裝、龐大3",
+      "keywords": "人類帝國(30K)、阿斯塔特、鋼鐵勇士、步兵、生物、終結者、重裝、龐大(3)",
       "stats": {
         "M": "6",
         "STR": "7",
@@ -50,7 +50,7 @@
         {
           "icon": "mode",
           "name": "破片Frag",
-          "rules": "HE 4”、壓制",
+          "rules": "HE(4”)、壓制",
           "RNG": "48",
           "STR": "7/7",
           "D": "4/2",
@@ -60,7 +60,7 @@
         {
           "icon": "mode",
           "name": "穿甲Krak",
-          "rules": "HEAT 3”",
+          "rules": "HEAT(3”)",
           "RNG": "48",
           "STR": "15/6",
           "D": "3/1",
@@ -70,7 +70,7 @@
         {
           "icon": "mode",
           "name": "防空Flak",
-          "rules": "HEAT 3”、防空",
+          "rules": "HEAT(3”)、防空",
           "RNG": "48",
           "STR": "14/5",
           "D": "3/1",
@@ -82,7 +82,7 @@
     {
       "type": "melee",
       "name": "動力拳套Power Fist",
-      "rules": "能量力場、後攻1",
+      "rules": "能量力場、後攻(1)",
       "RNG": "CC1",
       "STR": "+9",
       "D": "2",

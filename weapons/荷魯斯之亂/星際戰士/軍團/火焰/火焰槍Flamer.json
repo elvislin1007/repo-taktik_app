@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "火焰槍Flamer",
-  "rules": "突擊、噴射、燃燒1",
+  "rules": "突擊、噴射、燃燒(1)",
   "RNG": "12",
   "STR": "8",
   "D": "1",

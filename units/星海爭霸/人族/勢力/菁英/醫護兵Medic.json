@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "人族、勢力、戰鬥服、步兵、生物、醫療(Lv2)、龐大2",
+      "keywords": "人族、勢力、戰鬥服、步兵、生物、醫療(Lv2)、龐大(2)",
       "stats": {
         "M": "7",
         "STR": "6",
@@ -39,7 +39,7 @@
     {
       "type": "ranged",
       "name": "光學閃光Optical Flare",
-      "rules": "致盲1",
+      "rules": "致盲(1)",
       "RNG": "8",
       "STR": "-",
       "D": "-",
@@ -73,7 +73,7 @@
     {
       "type": "ranged",
       "name": "A-13榴彈發射器 A-13 Grenade Launcher",
-      "rules": "致盲1、AOE 3”、曲射”、額外",
+      "rules": "致盲(1)、AOE(3”)、曲射”、額外",
       "RNG": "12(6-18)",
       "STR": "-",
       "D": "-",

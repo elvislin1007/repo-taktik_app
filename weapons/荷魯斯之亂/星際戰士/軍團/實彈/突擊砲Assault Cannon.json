@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "突擊砲Assault Cannon",
-  "rules": "重型、✶穿甲2",
+  "rules": "重型、✶穿甲(2)",
   "RNG": "24",
   "STR": "11",
   "D": "1",

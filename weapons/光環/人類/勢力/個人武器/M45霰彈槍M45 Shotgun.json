@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "M45霰彈槍M45 Shotgun",
-  "rules": "霰彈、突擊、✶穿甲1",
+  "rules": "霰彈、突擊、✶穿甲(1)",
   "RNG": "16",
   "STR": "7",
   "D": "1",

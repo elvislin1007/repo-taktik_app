@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "蟲族、蟲群、步兵、生物、再生5+、不可阻擋、龐大4",
+      "keywords": "蟲族、蟲群、步兵、生物、再生(5+)、不可阻擋、龐大(4)",
       "stats": {
         "M": "6",
         "STR": "6",
@@ -32,14 +32,14 @@
       "text": "掘地"
     },
     {
-      "text": "蟑螂再生Roach Regeneration：此單位維持[掘地]時[再生5+]變更為[再生4+]。「15」"
+      "text": "蟑螂再生Roach Regeneration：此單位維持[掘地]時[再生(5+)]變更為[再生(4+)]。「15」"
     }
   ],
   "weapons": [
     {
       "type": "ranged",
       "name": "酸性唾液Acid Saliva",
-      "rules": "噴射、腐蝕5+",
+      "rules": "噴射、腐蝕(5+)",
       "RNG": "8",
       "STR": "10",
       "D": "1",

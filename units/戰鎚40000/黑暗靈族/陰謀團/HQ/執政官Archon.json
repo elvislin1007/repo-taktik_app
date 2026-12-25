@@ -39,7 +39,7 @@
     {
       "type": "ranged",
       "name": "毒晶手槍Splinter pistol",
-      "rules": "反生物4+、毒1、手槍",
+      "rules": "反生物(4+)、毒(1)、手槍",
       "RNG": "12",
       "STR": "5",
       "D": "1",

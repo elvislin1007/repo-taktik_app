@@ -1,7 +1,7 @@
 {
   "type": "melee",
   "name": "動力拳套Power Fist",
-  "rules": "能量力場、後攻1",
+  "rules": "能量力場、後攻(1)",
   "RNG": "CC1",
   "STR": "+9",
   "D": "2",

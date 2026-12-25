@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "電漿發射器Plasma Launcher",
-  "rules": "能量彈、HE 2”、✶沾黏、重型",
+  "rules": "能量彈、HE(2”)、✶沾黏、重型",
   "RNG": "30",
   "STR": "12/10",
   "D": "2/1",

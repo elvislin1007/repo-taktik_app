@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "異形、太空死靈、王朝、毀滅者教派、步兵、機械、懸浮、穩定作戰、龐大5",
+      "keywords": "異形、太空死靈、王朝、毀滅者教派、步兵、機械、懸浮、穩定作戰、龐大(5)",
       "stats": {
         "M": "8",
         "STR": "7",
@@ -51,7 +51,7 @@
     {
       "type": "ranged",
       "name": "仇敵滅絕者Enmitic Exterminator",
-      "rules": "高斯、AOE 3”、重型",
+      "rules": "高斯、AOE(3”)、重型",
       "RNG": "36",
       "STR": "13",
       "D": "1",

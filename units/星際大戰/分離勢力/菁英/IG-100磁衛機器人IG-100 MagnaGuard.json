@@ -49,7 +49,7 @@
     {
       "type": "melee",
       "name": "電杖Electrostaff",
-      "rules": "能量力場、電、擊暈1",
+      "rules": "能量力場、電、擊暈(1)",
       "RNG": "CC2",
       "STR": "+6",
       "D": "1",

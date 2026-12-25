@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "集束導彈Salvo Launcher",
-  "rules": "HEAT3”、智能導彈1、破甲",
+  "rules": "HEAT(3”)、智能導彈(1)、破甲",
   "RNG": "24",
   "STR": "17/6",
   "D": "3/1",

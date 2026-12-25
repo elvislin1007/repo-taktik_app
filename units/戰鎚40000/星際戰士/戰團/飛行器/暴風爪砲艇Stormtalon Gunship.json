@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "人類帝國(40K)、阿斯塔特、戰團、機魂、載具(懸停/飛行)、先進視覺48”",
+      "keywords": "人類帝國(40K)、阿斯塔特、戰團、機魂、載具(懸停/飛行)、先進視覺(48”)",
       "stats": {
         "M": "50",
         "STR": "9",
@@ -73,7 +73,7 @@
     {
       "type": "ranged",
       "name": "雙聯突擊砲Twin-Assault Cannon",
-      "rules": "重型、✶穿甲2",
+      "rules": "重型、✶穿甲(2)",
       "RNG": "24",
       "STR": "11",
       "D": "1",
@@ -102,7 +102,7 @@
     {
       "type": "ranged",
       "name": "天鎚導彈發射器Skyhammer Missile Launcher",
-      "rules": "重型、智能導彈2、HEAT 2”",
+      "rules": "重型、智能導彈(2)、HEAT(2”)",
       "RNG": "60",
       "STR": "13",
       "D": "2",

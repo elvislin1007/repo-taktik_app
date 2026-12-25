@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "人類帝國(40k)、阿斯塔特、戰團、步兵、生物、戰線、龐大2",
+      "keywords": "人類帝國(40k)、阿斯塔特、戰團、步兵、生物、戰線、龐大(2)",
       "stats": {
         "M": "7",
         "STR": "7",
@@ -67,7 +67,7 @@
     {
       "type": "grenade",
       "name": "破片手榴彈Frag grenade",
-      "rules": "HE3”",
+      "rules": "HE(3”)",
       "RNG": "8",
       "STR": "7/7",
       "D": "2/1",
@@ -77,7 +77,7 @@
     {
       "type": "grenade",
       "name": "穿甲手榴彈Krak grenade",
-      "rules": "HEAT 2”",
+      "rules": "HEAT(2”)",
       "RNG": "8",
       "STR": "12/4",
       "D": "2/1",
@@ -186,7 +186,7 @@
         {
           "icon": "mode",
           "name": "破片彈Frag",
-          "rules": "HE3”",
+          "rules": "HE(3”)",
           "RNG": "15(6-30)",
           "STR": "7/7",
           "D": "3/1",
@@ -196,7 +196,7 @@
         {
           "icon": "mode",
           "name": "穿甲彈Krak",
-          "rules": "HEAT 2”",
+          "rules": "HEAT(2”)",
           "RNG": "15(6-30)",
           "STR": "12/4",
           "D": "2/1",
@@ -208,7 +208,7 @@
     {
       "type": "ranged",
       "name": "手持火焰槍Hand Flamer",
-      "rules": "手槍、噴射、燃燒1",
+      "rules": "手槍、噴射、燃燒(1)",
       "RNG": "6",
       "STR": "7",
       "D": "1",
@@ -238,7 +238,7 @@
         {
           "icon": "mode",
           "name": "充能Supercharge",
-          "rules": "AOE 2”、過熱2",
+          "rules": "AOE(2”)、過熱(2)",
           "RNG": "12",
           "STR": "16",
           "D": "2",
@@ -280,7 +280,7 @@
     {
       "type": "melee",
       "name": "動力拳套Power Fist",
-      "rules": "能量力場、後攻1",
+      "rules": "能量力場、後攻(1)",
       "RNG": "CC1",
       "STR": "+9",
       "D": "2",

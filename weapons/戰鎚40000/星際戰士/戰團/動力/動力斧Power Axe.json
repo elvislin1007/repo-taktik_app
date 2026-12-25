@@ -1,7 +1,7 @@
 {
   "type": "melee",
   "name": "動力斧Power Axe",
-  "rules": "能量力場、後攻1",
+  "rules": "能量力場、後攻(1)",
   "RNG": "CC1",
   "STR": "+7",
   "D": "1",

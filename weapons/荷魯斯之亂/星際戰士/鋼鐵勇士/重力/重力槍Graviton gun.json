@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "重力槍Graviton gun",
-  "rules": "能量、重力、擊暈1、AOE 3”、重型",
+  "rules": "能量、重力、擊暈(1)、AOE(3”)、重型",
   "RNG": "12",
   "STR": "12",
   "D": "2",

@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "人族、勢力、戰鬥服、步兵、生物、重裝、不可阻擋、龐大5",
+      "keywords": "人族、勢力、戰鬥服、步兵、生物、重裝、不可阻擋、龐大(5)",
       "stats": {
         "M": "6",
         "STR": "8",
@@ -32,14 +32,14 @@
       "text": "陣地防禦、興奮劑"
     },
     {
-      "text": "震盪彈Concussive Shells：此單位的[射擊]獲得[緩速2]。"
+      "text": "震盪彈Concussive Shells：此單位的[射擊]獲得[緩速(2)]。"
     }
   ],
   "weapons": [
     {
       "type": "ranged",
       "name": "Quad K12",
-      "rules": "智能導彈1、HE2\"",
+      "rules": "智能導彈(1)、HE(2\")",
       "RNG": "24",
       "STR": "15/6",
       "D": "2/1",

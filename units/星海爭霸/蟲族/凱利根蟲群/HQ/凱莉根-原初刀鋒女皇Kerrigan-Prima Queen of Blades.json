@@ -55,7 +55,7 @@
     {
       "type": "melee",
       "name": "刀鋒利刃Blades",
-      "rules": "法術武器Lv2、雙持",
+      "rules": "法術武器(Lv2)、雙持",
       "RNG": "CC1",
       "STR": "+6",
       "D": "2",
@@ -188,7 +188,7 @@
       },
       {
         "name": "粉碎之握Crushing Grip",
-        "rules": "念動、擊暈、AOE 3”",
+        "rules": "念動、擊暈、AOE(3”)",
         "RNG": "12",
         "STR": "10",
         "D": "1",
@@ -228,7 +228,7 @@
       },
       {
         "name": "毀天滅地Apocalypse",
-        "rules": "能量、AOE 6”",
+        "rules": "能量、AOE(6”)",
         "RNG": "24",
         "STR": "18",
         "D": "4",

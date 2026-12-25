@@ -43,7 +43,7 @@
     },
     {
       "name": "格魯斯軍醫 Medic Gruss",
-      "keywords": "人類、UNSC、ODST、步兵、生物、人物(特殊)、醫療2",
+      "keywords": "人類、UNSC、ODST、步兵、生物、人物(特殊)、醫療(2)",
       "stats": {
         "M": "6",
         "STR": "4",
@@ -144,7 +144,7 @@
     {
       "type": "ranged",
       "name": "M41 SPNKr",
-      "rules": "智能導彈1、HEAT3”、重型、防空",
+      "rules": "智能導彈(1)、HEAT(3”)、重型、防空",
       "RNG": "30",
       "STR": "15/10",
       "D": "3/1",
@@ -164,7 +164,7 @@
     {
       "type": "grenade",
       "name": "破片手榴彈Frag Grenade",
-      "rules": "HE 3”",
+      "rules": "HE(3”)",
       "RNG": "8",
       "STR": "7/7",
       "D": "3/1",

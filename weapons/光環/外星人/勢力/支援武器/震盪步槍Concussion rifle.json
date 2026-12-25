@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "震盪步槍Concussion rifle",
-  "rules": "能量彈、曲射、HE 2”",
+  "rules": "能量彈、曲射、HE(2”)",
   "RNG": "15(6-30)",
   "STR": "10/8",
   "D": "2/1",

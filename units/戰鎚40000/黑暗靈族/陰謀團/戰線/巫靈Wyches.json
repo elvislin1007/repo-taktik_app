@@ -37,7 +37,7 @@
     {
       "type": "ranged",
       "name": "毒晶手槍Splinter pistol",
-      "rules": "反生物4+、毒1、手槍",
+      "rules": "反生物(4+)、毒(1)、手槍",
       "RNG": "12",
       "STR": "5",
       "D": "1",
@@ -57,7 +57,7 @@
     {
       "type": "grenade",
       "name": "電漿手榴彈Plasma Grenade ",
-      "rules": "HE 2\"",
+      "rules": "HE(2\")",
       "RNG": "8",
       "STR": "8/6",
       "D": "2/1",

@@ -1,7 +1,7 @@
 {
   "type": "melee",
   "name": "查納巴爾軍刀Charnabal Sabre",
-  "rules": "✶穿甲4、先攻1",
+  "rules": "✶穿甲(4)、先攻(1)",
   "RNG": "CC1",
   "STR": "+3",
   "D": "1",

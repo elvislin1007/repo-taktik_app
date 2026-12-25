@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "震盪榴彈發射器Concussion Grenade Launcher",
-  "rules": "HE 3”、榴彈、曲射",
+  "rules": "HE(3”)、榴彈、曲射",
   "RNG": "6-40",
   "STR": "7/7",
   "D": "2/1",

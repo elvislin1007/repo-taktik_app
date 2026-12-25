@@ -58,7 +58,7 @@
     {
       "type": "ranged",
       "name": "腕部導彈發射器Wrist Missile Launcher",
-      "rules": "智能導彈1、HEAT 3”、防空",
+      "rules": "智能導彈(1)、HEAT(3”)、防空",
       "RNG": "24",
       "STR": "14/6",
       "D": "3/1",

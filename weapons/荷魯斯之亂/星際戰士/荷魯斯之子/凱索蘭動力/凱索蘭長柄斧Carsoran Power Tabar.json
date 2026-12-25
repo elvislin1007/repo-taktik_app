@@ -1,7 +1,7 @@
 {
   "type": "melee",
   "name": "凱索蘭長柄斧Carsoran Power Tabar",
-  "rules": "能量力場、雙手、✶穿甲2",
+  "rules": "能量力場、雙手、✶穿甲(2)",
   "RNG": "CC2",
   "STR": "+7",
   "D": "1",

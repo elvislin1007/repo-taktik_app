@@ -1,7 +1,7 @@
 {
   "type": "grenade",
   "name": "穿甲手榴彈Krak grenade",
-  "rules": "HEAT 2”",
+  "rules": "HEAT(2”)",
   "RNG": "8",
   "STR": "12/4",
   "D": "2/1",

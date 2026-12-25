@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "分離勢力、戰鬥機器人、載具(懸停/飛行)、熱視線48”、射線護盾、自動操作",
+      "keywords": "分離勢力、戰鬥機器人、載具(懸停/飛行)、熱視線(48”)、射線護盾、自動操作",
       "stats": {
         "M": "30",
         "STR": "9",
@@ -58,7 +58,7 @@
     {
       "type": "ranged",
       "name": "輕爆能砲Light Blaster Cannon",
-      "rules": "能量彈、重型、HE2\"",
+      "rules": "能量彈、重型、HE(2\")",
       "RNG": "36",
       "STR": "12/6",
       "D": "2/1",
@@ -91,7 +91,7 @@
     {
       "type": "ranged",
       "name": "震盪導彈Concussion Missiles",
-      "rules": "智能導彈1、HEAT 3”、掛載、一次性",
+      "rules": "智能導彈(1)、HEAT(3”)、掛載、一次性",
       "RNG": "36",
       "STR": "16/6",
       "D": "3/1",

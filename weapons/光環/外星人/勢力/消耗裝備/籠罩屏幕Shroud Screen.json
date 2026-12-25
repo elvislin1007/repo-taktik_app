@@ -1,7 +1,7 @@
 {
   "type": "equipment",
   "name": "籠罩屏幕Shroud Screen",
-  "rules": "AOE 4”、一次性",
+  "rules": "AOE(4”)、一次性",
   "RNG": "-",
   "STR": "-",
   "D": "-",

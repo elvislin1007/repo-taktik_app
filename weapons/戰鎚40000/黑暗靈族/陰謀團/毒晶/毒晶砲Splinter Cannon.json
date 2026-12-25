@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "毒晶砲Splinter Cannon",
-  "rules": "反生物4+、毒1、重型",
+  "rules": "反生物(4+)、毒(1)、重型",
   "RNG": "36",
   "STR": "6",
   "D": "2",

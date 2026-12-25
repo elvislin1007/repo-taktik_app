@@ -782,6 +782,7 @@
     await ensureKwdb();
     const kw = C.splitList(state.profiles[0] && state.profiles[0].keywords);
     if (!text(state.faction) && kw[0]) state.faction = kw[0];
+    C.parenCard(state); // 特規數字統一用括號：龐大3 → 龐大(3)
     lastResult = C.scoreUnit(state);
     C.syncOptionPts(state, lastResult);
     document.getElementById('card-result').replaceChildren(window.TaktikCard.render(state, lastResult));
@@ -927,6 +928,7 @@
   const libMsg = (t, cls) => { const m = document.getElementById('wlib-msg'); if (m) { m.textContent = t; m.className = 'wlib-msg ' + (cls || ''); } };
   async function saveWeaponToLib(w) {
     if (!text(w.name)) { libMsg('武器名稱是空的，不能存入武器庫', 'err'); return; }
+    C.parenWeapon(w);
     if (!text(state.series) || !text(state.faction)) { libMsg('要先填卡片上方的「系列」「陣營」（子陣營沒有可以空白），武器才知道存在哪個分類', 'err'); return; }
     if (!(await pageIsCurrent())) { saveDraft(); libMsg(STALE_MSG, 'err'); return; }
     if (!cats) await loadCats();
@@ -1095,6 +1097,7 @@
     if (!text(w.name)) return fail('武器名稱是空的。');
     if (!text(wstate.series) || !text(wstate.faction) || !text(wstate.category)) return fail('系列、陣營、武器種類都要填（子陣營沒有可以空白）。');
     if (!(await pageIsCurrent())) return fail(STALE_MSG.replace('；你填的內容已存成草稿，重新整理後按上方「繼續上次草稿」就會回來', '（武器欄位要重新填）'));
+    C.parenWeapon(w);
     const path = R.weaponPath(wstate.series, wstate.faction, wstate.subfaction, wstate.category, w.name);
     const item = copyWeapon(w, true);
     Object.assign(item, { series: text(wstate.series), faction: text(wstate.faction), subfaction: text(wstate.subfaction), category: text(wstate.category), savedAt: new Date().toISOString() });
@@ -1598,7 +1601,7 @@
     fillSpForm(Object.assign({ series: last.series || '', STR: '-', D: '-', AS: '-' }, preset || {}));
     renderSpList();
   }
-  const readSpForm = () => Object.fromEntries(SP_FIELDS.map((k) => [k, k === 'text' ? spIn(k).value.trim() : text(spIn(k).value)]));
+  const readSpForm = () => { const f = Object.fromEntries(SP_FIELDS.map((k) => [k, k === 'text' ? spIn(k).value.trim() : text(spIn(k).value)])); f.rules = C.parenList(f.rules); f.text = C.parenBr(f.text); return f; };
   async function saveSpItem(form, id, remove) {
     if (!(await pageIsCurrent())) throw new Error(STALE_MSG);
     const latest = await fetchSpdb();

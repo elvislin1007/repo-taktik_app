@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "人類帝國(40K)、禁軍、盾衛團、終結者、步兵、生物、傳送、能量護盾、龐大4",
+      "keywords": "人類帝國(40K)、禁軍、盾衛團、終結者、步兵、生物、傳送、能量護盾、龐大(4)",
       "stats": {
         "M": "7",
         "STR": "8",
@@ -36,7 +36,7 @@
     {
       "type": "ranged",
       "name": "弩砲式榴彈發射器Balistus Grenade Launcher",
-      "rules": "突擊、AOE 2”",
+      "rules": "突擊、AOE(2”)",
       "RNG": "18",
       "STR": "12/12",
       "D": "1/1",
@@ -66,7 +66,7 @@
         {
           "icon": "mode",
           "name": "近戰Melee",
-          "rules": "能量力場、收割1、雙手",
+          "rules": "能量力場、收割(1)、雙手",
           "RNG": "CC2",
           "STR": "+7",
           "D": "2",

@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "強光發射器Cindershot",
-  "rules": "能量彈、曲射、AOE 4”、制導1",
+  "rules": "能量彈、曲射、AOE(4”)、制導(1)",
   "RNG": "12(6-24)",
   "STR": "11",
   "D": "2",

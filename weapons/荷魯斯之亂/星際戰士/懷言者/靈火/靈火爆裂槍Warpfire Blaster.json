@@ -21,7 +21,7 @@
     {
       "icon": "mode",
       "name": "充能Supercharge",
-      "rules": "AOE 1”、過熱2",
+      "rules": "AOE(1”)、過熱(2)",
       "RNG": "18",
       "STR": "16",
       "D": "2",

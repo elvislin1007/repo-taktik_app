@@ -1,7 +1,7 @@
 {
   "type": "grenade",
   "name": "榴彈套件Grenade Harness",
-  "rules": "HE3”、突擊、額外",
+  "rules": "HE(3”)、突擊、額外",
   "RNG": "12",
   "STR": "7/7",
   "D": "3/1",

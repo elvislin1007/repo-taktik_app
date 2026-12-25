@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "蟲族、蟲群、步兵、生物、攀爬、龐大4",
+      "keywords": "蟲族、蟲群、步兵、生物、攀爬、龐大(4)",
       "stats": {
         "M": "8",
         "STR": "6",
@@ -39,7 +39,7 @@
     {
       "type": "ranged",
       "name": "刺針Needle Spines",
-      "rules": "發射物、毒1",
+      "rules": "發射物、毒(1)",
       "RNG": "24",
       "STR": "10",
       "D": "1",

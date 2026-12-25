@@ -7,7 +7,7 @@
   "profiles": [
     {
       "name": "",
-      "keywords": "人類、UNSC、斯巴達戰士、步兵、生物、人物(獨特)、領導(Lv6)、戰術家3、免傷4+、龐大2",
+      "keywords": "人類、UNSC、斯巴達戰士、步兵、生物、人物(獨特)、領導(Lv6)、戰術家(3)、免傷(4+)、龐大(2)",
       "stats": {
         "M": "8",
         "STR": "6",
@@ -65,7 +65,7 @@
     {
       "type": "grenade",
       "name": "破片手榴彈Frag Grenade",
-      "rules": "HE 3”",
+      "rules": "HE(3”)",
       "RNG": "8",
       "STR": "7/7",
       "D": "3/1",
