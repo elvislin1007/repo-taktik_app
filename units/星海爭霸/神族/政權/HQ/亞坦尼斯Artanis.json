@@ -29,9 +29,6 @@
   ],
   "abilities": [
     {
-      "text": "毀滅衝鋒Devastating Charge：此模型不可阻擋發動時可額外結算一次衝撞。「50」"
-    },
-    {
       "text": "閃電衝刺Lightning Dash：衝鋒行動結束後，此單位可以再執行一次衝鋒行動，本次額外衝鋒不觸發任何已經觸發的衝鋒增益。「100」"
     },
     {
@@ -77,7 +74,7 @@
   ],
   "options": [],
   "result": {
-    "total": 1320,
+    "total": 1270,
     "steps": [
       {
         "label": "武器：暮光雙刃Twilight Blades ▶重擊Strike（近戰）",
@@ -150,11 +147,6 @@
         "value": 1070
       },
       {
-        "label": "能力：毀滅衝鋒Devastating Charge",
-        "calc": "能力後面寫的 50（整個單位一次）",
-        "value": 50
-      },
-      {
         "label": "能力：閃電衝刺Lightning Dash",
         "calc": "能力後面寫的 100（整個單位一次）",
         "value": 100
@@ -166,11 +158,11 @@
       },
       {
         "label": "總分",
-        "calc": "1070 + 能力 250",
-        "value": 1320
+        "calc": "1070 + 能力 200",
+        "value": 1270
       }
     ],
     "warnings": []
   },
-  "savedAt": "2026-12-25T02:10:27.657Z"
+  "savedAt": "2026-12-25T02:13:05.426Z"
 }
