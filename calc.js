@@ -100,7 +100,7 @@
     '領導': { ind: 30, troop: 6 },                                         // 每級（Lv1 不算）：獨立／部隊
     '戰術家': { ind: 30, troop: 6 },                                       // × X
     '維修': { ind: 15, troop: 3 }, '醫療': { ind: 15, troop: 3 },
-    '法術': { ind: 15, troop: 3 },                                         // 法術等級：每級；法術(X)、靈能者(LvX) 都算（會的法術另外寫在能力裡，每個 15）
+    '法術': { ind: 15, troop: 3 },                                         // 法術等級：每級；法術(X)、靈能者(LvX) 都算（會的法術每個也是這個數，照資料卡的法術表自動數）
     '抗性': { small: 0.1, big: 0.2 },                                      // 小抗性／大抗性 每級（本體加乘）
     '反-': { k: 5 },                                                       // 武器基數 + k × (7 − X)
     'HE': { k: 0.5 }, 'HEAT': { k: 0.5 }, 'APHE': { k: 0.5 },                                  // 爆炸分數的權重：直擊 ＋ 爆炸 × k
@@ -242,6 +242,7 @@
   // opt.vehicle：載具的裝甲 { turret, hull, shield }（本體基數改用載具算式）。能力值寫「-」＝那格基數 0（HP「-」＝1、M「-」＝0），不警告
   function scoreBody(card, out, opt) {
     opt = opt || {};
+    let spellCounted = false;
     const st = card.stats || {};
     const steps = out.steps;
     const warn = out.warnings;
@@ -367,6 +368,13 @@
         const per = independent ? (algo.ind != null ? algo.ind : ex('法術', 'ind')) : (algo.troop != null ? algo.troop : algo.ind != null ? algo.ind / 5 : ex('法術', 'troop'));
         if (isNaN(x)) { warn.push(`「${tok}」是法術算法，要寫等級數字（例：${r.name}(3)），這次沒算`); return; }
         extras.push({ name: tok + tag, calc: `法術算法：${per} × ${x}`, value: per * x });
+        // 會的法術每個 15（部隊 3）（2026-11-30 規則；2026-12-25 起照法術表自動數）：可挑選＝法術等級個、固定＝表上幾個
+        const sp = opt.spells;
+        if (sp && !spellCounted) {
+          spellCounted = true;
+          const n = sp.mode === 'pick' ? x : (sp.list || []).filter((q) => clean(q.name)).length;
+          if (n > 0) extras.push({ name: `會的法術 ${n} 個`, calc: `${sp.mode === 'pick' ? `可挑選＝法術等級 ${x} 個` : `法術表 ${n} 個`}，${per} × ${n}`, value: per * n });
+        }
         return;
       }
       if (algo && algo.type === 'shield' && r.arg == null) {
@@ -810,7 +818,7 @@
     const out = { steps: [], warnings: [], notes: [] };
     const p = profilesOf(card)[0] || { stats: {} };
     const armor = p.armor || {};
-    const b = scoreBody({ stats: p.stats || {}, keywords: p.keywords }, out, { vehicle: armor });
+    const b = scoreBody({ stats: p.stats || {}, keywords: p.keywords }, out, { vehicle: armor, spells: card.spells });
     const st = p.stats || {};
     let model = b.body + b.extra;
     // 護盾：A ＝ 護盾 4 面 DEF 基數的平均（「-」那面＝0），B ＝ 護盾 HP；加 A × B
@@ -952,7 +960,7 @@
     // 先算每種模型的本體和能力
     const prof = profiles.map((p, idx) => {
       if (multi) out.steps.push({ label: `〔${clean(p.name) || '模型 ' + (idx + 1)}〕`, calc: '', value: '' });
-      const b = scoreBody({ stats: p.stats || {}, keywords: p.keywords }, out);
+      const b = scoreBody({ stats: p.stats || {}, keywords: p.keywords }, out, { spells: card.spells });
       anyIndependent = anyIndependent || b.independent;
       // 能力不算進每個模型：整個單位加一次（見下方 unitAbilities）
       const abil = 0;
