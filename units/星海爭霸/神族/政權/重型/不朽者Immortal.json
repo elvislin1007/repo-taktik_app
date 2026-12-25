@@ -57,7 +57,7 @@
       "text": "毀滅衝鋒Devastating Charge：此模型衝撞時STR+2。「50」"
     },
     {
-      "text": "改良護盾Improved Shield：一回合一次，擁有護盾的此模型被選為攻擊目標時，能將該次攻擊的武器D值降低為1。「200」"
+      "text": "改良屏障Improved Barrier：一回合一次，擁有護盾的此模型被選為攻擊目標時，能將該次攻擊的武器D值降低為1。「200」"
     }
   ],
   "weapons": [
@@ -77,6 +77,26 @@
       "text": "此模型可以將任意光子碎裂砲替換為相位碎裂砲",
       "pts": "每把40pts",
       "sub": false
+    },
+    {
+      "text": "此模型可以獲得以下升級：",
+      "pts": "",
+      "sub": false
+    },
+    {
+      "text": "過載護盾Shield Overcharge：一回合一次，若此模型受到攻擊時存在護盾，將該輪攻擊所有造傷結果-1。",
+      "pts": "150pts",
+      "sub": true
+    },
+    {
+      "text": "不屈怒火Fury Unyielding：若此模型在目標點內，射擊位於同一目標點之敵方單位時5+即觸發爆擊。",
+      "pts": "75pts",
+      "sub": true
+    },
+    {
+      "text": "為了先祖For the Ancients：此模型射擊位於8\"外敵方單位時重擲結果為1的[命中]骰。",
+      "pts": "75pts",
+      "sub": true
     }
   ],
   "kind": "vehicle",
@@ -161,7 +181,7 @@
         "value": 50
       },
       {
-        "label": "能力：改良護盾Improved Shield",
+        "label": "能力：改良屏障Improved Barrier",
         "calc": "能力後面寫的 200（整個單位一次）",
         "value": 200
       },
