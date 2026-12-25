@@ -1089,7 +1089,10 @@
   const PAREN_TOK = /^([✶*]?)([^\d()（）\s\[\]][^()（）\[\]]*?)\s*(Lv\s*\d+|[-−]?\d+(?:\.\d+)?\s*\+?\s*[”"]?|X\+?)$/i;
   const PAREN_EN = ['HE', 'HEAT', 'AOE', 'EMP', 'APHE'];
   function parenTok(t) {
-    const s = t.trim(); const m = s.match(PAREN_TOK);
+    const s = t.trim();
+    const bm = s.match(/^\[([^\[\]]+)\]$/); // 特規欄裡寫成 [HE3”] 的
+    if (bm) return t.replace(s, '[' + parenTok(bm[1]).trim() + ']');
+    const m = s.match(PAREN_TOK);
     if (!m) return t;
     const name = m[2].trim();
     if (!/[A-Za-z\u4e00-\u9fff]/.test(name)) return t;

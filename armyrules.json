@@ -105,7 +105,7 @@
           "weapons": [
             {
               "name": "軌道打擊Orbital Strike",
-              "rules": "炮擊、能量、HE6”",
+              "rules": "炮擊、能量、HE(6”)",
               "RNG": "∞",
               "STR": "20/12",
               "D": "6/3",
@@ -256,7 +256,7 @@
           "weapons": [
             {
               "name": "軌道打擊Orbital Strike",
-              "rules": "炮擊、能量、HE6”",
+              "rules": "炮擊、能量、HE(6”)",
               "RNG": "∞",
               "STR": "20/12",
               "D": "6/3",
@@ -300,7 +300,7 @@
         },
         {
           "name": "祭司 Priest",
-          "text": "禱言掌握數量=等級\n祭司Lv1 3+成功 祈禱1次（靈能5）\n祭司Lv2 3+成功 祈禱2次（靈能6）\n祭司Lv3 2+成功 祈禱2次（靈能7）\n祭司Lv4 2+成功 祈禱3次（靈能8）"
+          "text": "禱言掌握數量=等級\n祭司(Lv1) 3+成功 祈禱1次（靈能5）\n祭司(Lv2) 3+成功 祈禱2次（靈能6）\n祭司(Lv3) 2+成功 祈禱2次（靈能7）\n祭司(Lv4) 2+成功 祈禱3次（靈能8）"
         }
       ],
       "tactics": []
@@ -352,7 +352,7 @@
           "weapons": [
             {
               "name": "含恨反擊Spiteful Demise",
-              "rules": "✶穿甲2、額外",
+              "rules": "✶穿甲(2)、額外",
               "RNG": "CC1",
               "STR": "+7",
               "D": "3",
@@ -693,7 +693,7 @@
           "weapons": [
             {
               "name": "區域轟炸Area Bombing",
-              "rules": "炮擊、轟炸6”、HE 3”",
+              "rules": "炮擊、轟炸(6”)、HE(3”)",
               "RNG": "∞",
               "STR": "15/6",
               "D": "3/1",
@@ -710,7 +710,7 @@
           "weapons": [
             {
               "name": "軌道打擊Orbital Strike",
-              "rules": "炮擊、能量、HE8”",
+              "rules": "炮擊、能量、HE(8”)",
               "RNG": "∞",
               "STR": "18/10",
               "D": "6/3",
@@ -775,7 +775,7 @@
           "weapons": [
             {
               "name": "區域轟炸Area Bombing",
-              "rules": "炮擊、轟炸6”、HE 3”",
+              "rules": "炮擊、轟炸(6”)、HE(3”)",
               "RNG": "∞",
               "STR": "15/6",
               "D": "3/1",
@@ -792,7 +792,7 @@
           "weapons": [
             {
               "name": "軌道打擊Orbital Strike",
-              "rules": "炮擊、能量、HE8”",
+              "rules": "炮擊、能量、HE(8”)",
               "RNG": "∞",
               "STR": "18/10",
               "D": "6/3",
@@ -857,7 +857,7 @@
           "weapons": [
             {
               "name": "區域轟炸Area Bombing",
-              "rules": "炮擊、轟炸6”、HE 3”",
+              "rules": "炮擊、轟炸(6”)、HE(3”)",
               "RNG": "∞",
               "STR": "15/6",
               "D": "3/1",
@@ -874,7 +874,7 @@
           "weapons": [
             {
               "name": "核打擊Nuclear Strike",
-              "rules": "炮擊、能量、HE8”、輻射2",
+              "rules": "炮擊、能量、HE(8”)、輻射(2)",
               "RNG": "∞",
               "STR": "20/16",
               "D": "8/4",
@@ -1027,7 +1027,7 @@
           "weapons": [
             {
               "name": "EMP打擊EMP Strike",
-              "rules": "炮擊、EMP 2+、AOE 6”",
+              "rules": "炮擊、EMP(2+)、AOE(6”)",
               "RNG": "∞",
               "STR": "-",
               "D": "-",
@@ -1044,7 +1044,7 @@
           "weapons": [
             {
               "name": "導彈襲擊Missiles Strike",
-              "rules": "炮擊、轟炸6”、HE 3”",
+              "rules": "炮擊、轟炸(6”)、HE(3”)",
               "RNG": "∞",
               "STR": "15/6",
               "D": "3/1",

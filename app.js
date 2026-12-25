@@ -107,6 +107,12 @@
     if (n.contentEditable !== 'plaintext-only') n.contentEditable = 'true';
     n.textContent = value || '';
     n.addEventListener('input', () => { onChange(n.textContent.replace(/ /g, ' ')); saveDraft(); });
+    // 特規數字統一用括號：離開欄位就改（龐大3 → 龐大(3)）；list＝整格是特規、br＝只改 [ ] 裡面
+    if (opts.paren) n.addEventListener('blur', () => {
+      const v = n.textContent.replace(/\u00a0/g, ' ');
+      const f = opts.paren === 'list' ? C.parenList(v) : C.parenBr(v);
+      if (f !== v) { n.textContent = f; onChange(f); saveDraft(); }
+    });
     n.addEventListener('paste', (e) => {
       e.preventDefault();
       const t = (e.clipboardData || window.clipboardData).getData('text').replace(/\r?\n/g, opts.multiline ? '\n' : ' ');
@@ -142,13 +148,13 @@
     if (!vehicle) card.profiles.forEach((p, i) => {
       if (!multi) {
         root.append(edit
-          ? editable(p.keywords, (v) => { p.keywords = v; }, { tag: 'div', class: 'kw', ph: '關鍵字：陣營、子陣營、類型、特規，用「、」分隔' })
+          ? editable(p.keywords, (v) => { p.keywords = v; }, { paren: 'list', tag: 'div', class: 'kw', ph: '關鍵字：陣營、子陣營、類型、特規，用「、」分隔' })
           : el('div', { class: 'kw' }, stripBrackets(p.keywords)));
       } else {
         const row = el('div', { class: 'prof-name row-ctrl-anchor' });
         if (edit) {
           row.append(editable(p.name, (v) => { p.name = v; }, { class: 'pname', ph: '模型名稱 English' }), ' ',
-            editable(p.keywords, (v) => { p.keywords = v; }, { class: 'kwtag', ph: '這種模型的關鍵字，用「、」分隔' }),
+            editable(p.keywords, (v) => { p.keywords = v; }, { paren: 'list', class: 'kwtag', ph: '這種模型的關鍵字，用「、」分隔' }),
             el('span', { class: 'ctrl' }, el('button', { type: 'button', title: '刪除這種模型', 'aria-label': '刪除這種模型', onclick: () => { card.profiles.splice(i, 1); rerender(); } }, '×')));
         } else row.append(el('span', { class: 'pname' }, text(p.name)), ' ', el('span', { class: 'kwtag' }, stripBrackets(p.keywords)));
         root.append(row);
@@ -198,7 +204,7 @@
       ? (get, set, cls) => editable(get(), set, { tag: 'div', ph: '–', class: cls || undefined })
       : (get, set, cls, k) => { const s = text(get()); return k === 'DEF' || k === 'HP' ? statView(s, k, false) : (cls ? el('span', { class: cls }, s) : s); };
     root.append(edit
-      ? editable(p.keywords, (v) => { p.keywords = v; }, { tag: 'div', class: 'kw', ph: '關鍵字：陣營、子陣營、載具(履帶)、特規，用「、」分隔' })
+      ? editable(p.keywords, (v) => { p.keywords = v; }, { paren: 'list', tag: 'div', class: 'kw', ph: '關鍵字：陣營、子陣營、載具(履帶)、特規，用「、」分隔' })
       : el('div', { class: 'kw' }, stripBrackets(p.keywords)));
     root.append(TC.vehicleStats(p, cell, edit));
     if (edit) root.append(el('div', { class: 'hint v-hint' }, '沒有砲塔的載具 Turret 那行留白；同一面兩個值寫 21/19（傾斜裝甲）；AGI 寫 4(+0)；沒有護盾 Shield 那行留白，有的話最後一格是護盾 HP。'));
@@ -206,7 +212,7 @@
       const row = el('div', { class: 'prof-name row-ctrl-anchor' });
       if (edit) {
         row.append(editable(c.name, (v) => { c.name = v; }, { class: 'pname', ph: '組員名稱 Crew' }), ' ',
-          editable(c.keywords, (v) => { c.keywords = v; }, { class: 'kwtag', ph: '組員的關鍵字（陣營、組員、生物…）' }),
+          editable(c.keywords, (v) => { c.keywords = v; }, { paren: 'list', class: 'kwtag', ph: '組員的關鍵字（陣營、組員、生物…）' }),
           el('span', { class: 'ctrl' }, el('button', { type: 'button', title: '刪除這種組員', 'aria-label': '刪除這種組員', onclick: () => { card.crew.splice(i, 1); rerender(); } }, '×')));
       } else row.append(el('span', { class: 'pname' }, text(c.name)), ' ', el('span', { class: 'kwtag' }, '[', stripBrackets(c.keywords), ']'));
       root.append(row);
@@ -253,7 +259,7 @@
     arr.forEach((v, i) => {
       const li = el('li', { class: 'row-ctrl-anchor' });
       const ed = editable(v, (nv) => { arr[i] = nv; }, {
-        tag: 'div', class: `ed-${key}`, ph: i === 0 ? ph : '',
+        paren: 'br', tag: 'div', class: `ed-${key}`, ph: i === 0 ? ph : '',
         onEnter: () => { arr.splice(i + 1, 0, ''); rerender(); focusAt(`.ed-${key}`, i + 1); },
         onEmptyBackspace: () => { if (arr.length > 1) { arr.splice(i, 1); rerender(); focusAt(`.ed-${key}`, Math.max(0, i - 1)); } },
       });
@@ -277,7 +283,7 @@
     arr.forEach((a, i) => {
       const li = el('li', { class: 'row-ctrl-anchor' });
       li.append(editable(a.text, (v) => { a.text = v; }, {
-        tag: 'div', class: 'ed-abil', ph: i === 0 ? '能力（陣營共用能力不寫分數；個別能力最後寫分數，輸出時隱藏）' : '',
+        paren: 'br', tag: 'div', class: 'ed-abil', ph: i === 0 ? '能力（陣營共用能力不寫分數；個別能力最後寫分數，輸出時隱藏）' : '',
         onEnter: () => { arr.splice(i + 1, 0, { text: '' }); rerender(); focusAt('.ed-abil', i + 1); },
         onEmptyBackspace: () => { if (arr.length > 1) { arr.splice(i, 1); rerender(); focusAt('.ed-abil', Math.max(0, i - 1)); } },
       }));
@@ -315,7 +321,7 @@
     card.options.forEach((o, i) => {
       const li = el('li', { class: (o.sub ? 'sub' : 'main') + ' row-ctrl-anchor' });
       if (edit) {
-        li.append(editable(o.text, (v) => { o.text = v; }, { class: 'otext ed-opt', ph: '選項說明' }),
+        li.append(editable(o.text, (v) => { o.text = v; }, { paren: 'br', class: 'otext ed-opt', ph: '選項說明' }),
           el('span', { class: 'leader' }),
           editable(o.pts, (v) => { o.pts = v; }, { class: 'opts-pts', ph: '0pts' }),
           el('span', { class: 'ctrl' },
@@ -413,13 +419,13 @@
       tbl.append(el('tr', null,
         el('td', { class: 'row-ctrl-anchor' }, el('img', { class: 'icon', src: 'icons/spell.png', alt: '法術' }), ' ',
           editable(s.name, (v) => { s.name = v; }, { class: 'wname ed-spname', ph: '法術名稱 English' }), ' ',
-          editable(s.rules, (v) => { s.rules = v; }, { class: 'wrules', ph: '特性（精神、維持）' })),
+          editable(s.rules, (v) => { s.rules = v; }, { paren: 'list', class: 'wrules', ph: '特性（精神、維持）' })),
         ...SP_NUMS.map((k) => el('td', { class: 'n' }, editable(s[k], (v) => { s[k] = v; }, { tag: 'div', ph: k === 'SC' ? '1' : '-' }),
           k === 'SC' ? el('span', { class: 'ctrl' }, ...moveBtns(sp.list, i, rerender),
             el('button', { type: 'button', title: '存進法術庫（系列照這張卡，法術系另外問）', onclick: () => saveSpellToLib(s) }, '存入法術庫'),
             el('button', { type: 'button', title: '刪除這個法術', 'aria-label': '刪除這個法術', onclick: () => { sp.list.splice(i, 1); rerender(); } }, '×')) : null))));
       tbl.append(el('tr', { class: 'eq-desc' }, el('td', { colspan: '6' },
-        editable(s.text, (v) => { s.text = v; }, { tag: 'div', ph: '效果說明（✶每次增強施法…）', multiline: true }))));
+        editable(s.text, (v) => { s.text = v; }, { paren: 'br', tag: 'div', ph: '效果說明（✶每次增強施法…）', multiline: true }))));
     });
     wrap.append(tbl, el('div', { class: 'add-row' },
       el('button', { type: 'button', onclick: () => { sp.list.push(TC.blankSpell()); rerender(); focusLast('.ed-spname'); } }, '＋ 新增法術'),
@@ -487,7 +493,7 @@
       const nameRow = el('tr', { class: 'multi-head' },
         el('td', { class: 'row-ctrl-anchor' }, iconPicker(w, opts.rerender), ' ',
           editable(w.name, (v) => { w.name = v; }, { class: 'wname ed-wname', ph: '複合武器名稱 English' }), ' ',
-          editable(w.rules, (v) => { w.rules = v; }, { class: 'wrules', ph: '共用特規（每個模式都算）' })),
+          editable(w.rules, (v) => { w.rules = v; }, { paren: 'list', class: 'wrules', ph: '共用特規（每個模式都算）' })),
         el('td', { class: 'n' }), el('td', { class: 'n' }), el('td', { class: 'n' }), el('td', { class: 'n' }),
         el('td', { class: 'n' }, ctrl([el('button', { type: 'button', title: '多加一種模式（多一列）', onclick: () => { w.modes.push(blankMode()); opts.rerender(); } }, '＋模式')])));
       const rows = w.modes.map((m, mi) => {
@@ -498,7 +504,7 @@
         return el('tr', { class: 'mode' },
           el('td', null, modeIconPicker(m, opts.rerender), ' ',
             editable(m.name, (v) => { m.name = v; }, { class: 'wname', ph: '模式名稱' }), ' ',
-            editable(m.rules, (v) => { m.rules = v; }, { class: 'wrules', ph: '特規' })),
+            editable(m.rules, (v) => { m.rules = v; }, { paren: 'list', class: 'wrules', ph: '特規' })),
           numCell(m, 'RNG', '24／CC1'), numCell(m, 'STR', melee ? '+6' : '6'), numCell(m, 'D', '1'),
           numCell(m, 'AS', melee ? '+0' : '2'), numCell(m, 'RL', '-', del));
       });
@@ -508,23 +514,23 @@
       const nameRow = el('tr', null,
         el('td', { class: 'row-ctrl-anchor' }, iconPicker(w, opts.rerender), ' ',
           editable(w.name, (v) => { w.name = v; }, { class: 'wname ed-wname', ph: '裝備名稱 English' }), ' ',
-          editable(w.rules, (v) => { w.rules = v; }, { class: 'wrules', ph: '特規' })),
+          editable(w.rules, (v) => { w.rules = v; }, { paren: 'list', class: 'wrules', ph: '特規' })),
         ...['RNG', 'STR', 'D', 'AS'].map(() => el('td', { class: 'n' }, '-')),
         el('td', { class: 'n' }, '-', ctrl()));
       const descRow = el('tr', { class: 'eq-desc' }, el('td', { colspan: '6' },
-        editable(w.text, (v) => { w.text = v; }, { tag: 'div', class: 'eq-text', ph: '裝備說明；分數寫在最後的「」裡（輸出時隱藏）' })));
+        editable(w.text, (v) => { w.text = v; }, { paren: 'br', tag: 'div', class: 'eq-text', ph: '裝備說明；分數寫在最後的「」裡（輸出時隱藏）' })));
       return [nameRow, descRow];
     }
     const melee = type === 'multi' ? C.modeType(w) === 'melee' : !isShootType(type);
     const nameCell = el('td', { class: 'row-ctrl-anchor' }, iconPicker(w, opts.rerender), ' ',
       editable(w.name, (v) => { w.name = v; }, { class: 'wname ed-wname', ph: '武器名稱 English' }), ' ',
-      editable(w.rules, (v) => { w.rules = v; }, { class: 'wrules', ph: '武器特規' }));
+      editable(w.rules, (v) => { w.rules = v; }, { paren: 'list', class: 'wrules', ph: '武器特規' }));
     const row = el('tr', null, nameCell,
       numCell(w, 'RNG', melee ? 'CC1' : '24'), numCell(w, 'STR', melee ? '+6' : '6'), numCell(w, 'D', '1'),
       numCell(w, 'AS', melee ? '+0' : '2'), numCell(w, 'RL', '-', ctrl()));
     // 有說明的武器（例：西瑟隆聖盾）下面多一列說明
     if (text(w.text)) return [row, el('tr', { class: 'eq-desc' }, el('td', { colspan: '6' },
-      editable(w.text, (v) => { w.text = v; }, { tag: 'div', class: 'eq-text', ph: '武器說明' })))];
+      editable(w.text, (v) => { w.text = v; }, { paren: 'br', tag: 'div', class: 'eq-text', ph: '武器說明' })))];
     return [row];
   }
   // 近戰 STR 顯示成 合計(+X)
