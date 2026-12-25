@@ -88,7 +88,7 @@
   ],
   "savedAt": "2026-12-07T12:00:00.000Z",
   "result": {
-    "total": 150,
+    "total": 145,
     "steps": [
       {
         "label": "武器：E-5爆能槍E-5 Blaster",
@@ -136,9 +136,14 @@
         "value": 150
       },
       {
+        "label": "能力：戰鬥AI協定Combat A.I. Protoc",
+        "calc": "能力後面寫的 -5（整個單位一次）",
+        "value": -5
+      },
+      {
         "label": "總分",
-        "calc": "150",
-        "value": 150
+        "calc": "150 + 能力 -5",
+        "value": 145
       }
     ],
     "warnings": []

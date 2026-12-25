@@ -613,7 +613,9 @@
   // 能力的分數：寫在能力文字最後面，例「虎威：說明… 20」「虎威：說明…「20」」「…[20分]」。
   // 數字前面要有空格，或用「」／[ ] 包起來（不用小括號，因為「戰術家(2)」這種是特規寫法），
   // 避免把「WP+1」這種內文當成分數。輸出資料卡時隱藏。
-  const ABIL_SCORE = /(?:[\s　]+[「\[［]?\s*|[「\[［]\s*)(\d+(?:\.\d+)?)\s*(?:分|pts?)?\s*[」\]］]?\s*$/i;
+  // 負數要用「」／[ ] 包起來（「-50」），只用空格隔開的只讀正數，免得把句尾的「BS -1」當成分數。
+  const ABIL_SCORE = /(?:[\s　]*[「\[［]\s*([-−－]?\s*\d+(?:\.\d+)?)\s*(?:分|pts?)?\s*[」\]］]?|[\s　]+(\d+(?:\.\d+)?)\s*(?:分|pts?)?)\s*$/i;
+  const abilNum = (m) => parseFloat(String(m[1] != null ? m[1] : m[2]).replace(/[−－]/, '-').replace(/\s+/g, ''));
   // 特殊裝備：沒有數值，分數像能力一樣寫在說明最後（「50」），使用者自訂
   // 屏障：說明或特規裡有屏障關鍵字＋「DEF15/HP6」＋「6”內」（或特規「能量屏障 6”」）
   function barrierOf(w, out, name) {
@@ -667,7 +669,7 @@
   function parseAbility(a) {
     const raw = String((a && a.text) || '');
     const m = raw.match(ABIL_SCORE);
-    if (m) return { text: clean(raw.slice(0, m.index)), score: parseFloat(m[1]) };
+    if (m) return { text: clean(raw.slice(0, m.index)), score: abilNum(m) };
     // 舊存檔：分數放在另一欄
     const old = parseFloat(a && a.score);
     return { text: clean(raw), score: isNaN(old) ? NaN : old };
@@ -1052,7 +1054,7 @@
       const v = barrierPts(w);
       if (v == null) return;
       const t = String(w.text || ''); const m = t.match(ABIL_SCORE);
-      if (!m || Number(m[1]) !== v) { const nt = (m ? t.slice(0, m.index) : t).replace(/\s+$/, '') + ` 「${v}」`; changed.push({ text: clean(w.name), from: m ? m[1] : '（沒寫）', to: String(v) }); w.text = nt; }
+      if (!m || abilNum(m) !== v) { const nt = (m ? t.slice(0, m.index) : t).replace(/\s+$/, '') + ` 「${v}」`; changed.push({ text: clean(w.name), from: m ? String(abilNum(m)) : '（沒寫）', to: String(v) }); w.text = nt; }
       const key = zhKey(w.name);
       (card.options || []).forEach((o) => {
         if (!key || zhKey(o.text) !== key) return;
