@@ -90,12 +90,12 @@
     },
     {
       "text": "不屈怒火Fury Unyielding：若此模型在目標點內，射擊位於同一目標點之敵方單位時5+即觸發爆擊。",
-      "pts": "75pts",
+      "pts": "25pts",
       "sub": true
     },
     {
       "text": "為了先祖For the Ancients：此模型射擊位於8\"外敵方單位時重擲結果為1的[命中]骰。",
-      "pts": "75pts",
+      "pts": "50pts",
       "sub": true
     }
   ],
