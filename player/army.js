@@ -69,10 +69,18 @@
   const chosenSpells = (e, info) => (e.spells || []).filter((n) => info.lib.some((x) => x.name === n));
   const fmt = (n) => (Math.round(n * 100) / 100).toString();
 
+  // 子陣營規則送的單位：軍表選這個子陣營時，第一個加入的本體 0 分（選項照算）。卡萊「瞬間躍傳」：免費獲得 1 個水晶塔
+  const FREE_UNITS = [{ series: '星海爭霸', faction: '神族', subfaction: '卡萊', unit: '水晶塔' }];
+  const freeRule = (a, u) => (a && u ? FREE_UNITS.find((r) => r.series === a.series && r.faction === a.faction && r.subfaction === a.subfaction && u.segs[0] === r.series && u.segs[1] === r.faction && u.name.startsWith(r.unit)) : null);
+  const isFree = (e, a) => {
+    const ar = a || armies.find((x) => x.entries.includes(e));
+    const r = freeRule(ar, unitOf(e.path));
+    return !!r && ar.entries.find((x) => freeRule(ar, unitOf(x.path)) === r) === e;
+  };
   function entryPts(e) {
     const u = unitOf(e.path);
     if (!u || u.total == null) return null;
-    let t = u.total;
+    let t = isFree(e) ? 0 : u.total;
     optsOf(u).forEach((o) => {
       const v = (e.sel || {})[o.i];
       if (!v) return;
@@ -237,6 +245,7 @@
     const bits = [];
     const ar = a || cur;
     if (ar && commanderOf(ar) === e) bits.push('指揮官');
+    if (ar && isFree(e, ar)) bits.push(`免費（${ar.subfaction}）`);
     optsOf(u).forEach((o) => {
       const v = (e.sel || {})[o.i];
       if (!v) return;
@@ -364,7 +373,7 @@
       $('pick-msg').textContent = `已加入：${u.name}`;
     } },
     el('span', { class: 'pick-name' }, u.name, n ? el('span', { class: 'pick-n' }, ` ×${n}`) : null, u.segs[2] ? el('span', { class: 'pick-sub' + (cur.subfaction && u.segs[2] !== cur.subfaction ? ' other' : '') }, u.segs[2]) : null),
-    el('span', { class: 'pick-pts' }, u.total != null ? `${u.total}pts` : '—'),
+    el('span', { class: 'pick-pts' }, freeRule(cur, u) && !cur.entries.some((e) => freeRule(cur, unitOf(e.path)) === freeRule(cur, u)) ? '免費' : u.total != null ? `${u.total}pts` : '—'),
     el('span', { class: 'pick-add', 'aria-hidden': 'true' }, '＋')));
   }
   function drawPicker() {
