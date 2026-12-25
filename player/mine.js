@@ -126,7 +126,7 @@
   }
 
   // 擔任指揮官時才加進武器表的選項武器（不算分）；目前只有亞坦尼斯的亞頓之矛
-  const CMD_WEAPONS = { 亞坦尼斯: ['淨化光束', '抑制脈衝'] };
+  const CMD_WEAPONS = { 亞坦尼斯: ['淨化光束', '日炎射線'] };
   const CMD_RE = /[(（]\s*Cmd\.?\s*[)）]/i;
   // 一個軍表單位 → 定案的資料卡（人數、配備、升級都改進卡裡，不留 OPTIONS）
   function appliedCard(e, u) {
