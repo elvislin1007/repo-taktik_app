@@ -32,7 +32,7 @@
       "text": "帝國紀律、不計代價"
     },
     {
-      "text": "光劍戰型Lightsaber Combat：此單位可從[戰型一]到[戰型六]中選擇一種。「20」"
+      "text": "光劍戰型Lightsaber Combat：此單位可從[戰型一]到[戰型六]中選擇一種。「100」"
     },
     {
       "text": "特殊領隊Special Team Leader：在佈署單位時，此單位中的任意模型可以取代任何5個模型以下的[步兵]單位中的[領導]模型並一起佈署。「0」"
@@ -86,7 +86,7 @@
   ],
   "savedAt": "2026-12-07T12:00:00.000Z",
   "result": {
-    "total": 330,
+    "total": 410,
     "steps": [
       {
         "label": "武器：重爆能手槍Heavy Blast Pistol",
@@ -170,8 +170,8 @@
       },
       {
         "label": "能力：光劍戰型Lightsaber Combat",
-        "calc": "能力後面寫的 20（整個單位一次）",
-        "value": 20
+        "calc": "能力後面寫的 100（整個單位一次）",
+        "value": 100
       },
       {
         "label": "能力：劍刃格檔Attack Deflection",
@@ -180,8 +180,8 @@
       },
       {
         "label": "總分",
-        "calc": "210 + 能力 120",
-        "value": 330
+        "calc": "210 + 能力 200",
+        "value": 410
       }
     ],
     "warnings": []
