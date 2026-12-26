@@ -157,26 +157,20 @@
 
   // ---------- 分類（原文件沒有分類，自己分；沒列到的主題放「其他」）。主題用標題對應，Word 重新轉檔也不會亂 ----------
   // 預設分類；quickrefcats.json（設計端「編輯分類」保存）讀到後用 setCats 換掉
-  let CATS = [{'id': 'basics', 'title': '基本規則', 'en': 'Basics', 'secs': ['回合流程', '姿態', '能力測試', '狀態列表']}, {'id': 'actions', 'title': '動作與反應', 'en': 'Actions & Reactions', 'secs': ['基礎動作', '反應', '特殊動作']}, {'id': 'shooting', 'title': '攻擊與傷害', 'en': 'Attacking', 'secs': ['攻擊修正', '擊中部位表', '造傷擲骰', '特殊擲骰', '特殊攻擊']}, {'id': 'melee', 'title': '衝鋒與近戰', 'en': 'Assault & Melee', 'secs': ['衝鋒/近戰', '先攻值修正', '決鬥']}, {'id': 'artillery', 'title': '砲擊與轟炸', 'en': 'Artillery & Barrage', 'secs': ['砲擊', '轟炸']}, {'id': 'magic', 'title': '法術', 'en': 'Magic', 'secs': ['施法流程', '施法與破法測試', '法術與其他規則', '法術關鍵字', '法術庫']}, {'id': 'damage', 'title': '損傷表', 'en': 'Damage Tables', 'secs': ['載具損傷表', '巨獸損傷表']}, {'id': 'terrain', 'title': '地形與物件', 'en': 'Terrain', 'secs': ['地形&物件']}];
-  // 內容直接取自關鍵字資料庫的表（改關鍵字就跟著變）。live: 'split'＝把一個關鍵字的「・小標：說明」拆成一列一列；'list'＝列出整個分類（group）＋指定的關鍵字
+  let CATS = [{'id': 'basics', 'title': '基本規則', 'en': 'Basics', 'secs': ['回合流程', '姿態', '能力測試', '狀態列表']}, {'id': 'actions', 'title': '動作與反應', 'en': 'Actions & Reactions', 'secs': ['基礎動作', '反應', '特殊動作']}, {'id': 'shooting', 'title': '攻擊與傷害', 'en': 'Attacking', 'secs': ['攻擊修正', '擊中部位表', '造傷擲骰', '特殊擲骰', '特殊攻擊']}, {'id': 'melee', 'title': '衝鋒與近戰', 'en': 'Assault & Melee', 'secs': ['衝鋒/近戰', '先攻值修正', '決鬥']}, {'id': 'artillery', 'title': '砲擊與轟炸', 'en': 'Artillery & Barrage', 'secs': ['砲擊', '轟炸']}, {'id': 'magic', 'title': '法術', 'en': 'Magic', 'secs': ['施法流程', '施法與破法測試', '法術與其他規則']}, {'id': 'damage', 'title': '損傷表', 'en': 'Damage Tables', 'secs': ['載具損傷表', '巨獸損傷表']}, {'id': 'terrain', 'title': '地形與物件', 'en': 'Terrain', 'secs': ['地形&物件']}];
+  // 內容直接取自關鍵字資料庫的表（改關鍵字就跟著變）。live: 'split'＝把一個關鍵字的「・小標：說明」拆成一列一列
   function fillKeywords(data, items) {
     if (!data || !items || !items.length) return data;
     const row = (a, t, k) => ({ c: [{ t: [a] }, { t }], ...(k ? { k } : {}) });
     const find = (n) => items.find((i) => i.name === n);
     data.sections.forEach((s) => s.blocks.forEach((b) => {
       if (!b.live) return;
-      let rows;
-      if (b.live === 'split') {
-        const it = find(b.kw);
-        rows = String((it && it.text) || '').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
-          const m = l.match(/^・([^：]+)：(.+)$/);
-          return m ? row(m[1], [m[2]]) : row(`[${b.kw}]`, [l]);
-        });
-      } else {
-        const list = [...items.filter((i) => i.group === b.group), ...(b.kw || []).map(find)].filter((i, n, a) => i && String(i.text || '').trim() && a.indexOf(i) === n);
-        rows = list.map((i) => row(`[${i.name}]`, i.text.split('\n').filter((l) => l.trim())));
-      }
-      b.table = { cols: 2, rows: rows.length ? [row(b.live === 'split' ? '項目' : '關鍵字', ['說明'], 'head'), ...rows] : [] };
+      const it = find(b.kw);
+      const rows = String((it && it.text) || '').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+        const m = l.match(/^・([^：]+)：(.+)$/);
+        return m ? row(m[1], [m[2]]) : row(`[${b.kw}]`, [l]);
+      });
+      b.table = { cols: 2, rows: rows.length ? [row('項目', ['說明'], 'head'), ...rows] : [] };
     }));
     return data;
   }

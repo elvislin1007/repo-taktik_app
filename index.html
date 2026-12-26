@@ -20,7 +20,6 @@
     <button type="button" id="btn-list">已存單位</button>
     <button type="button" id="btn-weapons">武器庫</button>
     <button type="button" id="btn-keywords">關鍵字</button>
-    <button type="button" id="btn-spells">法術庫</button>
     <button type="button" id="btn-rules">陣營／戰術</button>
     <button type="button" id="btn-quickref">規則快查</button>
     <button type="button" id="btn-settings">GitHub 設定</button>
@@ -166,7 +165,7 @@
 
   <!-- 法術庫（spells.json）：依 系列 › 陣營 › 法術系 分類；資料卡「可挑選」的單位從這裡挑 -->
   <section id="view-spells" class="view" hidden>
-    <h2>法術庫</h2>
+    <h2>陣營法術</h2>
     <div class="kw-layout">
       <div class="kw-side">
         <input id="sp-q" type="search" placeholder="搜尋法術名稱、法術系、效果…" autocomplete="off" aria-label="搜尋法術">
@@ -183,6 +182,7 @@
           <div class="kw-row">
             <label>系列 <input id="sp-series" list="dl-sp-series"></label>
             <label>陣營（整個系列共用就留白） <input id="sp-faction" list="dl-sp-faction"></label>
+            <label>子陣營（陣營共用就留白） <input id="sp-subfaction" list="dl-sp-subfaction"></label>
             <label>法術系 <input id="sp-school" list="dl-sp-school" placeholder="例：黑暗原力、邪害系"></label>
           </div>
           <div class="kw-row">
@@ -198,9 +198,9 @@
             <label>SC <input id="sp-SC" placeholder="1"></label>
           </div>
           <label>效果（[ ] 裡的關鍵字在玩家端可以點） <textarea id="sp-text" rows="5"></textarea></label>
-          <p class="hint">法術目前不算分（攻擊法術怎麼算分還沒定）。</p>
+          <p class="hint">會的法術每個 15 分（部隊每個模型 3 分）；有 [攻擊] 特性的算兩個。</p>
         </div>
-        <datalist id="dl-sp-series"></datalist><datalist id="dl-sp-faction"></datalist><datalist id="dl-sp-school"></datalist>
+        <datalist id="dl-sp-series"></datalist><datalist id="dl-sp-faction"></datalist><datalist id="dl-sp-subfaction"></datalist><datalist id="dl-sp-school"></datalist>
         <div class="actions">
           <button type="button" class="primary" id="sp-save">保存</button>
           <button type="button" id="sp-delete" disabled>刪除</button>
@@ -232,6 +232,7 @@
         <div class="kw-side-actions">
           <button type="button" id="ar-new-fac">＋ 新增陣營規則</button>
           <button type="button" id="ar-new-sub">＋ 新增子陣營規則</button>
+          <button type="button" id="btn-spells" title="法術依系列、陣營、子陣營歸類；玩家端顯示在各陣營的頁面">管理法術</button>
           <button type="button" id="ar-reload" title="讀 repo 上最新的">重新讀取</button>
         </div>
         <p id="ar-count" class="hint" role="status"></p>
@@ -313,7 +314,7 @@
           </div>
           <!-- 一般關鍵字 -->
           <div id="kw-rule-fields" class="kw-fields">
-            <label>分組 <input id="kw-group" list="dl-kw-group"></label>
+            <label hidden>分組 <input id="kw-group" list="dl-kw-group"></label>
             <datalist id="dl-kw-group"></datalist>
             <label>別名（用「、」分開；資料卡上寫成這些也會對到這個關鍵字）<input id="kw-aliases"></label>
             <label>說明（一行一段；「・」開頭是條列；[ ] 裡的字在玩家端會變成連結）<textarea id="kw-text" rows="12"></textarea></label>

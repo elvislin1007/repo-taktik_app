@@ -64,5 +64,14 @@
   }
   const title = (it) => [it.name, it.en].filter(Boolean).join(' ');
 
-  global.TaktikKW = { norm, buildIndex, lookup, split, isSep, matches, rank, title };
+  // 列表排序：照英文字母（不分類）；沒有英文的放最後，照中文排
+  const alphaKey = (it) => String(it.en || '').replace(/^[^A-Za-z]+/, '').toUpperCase();
+  const letter = (it) => alphaKey(it)[0] || '其他';
+  function byAlpha(a, b) {
+    const x = alphaKey(a), y = alphaKey(b);
+    if (!x !== !y) return x ? -1 : 1;
+    return x.localeCompare(y, 'en') || String(a.name || '').localeCompare(String(b.name || ''), 'zh-Hant');
+  }
+
+  global.TaktikKW = { byAlpha, letter, norm, buildIndex, lookup, split, isSep, matches, rank, title };
 })(window);

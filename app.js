@@ -1455,13 +1455,12 @@
   }
   function renderKwList() {
     const q = document.getElementById('kw-q').value;
-    const hits = kwdb.items.filter((it) => KWX.matches(it, q))
+    const hits = kwdb.items.filter((it) => KWX.matches(it, q)).sort(KWX.byAlpha)
       .map((it, i) => [KWX.rank(it, q), i, it]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
     document.getElementById('kw-count').textContent = `${hits.length} / ${kwdb.items.length} 個關鍵字`;
     const ul = document.getElementById('kw-list');
     ul.replaceChildren(...hits.map((it) => el('li', null, el('button', { type: 'button', class: 'kw-item' + (it.id === kwSel ? ' current' : ''), onclick: () => editKw(it.id) },
       el('span', { class: 'kw-item-name' }, it.name || '（未命名）'), ' ', el('span', { class: 'kw-item-en' }, it.en || ''),
-      el('span', { class: 'kw-item-group' }, it.group || ''),
       scoreSummary(it) ? el('span', { class: 'kw-item-score' }, scoreSummary(it)) : null))));
     document.getElementById('dl-kw-group').replaceChildren(...kwdb.groups.map((g) => el('option', { value: g })));
   }
@@ -1581,7 +1580,7 @@
   // ---------- 法術庫（spells.json）：{ version, items:[{ id, series, faction, school, name, rules, RNG, STR, D, AS, SC, text }] } ----------
   // 保存時先讀 repo 上最新的，只改這一筆
   const SP_PATH = 'spells.json';
-  const SP_FIELDS = ['series', 'faction', 'school', 'name', 'rules', 'RNG', 'STR', 'D', 'AS', 'SC', 'text'];
+  const SP_FIELDS = ['series', 'faction', 'subfaction', 'school', 'name', 'rules', 'RNG', 'STR', 'D', 'AS', 'SC', 'text'];
   let spdb = null, spSel = null;
   async function fetchSpdb() {
     let d = null;
@@ -1591,16 +1590,16 @@
     d = d || {};
     return { version: d.version || 1, items: Array.isArray(d.items) ? d.items : [] };
   }
-  const spKey = (x) => [x.series || '', x.faction || '', x.school || '', x.name || ''].join('\u0001');
+  const spKey = (x) => [x.series || '', x.faction || '', x.subfaction || '', x.school || '', x.name || ''].join('\u0001');
   // 系列、陣營照名稱排；法術系照檔案裡第一次出現的順序；同一系照檔案順序（新的加在後面）
   function spSort(a, b) {
     const all = (spdb && spdb.items) || [];
-    const c = (a.series || '').localeCompare(b.series || '', 'zh-Hant') || (a.faction || '').localeCompare(b.faction || '', 'zh-Hant');
+    const c = (a.series || '').localeCompare(b.series || '', 'zh-Hant') || (a.faction || '').localeCompare(b.faction || '', 'zh-Hant') || (a.subfaction || '').localeCompare(b.subfaction || '', 'zh-Hant');
     if (c) return c;
-    const first = (x) => all.findIndex((y) => y.series === x.series && y.faction === x.faction && y.school === x.school);
+    const first = (x) => all.findIndex((y) => y.series === x.series && y.faction === x.faction && (y.subfaction || '') === (x.subfaction || '') && y.school === x.school);
     return first(a) - first(b) || all.indexOf(a) - all.indexOf(b);
   }
-  const spGroup = (x) => [x.series || '（未分類）', x.faction || '共用', x.school || '（未分系）'].join(' › ');
+  const spGroup = (x) => [x.series || '（未分類）', x.faction || '共用', ...(x.subfaction ? [x.subfaction] : []), x.school || '（未分系）'].join(' › ');
   const spIn = (k) => document.getElementById('sp-' + k);
   async function loadSpdb() { spIn('count').textContent = '讀取中…'; spdb = await fetchSpdb(); renderSpList(); }
   function renderSpList() {
@@ -1615,7 +1614,7 @@
         el('span', { class: 'kw-item-name' }, x.name), el('span', { class: 'kw-item-group' }, `SC${x.SC || '?'}`))));
     });
     const dl = (id, vals) => document.getElementById(id).replaceChildren(...[...new Set(vals.filter(Boolean))].sort().map((v) => el('option', { value: v })));
-    dl('dl-sp-series', spdb.items.map((x) => x.series)); dl('dl-sp-faction', spdb.items.map((x) => x.faction)); dl('dl-sp-school', spdb.items.map((x) => x.school));
+    dl('dl-sp-series', spdb.items.map((x) => x.series)); dl('dl-sp-faction', spdb.items.map((x) => x.faction)); dl('dl-sp-subfaction', spdb.items.map((x) => x.subfaction)); dl('dl-sp-school', spdb.items.map((x) => x.school));
   }
   function fillSpForm(x) {
     SP_FIELDS.forEach((k) => { spIn(k).value = x[k] || ''; });
@@ -1654,6 +1653,7 @@
     const fail = (t) => { msg.textContent = t; msg.className = 'save-msg err'; };
     if (!spSel) return fail('先從左邊選一個法術，或按「＋ 新增法術」。');
     const form = readSpForm();
+    if (!remove && form.subfaction && !form.faction) return fail('填了子陣營，陣營也要填。');
     if (!remove && (!form.name || !form.series || !form.school)) return fail('系列、法術系、法術名稱都要填。');
     if (remove && !confirm(`刪除法術「${form.name}」？\n（檔案歷史裡還找得到）`)) return;
     const id = spSel === 'new' ? 'sp' + Date.now().toString(36) : spSel;
@@ -1686,7 +1686,7 @@
     if (!sch) return;
     try {
       if (!spdb) spdb = await fetchSpdb();
-      const form = Object.assign({ series: text(state.series), faction: '', school: sch }, Object.fromEntries(['name', 'rules', 'RNG', 'STR', 'D', 'AS', 'SC', 'text'].map((k) => [k, k === 'text' ? String(s[k] || '').trim() : text(s[k])])));
+      const form = Object.assign({ series: text(state.series), faction: '', subfaction: '', school: sch }, Object.fromEntries(['name', 'rules', 'RNG', 'STR', 'D', 'AS', 'SC', 'text'].map((k) => [k, k === 'text' ? String(s[k] || '').trim() : text(s[k])])));
       const dup = spdb.items.find((x) => spKey(x) === spKey(form));
       if (dup && !confirm(`法術庫的「${spGroup(form)}」已經有「${form.name}」，要用這張卡上的蓋掉嗎？`)) return;
       say('保存中…');
@@ -1790,7 +1790,6 @@
     window.TaktikQR.categories(qrdb).forEach((c) => {
       ul.append(el('li', { class: 'qr-tcat' }, `${c.no}. ${c.title}`));
       c.list.forEach((s, i) => ul.append(el('li', null, el('button', { type: 'button', class: 'kw-item' + (s.id === qrSel && !q && !qrEditing ? ' current' : ''), onclick: () => {
-        if (s.link === 'spells') { document.getElementById('btn-spells').click(); return; }
         qrSel = s.id; qrEditing = false; document.getElementById('qr-q').value = ''; renderQr();
       } }, `${c.no}.${i + 1} ${s.title}`))));
     });
@@ -1894,7 +1893,7 @@
     }
   });
   document.getElementById('qr-q').addEventListener('input', () => { qrEditing = false; renderQr(); });
-  document.getElementById('btn-keywords').addEventListener('click', async () => { show('keywords'); if (!kwdb) await loadKwdb(); });
+  document.getElementById('btn-keywords').addEventListener('click', async () => { show('keywords'); if (!kwdb) await loadKwdb(); else renderKwList(); });
   // ---------- 陣營／子陣營規則與戰術技能（armyrules.json）：玩家端可查 ----------
   // 一筆＝一個陣營（子陣營空白）或一個子陣營：前言、能力（含指揮官能力）、戰術技能；系列空白＝所有系列共用
   const AR_PATH = 'armyrules.json';

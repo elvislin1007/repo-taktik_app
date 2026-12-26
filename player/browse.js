@@ -3,7 +3,7 @@
 // #/browse/系列                 陣營
 // #/browse/系列/陣營            子陣營（陣營沒有子陣營 → 直接到目錄）
 // #/browse/系列/陣營/子陣營      目錄：單位、陣營規則、戰術技能（子陣營「_」＝陣營共用）
-// #/browse/系列/陣營/子陣營/units｜abilities｜tactics
+// #/browse/系列/陣營/子陣營/units｜abilities｜tactics｜spells
 (function () {
   'use strict';
   const api = window.__playerAPI;
@@ -35,6 +35,7 @@
   // 每個子陣營只列自己資料夾的單位（通用子陣營的單位不混進實際子陣營）
   const unitsOf = (s, f, sf) => api.units.filter((u) => u.segs[0] === s && u.segs[1] === f && (sf === SHARED ? !u.segs[2] : u.segs[2] === sf));
   const unitsIn = (pre) => api.units.filter((u) => pre.every((g, i) => u.segs[i] === g));
+  const spellsOf = (s, f, sf) => (window.TaktikSpells ? window.TaktikSpells.forFaction(s, f, sf === SHARED ? '' : sf) : []);
   const rulesOf = (s, f, sf) => (AR() ? AR().forUnit([s, f, sf === SHARED ? '' : sf]) : []);
 
   // 陣營沒有子陣營 → 子陣營這層跳過
@@ -102,6 +103,8 @@
       ul.append(navRow(enc([...p, 'units']), '單位', `${us.length} 個單位`));
       ul.append(navRow(enc([...p, 'abilities']), '陣營規則', `${nA} 個能力・${rs.filter((r) => (r.abilities || []).length).map(ruleLabel).join('、')}`));
       ul.append(navRow(enc([...p, 'tactics']), '戰術技能', `${nT} 個戰術`));
+      const sp = spellsOf(s, f, sf);
+      if (sp.length) ul.append(navRow(enc([...p, 'spells']), '法術', `${sp.length} 個法術・${[...new Set(sp.map((x) => x.school))].join('、')}`));
     } else {
       const [s, f, sf, part] = p;
       const name = sf === SHARED ? f : sf;
@@ -120,6 +123,13 @@
         });
         $('bz-title').textContent = title;
         list.replaceChildren(us.length ? box : el('div', { class: 'empty' }, el('p', null, loading ? '讀取中…' : '這裡還沒有單位。')));
+        return title;
+      }
+      if (part === 'spells') {
+        title = `${name}・法術`;
+        const sp = spellsOf(s, f, sf);
+        $('bz-title').textContent = title;
+        list.replaceChildren(sp.length ? window.TaktikSpells.view(sp) : el('div', { class: 'empty' }, el('p', null, '沒有資料。')));
         return title;
       }
       const rs = rulesOf(s, f, sf);

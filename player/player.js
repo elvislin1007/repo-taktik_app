@@ -94,7 +94,6 @@
         })));
     }
     $('kws-body').replaceChildren(...body, kwRich(it.text));
-    $('kws-group').textContent = it.group || '';
     const prev = kwStack.length > 1 ? kwById(kwStack[kwStack.length - 2]) : null;
     $('kws-back-label').textContent = prev ? `返回「${prev.name}」` : '返回';
     $('kw-sheet').scrollTop = 0;
@@ -145,16 +144,16 @@
   function renderKeywords(q) {
     $('kw-q').value = q || '';
     const items = kwVisible(kwdb).items;
-    const hits = items.filter((it) => KW.matches(it, q)).map((it, i) => [KW.rank(it, q), i, it])
+    const hits = items.filter((it) => KW.matches(it, q)).sort(KW.byAlpha).map((it, i) => [KW.rank(it, q), i, it])
       .sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
     $('kw-count').textContent = items.length ? `共 ${hits.length} 個關鍵字` : '讀取中…';
     const box = $('kw-list');
     box.replaceChildren();
     if (items.length && !hits.length) { box.append(el('div', { class: 'empty' }, el('p', null, '找不到符合的關鍵字。'))); return; }
     const ul = el('ul', { class: 'units kw-units' });
-    let lastGroup = null;
+    let lastLetter = null;
     hits.forEach((it) => {
-      if (!q && it.group !== lastGroup) { lastGroup = it.group; ul.append(el('li', { class: 'cat-head' }, it.group || '')); }
+      if (!q && KW.letter(it) !== lastLetter) { lastLetter = KW.letter(it); ul.append(el('li', { class: 'cat-head' }, lastLetter)); }
       const first = String(it.text || '').split('\n')[0].replace(/[[\]]/g, '');
       ul.append(el('li', null, el('button', { type: 'button', class: 'unit-row kw-row', onclick: () => openKeyword(it.id) },
         el('div', { class: 'row-main' },
@@ -190,7 +189,6 @@
   // #/quickref 分類（可搜尋）  #/quickref/c/<分類> 主題列表  #/quickref/t/<主題> 主題內容（可展開的小段）
   const qrNav = (href, title, desc) => el('li', null, el('a', { class: 'bz-row', href }, el('div', { class: 'row-main' },
     el('div', { class: 'row-name' }, title), desc ? el('div', { class: 'row-path' }, desc) : null), el('div', { class: 'hc-go', 'aria-hidden': 'true' }, '›')));
-  const secHref = (s) => (s.link ? '#/' + s.link : '#/quickref/t/' + s.id); // 法術庫是另一頁
   function renderQuickref(r) {
     const q = r.q || '';
     const Q = window.TaktikQR;
@@ -217,13 +215,10 @@
       const cat = cats.find((c) => c.id === r.cat);
       $('qr-back').setAttribute('href', '#/quickref');
       title = cat ? `${cat.no}. ${cat.title}` : '找不到分類';
-      $('qr-list').replaceChildren(cat ? el('ul', { class: 'units bz-list' }, cat.list.map((s, i) => qrNav(secHref(s), `${cat.no}.${i + 1} ${s.title}`, s.en))) : el('div', { class: 'empty' }, el('p', null, '找不到這個分類。')));
+      $('qr-list').replaceChildren(cat ? el('ul', { class: 'units bz-list' }, cat.list.map((s, i) => qrNav('#/quickref/t/' + s.id, `${cat.no}.${i + 1} ${s.title}`, s.en))) : el('div', { class: 'empty' }, el('p', null, '找不到這個分類。')));
     } else if (q.trim()) {
       const res = Q.render($('qr-list'), qrdb, Object.assign({ q }, opts));
       $('qr-count').textContent = `找到 ${res.sections} 個主題、${res.rows} 列`;
-      // 法術庫也一起找
-      const sn = window.TaktikSpells ? window.TaktikSpells.count(q) : 0;
-      if (sn) $('qr-list').prepend(el('ul', { class: 'units bz-list' }, qrNav('#/spells?q=' + encodeURIComponent(q.trim()), '法術庫', `找到 ${sn} 個法術`)));
     } else {
       $('qr-count').textContent = `${qrdb.title || '規則快查表'}・版本 ${qrdb.version || '—'}`;
       $('qr-list').replaceChildren(el('ul', { class: 'units bz-list' }, cats.map((c) => qrNav('#/quickref/c/' + c.id, `${c.no}. ${c.title}`, c.list.map((s) => s.title).join('・')))));
@@ -331,7 +326,6 @@
       const seg = path.split('/').filter(Boolean).map(decodeURIComponent); // quickref, c|t, id
       return { view: 'quickref', q: new URLSearchParams(query || '').get('q') || '', cat: seg[1] === 'c' ? seg[2] : '', topic: seg[1] === 't' ? seg[2] : '', part: seg[1] === 't' ? (seg[3] || '') : '' };
     }
-    if (h.startsWith('/spells')) { const qs = new URLSearchParams(h.split('?')[1] || ''); return { view: 'spells', q: qs.get('q') || '', school: qs.get('s') || '' }; }
     if (h.startsWith('/keywords')) return { view: 'keywords', q: new URLSearchParams(h.split('?')[1] || '').get('q') || '' };
     const [route0, query] = h.split('?');
     // 舊網址 #/?p=… 也當成單位圖鑑
@@ -453,7 +447,7 @@
   if ('ResizeObserver' in window) new ResizeObserver(fitCard).observe($('card-frame'));
 
   // ---------- 畫面切換 ----------
-  const SCREENS = ['home', 'list', 'unit', 'keywords', 'armies', 'army', 'mine', 'mineview', 'rules', 'rule', 'quickref', 'browse', 'spells'];
+  const SCREENS = ['home', 'list', 'unit', 'keywords', 'armies', 'army', 'mine', 'mineview', 'rules', 'rule', 'quickref', 'browse'];
   function showScreen(name) { SCREENS.forEach((x) => { $('screen-' + x).hidden = x !== name; }); }
   function route() {
     closeDrawer(false);
@@ -465,13 +459,6 @@
       renderUnit(r.path);
       document.title = `${$('unit-title').textContent}｜Taktik`;
       window.scrollTo(0, 0);
-    } else if (r.view === 'spells') {
-      const wasHidden = $('screen-spells').hidden;
-      showScreen('spells');
-      if (window.TaktikSpells) window.TaktikSpells.renderPage(r.q, r.school);
-      document.title = '法術庫｜Taktik';
-      renderNav();
-      if (wasHidden) window.scrollTo(0, 0);
     } else if (r.view === 'mine' || r.view === 'mineview') {
       const M = window.TaktikMine;
       const same = r.view === 'mineview' && !$('screen-mineview').hidden && $('screen-mineview').dataset.id === r.id;
@@ -566,7 +553,7 @@
     return Q.categories(qrdb).map((c) => ({ id: 'qr/c/' + c.id, label: `${c.no}. ${c.title}`, href: '#/quickref/c/' + c.id,
       children: () => c.list.map((s, i) => {
         const ps = Q.parts(s, { kwInline: (x) => document.createTextNode(x) });
-        return { id: 'qr/t/' + s.id, label: `${c.no}.${i + 1} ${s.title}`, href: secHref(s),
+        return { id: 'qr/t/' + s.id, label: `${c.no}.${i + 1} ${s.title}`, href: '#/quickref/t/' + s.id,
           children: ps.length > 1 ? () => ps.map((p, j) => ({ id: `qr/t/${s.id}/${j}`, label: p.title, href: `#/quickref/t/${s.id}/${j}` })) : null };
       }) }));
   }
@@ -600,7 +587,7 @@
   function renderNav() {
     const r = parseHash();
     // 目前所在的資料夾也標示出來
-    const activeId = r.view === 'home' ? 'home' : r.view === 'keywords' ? 'keywords' : r.view === 'spells' ? 'qr/t/s25' : r.view === 'quickref' ? (r.part ? `qr/t/${r.topic}/${r.part}` : r.topic ? 'qr/t/' + r.topic : r.cat ? 'qr/c/' + r.cat : 'quickref') : (r.view === 'rules' || r.view === 'rule') ? 'browse' : r.view === 'browse' ? (r.p.length ? 'browse/' + r.p.slice(0, 3).join('/') : 'browse') : (r.view === 'armies' || r.view === 'army') ? 'armies' : (r.view === 'mine' || r.view === 'mineview') ? 'mine' : 'browse';
+    const activeId = r.view === 'home' ? 'home' : r.view === 'keywords' ? 'keywords' : r.view === 'quickref' ? (r.part ? `qr/t/${r.topic}/${r.part}` : r.topic ? 'qr/t/' + r.topic : r.cat ? 'qr/c/' + r.cat : 'quickref') : (r.view === 'rules' || r.view === 'rule') ? 'browse' : r.view === 'browse' ? (r.p.length ? 'browse/' + r.p.slice(0, 3).join('/') : 'browse') : (r.view === 'armies' || r.view === 'army') ? 'armies' : (r.view === 'mine' || r.view === 'mineview') ? 'mine' : 'browse';
     $('menu').replaceChildren(...menuItems(MENU, 0, activeId));
     renderHome();
   }
