@@ -25,7 +25,7 @@
     }
   ],
   "composition": [
-    "4個奈拉辛守望者配備：戰刃砲"
+    "4個奈拉辛守望者配備：定位戰刃砲"
   ],
   "abilities": [
     {
@@ -37,26 +37,73 @@
   ],
   "weapons": [
     {
-      "type": "ranged",
-      "name": "",
+      "type": "multi",
+      "name": "定位戰刃砲Pinpoint Glaive Cannon",
       "rules": "",
       "RNG": "",
       "STR": "",
       "D": "",
       "AS": "",
-      "RL": "-"
+      "RL": "",
+      "modes": [
+        {
+          "icon": "ranged",
+          "name": "射擊Ranged",
+          "rules": "能量彈、鎖定(1)、✶精準",
+          "RNG": "16",
+          "STR": "11",
+          "D": "1",
+          "AS": "3",
+          "RL": "-"
+        },
+        {
+          "icon": "melee",
+          "name": "近戰Melee",
+          "rules": "後攻(1)",
+          "RNG": "CC1",
+          "STR": "+6",
+          "D": "2",
+          "AS": "-1",
+          "RL": "-"
+        }
+      ]
     }
   ],
   "options": [
     {
       "text": "此單位最多增加4個奈拉辛守望者",
-      "pts": "每個130pts",
+      "pts": "每個230pts",
       "sub": false
     }
   ],
   "result": {
-    "total": 695,
+    "total": 1095,
     "steps": [
+      {
+        "label": "武器：定位戰刃砲Pinpoint Glaive Cannon ▶射擊Ranged",
+        "calc": "RNG 16、STR 11、D 1、AS 3 × 0.8、無須裝填 ×1；規則 能量彈 +0.2、鎖定(1) +0.1×1、✶精準 +0.2",
+        "value": ""
+      },
+      {
+        "label": "　算式",
+        "calc": "(22.4 + 0) × 1 × 0.8 × 1.5 × 2.4 × 1 × 1 = 64.51 → 取整",
+        "value": 65
+      },
+      {
+        "label": "武器：定位戰刃砲Pinpoint Glaive Cannon ▶近戰Melee（近戰）",
+        "calc": "CC1、STR +6（查 STR 11）、D 2、AS 稍慢 ×0.7；規則 後攻(1) −0.2×1",
+        "value": ""
+      },
+      {
+        "label": "　算式",
+        "calc": "(22.4 + 0) × 2 × 1.3 × 1 × 0.8 × 0.7 × 1 = 32.61 → 取整",
+        "value": 35
+      },
+      {
+        "label": "　定位戰刃砲Pinpoint Glaive Cannon 合計",
+        "calc": "射擊取最高 65 ＋ 近戰取最高 35",
+        "value": 100
+      },
       {
         "label": "本體基數總和",
         "calc": "STR6=6.4 + FS4=1.6 + BS4=1.6 + CON4=1.6 + AGI4=1.6 + PER4=1.6 + INT4=1.6 + WP6=6.4 + DEF11=11.6",
@@ -94,8 +141,8 @@
       },
       {
         "label": "4個奈拉辛守望者",
-        "calc": "本體 99.01 + 額外 28.6 + 武器（無）= 127.61 → 130；× 4",
-        "value": 520
+        "calc": "本體 99.01 + 額外 28.6 + 武器（定位戰刃砲 100）= 227.61 → 230；× 4",
+        "value": 920
       },
       {
         "label": "能力：幽能轉移Psionic Transfer",
@@ -109,13 +156,11 @@
       },
       {
         "label": "總分",
-        "calc": "520 + 能力 175",
-        "value": 695
+        "calc": "920 + 能力 175",
+        "value": 1095
       }
     ],
-    "warnings": [
-      "單位構成「奈拉辛守望者」配備的「戰刃砲」在武器欄找不到，沒算"
-    ]
+    "warnings": []
   },
-  "savedAt": "2026-12-26T10:20:55.368Z"
+  "savedAt": "2026-12-26T11:08:55.165Z"
 }
