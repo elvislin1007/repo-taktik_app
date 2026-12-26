@@ -83,6 +83,10 @@
     const G = window.TaktikBrowse.lists.GENERIC;
     return a && a.subfaction && a.faction === u.segs[1] && a.series === u.segs[0] && G.includes(s) && !G.includes(a.subfaction) ? a.subfaction : s;
   }
+  // 子陣營專屬單位：資料夾是實際子陣營（不是通用代號、不是陣營共用）；只有選同一個子陣營的軍表能用
+  const ownSub = (u) => { const s = (u && u.segs[2]) || ''; return s && !window.TaktikBrowse.lists.GENERIC.includes(s) ? s : ''; };
+  const sameFaction = (u, a) => !!u && !!a.faction && u.segs[0] === a.series && u.segs[1] === a.faction;
+  const subAllowed = (u, a) => !sameFaction(u, a) || !a.subfaction || !ownSub(u) || ownSub(u) === a.subfaction;
   const whereOf = (u, a) => [u.segs[0], u.segs[1], subOf(u, a)].filter(Boolean).join(' › ');
   const subTag = (u, a) => { const s = subOf(u, a); return s ? el('span', { class: 'pick-sub' + (s !== a.subfaction ? ' other' : '') }, s) : null; };
   function entryPts(e) {
@@ -124,6 +128,10 @@
     a.entries.forEach((e) => { const u = unitOf(e.path); if (isUnique(u)) seen[u.name] = (seen[u.name] || 0) + 1; });
     Object.entries(seen).forEach(([n, k]) => { if (k > 1) out.push(`「${n}」是人物(獨特)，只能放 1 個（目前 ${k}）`); });
     a.entries.forEach((e) => { if (!unitOf(e.path)) out.push(`找不到「${e.name}」（資料庫裡可能改名或刪除了）`); });
+    // 子陣營專屬單位混進別的子陣營（先加單位再換子陣營、舊軍表）
+    const wrong = {};
+    a.entries.forEach((e) => { const u = unitOf(e.path); if (sameFaction(u, a) && ownSub(u) && ownSub(u) !== a.subfaction) wrong[u.name] = ownSub(u); });
+    Object.entries(wrong).forEach(([n, s]) => out.push(`「${n}」是${s}專屬單位，${a.subfaction ? `${a.subfaction}不能使用` : `子陣營要選${s}`}`));
     // 每個模型的升級：選了就要整個單位都升級（數量＝單位人數）
     a.entries.forEach((e) => {
       const u = unitOf(e.path); if (!u) return;
@@ -380,12 +388,12 @@
       cur.entries.push({ uid: newId(), path: u.path, name: u.name, sel: {} }); touch(cur); drawPicker();
       $('pick-msg').textContent = `已加入：${u.name}`;
     } },
-    el('span', { class: 'pick-name' }, u.name, n ? el('span', { class: 'pick-n' }, ` ×${n}`) : null, u.segs[2] ? el('span', { class: 'pick-sub' + (cur.subfaction && u.segs[2] !== cur.subfaction ? ' other' : '') }, u.segs[2]) : null),
+    el('span', { class: 'pick-name' }, u.name, n ? el('span', { class: 'pick-n' }, ` ×${n}`) : null, subOf(u, cur) ? el('span', { class: 'pick-sub' + (cur.subfaction && subOf(u, cur) !== cur.subfaction ? ' other' : '') }, subOf(u, cur)) : null),
     el('span', { class: 'pick-pts' }, freeRule(cur, u) && !cur.entries.some((e) => freeRule(cur, unitOf(e.path)) === freeRule(cur, u)) ? '免費' : u.total != null ? `${u.total}pts` : '—'),
     el('span', { class: 'pick-add', 'aria-hidden': 'true' }, '＋')));
   }
   function drawPicker() {
-    // 軍表選了陣營 → 直接列這個陣營全部的單位（不分子陣營）；沒選 → 一層層點到陣營
+    // 軍表選了陣營 → 直接列這個陣營的單位（選了子陣營就不列其他子陣營的專屬單位）；沒選 → 一層層點到陣營
     if (cur.faction) pickPath = [cur.series, cur.faction];
     else pickPath = pickPath.slice(0, 2);
     // 範圍若已經沒有單位（例如資料變了）就退回上一層
@@ -398,7 +406,7 @@
       ...pickPath.flatMap((g, i) => [el('span', { class: 'crumb-sep', 'aria-hidden': 'true' }, '›'),
         el('button', { type: 'button', class: 'crumb' + (i === pickPath.length - 1 ? ' on' : ''), onclick: () => { pickPath = pickPath.slice(0, i + 1); drawPicker(); } }, g)]));
     const body = $('pick-body');
-    const inScope = P.units.filter((u) => inPath(u, pickPath) && (!pickCat || (u.category || '未分類') === pickCat));
+    const inScope = P.units.filter((u) => inPath(u, pickPath) && subAllowed(u, cur) && (!pickCat || (u.category || '未分類') === pickCat));
     $('pick-title').textContent = pickCat ? `加入單位：${pickCat}` : '加入單位';
     $('pick-catbar').replaceChildren(...(pickCat ? [el('span', null, `只顯示「${pickCat}」`), el('button', { type: 'button', onclick: () => { pickCat = null; drawPicker(); } }, '顯示全部類別')] : []));
     $('pick-catbar').hidden = !pickCat;
