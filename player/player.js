@@ -190,6 +190,7 @@
   // #/quickref 分類（可搜尋）  #/quickref/c/<分類> 主題列表  #/quickref/t/<主題> 主題內容（可展開的小段）
   const qrNav = (href, title, desc) => el('li', null, el('a', { class: 'bz-row', href }, el('div', { class: 'row-main' },
     el('div', { class: 'row-name' }, title), desc ? el('div', { class: 'row-path' }, desc) : null), el('div', { class: 'hc-go', 'aria-hidden': 'true' }, '›')));
+  const secHref = (s) => (s.link ? '#/' + s.link : '#/quickref/t/' + s.id); // 法術庫是另一頁
   function renderQuickref(r) {
     const q = r.q || '';
     const Q = window.TaktikQR;
@@ -199,6 +200,7 @@
     if ($('qr-q').value !== q) $('qr-q').value = q;
     let title = '規則快查';
     if (!qrdb) { $('qr-count').textContent = '讀取中…'; $('qr-list').replaceChildren(); $('qr-title').textContent = title; return title; }
+    if (kwdb) Q.fillKeywords(qrdb, kwdb.items);
     const cats = Q.categories(qrdb);
     const opts = { kwInline, iconBase: '../icons/qr/' };
     if (r.topic) {
@@ -215,10 +217,13 @@
       const cat = cats.find((c) => c.id === r.cat);
       $('qr-back').setAttribute('href', '#/quickref');
       title = cat ? `${cat.no}. ${cat.title}` : '找不到分類';
-      $('qr-list').replaceChildren(cat ? el('ul', { class: 'units bz-list' }, cat.list.map((s, i) => qrNav('#/quickref/t/' + s.id, `${cat.no}.${i + 1} ${s.title}`, s.en))) : el('div', { class: 'empty' }, el('p', null, '找不到這個分類。')));
+      $('qr-list').replaceChildren(cat ? el('ul', { class: 'units bz-list' }, cat.list.map((s, i) => qrNav(secHref(s), `${cat.no}.${i + 1} ${s.title}`, s.en))) : el('div', { class: 'empty' }, el('p', null, '找不到這個分類。')));
     } else if (q.trim()) {
       const res = Q.render($('qr-list'), qrdb, Object.assign({ q }, opts));
       $('qr-count').textContent = `找到 ${res.sections} 個主題、${res.rows} 列`;
+      // 法術庫也一起找
+      const sn = window.TaktikSpells ? window.TaktikSpells.count(q) : 0;
+      if (sn) $('qr-list').prepend(el('ul', { class: 'units bz-list' }, qrNav('#/spells?q=' + encodeURIComponent(q.trim()), '法術庫', `找到 ${sn} 個法術`)));
     } else {
       $('qr-count').textContent = `${qrdb.title || '規則快查表'}・版本 ${qrdb.version || '—'}`;
       $('qr-list').replaceChildren(el('ul', { class: 'units bz-list' }, cats.map((c) => qrNav('#/quickref/c/' + c.id, `${c.no}. ${c.title}`, c.list.map((s) => s.title).join('・')))));
@@ -557,10 +562,11 @@
   function qrMenu() {
     if (!qrdb || !window.TaktikQR) return [];
     const Q = window.TaktikQR;
+    if (kwdb) Q.fillKeywords(qrdb, kwdb.items);
     return Q.categories(qrdb).map((c) => ({ id: 'qr/c/' + c.id, label: `${c.no}. ${c.title}`, href: '#/quickref/c/' + c.id,
       children: () => c.list.map((s, i) => {
         const ps = Q.parts(s, { kwInline: (x) => document.createTextNode(x) });
-        return { id: 'qr/t/' + s.id, label: `${c.no}.${i + 1} ${s.title}`, href: '#/quickref/t/' + s.id,
+        return { id: 'qr/t/' + s.id, label: `${c.no}.${i + 1} ${s.title}`, href: secHref(s),
           children: ps.length > 1 ? () => ps.map((p, j) => ({ id: `qr/t/${s.id}/${j}`, label: p.title, href: `#/quickref/t/${s.id}/${j}` })) : null };
       }) }));
   }
@@ -569,7 +575,6 @@
     { id: 'browse', label: '單位與陣營', href: '#/browse', children: () => (window.TaktikBrowse ? window.TaktikBrowse.menuTree() : []) },
     { id: 'quickref', label: '規則快查', href: '#/quickref', children: qrMenu },
     { id: 'keywords', label: '關鍵字', href: '#/keywords' },
-    { id: 'spells', label: '法術庫', href: '#/spells' },
     { id: 'mine', label: '我的軍表', href: '#/mine' },
     { id: 'armies', label: '組軍表', href: '#/armies' },
   ];
@@ -595,7 +600,7 @@
   function renderNav() {
     const r = parseHash();
     // 目前所在的資料夾也標示出來
-    const activeId = r.view === 'home' ? 'home' : r.view === 'keywords' ? 'keywords' : r.view === 'spells' ? 'spells' : r.view === 'quickref' ? (r.part ? `qr/t/${r.topic}/${r.part}` : r.topic ? 'qr/t/' + r.topic : r.cat ? 'qr/c/' + r.cat : 'quickref') : (r.view === 'rules' || r.view === 'rule') ? 'browse' : r.view === 'browse' ? (r.p.length ? 'browse/' + r.p.slice(0, 3).join('/') : 'browse') : (r.view === 'armies' || r.view === 'army') ? 'armies' : (r.view === 'mine' || r.view === 'mineview') ? 'mine' : 'browse';
+    const activeId = r.view === 'home' ? 'home' : r.view === 'keywords' ? 'keywords' : r.view === 'spells' ? 'qr/t/s25' : r.view === 'quickref' ? (r.part ? `qr/t/${r.topic}/${r.part}` : r.topic ? 'qr/t/' + r.topic : r.cat ? 'qr/c/' + r.cat : 'quickref') : (r.view === 'rules' || r.view === 'rule') ? 'browse' : r.view === 'browse' ? (r.p.length ? 'browse/' + r.p.slice(0, 3).join('/') : 'browse') : (r.view === 'armies' || r.view === 'army') ? 'armies' : (r.view === 'mine' || r.view === 'mineview') ? 'mine' : 'browse';
     $('menu').replaceChildren(...menuItems(MENU, 0, activeId));
     renderHome();
   }

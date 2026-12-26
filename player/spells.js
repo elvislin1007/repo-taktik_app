@@ -34,14 +34,15 @@
   }
   const spellOf = (x) => Object.assign(CARD.blankSpell(), Object.fromEntries(['name', 'rules', 'RNG', 'STR', 'D', 'AS', 'SC', 'text'].map((k) => [k, x[k] || ''])));
 
+  const match = (x, lq) => !lq || ['name', 'rules', 'school', 'text', 'series', 'faction'].some((k) => String(x[k] || '').toLowerCase().includes(lq));
+  const count = (q) => { const lq = text(q).toLowerCase(); return lq ? items().filter((x) => match(x, lq)).length : 0; };
   function renderPage(q, school) {
     $('sp-q').value = q || '';
     const box = $('sp-list');
     box.replaceChildren();
     const lq = text(q).toLowerCase();
     const all = items().slice().sort(sortFn);
-    const hits = all.filter((x) => (!school || x.school === school)
-      && (!lq || ['name', 'rules', 'school', 'text', 'series', 'faction'].some((k) => String(x[k] || '').toLowerCase().includes(lq))));
+    const hits = all.filter((x) => (!school || x.school === school) && match(x, lq));
     $('sp-count').textContent = db ? `共 ${hits.length} 個法術` : '讀取中…';
     $('sp-school').hidden = !school;
     if (school) $('sp-school').replaceChildren(`只看「${school}」 `, el('a', { href: '#/spells' }, '看全部'));
@@ -79,5 +80,5 @@
     if (/^#\/mine\//.test(h)) $('screen-mineview').dataset.id = '';
     if (/^#\/(spells|army\/|mine\/)/.test(h) && window.__player) window.__player.route();
   });
-  window.TaktikSpells = { load, items, forUnit, spellOf, renderPage, get loaded() { return !!db; } };
+  window.TaktikSpells = { load, items, forUnit, spellOf, renderPage, count, get loaded() { return !!db; } };
 })();

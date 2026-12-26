@@ -1758,6 +1758,7 @@
     const q = document.getElementById('qr-q').value;
     const cnt = document.getElementById('qr-count');
     if (!qrdb) { cnt.textContent = '讀取中…'; return; }
+    if (kwdb) window.TaktikQR.fillKeywords(qrdb, kwdb.items);
     renderQrTree();
     if (qrEditing) return;
     const main = document.getElementById('qr-list');
@@ -1789,6 +1790,7 @@
     window.TaktikQR.categories(qrdb).forEach((c) => {
       ul.append(el('li', { class: 'qr-tcat' }, `${c.no}. ${c.title}`));
       c.list.forEach((s, i) => ul.append(el('li', null, el('button', { type: 'button', class: 'kw-item' + (s.id === qrSel && !q && !qrEditing ? ' current' : ''), onclick: () => {
+        if (s.link === 'spells') { document.getElementById('btn-spells').click(); return; }
         qrSel = s.id; qrEditing = false; document.getElementById('qr-q').value = ''; renderQr();
       } }, `${c.no}.${i + 1} ${s.title}`))));
     });

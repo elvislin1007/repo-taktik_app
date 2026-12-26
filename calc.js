@@ -372,8 +372,11 @@
         const sp = opt.spells;
         if (sp && !spellCounted) {
           spellCounted = true;
-          const n = sp.mode === 'pick' ? x : (sp.list || []).filter((q) => clean(q.name)).length;
-          if (n > 0) extras.push({ name: `會的法術 ${n} 個`, calc: `${sp.mode === 'pick' ? `可挑選＝法術等級 ${x} 個` : `法術表 ${n} 個`}，${per} × ${n}`, value: per * n });
+          const known = (sp.list || []).filter((q) => clean(q.name));
+          const n0 = sp.mode === 'pick' ? x : known.length;
+          const atk = known.filter((q) => splitList(q.rules || '').some((t) => clean(t) === '攻擊')).length; // [攻擊] 法術 1 個算 2 個（2026-12-26）
+          const n = n0 + atk;
+          if (n > 0) extras.push({ name: `會的法術 ${n0} 個`, calc: `${sp.mode === 'pick' ? `可挑選＝法術等級 ${x} 個` : `法術表 ${n0} 個`}${atk ? `，攻擊 ${atk} 個算兩倍` : ''}，${per} × ${n}`, value: per * n });
         }
         return;
       }

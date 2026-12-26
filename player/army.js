@@ -67,6 +67,13 @@
     return { sp: d.spells, q, lib };
   }
   const chosenSpells = (e, info) => (e.spells || []).filter((n) => info.lib.some((x) => x.name === n));
+  // 挑到 [攻擊] 法術：1 個算 2 個，所以再加一份法術分（獨立整個單位一次；部隊每個模型）
+  const isAtkSpell = (x) => text(x.rules).split('、').some((t) => text(t) === '攻擊');
+  function atkSpellPts(e, u) {
+    const step = (((u.data || {}).result || {}).steps || []).find((s) => /會的法術/.test(s.label || ''));
+    const m = step && String(step.calc).match(/，(\d+(?:\.\d+)?) × \d+/);
+    return m ? parseFloat(m[1]) * (/部隊/.test(step.calc) ? modelCount(e, u) : 1) : 0;
+  }
   const fmt = (n) => (Math.round(n * 100) / 100).toString();
 
   // 子陣營規則送的單位：軍表選這個子陣營時，第一個加入的本體 0 分（選項照算）。卡萊、塔達力姆「瞬間躍傳」：免費獲得 1 個水晶塔
@@ -99,6 +106,8 @@
       if (o.kind === 'models' || o.kind === 'qty') t += o.val * v;
       else if (o.kind === 'check') t += o.val;
     });
+    const info = spellInfo(u);
+    if (info) { const k = info.lib.filter((x) => isAtkSpell(x) && (e.spells || []).includes(x.name)).length; if (k) t += k * atkSpellPts(e, u); }
     return t;
   }
   const armyPts = (a) => a.entries.reduce((s, e) => s + (entryPts(e) || 0), 0);
@@ -339,7 +348,7 @@
           touch(cur); drawArmy();
         } }),
         el('label', { for: id }, text(x.name).replace(/[A-Za-z].*$/, ''), x.rules ? ` [${x.rules}]` : ''),
-        el('span', { class: 'ae-val' }, `SC${x.SC || '-'}`)));
+        el('span', { class: 'ae-val' }, `SC${x.SC || '-'}${isAtkSpell(x) ? `・+${fmt(atkSpellPts(e, unitOf(e.path)))}` : ''}`)));
     });
     return box;
   }
