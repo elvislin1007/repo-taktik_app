@@ -201,6 +201,12 @@
     }
     card.options = [];
     card.optionWeapons = [];
+    // 通用子陣營換成軍表選的：關鍵字「政權」→「卡萊」、文字裡的 [政權] → [卡萊]
+    const from = u.segs[2], to = army ? A()._subOf(u, army) : from;
+    if (from && to !== from) {
+      const swap = (v) => (typeof v === 'string' ? v.split(`[${from}]`).join(`[${to}]`) : Array.isArray(v) ? v.map(swap) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'keywords' && typeof x === 'string' ? x.split('、').map((t) => (t.trim() === from ? to : t)).join('、') : swap(x)])) : v);
+      return swap(card);
+    }
     return card;
   }
 
@@ -267,7 +273,7 @@
     const tb = el('tbody');
     sorted(a).forEach((e) => {
       const u = Ar._unitOf(e.path);
-      tb.append(el('tr', null, el('td', null, (u && u.category) || ''), el('td', null, u ? u.name : e.name), el('td', null, u ? Ar._summary(e, u, a).replace(u.segs.slice(0, 3).join(' › '), '') : ''), el('td', { class: 'n' }, fmt(Ar._entryPts(e) || 0))));
+      tb.append(el('tr', null, el('td', null, (u && u.category) || ''), el('td', null, u ? u.name : e.name), el('td', null, u ? Ar._summary(e, u, a).replace(Ar._whereOf(u, a), '') : ''), el('td', { class: 'n' }, fmt(Ar._entryPts(e) || 0))));
     });
     tb.append(el('tr', { class: 'pr-sum' }, el('td', { colspan: '3' }, '合計'), el('td', { class: 'n' }, fmt(total))));
     root.append(el('table', { class: 'pr-table' }, el('thead', null, el('tr', null, el('th', null, '類別'), el('th', null, '單位'), el('th', null, '選擇'), el('th', { class: 'n' }, 'pts'))), tb));
@@ -333,9 +339,9 @@
       if (cat !== last) { last = cat; units.append(el('h3', { class: 'mine-cat' }, cat)); }
       if (!u) { units.append(el('div', { class: 'mine-unit missing' }, `找不到「${e.name}」`)); return; }
       const d = el('details', { class: 'mine-unit' });
-      const sum = Ar._summary(e, u, a).replace(u.segs.slice(0, 3).join(' › '), '');
+      const sum = Ar._summary(e, u, a).replace(Ar._whereOf(u, a), '');
       d.append(el('summary', null,
-        el('span', { class: 'mu-name' }, u.name, u.segs[2] && u.segs[2] !== a.subfaction ? el('span', { class: 'pick-sub other' }, u.segs[2]) : null),
+        el('span', { class: 'mu-name' }, u.name, Ar._subTag(u, a)),
         sum ? el('span', { class: 'mu-sum' }, sum) : null,
         el('span', { class: 'mu-pts' }, fmt(Ar._entryPts(e) || 0), el('small', null, 'pts'))));
       d.addEventListener('toggle', () => { if (d.open && d.children.length === 1) d.append(cardFrame(e, u)); });

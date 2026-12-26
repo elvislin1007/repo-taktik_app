@@ -69,14 +69,22 @@
   const chosenSpells = (e, info) => (e.spells || []).filter((n) => info.lib.some((x) => x.name === n));
   const fmt = (n) => (Math.round(n * 100) / 100).toString();
 
-  // 子陣營規則送的單位：軍表選這個子陣營時，第一個加入的本體 0 分（選項照算）。卡萊「瞬間躍傳」：免費獲得 1 個水晶塔
-  const FREE_UNITS = [{ series: '星海爭霸', faction: '神族', subfaction: '卡萊', unit: '水晶塔' }];
+  // 子陣營規則送的單位：軍表選這個子陣營時，第一個加入的本體 0 分（選項照算）。卡萊、塔達力姆「瞬間躍傳」：免費獲得 1 個水晶塔
+  const FREE_UNITS = ['卡萊', '塔達力姆'].map((subfaction) => ({ series: '星海爭霸', faction: '神族', subfaction, unit: '水晶塔' }));
   const freeRule = (a, u) => (a && u ? FREE_UNITS.find((r) => r.series === a.series && r.faction === a.faction && r.subfaction === a.subfaction && u.segs[0] === r.series && u.segs[1] === r.faction && u.name.startsWith(r.unit)) : null);
   const isFree = (e, a) => {
     const ar = a || armies.find((x) => x.entries.includes(e));
     const r = freeRule(ar, unitOf(e.path));
     return !!r && ar.entries.find((x) => freeRule(ar, unitOf(x.path)) === r) === e;
   };
+  // 通用子陣營（政權、戰團、蟲群…）是代號：軍表選了實際子陣營，單位就算那個子陣營
+  function subOf(u, a) {
+    const s = (u && u.segs[2]) || '';
+    const G = window.TaktikBrowse.lists.GENERIC;
+    return a && a.subfaction && a.faction === u.segs[1] && a.series === u.segs[0] && G.includes(s) && !G.includes(a.subfaction) ? a.subfaction : s;
+  }
+  const whereOf = (u, a) => [u.segs[0], u.segs[1], subOf(u, a)].filter(Boolean).join(' › ');
+  const subTag = (u, a) => { const s = subOf(u, a); return s ? el('span', { class: 'pick-sub' + (s !== a.subfaction ? ' other' : '') }, s) : null; };
   function entryPts(e) {
     const u = unitOf(e.path);
     if (!u || u.total == null) return null;
@@ -234,7 +242,7 @@
     const isOpen = open.has(e.uid);
     const head = el('div', { class: 'ae-head' },
       el('button', { type: 'button', class: 'ae-toggle', 'aria-expanded': String(isOpen), onclick: () => { if (open.has(e.uid)) open.delete(e.uid); else open.add(e.uid); drawArmy(); } },
-        el('span', { class: 'ae-name' }, u ? u.name : e.name, u && u.segs[2] && u.segs[2] !== cur.subfaction ? el('span', { class: 'pick-sub other' }, u.segs[2]) : null), el('span', { class: 'ae-sum' }, summary(e, u))),
+        el('span', { class: 'ae-name' }, u ? u.name : e.name, u ? subTag(u, cur) : null), el('span', { class: 'ae-sum' }, summary(e, u))),
       el('span', { class: 'ae-pts' }, pts == null ? '—' : fmt(pts), el('small', null, 'pts')));
     const box = el('div', { class: 'army-entry' + (u ? '' : ' missing') }, head);
     if (isOpen && u) box.append(entryEditor(e, u));
@@ -255,7 +263,7 @@
     });
     const info = spellInfo(u);
     if (info && info.q.pick) bits.push(`法術 ${chosenSpells(e, info).length}/${info.q.pick}`);
-    return bits.length ? bits.join('、') : u.segs.slice(0, 3).join(' › ');
+    return bits.length ? bits.join('、') : whereOf(u, ar);
   }
   function entryEditor(e, u) {
     e.sel = e.sel || {};
@@ -450,6 +458,6 @@
     renderList, renderArmy,
     get armies() { return armies; },
     count: () => armies.length,
-    _spellInfo: spellInfo, _chosenSpells: chosenSpells, _pts: armyPts, _checks: checks, _opts: optsOf, _entryPts: entryPts, _unitOf: unitOf, _summary: summary, _commander: commanderOf, _rules: armyRules,
+    _spellInfo: spellInfo, _chosenSpells: chosenSpells, _pts: armyPts, _checks: checks, _opts: optsOf, _entryPts: entryPts, _unitOf: unitOf, _summary: summary, _commander: commanderOf, _subOf: subOf, _whereOf: whereOf, _subTag: subTag, _rules: armyRules,
   };
 })();

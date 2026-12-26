@@ -1867,6 +1867,7 @@
   // 一筆＝一個陣營（子陣營空白）或一個子陣營：前言、能力（含指揮官能力）、戰術技能；系列空白＝所有系列共用
   const AR_PATH = 'armyrules.json';
   let ardb = null;
+  let arNeedSub = false; // 按「＋ 新增子陣營規則」開的：子陣營一定要填
   let arSel = null; // 目前編輯的 id；'new' = 新增中
   const arIn = (k) => document.getElementById('ar-' + k);
   async function fetchAr() {
@@ -1951,7 +1952,6 @@
     arIn('series').value = it.series || '';
     arIn('faction').value = it.faction || '';
     arIn('subfaction').value = it.subfaction || '';
-    arIn('sub-wrap').hidden = !isSub;
     arIn('name').value = it.name || '';
     arIn('intro').value = it.intro || '';
     arIn('abil-list').replaceChildren(...(it.abilities || []).map(arAbilRow));
@@ -1967,11 +1967,13 @@
     if (!it) return;
     arSel = id;
     arIn('form-title').textContent = arWhere(it);
+    arNeedSub = false;
     fillArForm(it, !!it.subfaction);
     renderArList();
   }
   function newAr(isSub) {
     arSel = 'new';
+    arNeedSub = isSub;
     const cur = ardb.items.find((x) => x.id === arSel);
     arIn('form-title').textContent = isSub ? '新增子陣營規則' : '新增陣營規則（子陣營空白＝整個陣營共用）';
     fillArForm(cur || { series: arIn('series').value, faction: arIn('faction').value }, isSub);
@@ -1979,7 +1981,6 @@
     renderArList();
   }
   function readArForm() {
-    const isSub = !arIn('sub-wrap').hidden;
     const abilities = [...arIn('abil-list').querySelectorAll('.ar-abil')].map((r) => ({ name: text(r.querySelector('.ar-a-name').value), text: r.querySelector('.ar-a-text').value.replace(/\s+$/, '') }))
       .filter((a) => a.name || text(a.text));
     const tactics = [...arIn('tac-list').querySelectorAll('.ar-tac')].map((r) => ({
@@ -1987,7 +1988,7 @@
       timing: text(r.querySelector('.ar-t-timing').value), effect: r.querySelector('.ar-t-effect').value.trim(),
       weapons: r.querySelector('.ar-t-weapons').value.split('\n').map((l) => l.trim()).filter(Boolean).map(lineToW),
     })).filter((t) => t.name || t.effect);
-    return { series: text(arIn('series').value), faction: text(arIn('faction').value), subfaction: isSub ? text(arIn('subfaction').value) : '',
+    return { series: text(arIn('series').value), faction: text(arIn('faction').value), subfaction: text(arIn('subfaction').value),
       name: text(arIn('name').value), intro: arIn('intro').value.trim(), abilities, tactics };
   }
   async function saveAr(remove) {
@@ -1997,7 +1998,7 @@
     const form = readArForm();
     if (!remove && !form.faction && !form.subfaction && !confirm(form.series ? `陣營空白＝${form.series}所有陣營共用，確定這樣保存？` : '系列和陣營都空白＝通用（所有系列、所有陣營都能用），確定這樣保存？')) return;
     if (!remove && !form.faction && form.subfaction) return fail('子陣營規則要填陣營。');
-    if (!remove && !arIn('sub-wrap').hidden && !form.subfaction) return fail('子陣營規則要填子陣營。');
+    if (!remove && arNeedSub && !form.subfaction) return fail('子陣營規則要填子陣營。');
     if (!remove && !form.name) form.name = form.subfaction || form.faction || '通用戰術';
     if (remove && !confirm(`刪除「${arWhere(form)}」的規則和戰術？\n（檔案歷史裡還找得到）`)) return;
     if (!(await pageIsCurrent())) return fail(STALE_MSG.replace('；你填的內容已存成草稿，重新整理後按上方「繼續上次草稿」就會回來', ''));
@@ -2017,9 +2018,10 @@
       const res = await R.saveFile(AR_PATH, latest, `陣營規則${label}：${arWhere(form)}`);
       ardb = latest;
       arSel = remove ? null : id;
+      arNeedSub = false;
       renderArList();
       if (remove) { arIn('form-title').textContent = '已刪除，從左邊再選一筆'; arIn('fields').hidden = true; arIn('badge').hidden = true; }
-      else arIn('form-title').textContent = arWhere(form);
+      else { arIn('form-title').textContent = arWhere(form); arIn('badge').textContent = form.subfaction ? '子陣營' : '陣營'; }
       arIn('delete').disabled = !arSel || arSel === 'new';
       msg.replaceChildren(`已${label}（玩家端約 1 分鐘後更新） `, res.commitUrl ? el('a', { href: res.commitUrl, target: '_blank', rel: 'noopener' }, '看這次 commit') : '');
       msg.className = 'save-msg ok';
