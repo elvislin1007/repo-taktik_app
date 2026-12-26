@@ -1,0 +1,37 @@
+{
+  "type": "multi",
+  "name": "戰刃砲Glaive Cannon",
+  "rules": "",
+  "RNG": "",
+  "STR": "",
+  "D": "",
+  "AS": "",
+  "RL": "",
+  "modes": [
+    {
+      "icon": "ranged",
+      "name": "射擊Ranged",
+      "rules": "能量彈、鎖定(1)",
+      "RNG": "16",
+      "STR": "11",
+      "D": "1",
+      "AS": "2",
+      "RL": "-"
+    },
+    {
+      "icon": "melee",
+      "name": "近戰Melee",
+      "rules": "後攻(1)",
+      "RNG": "CC1",
+      "STR": "+6",
+      "D": "2",
+      "AS": "-1",
+      "RL": "-"
+    }
+  ],
+  "series": "星海爭霸",
+  "faction": "神族",
+  "subfaction": "政權",
+  "category": "政權",
+  "savedAt": "2026-12-26T10:21:36.518Z"
+}
