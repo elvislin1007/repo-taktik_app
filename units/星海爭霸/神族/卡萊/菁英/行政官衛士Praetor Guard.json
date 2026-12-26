@@ -35,7 +35,7 @@
       "text": "過載護盾Shield Overcharge：一回合一次，若此單位受到攻擊時存在護盾，將該輪攻擊所有造傷結果-1。「100」"
     },
     {
-      "text": "泰坦殺手Titan Killers：此單位攻擊巨獸、載具時幽能劍刃D+1。「50」"
+      "text": "泰坦殺手Titan Killers：此單位攻擊巨獸、載具時幽能劍刃D+1。「40」"
     }
   ],
   "weapons": [
@@ -58,7 +58,7 @@
     }
   ],
   "result": {
-    "total": 1010,
+    "total": 1000,
     "steps": [
       {
         "label": "武器：幽能劍刃Psi Blades（近戰）",
@@ -122,16 +122,16 @@
       },
       {
         "label": "能力：泰坦殺手Titan Killers",
-        "calc": "能力後面寫的 50（整個單位一次）",
-        "value": 50
+        "calc": "能力後面寫的 40（整個單位一次）",
+        "value": 40
       },
       {
         "label": "總分",
-        "calc": "810 + 能力 200",
-        "value": 1010
+        "calc": "810 + 能力 190",
+        "value": 1000
       }
     ],
     "warnings": []
   },
-  "savedAt": "2026-12-25T16:12:42.482Z"
+  "savedAt": "2026-12-26T12:54:45.321Z"
 }
