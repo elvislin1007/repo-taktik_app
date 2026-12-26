@@ -1105,9 +1105,12 @@
     return t.slice(0, t.length - t.trimStart().length) + `${m[1]}${name}(${arg})` + t.slice(t.trimEnd().length);
   }
   const parenList = (s) => (typeof s === 'string' ? s.replace(/[^、，,]+/g, parenTok) : s);
-  const parenBr = (s) => (typeof s === 'string' ? s.replace(/\[([^\[\]]+)\]/g, (m, x) => '[' + parenList(x) + ']') : s);
+  // 乘法、數量統一用 ×：自動砲*2 → 自動砲×2（使用者 2026-12-26）
+  const mulSign = (s) => (typeof s === 'string' ? s.replace(/([^\s*]) ?\*(\d)/g, '$1×$2') : s);
+  const parenBr = (s) => (typeof s === 'string' ? mulSign(s).replace(/\[([^\[\]]+)\]/g, (m, x) => '[' + parenList(x) + ']') : s);
   function parenWeapon(w) {
     if (!w) return w;
+    if ('name' in w) w.name = mulSign(w.name);
     if ('rules' in w) w.rules = parenList(w.rules);
     if ('text' in w) w.text = parenBr(w.text);
     (w.modes || []).forEach((m) => { if ('rules' in m) m.rules = parenList(m.rules); });

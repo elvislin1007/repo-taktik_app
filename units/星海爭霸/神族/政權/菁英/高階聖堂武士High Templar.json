@@ -49,7 +49,7 @@
     "list": [
       {
         "name": "幽能爆破Psi Blast",
-        "rules": "基礎、攻擊、能量",
+        "rules": "攻擊、能量",
         "RNG": "16",
         "STR": "INT+5",
         "D": "2",

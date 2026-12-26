@@ -279,7 +279,7 @@
     },
     {
       "type": "melee",
-      "name": "烈陽動力爪*2Solerite Power Talon*2",
+      "name": "烈陽動力爪×2Solerite Power Talon×2",
       "rules": "能量力場、撕碎、雙持",
       "RNG": "CC1",
       "STR": "+6",
@@ -403,7 +403,7 @@
       "sub": true
     },
     {
-      "text": "烈陽動力爪*2",
+      "text": "烈陽動力爪×2",
       "pts": "免費",
       "sub": true
     },

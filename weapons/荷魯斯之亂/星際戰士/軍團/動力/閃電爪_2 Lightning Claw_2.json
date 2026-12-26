@@ -1,6 +1,6 @@
 {
   "type": "melee",
-  "name": "閃電爪*2 Lightning Claw*2",
+  "name": "閃電爪×2 Lightning Claw×2",
   "rules": "能量力場、撕碎、雙持",
   "RNG": "CC1",
   "STR": "+6",
