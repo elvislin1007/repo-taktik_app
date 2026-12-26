@@ -41,7 +41,7 @@
     const line = (s) => {
       const parts = String(s).split('\t').map((x) => x.trim()).filter((x) => x !== '');
       if (parts.length > 1) return el('div', { class: 'qr-line qr-mod' }, el('span', null, kwInline(parts.slice(0, -1).join(' '))), el('span', { class: 'qr-modv' }, parts[parts.length - 1]));
-      const m = String(s).match(/^(成功|失敗|暴擊|擦傷|貫穿|輕微|嚴重|隱蔽|半隱蔽|濃煙霧|淡煙霧|潰逃|士氣測試|模糊目標|近戰施法)：/);
+      const m = String(s).match(/^(成功|失敗|暴擊|擦傷|貫穿|輕微|嚴重|隱蔽|半隱蔽|濃煙霧|淡煙霧|潰逃|士氣測試|延遲啟動|模糊目標|近戰施法)：/);
       if (m) return el('div', { class: 'qr-line' }, el('b', null, m[1] + '：'), kwInline(String(s).slice(m[0].length)));
       return el('div', { class: 'qr-line' }, kwInline(s));
     };
