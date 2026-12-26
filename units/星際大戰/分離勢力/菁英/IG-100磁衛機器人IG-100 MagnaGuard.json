@@ -32,7 +32,7 @@
       "text": "戰術目標"
     },
     {
-      "text": "光劍偏轉Lightsaber Deflection：此單位可以使用[能量劍刃]或[能量力場]武器格檔射擊(無法格檔HE、AOE、噴射攻擊)，但無法反射[能量彈]武器。「10」"
+      "text": "光劍偏轉Lightsaber Deflection：此單位可以使用[能量劍刃]或[能量力場]武器格檔射擊(無法格檔HE、AOE、噴射攻擊)，但無法反射[能量彈]武器。「50」"
     }
   ],
   "weapons": [
@@ -93,7 +93,7 @@
   ],
   "savedAt": "2026-12-07T12:00:00.000Z",
   "result": {
-    "total": 180,
+    "total": 220,
     "steps": [
       {
         "label": "武器：精準雷射飛鏢Precision Laser Dart",
@@ -107,7 +107,7 @@
       },
       {
         "label": "武器：電杖Electrostaff（近戰）",
-        "calc": "CC2、STR +6（查 STR 11）、D 1、AS 中 ×1；規則 能量力場 +0.2、擊暈1 +0.2×1",
+        "calc": "CC2、STR +6（查 STR 11）、D 1、AS 中 ×1；規則 能量力場 +0.2、擊暈(1) +0.2×1",
         "value": ""
       },
       {
@@ -152,13 +152,13 @@
       },
       {
         "label": "能力：光劍偏轉Lightsaber Deflectio",
-        "calc": "能力後面寫的 10（整個單位一次）",
-        "value": 10
+        "calc": "能力後面寫的 50（整個單位一次）",
+        "value": 50
       },
       {
         "label": "總分",
-        "calc": "170 + 能力 10",
-        "value": 180
+        "calc": "170 + 能力 50",
+        "value": 220
       }
     ],
     "warnings": [
