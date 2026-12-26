@@ -1,0 +1,113 @@
+{
+  "series": "星海爭霸",
+  "faction": "神族",
+  "subfaction": "奈拉辛",
+  "category": "菁英",
+  "name": "奈拉辛守望者Nerazim Watcher",
+  "profiles": [
+    {
+      "name": "",
+      "keywords": "神族、政權、步兵、生物、能量護盾、龐大(3)",
+      "stats": {
+        "M": "",
+        "STR": "",
+        "FS": "",
+        "BS": "",
+        "CON": "",
+        "AGI": "",
+        "PER": "",
+        "INT": "",
+        "WP": "",
+        "DEF": "",
+        "HP": "",
+        "WT": ""
+      }
+    }
+  ],
+  "composition": [
+    ""
+  ],
+  "abilities": [
+    {
+      "text": ""
+    }
+  ],
+  "weapons": [
+    {
+      "type": "ranged",
+      "name": "",
+      "rules": "",
+      "RNG": "",
+      "STR": "",
+      "D": "",
+      "AS": "",
+      "RL": "-"
+    }
+  ],
+  "options": [],
+  "result": {
+    "total": null,
+    "steps": [
+      {
+        "label": "本體基數總和",
+        "calc": "",
+        "value": 0
+      },
+      {
+        "label": "血量加乘",
+        "calc": "1 + (NaN − 1) × 0.3",
+        "value": null
+      },
+      {
+        "label": "速度加乘",
+        "calc": "1 + NaN × 0.05",
+        "value": null
+      },
+      {
+        "label": "本體特規加成",
+        "calc": "無",
+        "value": 1
+      },
+      {
+        "label": "本體分數",
+        "calc": "0 × NaN × NaN × 1",
+        "value": null
+      },
+      {
+        "label": "額外加成：法術視線(24\")（神族）",
+        "calc": "X = 24 − 6 = 18；0.3 × 18（部隊）",
+        "value": 5.4
+      },
+      {
+        "label": "每個模型",
+        "calc": "本體 NaN + 額外 5.4 + 武器 0",
+        "value": "NaN → NaN"
+      },
+      {
+        "label": "模型數",
+        "calc": "依單位構成：1 個；NaN × 1",
+        "value": null
+      },
+      {
+        "label": "總分",
+        "calc": "NaN",
+        "value": null
+      }
+    ],
+    "warnings": [
+      "STR「」查不到基數",
+      "FS「」查不到基數（屬性 1–9）",
+      "BS「」查不到基數（屬性 1–9）",
+      "CON「」查不到基數（屬性 1–9）",
+      "AGI「」查不到基數（屬性 1–9）",
+      "PER「」查不到基數（屬性 1–9）",
+      "INT「」查不到基數（屬性 1–9）",
+      "WP「」查不到基數（屬性 1–9）",
+      "DEF「」查不到基數",
+      "HP 沒有數字",
+      "M 沒有數字",
+      "有「能量護盾」（護盾算法），但 DEF、HP 沒有寫斜線後的護盾值（例：14/14、7/4）"
+    ]
+  },
+  "savedAt": "2026-12-26T10:11:12.570Z"
+}
