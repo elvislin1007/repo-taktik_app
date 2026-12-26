@@ -155,6 +155,9 @@ dialog.wlib { width: min(640px, calc(100vw - 24px)); }
 .tree .unit-line { display: flex; align-items: center; gap: 8px; margin-left: 16px; }
 .tree .unit-line button.unit { margin: 4px 0; }
 button.mini { padding: 1px 10px; font-size: 12.5px; }
+.edit-mode { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 10px auto 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.edit-mode[hidden] { display: none; }
+.edit-mode.is-copy { color: var(--accent); font-weight: 600; }
 
 /* 共用武器庫：編輯頁 */
 #w-edit .card { margin: 0 auto; }

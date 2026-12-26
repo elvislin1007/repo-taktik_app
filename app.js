@@ -781,7 +781,28 @@
     document.getElementById('in-faction').value = state.faction || '';
     document.getElementById('in-subfaction').value = state.subfaction || '';
     fillCatSelect(document.getElementById('in-category'), unitCatOpt());
+    renderEditMode();
     saveDraft();
+  }
+  // 現在是在改舊單位、還是新單位（複製來的）
+  function renderEditMode() {
+    const box = document.getElementById('edit-mode');
+    const old = state.savedPath, from = state.copiedFrom;
+    box.hidden = !old && !from;
+    box.classList.toggle('is-copy', !old && !!from);
+    box.replaceChildren(...(old ? [el('span', null, `正在修改已存單位：${old}`), el('button', { type: 'button', class: 'mini', onclick: copyAsNew }, '複製成新單位')]
+      : from ? [el('span', null, `新單位（複製自 ${from}）：保存會另存一個，原本的單位不會動`)] : []));
+  }
+  const COPY_TAG = '（複製）';
+  // 把目前的資料卡變成新單位：不再連到舊檔，保存時另存
+  function copyAsNew() {
+    const from = state.savedPath;
+    if (!from) return;
+    state = normalize(JSON.parse(JSON.stringify(state)));
+    state.savedPath = null;
+    state.copiedFrom = from;
+    if (!text(state.name).endsWith(COPY_TAG)) state.name = text(state.name) + COPY_TAG;
+    rerender(); show('edit');
   }
 
   async function confirmScore() {
@@ -800,6 +821,7 @@
   async function save() {
     const msg = document.getElementById('save-msg');
     if (!text(state.name)) { msg.textContent = '單位名稱是空的，回上頁填好再保存。'; msg.className = 'save-msg err'; return; }
+    if (text(state.name).endsWith(COPY_TAG)) { msg.textContent = `單位名稱還有「${COPY_TAG}」，回上頁改成新單位的名稱再保存。`; msg.className = 'save-msg err'; return; }
     // 一定要照分類存：units/<系列>/<陣營>/<子陣營>/<類別>/
     if (!text(state.series) || !text(state.faction) || !text(state.category)) {
       msg.textContent = '系列、陣營、類別都要填，才能照分類保存（子陣營沒有的話可以空白）。請回上頁填卡片上方的欄位。'; msg.className = 'save-msg err'; return;
@@ -807,12 +829,18 @@
     if (!(await pageIsCurrent())) { saveDraft(); msg.textContent = STALE_MSG; msg.className = 'save-msg err'; return; }
     C.syncOptionPts(state, lastResult); // 「增加 N 個 X，每個 ?pts」→ X 一個模型的分數
     const payload = { ...state, result: { total: lastResult.total, steps: lastResult.steps, warnings: lastResult.warnings }, savedAt: new Date().toISOString() };
-    delete payload.savedPath;
+    delete payload.savedPath; delete payload.copiedFrom;
     const path = R.unitPath(state);
     const btn = document.getElementById('btn-save');
     btn.disabled = true;
     msg.textContent = '保存中…'; msg.className = 'save-msg';
     try {
+      // 新單位（或改了分類／名稱）要存的位置已經有別的單位 → 先問，免得蓋掉
+      if (path !== state.savedPath) {
+        let taken = true;
+        try { await R.loadUnit(path); } catch (e) { if (e.status !== 404) throw e; taken = false; }
+        if (taken && !confirm(`${path} 已經有單位了，保存會蓋掉它。確定要蓋掉？`)) { msg.textContent = '沒有保存：同一個分類已經有同名單位，回上頁改名稱或分類。'; msg.className = 'save-msg err'; return; }
+      }
       const res = await R.saveUnit(path, payload, `${res0(state)}：${text(state.name)} ${lastResult.total}pts`);
       // 改了分類或名稱 → 新路徑存好後把舊檔刪掉（等於搬家；舊檔還留在 git 歷史）
       const oldPath = state.savedPath;
@@ -821,7 +849,7 @@
         try { if (await R.deleteFile(oldPath, `搬移單位：${oldPath} → ${path}`)) moved = `（舊位置 ${oldPath} 已移除）`; }
         catch (e) { moved = `（舊位置 ${oldPath} 沒刪掉：${e.message}，請手動處理）`; }
       }
-      state.savedPath = path;
+      state.savedPath = path; delete state.copiedFrom;
       knownKeys = null;
       saveDraft();
       msg.replaceChildren(`已${res.created ? '新增' : '更新'}到 repo：${path}${moved} `,
@@ -859,7 +887,8 @@
       node.units.sort((x, y) => x.name.localeCompare(y.name, 'zh-Hant')).forEach((u) =>
         out.push(el('div', { class: 'unit-line' },
           el('button', { type: 'button', class: 'unit', onclick: () => loadUnit(u.path) }, u.name),
-          el('button', { type: 'button', class: 'mini', onclick: () => loadUnit(u.path) }, '編輯'))));
+          el('button', { type: 'button', class: 'mini', onclick: () => loadUnit(u.path) }, '編輯'),
+          el('button', { type: 'button', class: 'mini', title: '用這個單位的內容開一張新的，原本的不會動', onclick: () => loadUnit(u.path, true) }, '複製成新單位'))));
       return out;
     };
     const kids = build(root);
@@ -884,11 +913,12 @@
       box.replaceChildren(el('p', { class: 'empty' }, `讀不到 repo 的單位：${e.message}`));
     }
   }
-  async function loadUnit(path) {
+  async function loadUnit(path, asCopy) {
     let data;
     try { data = await R.loadUnit(path); } catch (e) { alert(`讀取失敗：${e.message}`); return; }
     delete data.result; delete data.savedAt;
     state = normalize(Object.assign(data, { savedPath: path }));
+    if (asCopy) return copyAsNew();
     rerender(); show('edit');
   }
 
