@@ -1170,6 +1170,25 @@
         }
       ],
       "tactics": []
+    },
+    {
+      "id": "ar-my48niol",
+      "series": "星海爭霸",
+      "faction": "神族",
+      "subfaction": "",
+      "name": "塔達力姆Tal’darim",
+      "intro": "",
+      "abilities": [
+        {
+          "name": "晉升之鏈Chain of Ascension",
+          "text": "隨時計算已消滅的友方塔達力姆單位分值：\n超過總分值25%則友方塔達力姆單位能重擲結果為1的命中骰；超過50%則其BS、FS+1。"
+        },
+        {
+          "name": "瞬間躍傳Instant Warp-In",
+          "text": "免費獲得1個水晶塔，友方塔達力姆單位可以在第一回合透過水晶塔之空間航道能力從預備隊進場。"
+        }
+      ],
+      "tactics": []
     }
   ]
 }
