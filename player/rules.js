@@ -124,7 +124,7 @@
       kids.push(el('h4', { class: 'ar-sec' }, '戰術技能 Taktiks'));
       kids.push(el('div', { class: 'ar-tacs' }, it.tactics.map(tacticCard)));
     }
-    const sp = window.TaktikSpells ? window.TaktikSpells.exact(it.series, it.faction, it.subfaction) : [];
+    const sp = window.TaktikSpells ? window.TaktikSpells.forRule(it) : [];
     if (sp.length) kids.push(el('h4', { class: 'ar-sec' }, '法術 Spells'), window.TaktikSpells.view(sp));
     // 同陣營的其他筆
     const rel = !it.faction ? [] : items().filter((x) => x.id !== it.id && x.faction === it.faction && (!x.series || !it.series || x.series === it.series));

@@ -643,12 +643,12 @@
     const txt = String(w.text || '') + '、' + String(w.rules || '');
     const kw = names.find((k) => txt.includes(k));
     if (!kw) return null;
-    const dh = txt.match(/DEF\s*(\d+)\s*[\/／，,、]?\s*HP\s*(\d+)\s*(X)?/i);
+    const dh = txt.match(/DEF\s*(\d+)\s*[\/／，,、]?\s*HP\s*(\d+)\s*([×*]?\s*X)?/i);
     let inch = NaN;
     splitList(w.rules).forEach((t) => { const r = parseRule(t); if (r.name === kw && r.arg != null && isNaN(inch)) inch = dist(r.arg); });
     if (isNaN(inch)) { const m = txt.match(/(\d+(?:\.\d+)?)\s*[”"″]\s*內\s*(?:視為|適用|獲得)/); if (m) inch = parseFloat(m[1]); }
     if (!dh || dh[3] || isNaN(inch) || !((+dh[1] - 3) in STR_BASE)) {
-      out.warnings.push(`「${name}」有[${kw}]，但說明裡讀不到 ${!dh ? 'DEF、HP' : dh[3] ? '固定的 HP（寫成 HP3X 這種要照人數算，還沒支援）' : '吋數'}，屏障先照說明最後寫的分數`);
+      out.warnings.push(`「${name}」有[${kw}]，但說明裡讀不到 ${!dh ? 'DEF、HP' : dh[3] ? '固定的 HP（寫成 HP3×X 這種要照人數算，還沒支援）' : '吋數'}，屏障先照說明最後寫的分數`);
       return null;
     }
     return { kw, def: +dh[1], hp: +dh[2], inch };

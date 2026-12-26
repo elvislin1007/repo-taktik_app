@@ -35,9 +35,13 @@
   const spellOf = (x) => Object.assign(CARD.blankSpell(), Object.fromEntries(['name', 'rules', 'RNG', 'STR', 'D', 'AS', 'SC', 'text'].map((k) => [k, x[k] || ''])));
 
   // 陣營頁（browse.js、rules.js）：這個陣營／子陣營能用的法術。空白＝上一層共用
-  const forFaction = (s, f, sf) => items().filter((x) => x.series === s && (!x.faction || x.faction === f) && (!x.subfaction || x.subfaction === sf)).sort(sortFn);
-  // 只屬於這一層的（陣營規則頁：系列通用、陣營共用、子陣營各一筆）
-  const exact = (s, f, sf) => items().filter((x) => (x.series || '') === (s || '') && (x.faction || '') === (f || '') && (x.subfaction || '') === (sf || '')).sort(sortFn);
+  // 沒寫陣營的原力：陣營裡有對應關鍵字的單位才列
+  const NEEDS = { 通用原力: '原力', 光明原力: '光明面', 黑暗原力: '黑暗面' };
+  const hasKw = (s, f, kw) => P.units.some((u) => u.segs[0] === s && u.segs[1] === f
+    && (u.data.profiles || []).some((p) => text(p.keywords).split(/[、，,]/).some((k) => k.trim().replace(/[(（].*$/, '') === kw)));
+  const forFaction = (s, f, sf) => items().filter((x) => x.series === s && (x.faction ? x.faction === f : !NEEDS[x.school] || hasKw(s, f, NEEDS[x.school])) && (!x.subfaction || x.subfaction === sf)).sort(sortFn);
+  // 陣營規則頁：陣營共用那筆列整個陣營能用的，子陣營那筆只列自己的
+  const forRule = (it) => (!it.faction ? [] : forFaction(it.series, it.faction, it.subfaction).filter((x) => !it.subfaction || x.subfaction));
   function view(list) {
     const box = el('div', { class: 'sp-page' });
     const groups = new Map();
@@ -64,5 +68,5 @@
     if (/^#\/mine\//.test(h)) $('screen-mineview').dataset.id = '';
     if (/^#\/(browse|rule|army\/|mine\/)/.test(h) && window.__player) window.__player.route();
   });
-  window.TaktikSpells = { load, items, forUnit, spellOf, forFaction, exact, view, get loaded() { return !!db; } };
+  window.TaktikSpells = { load, items, forUnit, spellOf, forFaction, forRule, view, get loaded() { return !!db; } };
 })();

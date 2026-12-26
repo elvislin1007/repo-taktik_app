@@ -175,7 +175,7 @@
       },
       {
         "name": "復原Restoration",
-        "rules": "增益",
+        "rules": "基礎、增益",
         "RNG": "12",
         "STR": "-",
         "D": "-",
