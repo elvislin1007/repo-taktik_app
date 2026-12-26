@@ -1132,6 +1132,25 @@
         }
       ],
       "tactics": []
+    },
+    {
+      "id": "ar-my3sleg8",
+      "series": "星海爭霸",
+      "faction": "神族",
+      "subfaction": "聖堂武士階級",
+      "name": "聖堂武士階級Templar Caste",
+      "intro": "",
+      "abilities": [
+        {
+          "name": "我們的職責永無止境Our Duty is Unending",
+          "text": "每場遊戲兩次，可以免費使用一個戰鬥戰術並忽視其使用次數限制。"
+        },
+        {
+          "name": "正義源自秩序Khassar de Templari",
+          "text": "一回合一次，當一個友方聖堂武士階級單位啟動時，可以選擇立即結束啟動並選擇一個啟動過的友方聖堂武士階級生物單位，使其受3點擦傷並立即啟動。"
+        }
+      ],
+      "tactics": []
     }
   ]
 }
