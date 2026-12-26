@@ -1151,6 +1151,25 @@
         }
       ],
       "tactics": []
+    },
+    {
+      "id": "ar-my48c4lb",
+      "series": "星海爭霸",
+      "faction": "神族",
+      "subfaction": "奈拉辛",
+      "name": "奈拉辛Nerazim",
+      "intro": "",
+      "abilities": [
+        {
+          "name": "黑暗降臨Darkness Descends",
+          "text": "每回合開始時，指定一個友方奈拉辛生物單位，使其獲得隱身直到回合結束。"
+        },
+        {
+          "name": "奈拉辛之力Might of Nerazim",
+          "text": "當擁有隱蔽標記的友方奈拉辛單位失去所有隱蔽，其M+2且攻擊時5+即觸發爆擊，直到該回合結束。"
+        }
+      ],
+      "tactics": []
     }
   ]
 }
