@@ -50,7 +50,7 @@
       "text": "日蔭終結者甲The Terminus Consolaris：此模型對射擊攻擊護盾DEF+2。「50」"
     },
     {
-      "text": "黑暗強辯(指揮)Dark Oratory(Cmd.) : 回合開始時，選擇其中一個效果生效：殘酷咒辱Cruel Invective：此模型啟動時，選擇在其12\"內的一個敵方單位，立刻進行士氣測試，1點以上失敗該單位立刻轉為臥倒。威嚇乞求Threatening Entreaties：此模型及其所在單位獲得無懼，但除此模型以外FS和BS-1，直到回合結束。「0」"
+      "text": "黑暗強辯(指揮)Dark Oratory(Cmd.) : 回合開始時，選擇其中一個效果生效：殘酷咒辱Cruel Invective：此模型啟動時，選擇在其12\"內的一個敵方單位，立刻進行士氣測試，不論模型數量，有任何失敗時該單位立刻臥倒並延遲啟動。威嚇乞求Threatening Entreaties：此模型及其所在單位獲得無懼，但除此模型以外FS和BS-1，直到回合結束。「0」"
     }
   ],
   "weapons": [
