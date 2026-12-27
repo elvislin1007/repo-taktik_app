@@ -37,11 +37,11 @@
     opts = opts || {};
     const kwInline = opts.kwInline || ((s) => document.createTextNode(s));
     const iconBase = opts.iconBase || 'icons/qr/';
-    // 一行文字：「下坡<TAB>+1D6」→ 左右兩欄（修正值靠右）；「成功：…」「暴擊：…」的標頭加粗
+    // 一行文字：「下坡<TAB>+1D6」→ 左右兩欄（修正值靠右）；「成功：…」「爆擊：…」的標頭加粗
     const line = (s) => {
       const parts = String(s).split('\t').map((x) => x.trim()).filter((x) => x !== '');
       if (parts.length > 1) return el('div', { class: 'qr-line qr-mod' }, el('span', null, kwInline(parts.slice(0, -1).join(' '))), el('span', { class: 'qr-modv' }, parts[parts.length - 1]));
-      const m = String(s).match(/^(成功|失敗|暴擊|擦傷|貫穿|輕微|嚴重|隱蔽|全隱蔽|隱蔽等級|提高隱蔽|降低隱蔽|沒有標記|只剩1點延遲標記|2點以上延遲標記|半隱蔽|濃煙霧|淡煙霧|潰逃|士氣測試|延遲啟動|模糊目標|自動命中|近戰施法)：/);
+      const m = String(s).match(/^(成功|失敗|爆擊|擦傷|貫穿|衝撞STR|衝撞D|命中數|互相衝撞|輕微|嚴重|隱蔽|全隱蔽|隱蔽等級|提高隱蔽|降低隱蔽|沒有標記|只剩1點延遲標記|2點以上延遲標記|半隱蔽|濃煙霧|淡煙霧|潰逃|士氣測試|延遲啟動|模糊目標|自動命中|近戰施法)：/);
       if (m) return el('div', { class: 'qr-line' }, el('b', null, m[1] + '：'), kwInline(String(s).slice(m[0].length)));
       return el('div', { class: 'qr-line' }, kwInline(s));
     };
