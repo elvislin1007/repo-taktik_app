@@ -104,7 +104,7 @@
       },
       {
         "name": "力場投射Force Field",
-        "rules": "維持、場域",
+        "rules": "維持、場域、設置",
         "RNG": "8",
         "STR": "-",
         "D": "-",
@@ -115,7 +115,7 @@
       {
         "name": "幻象Hallucination",
         "rules": "增益、維持",
-        "RNG": "",
+        "RNG": "Self",
         "STR": "-",
         "D": "-",
         "AS": "-",
