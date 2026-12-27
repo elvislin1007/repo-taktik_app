@@ -75,6 +75,116 @@
       "D": "1",
       "AS": "1/2",
       "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "麥格農手槍Magnum",
+      "rules": "速射、手槍、光學",
+      "RNG": "12(6-18)",
+      "STR": "7",
+      "D": "1",
+      "AS": "1/3",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "M7衝鋒槍M7 SMG",
+      "rules": "速射、手槍",
+      "RNG": "12",
+      "STR": "6",
+      "D": "1",
+      "AS": "4",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "CQS48鬥牛犬CQS48 Bulldog",
+      "rules": "霰彈、突擊",
+      "RNG": "12",
+      "STR": "8",
+      "D": "1",
+      "AS": "2",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "M45霰彈槍M45 Shotgun",
+      "rules": "霰彈、突擊、✶穿甲(1)",
+      "RNG": "16",
+      "STR": "7",
+      "D": "1",
+      "AS": "2",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "M90霰彈槍M90 Shotgun",
+      "rules": "霰彈、突擊",
+      "RNG": "18",
+      "STR": "7",
+      "D": "1",
+      "AS": "2",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "MA40突擊步槍MA40 Assault Rifle",
+      "rules": "突擊",
+      "RNG": "24",
+      "STR": "6",
+      "D": "1",
+      "AS": "2/4",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "MA5C突擊步槍MA5C Assault Rifle",
+      "rules": "速射、突擊",
+      "RNG": "24",
+      "STR": "6",
+      "D": "1",
+      "AS": "2/4",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "MA5K卡賓槍MA5K Carbinee",
+      "rules": "突擊",
+      "RNG": "18",
+      "STR": "6",
+      "D": "1",
+      "AS": "4",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "BR55戰鬥步槍BR55 Battle Rifle",
+      "rules": "速射、光學",
+      "RNG": "24(6-30)",
+      "STR": "7",
+      "D": "1",
+      "AS": "1/2",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "VK78突擊隊VK78 Commando",
+      "rules": "速射、光學",
+      "RNG": "35(6-42)",
+      "STR": "6",
+      "D": "1",
+      "AS": "1/2",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "M392精確射手步槍M392 DMR",
+      "rules": "光學、✶穿甲(1)",
+      "RNG": "36(6-42)",
+      "STR": "7",
+      "D": "1",
+      "AS": "1",
+      "RL": "-"
     }
   ],
   "options": [
@@ -89,13 +199,68 @@
       "sub": false
     },
     {
-      "text": "[個人武器]列表中的任何裝備",
-      "pts": "免費",
-      "sub": false
+      "text": "麥格農手槍",
+      "pts": "每個免費",
+      "sub": true
+    },
+    {
+      "text": "M6C/SOCOM",
+      "pts": "每個免費",
+      "sub": true
+    },
+    {
+      "text": "M7衝鋒槍",
+      "pts": "每個-5pts",
+      "sub": true
+    },
+    {
+      "text": "CQS48鬥牛犬",
+      "pts": "每個免費",
+      "sub": true
+    },
+    {
+      "text": "M45霰彈槍",
+      "pts": "每個5pts",
+      "sub": true
+    },
+    {
+      "text": "M90霰彈槍",
+      "pts": "每個5pts",
+      "sub": true
+    },
+    {
+      "text": "MA40突擊步槍",
+      "pts": "每個免費",
+      "sub": true
+    },
+    {
+      "text": "MA5C突擊步槍",
+      "pts": "每個免費",
+      "sub": true
+    },
+    {
+      "text": "MA5K卡賓槍",
+      "pts": "每個免費",
+      "sub": true
+    },
+    {
+      "text": "BR55戰鬥步槍",
+      "pts": "每個免費",
+      "sub": true
+    },
+    {
+      "text": "VK78突擊隊",
+      "pts": "每個免費",
+      "sub": true
+    },
+    {
+      "text": "M392精確射手步槍",
+      "pts": "每個免費",
+      "sub": true
     },
     {
       "text": "任意模型可將[破片手榴彈]替換成[手榴彈]列表中的任何裝備：",
-      "pts": "免費",
+      "pts": "每個免費",
       "sub": false
     }
   ],

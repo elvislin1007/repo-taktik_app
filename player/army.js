@@ -33,7 +33,7 @@
       const g = { group, single: !!o.sub && single };
       const t = text(o.text), pts = text(o.pts);
       const n = (pts.match(/-?\s*\d+(?:\.\d+)?/) || [])[0];
-      const val = pts === '免費' ? 0 : n != null ? parseFloat(n.replace(/\s/g, '')) : null;
+      const val = /^(每[個把])?免費$/.test(pts) ? 0 : n != null ? parseFloat(n.replace(/\s/g, '')) : null;
       const perModel = /[\/／]\s*模型|每個模型/.test(pts);
       const per = perModel || /每[個把]/.test(pts);
       const mm = t.match(/增加\s*(\d+)\s*個/);
@@ -313,7 +313,7 @@
       } else {
         const max = o.kind === 'models' ? o.max : 99;
         const bad = o.perModel && v && v !== modelCount(e, u);
-        row.append(el('span', { class: 'ae-label' + (bad ? ' over' : '') }, o.perModel ? `${o.text}（${fmt(o.val)} pts/模型${bad ? `，要選 ${modelCount(e, u)} 個` : ''}）` : `${o.text}（每個 ${fmt(o.val)}）`),
+        row.append(el('span', { class: 'ae-label' + (bad ? ' over' : '') }, o.perModel ? `${o.text}（${fmt(o.val)} pts/模型${bad ? `，要選 ${modelCount(e, u)} 個` : ''}）` : `${o.text}（${o.val ? `每個 ${fmt(o.val)}` : '免費'}）`),
           el('span', { class: 'stepper' },
             el('button', { type: 'button', 'aria-label': '減少', disabled: v <= 0 ? true : null, onclick: () => setv(o.i, Math.max(0, v - 1)) }, '−'),
             el('span', { class: 'stepper-n', 'aria-live': 'polite' }, String(v)),

@@ -11,7 +11,8 @@
   const $ = (id) => document.getElementById(id);
   const text = (s) => String(s == null ? '' : s).trim();
   const fmt = (n) => (Math.round(n * 100) / 100).toString();
-  const zhName = (s) => text(s).replace(/\s+/g, '').replace(/[A-Za-z].*$/, '');
+  // 中文名（去掉後面的英文）；英文開頭的型號留著：BR55戰鬥步槍BR55 Battle Rifle → BR55戰鬥步槍、M41 SPNKr → M41SPNKr
+  const zhName = (s) => { const t = text(s).replace(/\s+/g, ''); if (!/^[A-Za-z]/.test(t)) return t.replace(/[A-Za-z].*$/, ''); return /[\u4e00-\u9fff]/.test(t) ? t.match(/^[A-Za-z0-9\-./]+[^A-Za-z]*/)[0] : t; };
   const base = (tok) => text(tok).replace(/[(（].*$/, '').replace(/[-+]?\d+$/, '').trim(); // 同名特規比對用（速攻1、速攻(2) → 速攻）
   const brackets = (s) => [...String(s || '').matchAll(/\[([^\]]+)\]/g)].map((m) => m[1].replace(/\]+$/, ''));
   const STAT = 'M|STR|FS|BS|CON|AGI|PER|INT|WP|DEF|HP|WT';
@@ -144,7 +145,8 @@
       // 人數：單位構成那行的數字加上去
       if (o.kind === 'models') {
         const who = brackets(o.text)[0] || (o.text.match(/增加\s*\d+\s*個\s*([^\s，。]+)/) || [])[1] || '';
-        const k = Math.max(0, card.composition.findIndex((c) => who && c.includes(zhName(who))));
+        const same = card.composition.findIndex((c) => who && zhName(c.replace(/^\s*\d+\s*[個名隻台輛位]\s*/, '').split(/配備|[\[：:]/)[0]) === zhName(who)); // 先找名字完全一樣的那行
+        const k = same >= 0 ? same : Math.max(0, card.composition.findIndex((c) => who && c.includes(zhName(who))));
         if (card.composition.length && /^\s*\d+/.test(card.composition[k])) card.composition[k] = card.composition[k].replace(/^\s*(\d+)/, (m, n) => String(parseInt(n, 10) + v));
         else card.composition.push(`${v}個${who}`);
         return;

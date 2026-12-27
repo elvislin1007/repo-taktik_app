@@ -1162,7 +1162,7 @@
       }
       v = to5(v);
       const per = many && (/每個|任意|都可以|每有/.test(ctx) || /最多\s*(?:[2-9]|\d\d)/.test(ctx));
-      return { v, pts: !v ? '免費' : whole && many ? `${v}pts/模型` : each ? `${each}${v}pts` : per ? `每個${v}pts` : `${v}pts` };
+      return { v, pts: !v ? (per && !whole && !each ? '每個免費' : '免費') : whole && many ? `${v}pts/模型` : each ? `${each}${v}pts` : per ? `每個${v}pts` : `${v}pts` };
     });
   }
   const text0 = (s) => String(s == null ? '' : s).trim();

@@ -55,7 +55,272 @@
       "RL": "-"
     }
   ],
-  "optionWeapons": [],
+  "optionWeapons": [
+    {
+      "type": "ranged",
+      "name": "M6C/SOCOM",
+      "rules": "速射、手槍、光學",
+      "RNG": "18(6-24)",
+      "STR": "7",
+      "D": "1",
+      "AS": "1/2",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "M7衝鋒槍M7 SMG",
+      "rules": "速射、手槍",
+      "RNG": "12",
+      "STR": "6",
+      "D": "1",
+      "AS": "4",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "M7S衝鋒槍M7S SMG",
+      "rules": "速射、突擊、光學",
+      "RNG": "18(6-24)",
+      "STR": "6",
+      "D": "1",
+      "AS": "2/4",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "CQS48鬥牛犬CQS48 Bulldog",
+      "rules": "霰彈、突擊",
+      "RNG": "12",
+      "STR": "8",
+      "D": "1",
+      "AS": "2",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "M45霰彈槍M45 Shotgun",
+      "rules": "霰彈、突擊、✶穿甲(1)",
+      "RNG": "16",
+      "STR": "7",
+      "D": "1",
+      "AS": "2",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "M90霰彈槍M90 Shotgun",
+      "rules": "霰彈、突擊",
+      "RNG": "18",
+      "STR": "7",
+      "D": "1",
+      "AS": "2",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "MA40突擊步槍MA40 Assault Rifle",
+      "rules": "突擊",
+      "RNG": "24",
+      "STR": "6",
+      "D": "1",
+      "AS": "2/4",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "MA5K卡賓槍MA5K Carbinee",
+      "rules": "突擊",
+      "RNG": "18",
+      "STR": "6",
+      "D": "1",
+      "AS": "4",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "BR55戰鬥步槍BR55 Battle Rifle",
+      "rules": "速射、光學",
+      "RNG": "24(6-30)",
+      "STR": "7",
+      "D": "1",
+      "AS": "1/2",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "VK78突擊隊VK78 Commando",
+      "rules": "速射、光學",
+      "RNG": "35(6-42)",
+      "STR": "6",
+      "D": "1",
+      "AS": "1/2",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "M392精確射手步槍M392 DMR",
+      "rules": "光學、✶穿甲(1)",
+      "RNG": "36(6-42)",
+      "STR": "7",
+      "D": "1",
+      "AS": "1",
+      "RL": "-"
+    },
+    {
+      "type": "multi",
+      "name": "能量劍Energy Sword",
+      "rules": "",
+      "RNG": "",
+      "STR": "",
+      "D": "",
+      "AS": "",
+      "RL": "",
+      "modes": [
+        {
+          "icon": "mode",
+          "name": "遠程Ranged",
+          "rules": "能量、突擊、無視掩體",
+          "RNG": "6",
+          "STR": "14",
+          "D": "3",
+          "AS": "1",
+          "RL": "-"
+        },
+        {
+          "icon": "mode",
+          "name": "近戰Melee",
+          "rules": "能量劍刃",
+          "RNG": "CC1",
+          "STR": "+6",
+          "D": "2",
+          "AS": "+0",
+          "RL": "-"
+        }
+      ]
+    },
+    {
+      "type": "multi",
+      "name": "重力錘Gravity Hammer",
+      "rules": "",
+      "RNG": "",
+      "STR": "",
+      "D": "",
+      "AS": "",
+      "RL": "",
+      "modes": [
+        {
+          "icon": "mode",
+          "name": "遠程Ranged",
+          "rules": "能量、噴射、無視掩體、擊退",
+          "RNG": "6",
+          "STR": "10",
+          "D": "1",
+          "AS": "D3",
+          "RL": "-"
+        },
+        {
+          "icon": "mode",
+          "name": "近戰Melee",
+          "rules": "能量力場、重力偏轉、雙手、後攻(1)",
+          "RNG": "CC1",
+          "STR": "+8",
+          "D": "2",
+          "AS": "-1",
+          "RL": "-"
+        }
+      ]
+    },
+    {
+      "type": "ranged",
+      "name": "SRS99狙擊步槍SRS99 Sniper Rifle",
+      "rules": "重型、狙擊",
+      "RNG": "36(12-48)",
+      "STR": "12",
+      "D": "2",
+      "AS": "1",
+      "RL": "1"
+    },
+    {
+      "type": "ranged",
+      "name": "重機槍Heavy Machine Gun",
+      "rules": "重型",
+      "RNG": "36",
+      "STR": "8",
+      "D": "1",
+      "AS": "8",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "M7057火焰噴射器M7057 Flamethrower",
+      "rules": "噴射、燃燒(2)、無視掩體",
+      "RNG": "12",
+      "STR": "10",
+      "D": "1",
+      "AS": "D6",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "M319榴彈發射器M319 Grenade Launcher",
+      "rules": "榴彈、曲射、HE(3”)、EMP(5+)",
+      "RNG": "12(6-24)",
+      "STR": "7/7",
+      "D": "2/1",
+      "AS": "1",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "九頭蛇Hydra",
+      "rules": "智能導彈(2)、HE(2”)、防空",
+      "RNG": "24",
+      "STR": "10/8",
+      "D": "2/1",
+      "AS": "2",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "強光發射器Cindershot",
+      "rules": "能量彈、曲射、AOE(4”)、制導(1)",
+      "RNG": "12(6-24)",
+      "STR": "11",
+      "D": "2",
+      "AS": "1",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "M41 SPNKr",
+      "rules": "智能導彈(1)、HEAT(3”)、重型、防空",
+      "RNG": "30",
+      "STR": "15/10",
+      "D": "3/1",
+      "AS": "1",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "斯巴達雷射Spartan Laser",
+      "rules": "重型、能量、光學",
+      "RNG": "36(6-42)",
+      "STR": "17",
+      "D": "3",
+      "AS": "1",
+      "RL": "1"
+    },
+    {
+      "type": "melee",
+      "name": "戰術刀Tactical Knife",
+      "rules": "",
+      "RNG": "CC1",
+      "STR": "+1",
+      "D": "1",
+      "AS": "+1",
+      "RL": "-"
+    }
+  ],
   "options": [
     {
       "text": "此單位可最多增加2個[四期斯巴達]",
@@ -68,19 +333,69 @@
       "sub": false
     },
     {
-      "text": "[個人武器]列表中的任何裝備",
-      "pts": "免費",
-      "sub": false
+      "text": "M6C/SOCOM",
+      "pts": "每個免費",
+      "sub": true
+    },
+    {
+      "text": "M7衝鋒槍",
+      "pts": "每個-5pts",
+      "sub": true
+    },
+    {
+      "text": "M7S衝鋒槍",
+      "pts": "每個免費",
+      "sub": true
+    },
+    {
+      "text": "CQS48鬥牛犬",
+      "pts": "每個免費",
+      "sub": true
+    },
+    {
+      "text": "M45霰彈槍",
+      "pts": "每個5pts",
+      "sub": true
+    },
+    {
+      "text": "M90霰彈槍",
+      "pts": "每個5pts",
+      "sub": true
+    },
+    {
+      "text": "MA40突擊步槍",
+      "pts": "每個免費",
+      "sub": true
+    },
+    {
+      "text": "MA5K卡賓槍",
+      "pts": "每個免費",
+      "sub": true
+    },
+    {
+      "text": "BR55戰鬥步槍",
+      "pts": "每個免費",
+      "sub": true
+    },
+    {
+      "text": "VK78突擊隊",
+      "pts": "每個免費",
+      "sub": true
+    },
+    {
+      "text": "M392精確射手步槍",
+      "pts": "每個免費",
+      "sub": true
     },
     {
       "text": "能量劍",
       "pts": "每個80pts",
-      "sub": false
+      "sub": true
     },
     {
       "text": "重力錘",
       "pts": "每個205pts",
-      "sub": false
+      "sub": true
     },
     {
       "text": "最多2個模型可將[MA5C突擊步槍]或[麥格農手槍]替換成以下選項：",
@@ -88,14 +403,44 @@
       "sub": false
     },
     {
-      "text": "[支援武器]列表中的任何裝備",
+      "text": "SRS99狙擊步槍",
       "pts": "每個95pts",
-      "sub": false
+      "sub": true
     },
     {
-      "text": "[重型武器]列表中的任何裝備",
-      "pts": "每個135pts",
-      "sub": false
+      "text": "重機槍",
+      "pts": "每個85pts",
+      "sub": true
+    },
+    {
+      "text": "M7057火焰噴射器",
+      "pts": "每個160pts",
+      "sub": true
+    },
+    {
+      "text": "M319榴彈發射器",
+      "pts": "每個50pts",
+      "sub": true
+    },
+    {
+      "text": "九頭蛇",
+      "pts": "每個85pts",
+      "sub": true
+    },
+    {
+      "text": "強光發射器",
+      "pts": "每個80pts",
+      "sub": true
+    },
+    {
+      "text": "M41 SPNKr",
+      "pts": "每個120pts",
+      "sub": true
+    },
+    {
+      "text": "斯巴達雷射",
+      "pts": "每個145pts",
+      "sub": true
     },
     {
       "text": "任意未裝備[能量劍]或[重力錘]的模型可裝備[戰術刀]",
@@ -104,7 +449,7 @@
     },
     {
       "text": "任意模型可將[破片手榴彈]替換成[手榴彈]列表中的任何裝備：",
-      "pts": "免費",
+      "pts": "每個免費",
       "sub": false
     }
   ],
