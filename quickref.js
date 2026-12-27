@@ -41,7 +41,7 @@
     const line = (s) => {
       const parts = String(s).split('\t').map((x) => x.trim()).filter((x) => x !== '');
       if (parts.length > 1) return el('div', { class: 'qr-line qr-mod' }, el('span', null, kwInline(parts.slice(0, -1).join(' '))), el('span', { class: 'qr-modv' }, parts[parts.length - 1]));
-      const m = String(s).match(/^(成功|失敗|暴擊|擦傷|貫穿|輕微|嚴重|隱蔽|全隱蔽|隱蔽等級|半隱蔽|濃煙霧|淡煙霧|潰逃|士氣測試|延遲啟動|模糊目標|自動命中|近戰施法)：/);
+      const m = String(s).match(/^(成功|失敗|暴擊|擦傷|貫穿|輕微|嚴重|隱蔽|全隱蔽|隱蔽等級|提高隱蔽|降低隱蔽|沒有標記|只有1點延遲標記|2點延遲標記|半隱蔽|濃煙霧|淡煙霧|潰逃|士氣測試|延遲啟動|模糊目標|自動命中|近戰施法)：/);
       if (m) return el('div', { class: 'qr-line' }, el('b', null, m[1] + '：'), kwInline(String(s).slice(m[0].length)));
       return el('div', { class: 'qr-line' }, kwInline(s));
     };
@@ -157,7 +157,7 @@
 
   // ---------- 分類（原文件沒有分類，自己分；沒列到的主題放「其他」）。主題用標題對應，Word 重新轉檔也不會亂 ----------
   // 預設分類；quickrefcats.json（設計端「編輯分類」保存）讀到後用 setCats 換掉
-  let CATS = [{"id": "flow", "title": "遊戲流程", "en": "Game Flow", "secs": ["回合流程", "預備隊", "目標點"]}, {"id": "units", "title": "單位", "en": "Units", "secs": ["姿態", "視線", "單位連續性", "人物加入單位"]}, {"id": "tests", "title": "測試與狀態", "en": "Tests & Status", "secs": ["能力測試", "困難動作與模糊目標", "其他測試", "狀態列表"]}, {"id": "actions", "title": "動作與反應", "en": "Actions & Reactions", "secs": ["動作規則", "移動動作", "主動動作", "防禦動作", "反應"]}, {"id": "shooting", "title": "造傷與損傷", "en": "Wounds & Damage", "secs": ["造傷擲骰", "損傷分配", "攻擊修正", "傷兵、墜落、撞擊"]}, {"id": "melee", "title": "衝鋒與近戰", "en": "Assault & Melee", "secs": ["衝鋒/近戰", "先攻值修正", "決鬥"]}, {"id": "vehicles", "title": "載具與巨獸", "en": "Vehicles & Monsters", "secs": ["擊中部位表", "載具損傷表", "巨獸損傷表", "特殊動作", "特殊攻擊"]}, {"id": "artillery", "title": "砲擊與轟炸", "en": "Artillery & Barrage", "secs": ["砲擊", "轟炸", "偏誤"]}, {"id": "magic", "title": "法術", "en": "Magic", "secs": ["施法流程", "施法與破法測試", "法術與其他規則"]}, {"id": "terrain", "title": "地形與物件", "en": "Terrain", "secs": ["地形&物件"]}];
+  let CATS = [{"id": "flow", "title": "遊戲流程", "en": "Game Flow", "secs": ["回合流程", "預備隊", "目標點"]}, {"id": "units", "title": "單位", "en": "Units", "secs": ["姿態", "視線", "單位連續性", "人物加入單位"]}, {"id": "tests", "title": "測試與狀態", "en": "Tests & Status", "secs": ["能力測試", "困難動作與模糊目標", "其他測試", "狀態列表"]}, {"id": "actions", "title": "動作與反應", "en": "Actions & Reactions", "secs": ["動作規則", "移動動作", "主動動作", "防禦動作", "反應"]}, {"id": "shooting", "title": "造傷與損傷", "en": "Wounds & Damage", "secs": ["造傷擲骰", "損傷分配", "攻擊修正", "傷兵、墜落、撞擊"]}, {"id": "melee", "title": "衝鋒與近戰", "en": "Assault & Melee", "secs": ["衝鋒/近戰", "先攻值修正", "決鬥"]}, {"id": "vehicles", "title": "載具與巨獸", "en": "Vehicles & Monsters", "secs": ["擊中部位表", "載具損傷表", "巨獸損傷表", "特殊動作", "特殊攻擊"]}, {"id": "artillery", "title": "砲擊與轟擊", "en": "Artillery & Barrage", "secs": ["砲擊", "轟擊", "偏誤"]}, {"id": "magic", "title": "法術", "en": "Magic", "secs": ["施法流程", "施法與破法測試", "法術與其他規則"]}, {"id": "terrain", "title": "地形與物件", "en": "Terrain", "secs": ["地形&物件"]}];
   // 內容直接取自關鍵字資料庫的表（改關鍵字就跟著變）。live: 'split'＝把一個關鍵字的「・小標：說明」拆成一列一列
   function fillKeywords(data, items) {
     if (!data || !items || !items.length) return data;

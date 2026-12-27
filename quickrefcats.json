@@ -80,11 +80,11 @@
     },
     {
       "id": "artillery",
-      "title": "砲擊與轟炸",
+      "title": "砲擊與轟擊",
       "en": "Artillery & Barrage",
       "secs": [
         "砲擊",
-        "轟炸",
+        "轟擊",
         "偏誤"
       ]
     },
