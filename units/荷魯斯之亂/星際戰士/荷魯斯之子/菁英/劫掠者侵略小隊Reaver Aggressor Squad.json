@@ -236,12 +236,12 @@
     },
     {
       "text": "信使音陣",
-      "pts": "50pts",
+      "pts": "每個50pts",
       "sub": true
     },
     {
       "text": "軍團戰旗",
-      "pts": "50pts",
+      "pts": "每個50pts",
       "sub": true
     },
     {
@@ -251,12 +251,12 @@
     },
     {
       "text": "查納巴爾武器",
-      "pts": "每個50pts",
+      "pts": "每個45pts",
       "sub": true
     },
     {
       "text": "動力武器",
-      "pts": "每個50pts",
+      "pts": "每個65pts",
       "sub": true
     },
     {
@@ -271,7 +271,7 @@
     },
     {
       "text": "手持火焰槍",
-      "pts": "50pts",
+      "pts": "每個30pts",
       "sub": true
     },
     {
@@ -281,7 +281,7 @@
     },
     {
       "text": "一雙閃電爪",
-      "pts": "50pts",
+      "pts": "每個40pts",
       "sub": true
     },
     {
@@ -291,32 +291,32 @@
     },
     {
       "text": "火焰槍",
-      "pts": "50pts",
+      "pts": "每個100pts",
       "sub": true
     },
     {
       "text": "電漿手槍",
-      "pts": "50pts",
+      "pts": "每個105pts",
       "sub": true
     },
     {
       "text": "電漿槍",
-      "pts": "100pts",
+      "pts": "每個180pts",
       "sub": true
     },
     {
       "text": "熱熔槍",
-      "pts": "100pts",
+      "pts": "每個95pts",
       "sub": true
     },
     {
       "text": "[劫掠者頭目]可以升級精工(DEF+1)",
-      "pts": "10pts",
+      "pts": "15pts",
       "sub": false
     },
     {
       "text": "[劫掠者頭目]可以配備[熱熔炸彈]",
-      "pts": "50pts",
+      "pts": "5pts",
       "sub": false
     }
   ],

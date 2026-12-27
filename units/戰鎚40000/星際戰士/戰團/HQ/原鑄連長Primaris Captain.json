@@ -95,7 +95,7 @@
     },
     {
       "text": "精工自動爆彈步槍",
-      "pts": "免費",
+      "pts": "5pts",
       "sub": true
     },
     {
@@ -105,7 +105,7 @@
     },
     {
       "text": "聖物盾",
-      "pts": "100pts",
+      "pts": "215pts",
       "sub": true
     },
     {
@@ -120,7 +120,7 @@
     },
     {
       "text": "電漿手槍",
-      "pts": "50pts",
+      "pts": "90pts",
       "sub": true
     },
     {
@@ -130,7 +130,7 @@
     },
     {
       "text": "閃電爪",
-      "pts": "免費",
+      "pts": "-5pts",
       "sub": true
     },
     {
@@ -166,7 +166,7 @@
       "RL": "-"
     },
     {
-      "type": "melee",
+      "type": "shield",
       "name": "聖物盾Relic Shield",
       "rules": "能量力場、法術抗性(1)、重裝、盾牆",
       "RNG": "CC1",

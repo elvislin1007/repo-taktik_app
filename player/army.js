@@ -35,7 +35,7 @@
       const n = (pts.match(/-?\s*\d+(?:\.\d+)?/) || [])[0];
       const val = pts === '免費' ? 0 : n != null ? parseFloat(n.replace(/\s/g, '')) : null;
       const perModel = /[\/／]\s*模型|每個模型/.test(pts);
-      const per = perModel || /每個/.test(pts);
+      const per = perModel || /每[個把]/.test(pts);
       const mm = t.match(/增加\s*(\d+)\s*個/);
       if (mm && val != null) return { i, kind: 'models', text: t, max: parseInt(mm[1], 10), val, sub: !!o.sub, ...g };
       if (val == null) return { i, kind: 'head', text: t, sub: !!o.sub, ...g };

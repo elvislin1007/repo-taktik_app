@@ -292,17 +292,17 @@
     },
     {
       "text": "悲憫匕首",
-      "pts": "每個50pts",
+      "pts": "每個35pts",
       "sub": true
     },
     {
       "text": "熱熔炸彈",
-      "pts": "每個50pts",
+      "pts": "每個5pts",
       "sub": true
     },
     {
       "text": "纏足手榴彈",
-      "pts": "每個50pts",
+      "pts": "每個5pts",
       "sub": true
     },
     {
@@ -312,27 +312,27 @@
     },
     {
       "text": "火神之矛",
-      "pts": "每個100pts",
+      "pts": "每個90pts",
       "sub": true
     },
     {
       "text": "亞德拉賽特矛",
-      "pts": "免費",
+      "pts": "每個15pts",
       "sub": true
     },
     {
       "text": "堡主戰斧",
-      "pts": "免費",
+      "pts": "每個25pts",
       "sub": true
     },
     {
       "text": "哨戒戰刃",
-      "pts": "每個-50pts",
+      "pts": "每個-30pts",
       "sub": true
     },
     {
       "text": "任意未裝備[雙手]和[雙持]武器的模型可以裝備[衛士之盾]",
-      "pts": "每個100pts",
+      "pts": "每個155pts",
       "sub": false
     },
     {

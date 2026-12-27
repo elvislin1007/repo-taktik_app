@@ -177,12 +177,12 @@
     },
     {
       "text": "電漿手槍",
-      "pts": "50pts",
+      "pts": "80pts",
       "sub": true
     },
     {
       "text": "重力手槍",
-      "pts": "50pts",
+      "pts": "10pts",
       "sub": true
     },
     {
@@ -192,22 +192,22 @@
     },
     {
       "text": "動力武器",
-      "pts": "50pts",
+      "pts": "55pts",
       "sub": true
     },
     {
       "text": "閃電爪",
-      "pts": "100pts",
+      "pts": "55pts",
       "sub": true
     },
     {
       "text": "動力拳套",
-      "pts": "100pts",
+      "pts": "90pts",
       "sub": true
     },
     {
       "text": "[士官]可以配備[熱熔炸彈]",
-      "pts": "50pts",
+      "pts": "5pts",
       "sub": false
     }
   ],

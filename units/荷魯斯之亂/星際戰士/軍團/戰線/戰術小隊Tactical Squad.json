@@ -235,17 +235,17 @@
     },
     {
       "text": "占卜掃描儀",
-      "pts": "50pts",
+      "pts": "每個50pts",
       "sub": true
     },
     {
       "text": "信使音陣",
-      "pts": "50pts",
+      "pts": "每個50pts",
       "sub": true
     },
     {
       "text": "軍團戰旗",
-      "pts": "50pts",
+      "pts": "每個50pts",
       "sub": true
     },
     {
@@ -300,7 +300,7 @@
     },
     {
       "text": "手持火焰槍",
-      "pts": "20pts",
+      "pts": "30pts",
       "sub": true
     },
     {
@@ -310,7 +310,7 @@
     },
     {
       "text": "電漿手槍",
-      "pts": "50pts",
+      "pts": "90pts",
       "sub": true
     },
     {
@@ -320,17 +320,17 @@
     },
     {
       "text": "鏈鋸劍",
-      "pts": "25pts",
+      "pts": "10pts",
       "sub": true
     },
     {
       "text": "動力武器",
-      "pts": "50pts",
+      "pts": "65pts",
       "sub": true
     },
     {
       "text": "閃電爪",
-      "pts": "50pts",
+      "pts": "65pts",
       "sub": true
     },
     {
@@ -340,12 +340,12 @@
     },
     {
       "text": "[士官]可以升級精工(DEF+1)",
-      "pts": "10pts",
+      "pts": "5pts",
       "sub": false
     },
     {
       "text": "[士官]可以配備[熱熔炸彈]",
-      "pts": "50pts",
+      "pts": "5pts",
       "sub": false
     }
   ],

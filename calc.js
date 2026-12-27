@@ -990,7 +990,7 @@
           const sub = round5(modelR * c.count);
           out.steps.push({ label: `${c.count}個${c.name}`, calc: `本體 ${r2(b.body)} + 額外 ${r2(b.extra)}${abil ? ' + 能力 ' + r2(abil) : ''} + 武器（${c._w.parts.join('、') || '無'}${extraSum ? '、其他 ' + r2(extraSum) : ''}）= ${r2(model)} → ${modelR}；× ${c.count}`, value: sub });
           unit += sub; count += c.count; if (first == null) first = modelR;
-          lineModels.push({ name: clean(c.name), model: modelR });
+          lineModels.push({ name: clean(c.name), model: modelR, count: c.count });
         });
         perProfile.push({ name: clean(p.name), strValue: b.strV, count, model: first });
       });
@@ -1055,21 +1055,132 @@
     COMPOUND = map;
   }
   const getCompound = () => COMPOUND;
+  // ---------- 選項加價（使用者 2026-12-27）：一律照神族升級的算法自己算，不管欄位裡填什麼 ----------
+  // 替換＝新武器分數 − 被換掉的武器分數；加裝＝那把武器的分數；能力值、特規升級＝一個模型的分數差。
+  // 算不出來的（效果有條件、武器沒數值）回傳 null，保留原本寫的
+  const OPT_GENERIC = { '動力武器': ['動力劍', '動力斧', '動力錘'], '精工動力武器': ['精工動力劍', '精工動力斧', '精工動力槌'], '查納巴爾武器': ['查納巴爾軍刀', '查納巴爾長柄刀', '查納巴爾長柄斧'], '一雙閃電爪': ['閃電爪×2'] };
+  const to5 = (x) => { const v = Math.sign(x) * Math.floor(Math.abs(x) / 5 + 0.5) * 5; return v || (Math.abs(x) >= 0.5 ? Math.sign(x) * 5 : 0); };
+  function autoOptions(card, lib) {
+    const opts = card.options || [];
+    const T = (o) => mulSign(String(o.text || '')).replace(/（/g, '(').replace(/）/g, ')').trim();
+    const comp = parseComp(card.composition).filter((c) => c.count > 0 && (c.weapons.length || !(card.kind === 'vehicle')));
+    const many = comp.reduce((t, c) => t + c.count, 0) > 1 || opts.some((o) => /增加\s*\d+\s*[個名隻台輛]/.test(T(o)));
+    const near = (lib || []).filter((x) => x.series === text0(card.series) && x.faction === text0(card.faction));
+    const same = (lib || []).filter((x) => x.series === text0(card.series) && x.faction !== text0(card.faction));
+    near.sort((a, b) => (b.subfaction === text0(card.subfaction)) - (a.subfaction === text0(card.subfaction)));
+    const pools = [card.weapons || [], card.optionWeapons || [], near.map((x) => x.w), same.map((x) => x.w)];
+    const look = (nm) => { if (nm) for (const p of pools) { const w = findWeapon(p, nm); if (w) return w; } return null; };
+    const usable = (w, v, out) => {
+      if (w.type === 'equipment') return barrierPts(w) != null || !isNaN(parseAbility({ text: w.text }).score);
+      return !out.warnings.some((x) => /查不到基數|，「[^」]*」查不到$|沒有數字|還沒有填/.test(x)) && !isNaN(v);
+    };
+    // 一項武器：「重型爆彈槍(車體前方90°)×2」→ 分數；找不到或沒數值 → null
+    const itemScore = (raw) => {
+      const nm0 = clean(raw).replace(/\s+/g, '');
+      if (!nm0) return null;
+      if (OPT_GENERIC[nm0]) { const v = OPT_GENERIC[nm0].map(itemScore).filter((x) => x != null); return v.length ? Math.max(...v) : null; }
+      let w = look(nm0), n = 1, tags = [];
+      if (!w) {
+        const m = nm0.match(/^(.*?)(?:\(([^()]*)\))?(?:×(\d+))?$/);
+        n = m[3] ? +m[3] : 1;
+        if (m[2]) tags = [m[2]].filter((t) => /[°度]|固定|同軸|備用|樞軸|砲塔/.test(t));
+        w = look(m[1]);
+      }
+      if (!w) return null;
+      const out = silent(); const v = weaponWith(w, tags, out);
+      return usable(w, v, out) ? round5(v) * n : null;
+    };
+    // 「[支援武器]列表中的任何裝備」→ 武器庫那一類的平均
+    const listScore = (cat) => {
+      const v = near.filter((x) => x.category === cat).map((x) => { const out = silent(); const n = weaponWith(x.w, [], out); return usable(x.w, n, out) ? n : null; }).filter((x) => x != null);
+      return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+    };
+    const names = (t) => { const b = [...t.matchAll(/\[([^\[\]]+)\]/g)].map((m) => m[1]); return b.length ? b : [t.replace(/^任意/, '')]; };
+    const fromScore = (t) => {
+      const v = names(t).map(itemScore);
+      if (v.some((x) => x == null)) return null;
+      return /\]\s*或\s*\[/.test(t) ? Math.min(...v) : v.reduce((a, b) => a + b, 0);
+    };
+    const profs = profilesOf(card);
+    const profFor = (t) => profs.find((p) => profileKey(p) && t.includes('[' + profileKey(p) + ']')) || profs[0] || { stats: {} };
+    const bodyOf = (p, stats, kw, out) => { const b = scoreBody({ stats, keywords: kw }, out, card.kind === 'vehicle' ? { vehicle: p.armor || {} } : {}); return b.body + b.extra; };
+    // 能力值／特規升級 → 一個模型差幾分
+    const effect = (t0) => {
+      const t = t0.replace(/^[^：:]*[：:]\s*/, '').replace(/[。\s]+$/, '');
+      const p = profFor(t0); const st = p.stats || {};
+      const model = (r) => (r.vehicle ? r.profiles[0] : r.lineModels.find((x) => x.name.includes(profileKey(p))) || r.lineModels[0] || {}).model;
+      const diff = (stats, kw) => {
+        const c2 = Object.assign({}, card, profs.length && (card.profiles || []).length ? { profiles: card.profiles.map((x) => (x === p ? Object.assign({}, x, { stats, keywords: kw }) : x)) } : { stats, keywords: kw });
+        const a = scoreUnit(card), b = scoreUnit(c2);
+        if (b.warnings.some((x) => !a.warnings.includes(x))) return null;
+        const raw = bodyOf(p, stats, kw, silent()) - bodyOf(p, st, p.keywords, silent());
+        return model(b) - model(a) || raw;
+      };
+      let m = t.match(/^(?:.*關鍵字[，,]\s*)?(?:此單位|此模型|整個單位|此載具|任意模型|每個[^，。]{0,8}模型)?都?(?:可以|可)?獲得\[([^\[\]]+)\]$/);
+      if (m) return diff(st, [clean(p.keywords), m[1]].filter(Boolean).join('、'));
+      m = t.match(/^(?:此單位|此模型|每個模型)的?([A-Z]{1,3})\s*([+-]\d+)$/) || t.match(/升級[^，。]*\(([A-Z]{1,3})\s*([+-]\d+)\)$/);
+      if (m && st[m[1]] != null && /\d/.test(String(st[m[1]]))) return diff(Object.assign({}, st, { [m[1]]: String(st[m[1]]).replace(/\d+/, (x) => +x + +m[2]) }), p.keywords);
+      // 武器升級：[X]獲得[Y]、[X](射擊|近戰)模式AS+1、X可以升級[Y]能力
+      m = t.match(/^(?:此單位|此模型)?的?\[([^\[\]]+)\](射擊模式|近戰模式)?\s*(?:獲得\[([^\[\]]+)\]|([A-Z]{1,3})\s*([+-]\d+))$/);
+      const u = m ? null : t.match(/^(?:每個模型|此模型|此單位)的\[?([^\[\]]+?)\]?可以升級\[([^\[\]]+)\](?:能力)?$/);
+      const w = (m || u) && findWeapon(card.weapons, (m || u)[1]);
+      if (!w) return null;
+      const w2 = JSON.parse(JSON.stringify(w)); const rule = m ? m[3] : u[2];
+      let parts = (w2.modes || []).length ? w2.modes.filter((x) => !(m && m[2]) || modeType(x) === (m[2] === '射擊模式' ? 'ranged' : 'melee')) : [w2];
+      if (rule) { const had = parts.filter((x) => splitList(x.rules).some((y) => parseRule(y).name === parseRule(rule).name)); if (had.length) parts = had; } // 本來就有這個特規的模式才升級
+      parts.forEach((x) => { if (rule) x.rules = [clean(x.rules), rule].filter(Boolean).join('、'); else x[m[4]] = String(x[m[4]] == null || isDash(x[m[4]]) ? '0' : x[m[4]]).replace(/[+-]?\d+/, (v) => { const r = +v + +m[5]; return /^[+-]/.test(v) && r >= 0 ? '+' + r : String(r); }); });
+      const a = silent(), b = silent();
+      const d = weaponWith(w2, [], b) - weaponWith(w, [], a);
+      return b.warnings.some((x) => !a.warnings.includes(x)) ? null : d;
+    };
+    const HEADISH = /以下|替換[成為]\s*[：:]?\s*$/;
+    let head = null;
+    return opts.map((o) => {
+      const t = T(o);
+      if (/(?:增加|加入)\s*\d+\s*[個名隻台輛]/.test(t)) { head = null; return null; }
+      if (HEADISH.test(t) && !(o.sub && head)) {
+        const r = t.match(/[將把]\s*(.+?)\s*替換/);
+        head = { t, from: r ? r[1] : '', side: /兩側/.test(t) ? 2 : 1 };
+        return null;
+      }
+      const lead = /^(此|任意|每|最多|整個|\d|\[[^\[\]]+\](?!列表))/.test(t);
+      if (!o.sub && lead) head = null; // 自己一行講完的選項
+      let v = effect(t), whole = v != null && /整個單位|(?:^|[：:]\s*)此單位(?!內)/.test(t);
+      let ctx = (head ? head.t : '') + t, each = '';
+      if (v == null) {
+        const r = t.match(/[將把]\s*(.+?)\s*替換[成為]\s*(.+)$/);
+        const base = r ? r[1] : head ? head.from : '';
+        if (/^任意[^\[模]/.test(base)) each = '每把';
+        let to = r ? r[2] : t;
+        if (!r && lead && !/\]列表/.test(t)) { const e = t.match(/.*(?:配備|裝備|選擇)\s*(\[[^\[\]]+\]|[^，。：:]+)$/); if (!e) return { bad: true }; to = e[1]; }
+        const list = t.match(/\[([^\[\]]+)\]列表/);
+        const add = list ? listScore(list[1]) : itemScore(names(to)[0]);
+        const sub = base ? fromScore(base) : 0;
+        if (add == null || sub == null) return { bad: true };
+        v = (add - sub) * (head ? head.side : 1);
+      }
+      v = to5(v);
+      const per = many && (/每個|任意|都可以|每有/.test(ctx) || /最多\s*(?:[2-9]|\d\d)/.test(ctx));
+      return { v, pts: !v ? '免費' : whole && many ? `${v}pts/模型` : each ? `${each}${v}pts` : per ? `每個${v}pts` : `${v}pts` };
+    });
+  }
+  const text0 = (s) => String(s == null ? '' : s).trim();
   // 「此單位可以最多增加 N 個[X]」＋「每個 ?pts」的選項：加價自動等於 X 一個模型的分數（使用者 2026-12-21）
   // X 要對得到單位構成裡的模型名稱才改（例：幼體蟑螂的「增加屍體蟑螂」對不到，不動）。回傳改了哪些
-  function syncOptionPts(card, res) {
-    const changed = [];
+  function syncOptionPts(card, res, lib) {
+    const changed = [], kept = [];
     const lm = (res && res.lineModels) || [];
     (card.options || []).forEach((o) => {
       const m = String(o.text || '').match(/(?:增加|加入)\s*\d+\s*(?:個|名|隻|台|輛)\s*[\[［]?([^\]］，,。、；;\s]+)/);
-      // 分數可以先不填：「每個pts」「每個?pts」「每個pts」或整格空白都會自動填
-      const pm = String(o.pts || '').match(/^\s*(?:每個\s*(\d+(?:\.\d+)?|[?？]*)\s*(?:pts)?|[?？]*)\s*$/i);
-      if (!m || !pm) return;
+      if (!m) return;
       const t = clean(m[1]);
-      const hit = lm.find((x) => x.name === t) || lm.find((x) => x.name && (x.name.startsWith(t) || t.startsWith(x.name)));
-      if (!hit || !(hit.model > 0) || (pm[1] && Number(pm[1]) === hit.model)) return;
-      changed.push({ text: o.text, from: o.pts, to: `每個${hit.model}pts` });
-      o.pts = `每個${hit.model}pts`;
+      const hit = lm.find((x) => x.name === t) || lm.find((x) => x.name && (x.name.startsWith(t) || t.startsWith(x.name))) || lm.find((x) => x.name && x.name.endsWith(t))
+        || lm.slice().sort((a, b) => (b.count || 0) - (a.count || 0)).find((x) => lm.length === 1 || x.count > 1); // 名稱對不到：用人數最多的那種模型
+      const to = hit && hit.model > 0 ? `每個${hit.model}pts` : null;
+      if (!to) kept.push(o);
+      if (!to || text0(o.pts) === to) return;
+      changed.push({ text: o.text, from: o.pts, to });
+      o.pts = to;
     });
     // 屏障裝備（使用者 2026-12-24：算出來的分數不一樣就直接改）：說明最後的「N」和同名選項的 pts 改成算出來的分數
     [...(card.weapons || []), ...(card.optionWeapons || [])].forEach((w) => {
@@ -1077,14 +1188,15 @@
       if (v == null) return;
       const t = String(w.text || ''); const m = t.match(ABIL_SCORE);
       if (!m || abilNum(m) !== v) { const nt = (m ? t.slice(0, m.index) : t).replace(/\s+$/, '') + ` 「${v}」`; changed.push({ text: clean(w.name), from: m ? String(abilNum(m)) : '（沒寫）', to: String(v) }); w.text = nt; }
-      const key = zhKey(w.name);
-      (card.options || []).forEach((o) => {
-        if (!key || zhKey(o.text) !== key) return;
-        const pm = String(o.pts || '').match(/^\s*(\d+(?:\.\d+)?)\s*pts\s*$/i);
-        if (!pm || Number(pm[1]) === v) return;
-        changed.push({ text: o.text, from: o.pts, to: `${v}pts` });
-        o.pts = `${v}pts`;
-      });
+    });
+    changed.kept = kept;
+    autoOptions(card, lib).forEach((a, i) => {
+      if (!a) return;
+      const o = card.options[i];
+      if (a.bad) { changed.kept.push(o); return; }
+      if (text0(o.pts) === a.pts) return;
+      changed.push({ text: o.text, from: o.pts, to: a.pts });
+      o.pts = a.pts;
     });
     return changed;
   }
@@ -1136,5 +1248,5 @@
   }
   // 資料卡顯示：關鍵字裡有護盾算法的特規 → DEF、HP 斜線後是護盾值
   const hasShield = (kw) => /能量護盾/.test(kw || '') || splitList(kw).some((t) => { const a = algoOf(parseRule(t).name); return a && a.type === 'shield'; });
-  global.TaktikCalc = { parenCard, parenWeapon, parenList, parenBr, normKey, setScores, getScoreTables, weaponScore, scoreEquipment, setCompound, getCompound, syncOptionPts, barrierPts, algoOf, hasShield, scoreUnit, parseAbility, meleeX, modeType, round5, STR_BASE, ATTR_BASE, clean, splitList, parseRule, num, firstNum };
+  global.TaktikCalc = { parenCard, parenWeapon, parenList, parenBr, normKey, setScores, getScoreTables, weaponScore, scoreEquipment, setCompound, getCompound, syncOptionPts, autoOptions, barrierPts, algoOf, hasShield, scoreUnit, parseAbility, meleeX, modeType, round5, STR_BASE, ATTR_BASE, clean, splitList, parseRule, num, firstNum };
 })(typeof window !== 'undefined' ? window : globalThis);

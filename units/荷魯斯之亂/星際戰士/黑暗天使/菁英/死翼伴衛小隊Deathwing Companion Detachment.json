@@ -252,7 +252,7 @@
     },
     {
       "text": "此單位內每個模型都可以配備[熱熔炸彈]",
-      "pts": "每個50pts",
+      "pts": "每個5pts",
       "sub": false
     },
     {
@@ -277,7 +277,7 @@
     },
     {
       "text": "西瑟隆聖盾",
-      "pts": "100pts",
+      "pts": "每個55pts",
       "sub": true
     },
     {
@@ -287,7 +287,7 @@
     },
     {
       "text": "手持火焰槍",
-      "pts": "20pts",
+      "pts": "30pts",
       "sub": true
     },
     {
@@ -297,7 +297,7 @@
     },
     {
       "text": "電漿手槍",
-      "pts": "50pts",
+      "pts": "90pts",
       "sub": true
     },
     {
@@ -307,17 +307,17 @@
     },
     {
       "text": "鏈鋸劍",
-      "pts": "25pts",
+      "pts": "10pts",
       "sub": true
     },
     {
       "text": "動力武器",
-      "pts": "50pts",
+      "pts": "65pts",
       "sub": true
     },
     {
       "text": "閃電爪",
-      "pts": "30pts",
+      "pts": "65pts",
       "sub": true
     }
   ],

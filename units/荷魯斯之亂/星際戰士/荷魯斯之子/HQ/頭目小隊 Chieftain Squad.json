@@ -149,17 +149,17 @@
     },
     {
       "text": "動力武器",
-      "pts": "每個50pts",
+      "pts": "每個55pts",
       "sub": true
     },
     {
       "text": "動力拳套",
-      "pts": "每個100pts",
+      "pts": "每個90pts",
       "sub": true
     },
     {
       "text": "每個此單位內模型可以升級精工(DEF+1)",
-      "pts": "10pts",
+      "pts": "每個10pts",
       "sub": false
     }
   ],

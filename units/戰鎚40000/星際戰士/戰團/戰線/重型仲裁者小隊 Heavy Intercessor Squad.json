@@ -254,7 +254,7 @@
   "options": [
     {
       "text": "此單位可以最多增加5個[仲裁者]",
-      "pts": "每個200pts",
+      "pts": "每個185pts",
       "sub": false
     },
     {
@@ -264,17 +264,17 @@
     },
     {
       "text": "手持火焰槍",
-      "pts": "20pts",
+      "pts": "30pts",
       "sub": true
     },
     {
       "text": "電漿手槍",
-      "pts": "50pts",
+      "pts": "90pts",
       "sub": true
     },
     {
       "text": "重力手槍",
-      "pts": "50pts",
+      "pts": "20pts",
       "sub": true
     },
     {
@@ -284,17 +284,17 @@
     },
     {
       "text": "鏈鋸劍",
-      "pts": "25pts",
+      "pts": "10pts",
       "sub": true
     },
     {
       "text": "動力武器",
-      "pts": "50pts",
+      "pts": "65pts",
       "sub": true
     },
     {
       "text": "閃電爪",
-      "pts": "50pts",
+      "pts": "65pts",
       "sub": true
     },
     {
@@ -304,7 +304,7 @@
     },
     {
       "text": "[士官]可以配備[熱熔炸彈]",
-      "pts": "50pts",
+      "pts": "5pts",
       "sub": false
     },
     {
@@ -314,7 +314,7 @@
     },
     {
       "text": "阿斯塔特榴彈發射器",
-      "pts": "50pts",
+      "pts": "每個40pts",
       "sub": true
     }
   ],

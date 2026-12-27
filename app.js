@@ -323,7 +323,7 @@
       if (edit) {
         li.append(editable(o.text, (v) => { o.text = v; }, { paren: 'br', class: 'otext ed-opt', ph: '選項說明' }),
           el('span', { class: 'leader' }),
-          editable(o.pts, (v) => { o.pts = v; }, { class: 'opts-pts', ph: '0pts' }),
+          editable(o.pts, (v) => { o.pts = v; }, { class: 'opts-pts', ph: '自動算' }),
           el('span', { class: 'ctrl' },
             el('button', { type: 'button', title: o.sub ? '改成主選項' : '改成子選項', onclick: () => { o.sub = !o.sub; rerender(); } }, o.sub ? '主' : '子'),
             el('button', { type: 'button', title: '刪除', 'aria-label': '刪除這個選項', onclick: () => { card.options.splice(i, 1); rerender(); } }, '×')));
@@ -805,13 +805,26 @@
     rerender(); show('edit');
   }
 
+  // 選項加價用的武器庫（單位卡上沒有的武器到這裡查）；讀不到就只用卡上的
+  let optLibItems = null;
+  async function optLib() {
+    if (!optLibItems) {
+      try { optLibItems = (await R.loadBundle('weapons', 'weapons.json', false)).filter((x) => x && x.path && x.data).map(libItem); } catch (e) { return []; }
+    }
+    return optLibItems;
+  }
+  function noteOptions(ch) {
+    if (ch.length) lastResult.notes.push(`選項加價自動改成算出來的分數：${ch.map((x) => `${text(x.text).split(/[：:]/)[0]} ${text(x.from) || '（空白）'} → ${x.to}`).join('；')}`);
+    if (ch.kept.length) lastResult.notes.push(`這些選項算不出來，保留你填的分數：${ch.kept.map((o) => `${text(o.text).split(/[：:]/)[0]} ${text(o.pts) || '（空白）'}`).join('；')}`);
+  }
+
   async function confirmScore() {
     await ensureKwdb();
     const kw = C.splitList(state.profiles[0] && state.profiles[0].keywords);
     if (!text(state.faction) && kw[0]) state.faction = kw[0];
     C.parenCard(state); // 特規數字統一用括號：龐大3 → 龐大(3)
     lastResult = C.scoreUnit(state);
-    C.syncOptionPts(state, lastResult);
+    noteOptions(C.syncOptionPts(state, lastResult, await optLib()));
     document.getElementById('card-result').replaceChildren(window.TaktikCard.render(state, lastResult));
     renderBreakdown(lastResult);
     const msg = document.getElementById('save-msg'); msg.textContent = ''; msg.className = 'save-msg';
@@ -827,7 +840,7 @@
       msg.textContent = '系列、陣營、類別都要填，才能照分類保存（子陣營沒有的話可以空白）。請回上頁填卡片上方的欄位。'; msg.className = 'save-msg err'; return;
     }
     if (!(await pageIsCurrent())) { saveDraft(); msg.textContent = STALE_MSG; msg.className = 'save-msg err'; return; }
-    C.syncOptionPts(state, lastResult); // 「增加 N 個 X，每個 ?pts」→ X 一個模型的分數
+    C.syncOptionPts(state, lastResult, await optLib()); // 選項加價一律用算出來的，不管欄位填什麼
     const payload = { ...state, result: { total: lastResult.total, steps: lastResult.steps, warnings: lastResult.warnings }, savedAt: new Date().toISOString() };
     delete payload.savedPath; delete payload.copiedFrom;
     const path = R.unitPath(state);
@@ -1000,16 +1013,17 @@
 
   const wdlg = document.getElementById('dlg-weapons');
   let libItems = null; // [{ path, series, faction, subfaction, w }]
+  function libItem(x) {
+    const segs = x.path.replace(/^weapons\//, '').replace(/\.json$/, '').split('/');
+    segs.pop(); // 檔名
+    return { path: x.path, series: x.data.series || segs[0] || '', faction: x.data.faction || segs[1] || '', subfaction: x.data.subfaction != null ? x.data.subfaction : (segs[2] || ''), category: x.data.category || (segs.length > 3 ? segs[3] : ''), w: x.data };
+  }
   async function loadLib(includeRepo, statusId) {
     const st = document.getElementById(statusId || 'wlib-status');
     st.textContent = '讀取武器庫…'; st.className = 'dlg-status';
     try {
       const raw = await R.loadBundle('weapons', 'weapons.json', includeRepo);
-      libItems = raw.filter((x) => x && x.path && x.data).map((x) => {
-        const segs = x.path.replace(/^weapons\//, '').replace(/\.json$/, '').split('/');
-        segs.pop(); // 檔名
-        return { path: x.path, series: x.data.series || segs[0] || '', faction: x.data.faction || segs[1] || '', subfaction: x.data.subfaction != null ? x.data.subfaction : (segs[2] || ''), category: x.data.category || (segs.length > 3 ? segs[3] : ''), w: x.data };
-      });
+      libItems = raw.filter((x) => x && x.path && x.data).map(libItem);
       st.textContent = libItems.length ? '' : '武器庫是空的。在武器那一列按「存入武器庫」就會加進來。';
     } catch (e) {
       libItems = [];
@@ -2095,12 +2109,13 @@
       await ensureKwdb(); applyCompound();
       let list;
       try { list = await R.loadBundle('units', 'units.json', true); } catch (e) { list = await R.loadBundle('units', 'units.json', false); }
+      const lib = await optLib();
       const changes = [];
       list.filter((x) => x && x.path && x.data).forEach((x) => {
         const r = C.scoreUnit(JSON.parse(JSON.stringify(x.data)));
         const old = x.data.result ? x.data.result.total : null;
-        const syn = JSON.parse(JSON.stringify({ options: x.data.options || [], weapons: x.data.weapons || [], optionWeapons: x.data.optionWeapons || [] }));
-        const oc = C.syncOptionPts(syn, r);
+        const syn = JSON.parse(JSON.stringify({ ...x.data, options: x.data.options || [], weapons: x.data.weapons || [], optionWeapons: x.data.optionWeapons || [] }));
+        const oc = C.syncOptionPts(syn, r, lib);
         if (old !== r.total || oc.length) changes.push({ x, r, old, opt: syn.options, syn, oc });
       });
       if (!changes.length) { msg.textContent = `全部 ${list.length} 個單位的分數和選項加價都沒有變。`; msg.className = 'save-msg ok'; return; }

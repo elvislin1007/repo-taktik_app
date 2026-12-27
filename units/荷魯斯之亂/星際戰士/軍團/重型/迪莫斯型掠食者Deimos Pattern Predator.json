@@ -84,7 +84,7 @@
   "options": [
     {
       "text": "此模型可以將[掠食者自動砲]替換成[雙聯雷射砲]",
-      "pts": "50pts",
+      "pts": "40pts",
       "sub": false
     },
     {
@@ -94,12 +94,12 @@
     },
     {
       "text": "重型爆彈槍",
-      "pts": "200pts",
+      "pts": "250pts",
       "sub": true
     },
     {
       "text": "雷射砲",
-      "pts": "450pts",
+      "pts": "400pts",
       "sub": true
     }
   ],

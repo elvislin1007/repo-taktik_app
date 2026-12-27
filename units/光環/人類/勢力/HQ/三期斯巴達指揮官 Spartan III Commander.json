@@ -78,22 +78,22 @@
     },
     {
       "text": "[支援武器]列表中的任何裝備(只能替換一個)",
-      "pts": "100pts",
+      "pts": "95pts",
       "sub": false
     },
     {
       "text": "[重型武器]列表中的任何裝備(只能替換一個)",
-      "pts": "200pts",
+      "pts": "135pts",
       "sub": false
     },
     {
       "text": "能量劍",
-      "pts": "100pts",
+      "pts": "80pts",
       "sub": false
     },
     {
       "text": "重力錘",
-      "pts": "150pts",
+      "pts": "205pts",
       "sub": false
     },
     {
@@ -108,7 +108,7 @@
     },
     {
       "text": "此模型可選擇一個[特殊裝備]列表中的任何裝備：",
-      "pts": "100pts",
+      "pts": "50pts",
       "sub": false
     }
   ],
