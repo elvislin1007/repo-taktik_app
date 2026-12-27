@@ -102,7 +102,7 @@
     '維修': { ind: 15, troop: 3 }, '醫療': { ind: 15, troop: 3 },
     '法術': { ind: 15, troop: 3 },                                         // 法術等級：每級；法術(X)、靈能者(LvX) 都算（會的法術每個也是這個數，照資料卡的法術表自動數）
     '抗性': { small: 0.1, big: 0.2 },                                      // 小抗性／大抗性 每級（本體加乘）
-    '反-': { k: 5 },                                                       // 武器基數 + k × (7 − X)
+    '剋星': { k: 5 },                                                       // 武器基數 + k × (7 − X)
     'HE': { k: 0.5 }, 'HEAT': { k: 0.5 }, 'APHE': { k: 0.5 },                                  // 爆炸分數的權重：直擊 ＋ 爆炸 × k
   };
   let EXTRA = JSON.parse(JSON.stringify(EXTRA_DEF));
@@ -533,8 +533,8 @@
         const m = kind === '1+n' ? 1 + k * x : k * x;
         mod *= m; modP.push(`${tok} ×${r2(m)}`); return;
       }
-      const anti = r.name.match(/^反-/);
-      if (anti && r.arg != null) { const x = solveX(r.arg, '7-'); const ka = ex('反-', 'k'); baseAdd += ka * x; baseP.push(`${tok} +${ka}×${x}`); return; }
+      const anti = r.name.match(/剋星$/);
+      if (anti && r.arg != null) { const x = solveX(r.arg, '7-'); const ka = ex('剋星', 'k'); baseAdd += ka * x; baseP.push(`${tok} +${ka}×${x}`); return; }
       warn.push(`${name}：武器特規「${tok}」資料庫查不到，這次沒算`);
     });
     if (type === 'shield') addP.push('盾牌（類型） +0');
@@ -559,16 +559,17 @@
       const direct = ((base || 0) + baseAdd) * dmg(dPair[0]) * rngM * (1 + add) * asM * rlM * mod;
       lines.push(`(${base} + ${baseAdd}) × ${r2(dmg(dPair[0]))} × ${r2(rngM)} × ${r2(1 + add)} × ${r2(asM)} × ${rlM} × ${r2(mod)}`);
       total = direct;
-      if (strPair.length > 1 && dPair.length > 1 && heRadius) {
-        const bBase = STR_BASE[strPair[1]];
+      // 只寫一個 STR／D 值：直擊和近炸都用該數值（使用者 2026-12-27）
+      if (strPair.length && heRadius) {
+        const bStr = strPair.length > 1 ? strPair[1] : strPair[0];
+        const bD = dPair.length > 1 ? dPair[1] : dPair[0];
+        const bBase = STR_BASE[bStr];
         const bAdd = add - directAdd.v;
-        const blast = ((bBase || 0) + baseAdd) * dmg(dPair[1]) * rngM * (1 + bAdd) * heRadius * asM * rlM * mod;
+        const blast = ((bBase || 0) + baseAdd) * dmg(bD) * rngM * (1 + bAdd) * heRadius * asM * rlM * mod;
         const kb = ex(heKind, 'k');
-        lines.push(`爆炸 (${bBase} + ${baseAdd}) × ${r2(dmg(dPair[1]))} × ${r2(rngM)} × ${r2(1 + bAdd)} × ${heRadius}" × ${r2(asM)} × ${rlM} × ${r2(mod)} = ${r2(blast)}，×${kb}`);
+        lines.push(`爆炸 (${bBase} + ${baseAdd}) × ${r2(dmg(bD))} × ${r2(rngM)} × ${r2(1 + bAdd)} × ${heRadius}" × ${r2(asM)} × ${rlM} × ${r2(mod)} = ${r2(blast)}，×${kb}`);
         total = direct + blast * kb;
-      } else if (heRadius && strPair.length < 2) warn.push(`${name}：有 ${heKind} ${heRadius}" 但 STR 只寫一個值（要寫成 直擊/爆炸，例 8/7），爆炸部分沒算`);
-      else if (heRadius && dPair.length < 2) warn.push(`${name}：有 ${heKind} ${heRadius}" 但 D 只寫一個值（要寫成 直擊/爆炸，例 2/1），爆炸部分沒算`);
-      else if (strPair.length > 1) warn.push(`${name}：STR 有兩個值但沒有 HE／HEAT／APHE 半徑`);
+      } else if (strPair.length > 1) warn.push(`${name}：STR 有兩個值但沒有 HE／HEAT／APHE 半徑`);
       out.steps.push({ label: `武器：${name}${type === 'grenade' ? '（手榴彈）' : ''}`, calc: `RNG ${rngV}、STR ${w.STR}、D ${w.D}、AS ${asTxt}、${rlTxt}；規則 ${addP.join('、') || '無'}${baseP.length ? '；基數加值 ' + baseP.join('、') : ''}${modP.length ? '；修正 ' + modP.join('、') : ''}`, value: '' });
     } else {
       const strDash = isDash(w.STR);

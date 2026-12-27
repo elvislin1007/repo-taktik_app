@@ -78,7 +78,7 @@
       "sub": true
     },
     {
-      "text": "奈拉辛之怒Fury of the Nerazim：此模型射擊已啟動過的敵方單位時，能重擲任意造傷及損傷表。",
+      "text": "奈拉辛之怒Fury of the Nerazim：此模型射擊已啟動過的敵方單位時，獲得[撕碎]，並能重擲損傷表。",
       "pts": "50pts",
       "sub": true
     }
