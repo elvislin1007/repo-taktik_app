@@ -210,6 +210,36 @@
       "AS": "-",
       "RL": "-",
       "rules": ""
+    },
+    {
+      "type": "melee",
+      "name": "動力劍Power Sword",
+      "rules": "能量力場",
+      "RNG": "CC1",
+      "STR": "+6",
+      "D": "1",
+      "AS": "+0",
+      "RL": "-"
+    },
+    {
+      "type": "melee",
+      "name": "動力斧Power Axe",
+      "rules": "能量力場、後攻(1)",
+      "RNG": "CC1",
+      "STR": "+7",
+      "D": "1",
+      "AS": "+0",
+      "RL": "-"
+    },
+    {
+      "type": "melee",
+      "name": "動力錘Power Maul",
+      "rules": "能量力場、後攻(1)",
+      "RNG": "CC1",
+      "STR": "+6",
+      "D": "2",
+      "AS": "+0",
+      "RL": "-"
     }
   ],
   "options": [
@@ -304,8 +334,18 @@
       "sub": true
     },
     {
-      "text": "動力武器",
+      "text": "動力劍",
+      "pts": "55pts",
+      "sub": true
+    },
+    {
+      "text": "動力斧",
       "pts": "65pts",
+      "sub": true
+    },
+    {
+      "text": "動力錘",
+      "pts": "60pts",
       "sub": true
     },
     {

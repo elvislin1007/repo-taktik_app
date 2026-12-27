@@ -339,6 +339,36 @@
       "AS": "-",
       "RL": "-",
       "text": "裝備者6”內視為一個DEF15/HP6的[能量屏障]。 「255」"
+    },
+    {
+      "type": "melee",
+      "name": "精工動力劍MC. Power Sword",
+      "rules": "能量力場",
+      "RNG": "CC1",
+      "STR": "+6",
+      "D": "2",
+      "AS": "+0",
+      "RL": "-"
+    },
+    {
+      "type": "melee",
+      "name": "精工動力斧MC. Power Axe",
+      "rules": "能量力場、後攻(1)",
+      "RNG": "CC1",
+      "STR": "+7",
+      "D": "2",
+      "AS": "+0",
+      "RL": "-"
+    },
+    {
+      "type": "melee",
+      "name": "精工動力槌MC. Power Maul",
+      "rules": "能量力場、後攻(1)",
+      "RNG": "CC1",
+      "STR": "+6",
+      "D": "3",
+      "AS": "+0",
+      "RL": "-"
     }
   ],
   "options": [
@@ -413,8 +443,18 @@
       "sub": true
     },
     {
-      "text": "精工動力武器",
+      "text": "精工動力劍",
+      "pts": "每個-95pts",
+      "sub": true
+    },
+    {
+      "text": "精工動力斧",
       "pts": "每個-85pts",
+      "sub": true
+    },
+    {
+      "text": "精工動力槌",
+      "pts": "每個-95pts",
       "sub": true
     },
     {

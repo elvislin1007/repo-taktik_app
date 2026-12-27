@@ -1058,7 +1058,8 @@
   // ---------- 選項加價（使用者 2026-12-27）：一律照神族升級的算法自己算，不管欄位裡填什麼 ----------
   // 替換＝新武器分數 − 被換掉的武器分數；加裝＝那把武器的分數；能力值、特規升級＝一個模型的分數差。
   // 算不出來的（效果有條件、武器沒數值）回傳 null，保留原本寫的
-  const OPT_GENERIC = { '動力武器': ['動力劍', '動力斧', '動力錘'], '精工動力武器': ['精工動力劍', '精工動力斧', '精工動力槌'], '查納巴爾武器': ['查納巴爾軍刀', '查納巴爾長柄刀', '查納巴爾長柄斧'], '一雙閃電爪': ['閃電爪×2'] };
+  // 統稱以劍為基準（使用者 2026-12-27）
+  const OPT_GENERIC = { '動力武器': '動力劍', '精工動力武器': '精工動力劍', '查納巴爾武器': '查納巴爾軍刀', '一雙閃電爪': '閃電爪×2' };
   const to5 = (x) => { const v = Math.sign(x) * Math.floor(Math.abs(x) / 5 + 0.5) * 5; return v || (Math.abs(x) >= 0.5 ? Math.sign(x) * 5 : 0); };
   function autoOptions(card, lib) {
     const opts = card.options || [];
@@ -1078,7 +1079,7 @@
     const itemScore = (raw) => {
       const nm0 = clean(raw).replace(/\s+/g, '');
       if (!nm0) return null;
-      if (OPT_GENERIC[nm0]) { const v = OPT_GENERIC[nm0].map(itemScore).filter((x) => x != null); return v.length ? Math.max(...v) : null; }
+      if (OPT_GENERIC[nm0]) return itemScore(OPT_GENERIC[nm0]);
       let w = look(nm0), n = 1, tags = [];
       if (!w) {
         const m = nm0.match(/^(.*?)(?:\(([^()]*)\))?(?:×(\d+))?$/);

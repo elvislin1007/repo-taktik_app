@@ -221,6 +221,66 @@
       "D": "1",
       "AS": "+0",
       "RL": "-"
+    },
+    {
+      "type": "melee",
+      "name": "查納巴爾軍刀Charnabal Sabre",
+      "rules": "✶穿甲(4)、先攻(1)",
+      "RNG": "CC1",
+      "STR": "+3",
+      "D": "1",
+      "AS": "+0",
+      "RL": "-"
+    },
+    {
+      "type": "melee",
+      "name": "查納巴爾長柄刀Charnabal glaive",
+      "rules": "✶穿甲(3)、先攻(2)、雙手",
+      "RNG": "CC2",
+      "STR": "+4",
+      "D": "1",
+      "AS": "+0",
+      "RL": "-"
+    },
+    {
+      "type": "melee",
+      "name": "查納巴爾長柄斧Charnabal tabar",
+      "rules": "✶穿甲(3)、先攻(1)",
+      "RNG": "CC2",
+      "STR": "+5",
+      "D": "1",
+      "AS": "+0",
+      "RL": "-"
+    },
+    {
+      "type": "melee",
+      "name": "動力劍Power Sword",
+      "rules": "能量力場",
+      "RNG": "CC1",
+      "STR": "+6",
+      "D": "1",
+      "AS": "+0",
+      "RL": "-"
+    },
+    {
+      "type": "melee",
+      "name": "動力斧Power Axe",
+      "rules": "能量力場、後攻(1)",
+      "RNG": "CC1",
+      "STR": "+7",
+      "D": "1",
+      "AS": "+0",
+      "RL": "-"
+    },
+    {
+      "type": "melee",
+      "name": "動力錘Power Maul",
+      "rules": "能量力場、後攻(1)",
+      "RNG": "CC1",
+      "STR": "+6",
+      "D": "2",
+      "AS": "+0",
+      "RL": "-"
     }
   ],
   "options": [
@@ -250,13 +310,33 @@
       "sub": false
     },
     {
-      "text": "查納巴爾武器",
+      "text": "查納巴爾軍刀",
+      "pts": "每個15pts",
+      "sub": true
+    },
+    {
+      "text": "查納巴爾長柄刀",
+      "pts": "每個25pts",
+      "sub": true
+    },
+    {
+      "text": "查納巴爾長柄斧",
       "pts": "每個45pts",
       "sub": true
     },
     {
-      "text": "動力武器",
+      "text": "動力劍",
+      "pts": "每個55pts",
+      "sub": true
+    },
+    {
+      "text": "動力斧",
       "pts": "每個65pts",
+      "sub": true
+    },
+    {
+      "text": "動力錘",
+      "pts": "每個60pts",
       "sub": true
     },
     {
