@@ -44,13 +44,7 @@
       "RL": "-"
     }
   ],
-  "options": [
-    {
-      "text": "此單位可以最多增加2個屍體蟑螂",
-      "pts": "每個300pts",
-      "sub": false
-    }
-  ],
+  "options": [],
   "optionWeapons": [],
   "result": {
     "total": 90,

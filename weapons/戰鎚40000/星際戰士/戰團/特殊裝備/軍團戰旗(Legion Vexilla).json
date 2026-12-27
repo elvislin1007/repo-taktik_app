@@ -1,7 +1,7 @@
 {
   "type": "equipment",
   "name": "軍團戰旗(Legion Vexilla)",
-  "text": "每次啟動自動移除1PIN、近戰結算時得pts+1。 「50」",
+  "text": "每次啟動自動移除1PIN、近戰得分+1。 「50」",
   "series": "戰鎚40000",
   "faction": "星際戰士",
   "subfaction": "戰團",

@@ -11,7 +11,7 @@
     {
       "icon": "mode",
       "name": "射擊Range",
-      "rules": "爆彈、速射",
+      "rules": "爆彈、突擊、撕碎",
       "RNG": "18",
       "STR": "9",
       "D": "2",
