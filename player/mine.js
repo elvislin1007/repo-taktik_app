@@ -242,6 +242,11 @@
     block('series', '通用規則', rs.filter((r) => !r.faction));
     block('faction', `陣營規則：${a.faction}`, rs.filter((r) => r.faction && !r.subfaction));
     block('sub', `子陣營規則：${a.subfaction}`, rs.filter((r) => r.subfaction));
+    const picked = A()._tactics(a);
+    if (picked.length) {
+      out.push({ key: 'tactics', title: '戰術', nodes: [el('div', { class: 'ar-tacs' }, picked.map((v) => AR.tacticCard(v.shown)))] });
+      return out;
+    }
     const tacs = rs.filter((r) => (r.tactics || []).length).flatMap((r) => [el(Tag, { class: 'af-src' }, AR.label(r)), el('div', { class: 'ar-tacs' }, r.tactics.map(AR.tacticCard))]);
     if (tacs.length) out.push({ key: 'tactics', title: '戰術', nodes: tacs });
     return out;
@@ -282,6 +287,8 @@
     const cards = el('div', { class: 'pr-cards' }, el('h2', null, '單位'));
     sorted(a).forEach((e) => { const u = Ar._unitOf(e.path); if (u) cards.append(cardFrame(e, u, true)); });
     root.append(cards);
+    const picked = A()._tactics(a);
+    if (!detailed && picked.length) root.append(el('div', { class: 'pr-rules pr-sec-tactics' }, el('h2', null, '戰術'), el('div', { class: 'ar-tacs' }, picked.map((v) => window.TaktikRules.tacticCard(v.shown)))));
     if (!detailed) return;
     const secs = ruleSections(a, 'h3').map((x) => el('div', { class: 'pr-rules pr-sec-' + x.key }, el('h2', null, x.title), ...x.nodes));
     root.append(...secs);

@@ -153,6 +153,7 @@
       const n = modelCount(e, u);
       optsOf(u).forEach((o) => { const v = (e.sel || {})[o.i] || 0; if (o.perModel && v && v !== n) out.push(`「${u.name}」的「${optName(o.text)}」選了 ${v} 個模型，單位有 ${n} 個模型，數量要一樣`); });
     });
+    out.push(...tacChecks(a));
     return out;
   }
   const touch = (a) => { a.updatedAt = Date.now(); save(); };
@@ -223,7 +224,7 @@
     if (a.series) row.append(sel('陣營', 'faction', L.factionList(a.series), '選擇陣營'));
     if (a.faction) { const subs = L.subs(a.series, a.faction); if (subs.length) row.append(sel('子陣營', 'subfaction', subs, '不選')); }
     const kids = [row];
-    const secs = a.faction && window.TaktikMine ? window.TaktikMine.ruleSections(a, 'h5') : [];
+    const secs = a.faction && window.TaktikMine ? window.TaktikMine.ruleSections(a, 'h5').filter((x) => x.key !== 'tactics') : [];
     if (secs.length) {
       secs.forEach((x) => kids.push(el('details', { class: 'af-rules' }, el('summary', null, x.title), el('div', { class: 'af-rule' }, ...x.nodes))));
     } else if (!a.faction) kids.push(el('p', { class: 'af-hint' }, '先選系列和陣營，加入單位時就只列這個陣營的單位。'));
@@ -252,6 +253,7 @@
         el('button', { type: 'button', class: 'cat-add', 'aria-label': `加入${c}單位`, onclick: () => openPicker(c) }, '＋')));
       list.forEach((e) => body.append(entryView(e)));
     });
+    body.append(...tacticSection(a));
   }
   function entryView(e) {
     const u = unitOf(e.path);
@@ -378,6 +380,135 @@
   }
   $('army-limits-reset').addEventListener('click', () => { if (!cur) return; cur.limits = {}; touch(cur); renderLimits(); drawArmy(); });
 
+  // ---------- 戰術技能：每份軍表可以放「指揮官領導等級＋3」個 ----------
+  // a.tactics = [{ rule: 規則 id, name: 戰術名稱, borrow: { rule, name } }]
+  const TAC_EXTRA = 3;
+  // 借用別的子陣營戰術的戰術（達拉姆「盟約之力」）：挑一個其他子陣營的戰術，子陣營關鍵字換成自己的
+  const BORROW = [{ series: '星海爭霸', faction: '神族', subfaction: '達拉姆', name: '盟約之力' }];
+  const ruleItems = () => (window.TaktikRules ? window.TaktikRules.items() : []);
+  const isBorrow = (r, t) => BORROW.some((b) => r.series === b.series && r.faction === b.faction && r.subfaction === b.subfaction && t.name.startsWith(b.name));
+  const tacOf = (ref) => {
+    const rule = ref && ruleItems().find((r) => r.id === ref.rule);
+    const tactic = rule && (rule.tactics || []).find((t) => t.name === ref.name);
+    return tactic ? { rule, tactic } : null;
+  };
+  function leaderLevel(a) {
+    const c = commanderOf(a);
+    const u = c && unitOf(c.path);
+    if (!u) return null;
+    const lv = CARD.normalize(u.data).profiles.flatMap((p) => [...String(p.keywords || '').matchAll(/領導\s*[(（]\s*(?:Lv\s*)?(\d+)/gi)].map((m) => parseInt(m[1], 10)));
+    return Math.max(0, ...lv);
+  }
+  const tacLimit = (a) => { const lv = leaderLevel(a); return lv == null ? null : lv + TAC_EXTRA; };
+  // 跟加入單位同一套篩選：通用＋這個系列／陣營；選了子陣營就不列其他子陣營的，沒選就全列
+  const tacAllowed = (r, a) => (!r.series || r.series === a.series) && (!r.faction || r.faction === a.faction) && (!r.subfaction || !a.subfaction || r.subfaction === a.subfaction);
+  const tacRank = (r) => (r.subfaction ? 0 : r.faction ? 1 : 2);
+  const tacRules = (a) => (a.faction ? ruleItems().filter((r) => (r.tactics || []).length && tacAllowed(r, a)).sort((x, y) => tacRank(x) - tacRank(y) || x.subfaction.localeCompare(y.subfaction, 'zh-Hant')) : []);
+  const borrowRules = (r) => ruleItems().filter((x) => x.series === r.series && x.faction === r.faction && x.subfaction && x.subfaction !== r.subfaction && (x.tactics || []).length);
+  // 軍表裡的一個戰術 → 實際內容（借用的換好關鍵字）
+  function tacView(ref) {
+    const hit = tacOf(ref);
+    if (!hit) return null;
+    const borrow = isBorrow(hit.rule, hit.tactic);
+    const src = borrow ? tacOf(ref.borrow) : null;
+    if (!src) return { ...hit, borrow, src: null, shown: hit.tactic };
+    const swap = (s) => String(s || '').split(`[${src.rule.subfaction}]`).join(`[${hit.rule.subfaction}]`);
+    return { ...hit, borrow, src, shown: { ...src.tactic, timing: swap(src.tactic.timing), effect: swap(src.tactic.effect) } };
+  }
+  const tacFrom = (r) => r.subfaction || r.faction || '通用';
+  function tacChecks(a) {
+    const list = a.tactics || [];
+    if (!list.length) return [];
+    const out = [];
+    const max = tacLimit(a);
+    if (max == null) out.push('放了戰術技能，要先有指揮官');
+    else if (list.length > max) out.push(`戰術技能最多 ${max} 個（指揮官領導等級 ${max - TAC_EXTRA}＋${TAC_EXTRA}，目前 ${list.length}）`);
+    if (!ruleItems().length) return out;
+    list.forEach((ref) => {
+      const v = tacView(ref);
+      if (!v) out.push(`找不到戰術「${ref.name}」（可能改名或刪除了）`);
+      else if (!tacAllowed(v.rule, a) || (v.rule.subfaction && !a.subfaction)) out.push(`戰術「${optNameTac(ref.name)}」是${tacFrom(v.rule)}專用，${v.rule.subfaction && !a.subfaction ? `子陣營要選${v.rule.subfaction}` : '這份軍表不能使用'}`);
+      else if (v.borrow && !v.src) out.push(`「${optNameTac(ref.name)}」要選一個其他子陣營的戰術`);
+    });
+    return out;
+  }
+  const optNameTac = (s) => text(s).replace(/[A-Za-z].*$/, '').trim() || text(s);
+  function borrowSelect(a, ref, rule, redraw) {
+    const val = (r, n) => `${r}\u0001${n}`;
+    const curV = ref.borrow ? val(ref.borrow.rule, ref.borrow.name) : '';
+    return el('label', { class: 'tac-borrow' }, el('span', null, '選擇戰術'),
+      el('select', { 'aria-label': '選擇其他子陣營的戰術', onchange: (ev) => {
+        const [r, n] = ev.target.value.split('\u0001');
+        if (n) ref.borrow = { rule: r, name: n }; else delete ref.borrow;
+        touch(a); redraw();
+      } }, el('option', { value: '' }, '請選擇'),
+      ...borrowRules(rule).map((r) => el('optgroup', { label: r.subfaction }, r.tactics.map((t) => el('option', { value: val(r.id, t.name), selected: curV === val(r.id, t.name) ? true : null }, `${t.name}${t.tp ? `（${t.tp}TP）` : ''}`))))));
+  }
+  function tacticSection(a) {
+    const list = a.tactics || [];
+    const max = tacLimit(a);
+    const AR = window.TaktikRules;
+    const nodes = [el('div', { class: 'army-cat army-tac-cat' + (list.length ? '' : ' empty-cat') },
+      el('h3', null, '戰術技能', el('span', { class: 'cat-n' + (max != null && list.length > max ? ' over' : '') }, `（${list.length}${max != null ? `/${max}` : ''}）`)),
+      el('button', { type: 'button', class: 'cat-add', 'aria-label': '加入戰術技能', onclick: openTactics }, '＋'))];
+    if (max == null) nodes.push(el('p', { class: 'af-hint' }, `先加入指揮官，可放的數量＝指揮官領導等級＋${TAC_EXTRA}。`));
+    list.forEach((ref) => {
+      const v = tacView(ref);
+      const key = 'tac:' + ref.rule + ref.name;
+      const isOpen = open.has(key) || !!(v && v.borrow && !v.src);
+      const drop = el('button', { type: 'button', class: 'danger', onclick: () => { a.tactics = a.tactics.filter((x) => x !== ref); open.delete(key); touch(a); drawArmy(); } }, '移除');
+      const box = el('div', { class: 'army-entry' + (v ? '' : ' missing') }, el('div', { class: 'ae-head' },
+        el('button', { type: 'button', class: 'ae-toggle', 'aria-expanded': String(isOpen), onclick: () => { if (open.has(key)) open.delete(key); else open.add(key); drawArmy(); } },
+          el('span', { class: 'ae-name' }, v ? v.shown.name : ref.name),
+          el('span', { class: 'ae-sum' }, !v ? (ruleItems().length ? '找不到這個戰術' : '讀取中…') : v.borrow ? `${optNameTac(v.tactic.name)}${v.src ? `：${v.src.rule.subfaction}` : '：還沒選戰術'}` : tacFrom(v.rule))),
+        el('span', { class: 'ae-pts' }, v && v.shown.tp ? v.shown.tp : '—', el('small', null, 'TP'))));
+      if (isOpen || !v) box.append(el('div', { class: 'ae-edit' }, v && v.borrow ? borrowSelect(a, ref, v.rule, drawArmy) : null, v ? AR.tacticCard(v.shown) : null, el('div', { class: 'ae-actions' }, drop)));
+      nodes.push(box);
+    });
+    return nodes;
+  }
+  function openTactics() {
+    $('tac-wrap').hidden = false;
+    document.body.classList.add('kw-open');
+    $('tac-msg').textContent = '';
+    drawTactics();
+  }
+  function closeTactics() { $('tac-wrap').hidden = true; document.body.classList.remove('kw-open'); drawArmy(); }
+  function drawTactics() {
+    const a = cur;
+    const list = a.tactics || [];
+    const max = tacLimit(a);
+    const full = max != null && list.length >= max;
+    $('tac-crumbs').textContent = a.faction ? `${a.series} › ${a.faction}${a.subfaction ? `（${a.subfaction}）` : ''}` : '';
+    $('tac-total').textContent = max == null ? `已選 ${list.length} 個（還沒有指揮官）` : `已選 ${list.length} / ${max}（領導等級 ${max - TAC_EXTRA}＋${TAC_EXTRA}）`;
+    $('tac-total').classList.toggle('over', max != null && list.length > max);
+    const body = $('tac-body');
+    if (!a.faction) { body.replaceChildren(el('p', { class: 'empty' }, '先選系列和陣營，才會列出可以用的戰術技能。')); return; }
+    const q = $('tac-q').value.toLowerCase().split(/\s+/).filter(Boolean);
+    const kids = [];
+    tacRules(a).forEach((r) => {
+      const hits = r.tactics.filter((t) => { const h = [t.name, t.timing, t.effect].join('\n').toLowerCase(); return q.every((w) => h.includes(w)); });
+      if (!hits.length) return;
+      kids.push(el('h4', { class: 'tac-group' }, window.TaktikRules.label(r)));
+      hits.forEach((t) => {
+        const ref = list.find((x) => x.rule === r.id && x.name === t.name);
+        kids.push(el('div', { class: 'tac-pick' + (ref ? ' on' : '') }, window.TaktikRules.tacticCard(t),
+          ref && isBorrow(r, t) ? borrowSelect(a, ref, r, drawTactics) : null,
+          el('button', { type: 'button', class: ref ? 'on' : 'primary', disabled: !ref && full ? true : null, 'aria-pressed': String(!!ref), onclick: () => {
+            if (ref) a.tactics = a.tactics.filter((x) => x !== ref); else a.tactics = [...list, { rule: r.id, name: t.name }];
+            touch(a);
+            $('tac-msg').textContent = `${ref ? '已移除' : '已加入'}：${optNameTac(t.name)}`;
+            drawTactics();
+          } }, ref ? '✓ 已加入（點一下移除）' : full ? '已達上限' : '＋ 加入')));
+      });
+    });
+    body.replaceChildren(...(kids.length ? kids : [el('p', { class: 'empty' }, ruleItems().length ? '找不到符合的戰術技能' : '讀取中…')]));
+  }
+  $('tac-done').addEventListener('click', closeTactics);
+  $('tac-scrim').addEventListener('click', closeTactics);
+  $('tac-q').addEventListener('input', drawTactics);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('tac-wrap').hidden && $('kw-sheet-wrap').hidden) closeTactics(); });
+
   // ---------- 加入單位（從資料庫挑） ----------
   // 一層層點：系列 › 陣營 › 子陣營（跟單位圖鑑的選單一樣），到子陣營才列出單位；有輸入搜尋時直接列出目前範圍內符合的單位
   let pickPath = [];
@@ -476,5 +607,6 @@
     get armies() { return armies; },
     count: () => armies.length,
     _spellInfo: spellInfo, _chosenSpells: chosenSpells, _pts: armyPts, _checks: checks, _opts: optsOf, _entryPts: entryPts, _unitOf: unitOf, _summary: summary, _commander: commanderOf, _subOf: subOf, _whereOf: whereOf, _subTag: subTag, _rules: armyRules,
+    _tactics: (a) => (a.tactics || []).map(tacView).filter(Boolean),
   };
 })();

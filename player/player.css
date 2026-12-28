@@ -430,3 +430,15 @@ h3.mine-cat { font-size: 14px; margin: 14px 0 6px; }
 .ae-spells .ae-sp-head.over { color: #b00020; }
 .ae-spells .ae-sp-school { font-size: 12px; color: var(--muted); margin: 6px 0 2px; }
 .ae-spells .ae-sp-fixed { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+
+/* 組軍表：戰術技能 */
+.tac-group { margin: 14px 2px 8px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 3px; }
+.tac-pick { margin-bottom: 16px; display: grid; gap: 6px; }
+.tac-pick > button { min-height: 44px; }
+.tac-pick > button.on { border: 1px solid var(--accent); border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.tac-pick > button:disabled { opacity: .45; cursor: default; }
+.tac-borrow { display: grid; gap: 4px; margin: 4px 0 10px; font-size: 14px; font-weight: 700; }
+.tac-borrow select { width: 100%; min-width: 0; min-height: 44px; font-size: 16px; border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; background: var(--surface); color: var(--fg); }
+#tac-msg { color: var(--ok); }
+#tac-total.over, .cat-n.over { color: var(--err); }
+#army-body .ar-tac { margin-bottom: 8px; }

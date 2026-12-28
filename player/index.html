@@ -252,6 +252,23 @@
   </section>
 </div>
 
+<!-- 組軍表：加入戰術技能 -->
+<div class="kw-sheet-wrap pick-wrap" id="tac-wrap" hidden>
+  <div class="kw-scrim" id="tac-scrim"></div>
+  <section class="kw-sheet pick-sheet" role="dialog" aria-modal="true" aria-labelledby="tac-title">
+    <div class="pick-head">
+      <h3 id="tac-title">加入戰術技能</h3>
+      <button type="button" class="primary" id="tac-done">完成</button>
+    </div>
+    <div class="pick-tools">
+      <input id="tac-q" type="search" placeholder="搜尋戰術名稱、時機、效果…" autocomplete="off" aria-label="搜尋戰術技能">
+    </div>
+    <div class="pick-crumbs" id="tac-crumbs"></div>
+    <p class="pick-status"><span id="tac-total"></span>　<span id="tac-msg" role="status"></span></p>
+    <div class="pick-body" id="tac-body"></div>
+  </section>
+</div>
+
 <!-- 匯出 PDF 用的列印內容（平常隱藏） -->
 <div id="print-root" class="print-root" aria-hidden="true"></div>
 

@@ -675,7 +675,7 @@
     if (!window.TaktikRules) return;
     const v = parseHash().view;
     if (v === 'rules' || v === 'rule' || v === 'browse') route();
-    window.TaktikRules.load().then(() => { renderHome(); const v2 = parseHash().view; if (v2 === 'rules' || v2 === 'rule' || v2 === 'unit' || v2 === 'browse') route(); reMine(); });
+    window.TaktikRules.load().then(() => { renderHome(); const v2 = parseHash().view; if (v2 === 'rules' || v2 === 'rule' || v2 === 'unit' || v2 === 'browse' || v2 === 'army' || v2 === 'armies') route(); reMine(); });
   });
   window.addEventListener('load', () => { const v = parseHash().view; if (v === 'army' || v === 'armies' || v === 'mine' || v === 'mineview') { $('screen-mineview').dataset.id = ''; route(); } renderHome(); });
 })();
