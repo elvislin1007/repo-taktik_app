@@ -1,6 +1,6 @@
 // 組軍表（玩家端）：軍表存在這台裝置（localStorage），可以有很多份。
 // 單位不限系列／陣營；每個單位可以調人數（OPTIONS 的「最多增加N個…每個Xpts」）和勾選選項（分數自動加總）。
-// 規則檢查：分數上限、類別數量上下限（預設不限）、同一個「人物(獨特)」只能一個。
+// 規則檢查：分數上限、類別數量上下限（預設不限）、分隊編制、同一個「人物(獨特)」只能一個。
 // 匯出：簡易版／詳細版（mine.js），開啟列印畫面用瀏覽器的「儲存為 PDF」。
 (function () {
   'use strict';
@@ -81,8 +81,9 @@
   const freeRule = (a, u) => (a && u ? FREE_UNITS.find((r) => r.series === a.series && r.faction === a.faction && r.subfaction === a.subfaction && u.segs[0] === r.series && u.segs[1] === r.faction && u.name.startsWith(r.unit)) : null);
   const isFree = (e, a) => {
     const ar = a || armies.find((x) => x.entries.includes(e));
+    if (ar && (detOf(e, ar) || {}).role === 'ally') return false;
     const r = freeRule(ar, unitOf(e.path));
-    return !!r && ar.entries.find((x) => freeRule(ar, unitOf(x.path)) === r) === e;
+    return !!r && ar.entries.find((x) => (detOf(x, ar) || {}).role !== 'ally' && freeRule(ar, unitOf(x.path)) === r) === e;
   };
   // 通用子陣營（政權、戰團、蟲群…）是代號：軍表選了實際子陣營，單位就算那個子陣營
   function subOf(u, a) {
@@ -113,17 +114,116 @@
   const armyPts = (a) => a.entries.reduce((s, e) => s + (entryPts(e) || 0), 0);
   const isUnique = (u) => u && CARD.normalize(u.data).profiles.some((p) => /人物\s*[(（]\s*獨特/.test(p.keywords || ''));
 
-  // 指揮官：軍表裡選一個 HQ 當指揮官（只有 1 個 HQ 就是它）；只有指揮官的 (Cmd.) 能力有效
-  const isHQ = (u) => !!u && u.category === 'HQ';
+  // ---------- 分隊（9 版的五種＋旅級；HH2.0 的主力／聯軍架構，使用者 2026-12-30） ----------
+  // a.dets = [{ id, role: main|extra|ally, type, faction, subfaction }]；單位的 e.det＝分隊 id（沒寫就算主力）；沒有 dets＝不使用分隊
+  const DET_TYPES = {
+    patrol: { name: '巡邏分隊', slots: { HQ: [1, 2], 戰線: [1, 3], 菁英: [0, 2], 快攻: [0, 2], 重型: [0, 2], 飛行器: [0, 2] } },
+    battalion: { name: '營級分隊', slots: { HQ: [2, 3], 戰線: [3, 6], 菁英: [0, 6], 快攻: [0, 3], 重型: [0, 3], 飛行器: [0, 2] } },
+    brigade: { name: '旅級分隊', slots: { HQ: [3, 5], 戰線: [6, 12], 菁英: [3, 8], 快攻: [3, 5], 重型: [3, 5], 飛行器: [0, 2] } },
+    vanguard: { name: '先鋒分隊', slots: { HQ: [1, 2], 戰線: [0, 3], 菁英: [3, 6], 快攻: [0, 2], 重型: [0, 2], 飛行器: [0, 2] } },
+    spearhead: { name: '矛頭分隊', slots: { HQ: [1, 2], 戰線: [0, 3], 菁英: [0, 2], 快攻: [0, 2], 重型: [3, 6], 飛行器: [0, 2] } },
+    outrider: { name: '先驅分隊', slots: { HQ: [1, 2], 戰線: [0, 3], 菁英: [0, 2], 快攻: [3, 6], 重型: [0, 2], 飛行器: [0, 2] } },
+  };
+  const ALLY_SLOTS = { HQ: [1, 1], 戰線: [1, 4], 菁英: [0, 2], 快攻: [0, 1], 重型: [0, 1] };
+  const DET_ROLE = { main: '主力', extra: '附加', ally: '聯軍' };
+  const detsOf = (a) => (a && Array.isArray(a.dets) ? a.dets : []);
+  const mainDet = (a) => detsOf(a).find((d) => d.role === 'main') || detsOf(a)[0] || null;
+  const detOf = (e, a) => detsOf(a).find((d) => d.id === e.det) || mainDet(a);
+  const detName = (d) => (d.role === 'ally' ? '聯軍分隊' : `${DET_ROLE[d.role]}・${(DET_TYPES[d.type] || DET_TYPES.patrol).name}`);
+  const detSlots = (d) => (d.role === 'ally' ? ALLY_SLOTS : { ...(DET_TYPES[d.type] || DET_TYPES.patrol).slots, ...(d.role === 'main' ? { 領主級: [0, 1], 工事: [0, 2] } : {}) });
+  const detEntries = (d, a) => a.entries.filter((e) => detOf(e, a) === d);
+  const isInfantry = (u) => !!u && CARD.normalize(u.data).profiles.some((p) => String(p.keywords || '').split('、').map(text).includes('步兵'));
+  // 分隊上限：分數上限（沒填就用目前總分）每 2500 分 1 個，10000 以上 5 個
+  const detMax = (a) => { const p = a.cap || armyPts(a); return p > 10000 ? 5 : Math.max(1, Math.ceil(p / 2500)); };
+  // 這個分隊用的陣營：聯軍用自己的，其他跟軍表一樣
+  const detCtx = (d, a) => (d && d.role === 'ally' ? { series: a.series, faction: d.faction || '', subfaction: d.subfaction || '', ally: true } : a);
+  const ctxOf = (e, a) => (a ? detCtx(detOf(e, a), a) : a);
+  const slotLimit = (d, c, list, a) => (c === '召喚' ? [0, null] : c === '專用運輸' ? [0, detEntries(d, a).filter((e) => isInfantry(unitOf(e.path))).length] : detSlots(d)[c] || [0, 0]);
+  function detCats(d, a) {
+    const groups = {};
+    detEntries(d, a).forEach((e) => { const u = unitOf(e.path); const c = (u && u.category) || '未分類'; (groups[c] = groups[c] || []).push(e); });
+    const cats = [...new Set([...Object.keys(detSlots(d)), '專用運輸', '召喚', ...Object.keys(groups)])].sort((x, y) => P.catIndex(x) - P.catIndex(y));
+    return cats.map((c) => { const list = groups[c] || []; const [min, max] = slotLimit(d, c, list, a); return { c, list, min, max }; });
+  }
+  function detChecks(a) {
+    const ds = detsOf(a);
+    if (!ds.length) return [];
+    const out = [];
+    const max = detMax(a);
+    if (ds.length > max) out.push(`分隊最多 ${max} 個（${a.cap ? `分數上限 ${a.cap}` : `目前 ${fmt(armyPts(a))} 分`}，目前 ${ds.length} 個）`);
+    ds.forEach((d) => {
+      detCats(d, a).forEach(({ c, list, min, max: mx }) => {
+        const n = list.length;
+        if (n < min) out.push(`${detName(d)}：${c} 至少 ${min} 個（目前 ${n}）`);
+        if (mx != null && n > mx) out.push(`${detName(d)}：${mx ? `${c} 最多 ${mx} 個（目前 ${n}）` : c === '專用運輸' ? `每個步兵單位才能帶 1 個專用運輸（目前 ${n}）` : `不能放${c}`}`);
+      });
+      const k = detCtx(d, a);
+      if (!k.faction) { if (d.role === 'ally') out.push('聯軍分隊還沒選陣營'); } else {
+        const wrong = [...new Set(detEntries(d, a).map((e) => unitOf(e.path)).filter((u) => u && !(u.segs[0] === k.series && u.segs[1] === k.faction)).map((u) => u.name))];
+        wrong.forEach((n) => out.push(`${detName(d)}：「${n}」不是${k.faction}的單位`));
+      }
+      if (d.role === 'ally') {
+        if (d.faction && d.faction === a.faction && (d.subfaction || '') === (a.subfaction || '')) out.push('聯軍分隊要選不同的陣營或子陣營');
+        const pts = detEntries(d, a).reduce((s, e) => s + (entryPts(e) || 0), 0), lim = (a.cap || armyPts(a)) / 2;
+        if (pts > lim) out.push(`聯軍分隊最多 ${fmt(lim)} 分（總分的 50%，目前 ${fmt(pts)}）`);
+      }
+    });
+    return out;
+  }
+  function removeDet(d) {
+    const m = mainDet(cur);
+    cur.entries.forEach((e) => { if (e.det === d.id) { if (d === m) delete e.det; else e.det = m.id; } });
+    cur.dets = cur.dets.filter((x) => x !== d);
+    if (!cur.dets.length) { delete cur.dets; cur.entries.forEach((e) => { delete e.det; }); }
+    touch(cur); drawArmy();
+  }
+  function addDet(role) {
+    const d = { id: newId(), role, type: 'patrol' };
+    cur.dets = [...detsOf(cur), d];
+    touch(cur); drawArmy();
+  }
+  function detBar(a) {
+    const ds = detsOf(a);
+    const box = el('div', { class: 'det-bar' });
+    if (!ds.length) {
+      box.append(el('button', { type: 'button', onclick: () => addDet('main') }, '＋ 選擇主力分隊'), el('p', { class: 'af-hint' }, '使用分隊後，會照分隊編制檢查每個類別的單位數量。'));
+      return box;
+    }
+    const max = detMax(a), full = ds.length >= max;
+    box.append(el('div', { class: 'det-count' + (ds.length > max ? ' over' : '') }, `分隊 ${ds.length} / ${max}`),
+      el('button', { type: 'button', disabled: full ? true : null, onclick: () => addDet('extra') }, '＋ 附加分隊'),
+      el('button', { type: 'button', disabled: full || ds.some((d) => d.role === 'ally') ? true : null, onclick: () => addDet('ally') }, '＋ 聯軍分隊'));
+    return box;
+  }
+  function detHead(d, a) {
+    const L = LISTS();
+    const pick = (label, val, list, none, set) => el('select', { 'aria-label': label, onchange: (ev) => { set(ev.target.value); touch(a); drawArmy(); } },
+      none ? el('option', { value: '' }, none) : null, ...list.map(([v, t]) => el('option', { value: v, selected: v === val ? true : null }, t)));
+    const pts = detEntries(d, a).reduce((s, e) => s + (entryPts(e) || 0), 0);
+    const only = d.role === 'main' && detsOf(a).length > 1;
+    const row = el('div', { class: 'det-sel' });
+    if (d.role !== 'ally') row.append(pick('分隊種類', d.type, Object.entries(DET_TYPES).map(([k, t]) => [k, t.name]), null, (v) => { d.type = v; }));
+    else if (L && a.series) {
+      row.append(pick('聯軍陣營', d.faction || '', L.factionList(a.series).map((x) => [x, x]), '選擇陣營', (v) => { d.faction = v; d.subfaction = ''; }));
+      const subs = d.faction ? L.subs(a.series, d.faction) : [];
+      if (subs.length) row.append(pick('聯軍子陣營', d.subfaction || '', subs.map((x) => [x, x]), '不選子陣營', (v) => { d.subfaction = v; }));
+    } else row.append(el('span', { class: 'af-hint' }, '先選軍表的系列'));
+    if (!only) row.append(el('button', { type: 'button', class: 'danger', onclick: () => removeDet(d) }, d.role === 'main' ? '不使用分隊' : '移除'));
+    return el('div', { class: 'det-head' }, el('div', { class: 'det-title' }, el('h3', null, `${DET_ROLE[d.role]}分隊`), el('span', null, fmt(pts), el('small', null, ' pts'))), row);
+  }
+
+  // 指揮官：軍表裡選一個 HQ（或有領導的領主級）當指揮官（只有 1 個就是它）；只有指揮官的 (Cmd.) 能力有效；使用分隊時要在主力分隊
+  const isHQ = (u) => !!u && (u.category === 'HQ' || (u.category === '領主級' && CARD.normalize(u.data).profiles.some((p) => /領導\s*[(（]/.test(p.keywords || ''))));
+  const canCmd = (e, a) => isHQ(unitOf(e.path)) && (!detsOf(a).length || detOf(e, a) === mainDet(a));
   function commanderOf(a) {
-    const hqs = a.entries.filter((e) => isHQ(unitOf(e.path)));
+    const hqs = a.entries.filter((e) => canCmd(e, a));
     const c = hqs.find((e) => e.uid === a.commander);
     return c || (hqs.length === 1 ? hqs[0] : null);
   }
   function checks(a) {
     const out = [];
-    const hqN = a.entries.filter((e) => isHQ(unitOf(e.path))).length;
-    if (hqN > 1 && !commanderOf(a)) out.push(`有 ${hqN} 個 HQ，要選一個當指揮官`);
+    const hqN = a.entries.filter((e) => canCmd(e, a)).length;
+    if (hqN > 1 && !commanderOf(a)) out.push(`有 ${hqN} 個單位可以當指揮官，要選一個`);
     const total = armyPts(a);
     if (a.cap > 0 && total > a.cap) out.push(`總分 ${fmt(total)} 超過上限 ${a.cap}（多 ${fmt(total - a.cap)}）`);
     const cnt = {};
@@ -133,14 +233,15 @@
       if (l.min != null && n < l.min) out.push(`${c} 至少 ${l.min} 個（目前 ${n}）`);
       if (l.max != null && n > l.max) out.push(`${c} 最多 ${l.max} 個（目前 ${n}）`);
     });
+    out.push(...detChecks(a));
     const seen = {};
     a.entries.forEach((e) => { const u = unitOf(e.path); if (isUnique(u)) seen[u.name] = (seen[u.name] || 0) + 1; });
     Object.entries(seen).forEach(([n, k]) => { if (k > 1) out.push(`「${n}」是人物(獨特)，只能放 1 個（目前 ${k}）`); });
     a.entries.forEach((e) => { if (!unitOf(e.path)) out.push(`找不到「${e.name}」（資料庫裡可能改名或刪除了）`); });
     // 子陣營專屬單位混進別的子陣營（先加單位再換子陣營、舊軍表）
     const wrong = {};
-    a.entries.forEach((e) => { const u = unitOf(e.path); if (sameFaction(u, a) && ownSub(u) && ownSub(u) !== a.subfaction) wrong[u.name] = ownSub(u); });
-    Object.entries(wrong).forEach(([n, s]) => out.push(`「${n}」是${s}專屬單位，${a.subfaction ? `${a.subfaction}不能使用` : `子陣營要選${s}`}`));
+    a.entries.forEach((e) => { const u = unitOf(e.path), k = ctxOf(e, a); if (sameFaction(u, k) && ownSub(u) && ownSub(u) !== k.subfaction) wrong[u.name] = [ownSub(u), k.subfaction]; });
+    Object.entries(wrong).forEach(([n, [s, own]]) => out.push(`「${n}」是${s}專屬單位，${own ? `${own}不能使用` : `子陣營要選${s}`}`));
     // 每個模型的升級：選了就要整個單位都升級（數量＝單位人數）
     a.entries.forEach((e) => {
       const u = unitOf(e.path); if (!u) return;
@@ -206,7 +307,13 @@
   }
   // ---------- 陣營：系列 › 陣營 › 子陣營（軍表用的陣營規則；加單位時只列這個陣營） ----------
   const LISTS = () => (window.TaktikBrowse && window.TaktikBrowse.lists) || null;
-  const armyRules = (a) => (a.faction && window.TaktikRules ? window.TaktikRules.forUnit([a.series, a.faction, a.subfaction || '']) : []);
+  const armyRules = (a) => {
+    if (!a.faction || !window.TaktikRules) return [];
+    const base = window.TaktikRules.forUnit([a.series, a.faction, a.subfaction || '']);
+    const al = detsOf(a).find((d) => d.role === 'ally' && d.faction); // 聯軍只用自己的能力，不能用戰術
+    const more = al ? window.TaktikRules.forUnit([a.series, al.faction, al.subfaction || '']).filter((r) => r.faction && !base.some((x) => x.id === r.id)).map((r) => ({ ...r, tactics: [] })) : [];
+    return [...base, ...more];
+  };
   function renderFaction() {
     const box = $('army-faction');
     const a = cur, L = LISTS();
@@ -240,6 +347,21 @@
     warn.hidden = !probs.length;
     const body = $('army-body');
     body.replaceChildren();
+    body.append(detBar(a));
+    if (detsOf(a).length) {
+      detsOf(a).forEach((d) => {
+        body.append(detHead(d, a));
+        detCats(d, a).forEach(({ c, list, min, max }) => {
+          const bad = list.length < min || (max != null && list.length > max);
+          body.append(el('div', { class: 'army-cat' + (list.length ? '' : ' empty-cat') },
+            el('h3', null, c, el('span', { class: 'cat-n' + (bad ? ' over' : '') }, max == null ? `（${list.length}）` : `（${list.length}）　${min === max ? min : `${min}–${max}`} 個`)),
+            max === 0 && !list.length ? null : el('button', { type: 'button', class: 'cat-add', 'aria-label': `${detName(d)}加入${c}單位`, onclick: () => openPicker(c, d) }, '＋')));
+          list.forEach((e) => body.append(entryView(e)));
+        });
+      });
+      body.append(...tacticSection(a));
+      return;
+    }
     // 所有類別都列出來（照類別清單順序，同 New Recruit）；每個類別旁邊「＋」只挑那個類別的單位
     const groups = {};
     a.entries.forEach((e) => { const u = unitOf(e.path); const c = (u && u.category) || '未分類'; (groups[c] = groups[c] || []).push(e); });
@@ -261,7 +383,7 @@
     const isOpen = open.has(e.uid);
     const head = el('div', { class: 'ae-head' },
       el('button', { type: 'button', class: 'ae-toggle', 'aria-expanded': String(isOpen), onclick: () => { if (open.has(e.uid)) open.delete(e.uid); else open.add(e.uid); drawArmy(); } },
-        el('span', { class: 'ae-name' }, u ? u.name : e.name, u ? subTag(u, cur) : null), el('span', { class: 'ae-sum' }, summary(e, u))),
+        el('span', { class: 'ae-name' }, u ? u.name : e.name, u ? subTag(u, ctxOf(e, cur)) : null), el('span', { class: 'ae-sum' }, summary(e, u))),
       el('span', { class: 'ae-pts' }, pts == null ? '—' : fmt(pts), el('small', null, 'pts')));
     const box = el('div', { class: 'army-entry' + (u ? '' : ' missing') }, head);
     if (isOpen && u) box.append(entryEditor(e, u));
@@ -273,6 +395,7 @@
     const ar = a || cur;
     if (ar && commanderOf(ar) === e) bits.push('指揮官');
     if (ar && isFree(e, ar)) bits.push(`免費（${ar.subfaction}）`);
+    if (a && detsOf(ar).length > 1) bits.push(detName(detOf(e, ar)));
     optsOf(u).forEach((o) => {
       const v = (e.sel || {})[o.i];
       if (!v) return;
@@ -282,7 +405,7 @@
     });
     const info = spellInfo(u);
     if (info && info.q.pick) bits.push(`法術 ${chosenSpells(e, info).length}/${info.q.pick}`);
-    return bits.length ? bits.join('、') : whereOf(u, ar);
+    return bits.length ? bits.join('、') : whereOf(u, ctxOf(e, ar));
   }
   function entryEditor(e, u) {
     e.sel = e.sel || {};
@@ -290,14 +413,17 @@
     const box = el('div', { class: 'ae-edit' });
     const setv = (i, v) => { if (v) e.sel[i] = v; else delete e.sel[i]; touch(cur); drawArmy(); };
     const info = spellInfo(u);
-    const hq = isHQ(u);
+    const hq = canCmd(e, cur);
+    const ds = detsOf(cur);
+    if (ds.length > 1) box.append(el('label', { class: 'ae-opt ae-det' }, el('span', { class: 'ae-label' }, '所屬分隊'),
+      el('select', { onchange: (ev) => { e.det = ev.target.value; touch(cur); drawArmy(); } }, ds.map((d) => el('option', { value: d.id, selected: detOf(e, cur) === d ? true : null }, detName(d))))));
     if (hq) {
       const id = `cmd-${e.uid}`;
       const on = commanderOf(cur) === e;
       box.append(el('div', { class: 'ae-opt ae-cmd' },
         el('input', { type: 'checkbox', id, checked: on ? true : null, onchange: (ev) => { if (ev.target.checked) cur.commander = e.uid; else if (cur.commander === e.uid) cur.commander = null; touch(cur); drawArmy(); } }),
         el('label', { for: id }, '擔任指揮官（解鎖 (Cmd.) 能力）'),
-        el('span', { class: 'ae-val' }, on && cur.commander !== e.uid ? '唯一的 HQ' : '')));
+        el('span', { class: 'ae-val' }, on && cur.commander !== e.uid ? '唯一的人選' : '')));
     }
     if (!opts.length && !(info && info.q.pick) && !hq) box.append(el('p', { class: 'ae-none' }, '這個單位沒有可選的選項。'));
     opts.forEach((o) => {
@@ -513,7 +639,12 @@
   // 一層層點：系列 › 陣營 › 子陣營（跟單位圖鑑的選單一樣），到子陣營才列出單位；有輸入搜尋時直接列出目前範圍內符合的單位
   let pickPath = [];
   let pickCat = null; // 從類別旁的「＋」打開時只看那個類別
-  function openPicker(cat) {
+  let pickDet = null; // 加到哪個分隊
+  const pickCtx = () => detCtx(pickDet, cur);
+  function openPicker(cat, det) {
+    pickDet = det || mainDet(cur);
+    if (pickDet && pickDet.role === 'ally' && !pickDet.faction) { alert('先選聯軍的陣營。'); return; }
+    if (pickDet && pickDet.role === 'ally') pickPath = [];
     pickCat = typeof cat === 'string' ? cat : null;
     $('pick-wrap').hidden = false;
     document.body.classList.add('kw-open');
@@ -525,28 +656,29 @@
   function unitRow(u) {
     const n = cur.entries.filter((e) => e.path === u.path).length;
     return el('li', null, el('button', { type: 'button', class: 'pick-row', onclick: () => {
-      cur.entries.push({ uid: newId(), path: u.path, name: u.name, sel: {} }); touch(cur); drawPicker();
+      cur.entries.push({ uid: newId(), path: u.path, name: u.name, sel: {}, ...(pickDet ? { det: pickDet.id } : {}) }); touch(cur); drawPicker();
       $('pick-msg').textContent = `已加入：${u.name}`;
     } },
-    el('span', { class: 'pick-name' }, u.name, n ? el('span', { class: 'pick-n' }, ` ×${n}`) : null, subOf(u, cur) ? el('span', { class: 'pick-sub' + (cur.subfaction && subOf(u, cur) !== cur.subfaction ? ' other' : '') }, subOf(u, cur)) : null),
-    el('span', { class: 'pick-pts' }, freeRule(cur, u) && !cur.entries.some((e) => freeRule(cur, unitOf(e.path)) === freeRule(cur, u)) ? '免費' : u.total != null ? `${u.total}pts` : '—'),
+    el('span', { class: 'pick-name' }, u.name, n ? el('span', { class: 'pick-n' }, ` ×${n}`) : null, subOf(u, pickCtx()) ? el('span', { class: 'pick-sub' + (pickCtx().subfaction && subOf(u, pickCtx()) !== pickCtx().subfaction ? ' other' : '') }, subOf(u, pickCtx())) : null),
+    el('span', { class: 'pick-pts' }, !pickCtx().ally && freeRule(cur, u) && !cur.entries.some((e) => freeRule(cur, unitOf(e.path)) === freeRule(cur, u)) ? '免費' : u.total != null ? `${u.total}pts` : '—'),
     el('span', { class: 'pick-add', 'aria-hidden': 'true' }, '＋')));
   }
   function drawPicker() {
     // 軍表選了陣營 → 直接列這個陣營的單位（選了子陣營就不列其他子陣營的專屬單位）；沒選 → 一層層點到陣營
-    if (cur.faction) pickPath = [cur.series, cur.faction];
+    const K = pickCtx();
+    if (K.faction) pickPath = [K.series, K.faction];
     else pickPath = pickPath.slice(0, 2);
     // 範圍若已經沒有單位（例如資料變了）就退回上一層
     while (pickPath.length && !P.units.some((u) => inPath(u, pickPath))) pickPath = pickPath.slice(0, -1);
     const q = $('pick-q').value.toLowerCase().split(/\s+/).filter(Boolean);
     // 麵包屑：全部 › 系列 › 陣營 › 子陣營（點哪一層就回到哪一層）
     const crumbs = $('pick-crumbs');
-    if (cur.faction) crumbs.replaceChildren(el('span', { class: 'crumb on' }, `${cur.series} › ${cur.faction}${cur.subfaction ? `（${cur.subfaction}）` : ''}`));
+    if (K.faction) crumbs.replaceChildren(el('span', { class: 'crumb on' }, `${pickDet ? detName(pickDet) + '：' : ''}${K.series} › ${K.faction}${K.subfaction ? `（${K.subfaction}）` : ''}`));
     else crumbs.replaceChildren(el('button', { type: 'button', class: 'crumb' + (pickPath.length ? '' : ' on'), onclick: () => { pickPath = []; drawPicker(); } }, '全部'),
       ...pickPath.flatMap((g, i) => [el('span', { class: 'crumb-sep', 'aria-hidden': 'true' }, '›'),
         el('button', { type: 'button', class: 'crumb' + (i === pickPath.length - 1 ? ' on' : ''), onclick: () => { pickPath = pickPath.slice(0, i + 1); drawPicker(); } }, g)]));
     const body = $('pick-body');
-    const inScope = P.units.filter((u) => inPath(u, pickPath) && subAllowed(u, cur) && (!pickCat || (u.category || '未分類') === pickCat));
+    const inScope = P.units.filter((u) => inPath(u, pickPath) && subAllowed(u, K) && (!pickCat || (u.category || '未分類') === pickCat));
     $('pick-title').textContent = pickCat ? `加入單位：${pickCat}` : '加入單位';
     $('pick-catbar').replaceChildren(...(pickCat ? [el('span', null, `只顯示「${pickCat}」`), el('button', { type: 'button', onclick: () => { pickCat = null; drawPicker(); } }, '顯示全部類別')] : []));
     $('pick-catbar').hidden = !pickCat;
@@ -565,7 +697,7 @@
     } else {
       // 子陣營（或有搜尋）：列出單位，照類別分組
       // 照類別分組；陣營內的子陣營寫在單位旁邊（軍表選的子陣營排前面）
-      const subRank = (u) => (!u.segs[2] ? 1 : u.segs[2] === cur.subfaction ? 0 : 2);
+      const subRank = (u) => (!u.segs[2] ? 1 : u.segs[2] === K.subfaction ? 0 : 2);
       const hits = inScope.filter((u) => q.every((w) => u.hay.includes(w)))
         .sort((x, y) => x.segs.slice(0, 2).join('/').localeCompare(y.segs.slice(0, 2).join('/'), 'zh-Hant') || P.catIndex(x.category) - P.catIndex(y.category) || subRank(x) - subRank(y) || (x.segs[2] || '').localeCompare(y.segs[2] || '', 'zh-Hant') || x.name.localeCompare(y.name, 'zh-Hant'));
       const ul = el('ul', { class: 'pick-list' });
@@ -606,7 +738,7 @@
     renderList, renderArmy,
     get armies() { return armies; },
     count: () => armies.length,
-    _spellInfo: spellInfo, _chosenSpells: chosenSpells, _pts: armyPts, _checks: checks, _opts: optsOf, _entryPts: entryPts, _unitOf: unitOf, _summary: summary, _commander: commanderOf, _subOf: subOf, _whereOf: whereOf, _subTag: subTag, _rules: armyRules,
+    _spellInfo: spellInfo, _chosenSpells: chosenSpells, _pts: armyPts, _checks: checks, _opts: optsOf, _entryPts: entryPts, _unitOf: unitOf, _summary: summary, _commander: commanderOf, _subOf: subOf, _whereOf: whereOf, _subTag: subTag, _rules: armyRules, _ctx: ctxOf, _dets: detsOf, _detMax: detMax,
     _tactics: (a) => (a.tactics || []).map(tacView).filter(Boolean),
   };
 })();

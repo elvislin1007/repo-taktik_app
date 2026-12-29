@@ -442,3 +442,18 @@ h3.mine-cat { font-size: 14px; margin: 14px 0 6px; }
 #tac-msg { color: var(--ok); }
 #tac-total.over, .cat-n.over { color: var(--err); }
 #army-body .ar-tac { margin-bottom: 8px; }
+
+/* 組軍表：分隊 */
+.det-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 4px; }
+.det-bar button, .det-sel button { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--fg); font-size: 14px; font-weight: 600; }
+.det-bar button:disabled { opacity: .45; }
+.det-bar .af-hint { flex-basis: 100%; margin: 0; }
+.det-count { font-weight: 800; margin-right: 4px; }
+.det-count.over, .army-cat .cat-n.over { color: var(--err); }
+.det-head { margin: 22px 0 6px; padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); background: var(--surface); }
+.det-title { display: flex; justify-content: space-between; align-items: baseline; }
+.det-title h3 { margin: 0; font-size: 17px; }
+.det-title span { font-weight: 700; font-variant-numeric: tabular-nums; }
+.det-sel { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.det-sel select, .ae-det select { flex: 1; min-width: 8em; min-height: 40px; font-size: 16px; border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; background: var(--surface); color: var(--fg); }
+.det-sel .danger { color: var(--err); }
