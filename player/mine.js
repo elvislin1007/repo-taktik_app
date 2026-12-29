@@ -308,16 +308,16 @@
   const mine = () => (A() ? A().armies.filter((a) => a.mine) : []);
   function renderList() {
     const box = $('mine-list');
-    const list = mine().sort((x, y) => (y.updatedAt || 0) - (x.updatedAt || 0));
+    const list = mine();
     if (!list.length) { box.replaceChildren(el('div', { class: 'empty' }, el('h2', null, '還沒有存好的軍表'), el('p', null, '在組軍表裡按「存到我的軍表」，就會出現在這裡。'))); return; }
-    box.replaceChildren(el('ul', { class: 'units' }, list.map((a) => {
+    box.replaceChildren(A()._list('mine', list, (a) => {
       const total = A()._pts(a), bad = A()._checks(a).length;
       return el('li', null, el('a', { class: 'unit-row', href: '#/mine/' + a.id },
         el('div', { class: 'row-main' },
           el('div', { class: 'row-name' }, a.name || '未命名軍表'),
-          el('div', { class: 'row-path' }, `${a.faction ? `${a.faction}${a.subfaction ? '・' + a.subfaction : ''}・` : ''}${a.entries.length} 個單位${bad ? `・⚠ ${bad} 個問題` : ''}`)),
+          el('div', { class: 'row-path' }, `${a.faction ? `${a.faction}${a.subfaction ? '・' + a.subfaction : ''}・` : ''}${a.entries.length} 個單位${a.cap ? `・上限 ${a.cap}` : ''}${bad ? `・⚠ ${bad} 個問題` : ''}`)),
         el('div', { class: 'row-pts' }, el('span', null, fmt(total), el('small', null, 'pts')))));
-    })));
+    }));
   }
 
   // ---------- 我的軍表：一份（電子版） ----------
@@ -365,6 +365,7 @@
     const secs = ruleSections(a, 'h4');
     if (secs.length) kids.push(el('h2', { class: 'mine-sec' }, '規則'));
     secs.forEach((x) => kids.push(el('details', { class: 'af-rules' }, el('summary', null, x.key === 'tactics' ? `戰術（${x.nodes.filter((n) => n.classList.contains('ar-tacs')).reduce((s, n) => s + n.children.length, 0)}）` : x.title), el('div', { class: 'af-rule' }, ...x.nodes))));
+    kids.push(el('p', { class: 'mine-uni' }, el('a', { href: '#/quickref/t/s54' }, '通用戰術（所有軍隊都能用）›')));
     // 用到的關鍵字（點了看說明）
     const tmp = el('div');
     sorted(a).forEach((e) => { const u = Ar._unitOf(e.path); if (u) tmp.append(CARD.render(appliedCard(e, u), null, { iconBase: '../icons/', keywords: P.cardKeywords() })); });

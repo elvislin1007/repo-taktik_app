@@ -2,31 +2,6 @@
   "version": 1,
   "items": [
     {
-      "id": "ar-universal",
-      "series": "",
-      "faction": "",
-      "subfaction": "",
-      "name": "通用戰術Universal Taktiks",
-      "intro": "所有陣營都可以使用的戰術技能。",
-      "abilities": [],
-      "tactics": [
-        {
-          "name": "戰術重擲Tactical Re-roll",
-          "tp": "1",
-          "timing": "在任何時候使用。",
-          "effect": "可以重擲一顆失敗的測試，防禦，造傷，比骰。",
-          "weapons": []
-        },
-        {
-          "name": "連鎖命令Chain Command",
-          "tp": "1",
-          "timing": "你的[指揮官]啟動/反應時使用。",
-          "effect": "指定一個上述單位指揮距離內的友方單位，該單位可立刻啟動，對因為[擊倒]效果而臥倒的單位無效。",
-          "weapons": []
-        }
-      ]
-    },
-    {
       "id": "ar-space-marines-40k",
       "series": "戰鎚40000",
       "faction": "星際戰士",

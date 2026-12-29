@@ -474,3 +474,12 @@ h3.mine-cat { font-size: 14px; margin: 14px 0 6px; }
 .wz input, .wz select { width: 100%; min-width: 0; min-height: 44px; font-size: 16px; border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; background: var(--surface); color: var(--fg); }
 .wz-sel { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
 .wz .primary:disabled { opacity: .4; }
+
+/* 軍表清單：搜尋與篩選 */
+.al-q { width: 100%; min-height: 44px; font-size: 16px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; background: var(--surface); color: var(--fg); }
+.al-sels { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 4px; }
+.al-sels select, .al-sels button { min-width: 0; min-height: 40px; font-size: 15px; border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; background: var(--surface); color: var(--fg); }
+.al-group { margin: 16px 2px 8px; font-size: 14px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.al-group span { color: var(--muted); font-weight: 500; }
+.mine-uni { margin: 10px 2px; }
+@media (min-width: 640px) { .al-sels { grid-template-columns: repeat(3, 1fr); } }

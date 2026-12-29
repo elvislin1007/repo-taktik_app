@@ -15,6 +15,9 @@
   let armies = store.get(KEY, []);
   if (!Array.isArray(armies)) armies = [];
   const save = () => store.set(KEY, armies);
+  try { localStorage.removeItem('taktik-armies-v1'); } catch (e) { /* 使用者 2026-12-30：舊軍表全部刪除 */ }
+  // 通用戰術改放主規則，不用選也不佔數量：已經選的拿掉
+  if (armies.some((a) => (a.tactics || []).some((t) => t.rule === 'ar-universal'))) { armies.forEach((a) => { if (a.tactics) a.tactics = a.tactics.filter((t) => t.rule !== 'ar-universal'); }); save(); }
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const findArmy = (id) => armies.find((a) => a.id === id);
   // 單位搬過資料夾（例如補上子陣營）時，舊軍表用「同系列、同陣營、同檔名」找回來
@@ -262,6 +265,44 @@
   }
   const touch = (a) => { a.updatedAt = Date.now(); save(); };
 
+  // ---------- 軍表清單的搜尋與篩選（組軍表、我的軍表共用） ----------
+  const filters = {};
+  function filteredList(key, all, row) {
+    const f = filters[key] = filters[key] || { q: '', fac: '', sub: '', cap: '', type: '', sort: 'new' };
+    const facOf = (a) => `${a.series} › ${a.faction}`;
+    const typeOf = (a) => (DET_TYPES[(mainDet(a) || {}).type] || { name: '' }).name;
+    const uniq = (xs) => [...new Set(xs.filter(Boolean))];
+    const zh = (x, y) => String(x).localeCompare(String(y), 'zh-Hant', { numeric: true });
+    const box = el('div', { class: 'al' });
+    const out = el('div');
+    const draw = () => {
+      const ws = f.q.toLowerCase().split(/\s+/).filter(Boolean);
+      const hits = all.filter((a) => (!f.fac || facOf(a) === f.fac) && (!f.sub || a.subfaction === f.sub) && (!f.cap || String(a.cap) === f.cap) && (!f.type || typeOf(a) === f.type)
+        && ws.every((w) => [a.name, a.series, a.faction, a.subfaction, typeOf(a), ...a.entries.map((e) => e.name)].join(' ').toLowerCase().includes(w)));
+      hits.sort((x, y) => (f.sort === 'name' ? zh(x.name, y.name) : f.sort === 'pts' ? armyPts(y) - armyPts(x) : (y.updatedAt || 0) - (x.updatedAt || 0)));
+      const groups = uniq(hits.map(facOf)).sort(zh);
+      out.replaceChildren(...(hits.length ? groups.flatMap((g) => { const xs = hits.filter((a) => facOf(a) === g); return [el('h3', { class: 'al-group' }, g, el('span', null, `（${xs.length}）`)), el('ul', { class: 'units' }, xs.map(row))]; })
+        : [el('p', { class: 'empty' }, '沒有符合的軍表')]));
+    };
+    const bar = () => {
+      const sel = (label, k, list, none) => {
+        const opts = uniq([...list, f[k]]).sort(zh);
+        return el('select', { 'aria-label': label, onchange: (ev) => { f[k] = ev.target.value; if (k === 'fac') f.sub = ''; fill(); draw(); } }, el('option', { value: '' }, none), ...opts.map((x) => el('option', { value: x, selected: f[k] === x ? true : null }, x)));
+      };
+      const inFac = all.filter((a) => !f.fac || facOf(a) === f.fac);
+      const sort = el('select', { 'aria-label': '排序', onchange: (ev) => { f.sort = ev.target.value; draw(); } }, [['new', '最近修改'], ['name', '名稱'], ['pts', '分數高→低']].map(([v, t]) => el('option', { value: v, selected: f.sort === v ? true : null }, t)));
+      return [sel('篩選陣營', 'fac', all.map(facOf), '全部陣營'), sel('篩選子陣營', 'sub', inFac.map((a) => a.subfaction), '全部子陣營'), sel('篩選分數', 'cap', all.map((a) => String(a.cap || '')), '全部分數'), sel('篩選分隊', 'type', all.map(typeOf), '全部分隊'), sort,
+        el('button', { type: 'button', onclick: () => { Object.assign(f, { q: '', fac: '', sub: '', cap: '', type: '' }); qIn.value = ''; fill(); draw(); } }, '清除篩選')];
+    };
+    const sels = el('div', { class: 'al-sels' });
+    const fill = () => sels.replaceChildren(...bar());
+    const qIn = el('input', { type: 'search', class: 'al-q', 'aria-label': '搜尋軍表', placeholder: '搜尋軍表名稱、陣營、單位…', autocomplete: 'off', value: f.q || null, oninput: (ev) => { f.q = ev.target.value; draw(); } });
+    fill(); draw();
+    if (all.length > 1) box.append(qIn, sels);
+    box.append(out);
+    return box;
+  }
+
   // ---------- 軍表清單 #/armies ----------
   function renderList() {
     drawWizard();
@@ -271,11 +312,10 @@
       box.append(el('div', { class: 'empty' }, el('h2', null, '還沒有軍表')));
       return;
     }
-    const ul = el('ul', { class: 'units' });
-    armies.slice().sort((x, y) => (y.updatedAt || 0) - (x.updatedAt || 0)).forEach((a) => {
+    box.append(filteredList('armies', armies, (a) => {
       const total = armyPts(a);
       const bad = checks(a).length;
-      ul.append(el('li', { class: 'army-li' },
+      return el('li', { class: 'army-li' },
         el('a', { class: 'unit-row', href: '#/army/' + a.id, 'data-army': '1' },
           el('div', { class: 'row-main' },
             el('div', { class: 'row-name' }, a.name || '未命名軍表'),
@@ -284,9 +324,8 @@
         el('div', { class: 'army-li-actions' },
           el('button', { type: 'button', onclick: () => { const c = JSON.parse(JSON.stringify(a)); c.id = newId(); c.name = (a.name || '軍表') + '（複製）'; c.mine = false; c.updatedAt = Date.now(); armies.push(c); save(); renderList(); } }, '複製'),
           a.mine ? el('button', { type: 'button', onclick: () => { a.mine = false; touch(a); renderList(); } }, '移出我的軍表') : null,
-          el('button', { type: 'button', class: 'danger', onclick: () => { if (confirm(`刪除軍表「${a.name || '未命名軍表'}」？刪除後不能復原。`)) { armies = armies.filter((x) => x !== a); save(); renderList(); } } }, '刪除'))));
-    });
-    box.append(ul);
+          el('button', { type: 'button', class: 'danger', onclick: () => { if (confirm(`刪除軍表「${a.name || '未命名軍表'}」？刪除後不能復原。`)) { armies = armies.filter((x) => x !== a); save(); renderList(); } } }, '刪除')));
+    }));
   }
   // ---------- 新增軍表：分數 → 主力分隊 → 系列／陣營／子陣營 → 名稱，前一步沒完成不能填下一步 ----------
   let wiz = null;
@@ -757,7 +796,7 @@
     renderList, renderArmy,
     get armies() { return armies; },
     count: () => armies.length,
-    _spellInfo: spellInfo, _chosenSpells: chosenSpells, _pts: armyPts, _checks: checks, _opts: optsOf, _entryPts: entryPts, _unitOf: unitOf, _summary: summary, _commander: commanderOf, _subOf: subOf, _whereOf: whereOf, _subTag: subTag, _rules: armyRules, _ctx: ctxOf, _dets: detsOf, _detMax: detMax,
+    _spellInfo: spellInfo, _chosenSpells: chosenSpells, _pts: armyPts, _checks: checks, _opts: optsOf, _entryPts: entryPts, _unitOf: unitOf, _summary: summary, _commander: commanderOf, _subOf: subOf, _whereOf: whereOf, _subTag: subTag, _rules: armyRules, _ctx: ctxOf, _list: filteredList, _dets: detsOf, _detMax: detMax,
     _tactics: (a) => (a.tactics || []).map(tacView).filter(Boolean),
   };
 })();
