@@ -640,13 +640,23 @@
     {
       "id": "kw032",
       "group": "通用關鍵字",
-      "name": "破防",
-      "en": "Defense Breaking",
+      "name": "破防(X)",
+      "en": "Defense Breaking(X)",
       "aliases": [
+        "破防(X)",
         "破防",
         "Defense Breaking"
       ],
-      "text": "效果發動時此攻擊無法被格擋。"
+      "text": "受此關鍵字武器攻擊進行[格擋]時，FS視為原數值-X。",
+      "scores": [
+        {
+          "key": "破防",
+          "weapon": {
+            "v": 0.1,
+            "x": "n"
+          }
+        }
+      ]
     },
     {
       "id": "kw033",
