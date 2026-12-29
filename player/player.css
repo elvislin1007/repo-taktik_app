@@ -457,3 +457,20 @@ h3.mine-cat { font-size: 14px; margin: 14px 0 6px; }
 .det-sel { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .det-sel select, .ae-det select { flex: 1; min-width: 8em; min-height: 40px; font-size: 16px; border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; background: var(--surface); color: var(--fg); }
 .det-sel .danger { color: var(--err); }
+.det-ally { flex-basis: 100%; display: grid; gap: 4px; font-size: 14px; font-weight: 700; }
+.det-ally select { min-height: 44px; font-size: 16px; border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; background: var(--surface); color: var(--fg); }
+.af-fixed { font-weight: 700; }
+
+/* 新增軍表 */
+.wz { margin: 8px 0 18px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); display: grid; gap: 12px; }
+.wz-head { display: flex; justify-content: space-between; align-items: center; }
+.wz-head h3 { margin: 0; font-size: 18px; }
+.wz-head button, .wz-caps button { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--fg); font-size: 15px; }
+.wz-caps button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.wz-step { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 8px; }
+.wz-step:disabled { opacity: .4; }
+.wz-step legend { font-weight: 800; padding: 0; margin-bottom: 6px; }
+.wz-caps { display: flex; flex-wrap: wrap; gap: 8px; }
+.wz input, .wz select { width: 100%; min-width: 0; min-height: 44px; font-size: 16px; border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; background: var(--surface); color: var(--fg); }
+.wz-sel { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.wz .primary:disabled { opacity: .4; }
