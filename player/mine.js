@@ -15,7 +15,7 @@
   const zhName = (s) => { const t = text(s).replace(/\s+/g, ''); if (!/^[A-Za-z]/.test(t)) return t.replace(/[A-Za-z].*$/, ''); return /[\u4e00-\u9fff]/.test(t) ? t.match(/^[A-Za-z0-9\-./]+[^A-Za-z]*/)[0] : t; };
   const base = (tok) => text(tok).replace(/[(（].*$/, '').replace(/[-+]?\d+$/, '').trim(); // 同名特規比對用（速攻1、速攻(2) → 速攻）
   const brackets = (s) => [...String(s || '').matchAll(/\[([^\]]+)\]/g)].map((m) => m[1].replace(/\]+$/, ''));
-  const STAT = 'M|STR|FS|BS|CON|AGI|PER|INT|WP|DEF|HP|WT';
+  const STAT = 'M|STR|FS|BS|CON|AGI|PER|INT|WP|DEF|HP|OC';
   const WSTAT = 'RNG|STR|D|AS|RL';
 
   // 數字加減：「11/11」兩個數字都加、「+6」保留正負號、「CC1」只改數字

@@ -15,7 +15,7 @@
     } catch (e) { return true; } // 沒網路時交給後面的保存去報錯
   }
   const STALE_MSG = '網頁程式已經更新，這個頁面是舊版，先不要保存。請按上方「刷新」：正在編輯的資料卡會留著，刷新後直接繼續。';
-  const STAT_KEYS = ['M', 'STR', 'FS', 'BS', 'CON', 'AGI', 'PER', 'INT', 'WP', 'DEF', 'HP', 'WT'];
+  const STAT_KEYS = ['M', 'STR', 'FS', 'BS', 'CON', 'AGI', 'PER', 'INT', 'WP', 'DEF', 'HP', 'OC'];
   const WTYPES = {
     ranged: { label: '射擊', icon: 'icons/ranged.png' },
     melee: { label: '近戰', icon: 'icons/melee.png' },
@@ -61,8 +61,8 @@
   function normalize(c) {
     const card = Object.assign(blankCard(), c);
     if (!Array.isArray(c.profiles) || !c.profiles.length) {
-      card.profiles = [{ name: '', keywords: c.keywords || '', stats: Object.assign(blankStats(), c.stats || {}) }];
-    } else card.profiles = c.profiles.map((p) => ({ name: p.name || '', keywords: p.keywords || '', stats: Object.assign(blankStats(), p.stats || {}) }));
+      card.profiles = [{ name: '', keywords: c.keywords || '', stats: TC.fillStats(c.stats) }];
+    } else card.profiles = c.profiles.map((p) => ({ name: p.name || '', keywords: p.keywords || '', stats: TC.fillStats(p.stats) }));
     delete card.keywords; delete card.stats;
     // 載具：只有一個本體（裝甲 Turret／Hull／Shield）＋組員
     if (c.kind === 'vehicle') {
@@ -163,7 +163,7 @@
       root.append(el('table', { class: 'stats' },
         el('tr', { class: 'h' }, STAT_KEYS.map((k) => el('td', null, k))),
         el('tr', { class: 'v' }, STAT_KEYS.map((k) => el('td', null,
-          edit ? editable(p.stats[k], (v) => { p.stats[k] = v; }, { tag: 'div', ph: '–' }) : statView(p.stats[k], k, shieldOn))))));
+          k === 'OC' ? TC.ocCell(p.stats, edit) : edit ? editable(p.stats[k], (v) => { p.stats[k] = v; }, { tag: 'div', ph: '–' }) : statView(p.stats[k], k, shieldOn))))));
     });
     if (edit && !vehicle) root.append(el('div', { class: 'add-row add-in' }, el('button', { type: 'button', title: '同一個單位裡能力值不同的模型分開列', onclick: () => {
       const last = card.profiles[card.profiles.length - 1];
@@ -230,7 +230,7 @@
       state.kind = 'vehicle';
       state.profiles = state.profiles.slice(0, 1);
       const st = state.profiles[0].stats;
-      state.profiles[0].stats = { M: st.M || '', STR: st.STR || '', CON: st.CON || '', AGI: st.AGI || '', HP: st.HP || '', WT: st.WT || '' };
+      state.profiles[0].stats = { M: st.M || '', STR: st.STR || '', CON: st.CON || '', AGI: st.AGI || '', HP: st.HP || '', OC: '' };
       state.profiles[0].armor = TC.blankArmor();
       if (text(st.DEF)) state.profiles[0].armor.hull.F = st.DEF;
       state.crew = [TC.blankCrew()];
@@ -773,6 +773,11 @@
   const views = ['edit', 'result', 'list', 'weapons', 'keywords', 'rules', 'quickref', 'spells'];
   function show(v) { views.forEach((x) => { document.getElementById('view-' + x).hidden = x !== v; }); window.scrollTo(0, 0); }
 
+  // OC 邊填邊算（只更新 OC 那格，不重畫整張卡）
+  function refreshOC() {
+    try { C.applyOC(state); } catch (e) { return; }
+    document.querySelectorAll('#card-edit .oc-auto').forEach((n) => { n.textContent = text(state.profiles[0].stats.OC) || '–'; });
+  }
   function rerender() {
     const host = document.getElementById('card-edit');
     host.replaceChildren(renderCard(state, 'edit'));
@@ -824,6 +829,7 @@
     if (!text(state.faction) && kw[0]) state.faction = kw[0];
     C.parenCard(state); // 特規數字統一用括號：龐大3 → 龐大(3)
     lastResult = C.scoreUnit(state);
+    C.applyOC(state, lastResult);
     noteOptions(C.syncOptionPts(state, lastResult, await optLib()));
     document.getElementById('card-result').replaceChildren(window.TaktikCard.render(state, lastResult));
     renderBreakdown(lastResult);
@@ -936,7 +942,7 @@
   }
 
   // ---------- 草稿（只是本機方便，正式資料以保存為準） ----------
-  function saveDraft() { if (!booted) return; try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch (e) { /* 無痕或封鎖時略過 */ } }
+  function saveDraft() { refreshOC(); if (!booted) return; try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch (e) { /* 無痕或封鎖時略過 */ } }
   function loadDraft() { try { const s = localStorage.getItem(DRAFT_KEY); return s ? normalize(JSON.parse(s)) : null; } catch (e) { return null; } }
 
   // ---------- 共用武器庫 ----------
@@ -2116,15 +2122,17 @@
         const old = x.data.result ? x.data.result.total : null;
         const syn = JSON.parse(JSON.stringify({ ...x.data, options: x.data.options || [], weapons: x.data.weapons || [], optionWeapons: x.data.optionWeapons || [] }));
         const oc = C.syncOptionPts(syn, r, lib);
-        if (old !== r.total || oc.length) changes.push({ x, r, old, opt: syn.options, syn, oc });
+        const ocFrom = text(((syn.profiles || [])[0] || {}).stats && syn.profiles[0].stats.OC);
+        const ocNew = C.applyOC(syn, r) ? `（OC ${ocFrom || '—'} → ${r.oc}）` : '';
+        if (old !== r.total || oc.length || ocNew) changes.push({ x, r, old, opt: syn.options, syn, oc, ocNew });
       });
-      if (!changes.length) { msg.textContent = `全部 ${list.length} 個單位的分數和選項加價都沒有變。`; msg.className = 'save-msg ok'; return; }
-      const lines = changes.map((c) => `${c.x.data.name}：${c.old === c.r.total ? c.r.total : `${c.old == null ? '—' : c.old} → ${c.r.total}`}${c.oc.length ? `（選項 ${c.oc.map((o) => `${o.from}→${o.to}`).join('、')}）` : ''}`);
-      if (!confirm(`${changes.length} 個單位的分數或選項加價會變：\n\n${lines.slice(0, 40).join('\n')}${lines.length > 40 ? `\n…還有 ${lines.length - 40} 個` : ''}\n\n確定要存回 GitHub？`)) { msg.textContent = '沒有存。'; return; }
+      if (!changes.length) { msg.textContent = `全部 ${list.length} 個單位的分數、OC 和選項加價都沒有變。`; msg.className = 'save-msg ok'; return; }
+      const lines = changes.map((c) => `${c.x.data.name}：${c.old === c.r.total ? c.r.total : `${c.old == null ? '—' : c.old} → ${c.r.total}`}${c.ocNew}${c.oc.length ? `（選項 ${c.oc.map((o) => `${o.from}→${o.to}`).join('、')}）` : ''}`);
+      if (!confirm(`${changes.length} 個單位的分數、OC 或選項加價會變：\n\n${lines.slice(0, 40).join('\n')}${lines.length > 40 ? `\n…還有 ${lines.length - 40} 個` : ''}\n\n確定要存回 GitHub？`)) { msg.textContent = '沒有存。'; return; }
       let done = 0;
       for (const c of changes) {
         msg.textContent = `存回中… ${done}/${changes.length}`;
-        const data = Object.assign({}, c.x.data, { options: c.opt, ...(c.x.data.weapons ? { weapons: c.syn.weapons } : {}), ...(c.x.data.optionWeapons ? { optionWeapons: c.syn.optionWeapons } : {}), result: { total: c.r.total, steps: c.r.steps, warnings: c.r.warnings } });
+        const data = Object.assign({}, c.x.data, { options: c.opt, ...(c.syn.profiles ? { profiles: c.syn.profiles } : {}), ...(c.syn.crew ? { crew: c.syn.crew } : {}), ...(c.x.data.weapons ? { weapons: c.syn.weapons } : {}), ...(c.x.data.optionWeapons ? { optionWeapons: c.syn.optionWeapons } : {}), result: { total: c.r.total, steps: c.r.steps, warnings: c.r.warnings } });
         await R.saveFile(c.x.path, data, `重算分數：${c.x.data.name}（${c.old == null ? '—' : c.old} → ${c.r.total}）`);
         done++;
       }

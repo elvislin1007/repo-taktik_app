@@ -835,6 +835,7 @@
       else if (b.barrier) { const v = a * hp * b.barrier.m; model += v; out.steps.push({ label: `額外加成：護盾＋${b.barrier.tok}`, calc: `屏障算法：A = 護盾 4 面基數平均 (${vs.map(r2).join('+')})/4 = ${r2(a)}，B = 護盾HP ${hp}；A × B × (1 + ${b.barrier.x}/10)`, value: r2(v) }); }
       else { model += a * hp; out.steps.push({ label: '額外加成：護盾', calc: `A = 護盾 4 面基數平均 (${vs.map(r2).join('+')})/4 = ${r2(a)}，B = 護盾HP ${hp}；A × B`, value: r2(a * hp) }); }
     }
+    out.bares = [model]; // OC 用：本體＋額外＋護盾
     // 能力：整個單位算一次（使用者 2026-12-25），不乘台數
     const vAbil = unitAbilities(card, out);
     // 組員：每名照步兵算式、先取整，× 人數；領導(LvX) 照部隊 6 × (X − 1)；全部 × 0.5
@@ -917,7 +918,57 @@
     return out;
   }
 
+  // ---------- OC 佔點值（使用者 2026-12-29：取代 WT，自動計算、不能手填） ----------
+  // 裸裝分＝每個模型的本體＋額外加成（含護盾），不含武器、能力、組員；四捨五入後查級距。
+  // 級距起點 50、150、400、800，之後每級寬度比前一級多 200（1400、2200、3200…），不封頂。
+  // 同一單位以隊員（人數最多的模型）為準；[戰線]、[超重型] 的 ×2 是佔點時才乘，不寫進卡上的 OC。
+  function ocOf(bare) {
+    const v = Math.round(bare);
+    const first = [50, 150, 400, 800];
+    let oc = 1;
+    for (const x of first) { if (v < x) return oc; oc++; }
+    for (let at = 1400, w = 800; v >= at; at += w, w += 200) oc++;
+    return oc;
+  }
+  function noHold(card) {
+    if (clean(card.category) === '飛行器') return '飛行器';
+    for (const t of profilesOf(card).flatMap((p) => splitList(p.keywords))) {
+      if (t === '建築' || t === '無人駕駛') return t;
+      if (/^載具\s*[(（].*(飛行|懸停)/.test(t)) return '飛行器';
+    }
+    return null;
+  }
+  function unitOC(card, res) {
+    const no = noHold(card);
+    if (no) return { value: '-', calc: `${no}不能佔領目標點` };
+    const bares = res.bares || [];
+    if (!bares.length || bares.some((x) => isNaN(x))) return { value: '', calc: '能力值還沒填完' };
+    const votes = new Map();
+    bares.forEach((b, i) => {
+      const oc = ocOf(b); const n = ((res.profiles || [])[i] || {}).count || 1;
+      const v = votes.get(oc) || { oc, n: 0, i, bare: b };
+      v.n += n; v.i = i; v.bare = b; votes.set(oc, v);
+    });
+    const top = [...votes.values()].sort((a, b) => b.n - a.n || b.i - a.i)[0];
+    return { value: String(top.oc), calc: `裸裝分（本體＋額外加成，不含武器、能力）${Math.round(top.bare)}${bares.length > 1 ? '，以隊員為準' : ''}` };
+  }
+  // 把算出來的 OC 寫進卡片（組員不佔點，寫 -）；舊存檔的 WT 拿掉。回傳有沒有改到
+  function applyOC(card, res) {
+    const v = (res || scoreUnit(card)).oc;
+    let changed = false;
+    const put = (st, x) => { if (!st) return; if (st.OC !== x || 'WT' in st) changed = true; delete st.WT; st.OC = x; };
+    (card.profiles || []).forEach((p) => put(p.stats, v));
+    (card.crew || []).forEach((c) => put(c.stats, '-'));
+    return changed;
+  }
   function scoreUnit(card) {
+    const out = scoreCard(card || {});
+    const oc = unitOC(card || {}, out);
+    out.oc = oc.value;
+    out.steps.push({ label: 'OC（佔點值）', calc: oc.calc, value: oc.value });
+    return out;
+  }
+  function scoreCard(card) {
     if (card && card.kind === 'vehicle') return scoreVehicle(card);
     const out = { steps: [], warnings: [], notes: [] };
     const profiles = profilesOf(card);
@@ -970,6 +1021,7 @@
       const abil = 0;
       return { p, b, abil };
     });
+    out.bares = prof.map(({ b }) => b.body + b.extra);
     if (perLine) {
       // 卡上有、但單位構成沒有人配備的武器：照舊算在每個模型上
       const lines = prof.map((x) => ({ x, ls: lineOf(x.p) }));
@@ -1249,5 +1301,5 @@
   }
   // 資料卡顯示：關鍵字裡有護盾算法的特規 → DEF、HP 斜線後是護盾值
   const hasShield = (kw) => /能量護盾/.test(kw || '') || splitList(kw).some((t) => { const a = algoOf(parseRule(t).name); return a && a.type === 'shield'; });
-  global.TaktikCalc = { parenCard, parenWeapon, parenList, parenBr, normKey, setScores, getScoreTables, weaponScore, scoreEquipment, setCompound, getCompound, syncOptionPts, autoOptions, barrierPts, algoOf, hasShield, scoreUnit, parseAbility, meleeX, modeType, round5, STR_BASE, ATTR_BASE, clean, splitList, parseRule, num, firstNum };
+  global.TaktikCalc = { parenCard, parenWeapon, parenList, parenBr, normKey, setScores, getScoreTables, weaponScore, scoreEquipment, setCompound, getCompound, syncOptionPts, autoOptions, barrierPts, algoOf, hasShield, scoreUnit, applyOC, ocOf, parseAbility, meleeX, modeType, round5, STR_BASE, ATTR_BASE, clean, splitList, parseRule, num, firstNum };
 })(typeof window !== 'undefined' ? window : globalThis);

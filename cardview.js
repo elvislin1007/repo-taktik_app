@@ -3,7 +3,7 @@
 (function (global) {
   'use strict';
   const C = global.TaktikCalc;
-  const STAT_KEYS = ['M', 'STR', 'FS', 'BS', 'CON', 'AGI', 'PER', 'INT', 'WP', 'DEF', 'HP', 'WT'];
+  const STAT_KEYS = ['M', 'STR', 'FS', 'BS', 'CON', 'AGI', 'PER', 'INT', 'WP', 'DEF', 'HP', 'OC'];
   const WTYPES = {
     ranged: { label: '射擊', icon: 'ranged.png' },
     melee: { label: '近戰', icon: 'melee.png' },
@@ -28,6 +28,9 @@
   }
 
   const blankStats = () => Object.fromEntries(STAT_KEYS.map((k) => [k, '']));
+  const fillStats = (s) => { const r = Object.assign(blankStats(), s || {}); delete r.WT; return r; }; // 舊存檔的 WT 已經由 OC 取代
+  // OC：自動計算，編輯時也只顯示
+  const ocCell = (st, edit) => (edit ? el('span', { class: 'oc-auto', title: 'OC 依裸裝分自動計算，不用填' }, text(st.OC) || '–') : text(st.OC));
   // ---------- 法術（SPELLS 表） ----------
   // card.spells = { mode, schools, list }
   //   mode 'pick'：可掌握的數量＝法術等級；list 是固定會的（占額度），其餘從 schools（法術庫的法術系）挑
@@ -58,7 +61,7 @@
     return { level: lv, total: s.list.length, fixed: s.list.length, pick: 0, schools: [] };
   }
   // ---------- 載具卡（11_資料卡格式「單位卡（載具）」） ----------
-  const V_STAT_KEYS = ['M', 'STR', 'CON', 'AGI', 'HP', 'WT'];
+  const V_STAT_KEYS = ['M', 'STR', 'CON', 'AGI', 'HP', 'OC'];
   const ARMOR_ROWS = [['turret', 'Turret'], ['hull', 'Hull'], ['shield', 'Shield']];
   const FACES = [['F', 'Front'], ['S', 'Side'], ['R', 'Rear'], ['T', 'Top']];
   const blankArmor = () => ({ turret: { F: '', S: '', R: '', T: '' }, hull: { F: '', S: '', R: '', T: '' }, shield: { F: '', S: '', R: '', T: '', HP: '' } });
@@ -70,8 +73,8 @@
   }
   const rowUsed = (r, hp) => FACES.some(([f]) => text(r[f])) || (hp && text(r.HP));
   /**
-   * 載具能力值表：M STR CON AGI ｜ DEF: Front Side Rear Top ｜ HP WT
-   * 每一列裝甲（Turret／Hull／Shield）一行；M～AGI、HP、WT 寫在第一行；Shield 行的 HP＝護盾 HP（藍字）
+   * 載具能力值表：M STR CON AGI ｜ DEF: Front Side Rear Top ｜ HP OC
+   * 每一列裝甲（Turret／Hull／Shield）一行；M～AGI、HP、OC 寫在第一行（OC 自動計算，不能填）；Shield 行的 HP＝護盾 HP（藍字）
    * cell(get, set, cls) → 節點（編輯器傳可編輯欄位；唯讀時傳文字）
    */
   function vehicleStats(p, cell, edit) {
@@ -81,9 +84,9 @@
     // 唯讀：沒填的行不顯示；Hull 在沒有 Turret 時一定顯示（只有砲塔的，例：伺服砲塔，就不顯示空的 Hull）
     const rows = edit ? ARMOR_ROWS : ARMOR_ROWS.filter(([k]) => rowUsed(a[k], k === 'shield') || (k === 'hull' && !rowUsed(a.turret)));
     const t = el('table', { class: 'stats vstats' },
-      el('colgroup', null, ['m', 'str', 'con', 'agi', 'lbl', 'f', 's', 'r', 't', 'hp', 'wt'].map((c) => el('col', { class: 'v-' + c }))),
+      el('colgroup', null, ['m', 'str', 'con', 'agi', 'lbl', 'f', 's', 'r', 't', 'hp', 'oc'].map((c) => el('col', { class: 'v-' + c }))),
       el('tr', { class: 'h' }, ['M', 'STR', 'CON', 'AGI'].map((k) => el('td', null, k)), el('td', { class: 'vsep' }, 'DEF:'),
-        FACES.map(([, n]) => el('td', null, n)), el('td', { class: 'vsep' }, 'HP'), el('td', null, 'WT')));
+        FACES.map(([, n]) => el('td', null, n)), el('td', { class: 'vsep' }, 'HP'), el('td', null, 'OC')));
     rows.forEach(([k, lbl], i) => {
       const r = a[k];
       const first = i === 0;
@@ -94,7 +97,7 @@
         el('td', { class: 'vlbl vsep' }, lbl),
         FACES.map(([f]) => el('td', null, cell(() => r[f], (v) => { r[f] = v; }, sh ? 'blue' : null))),
         el('td', { class: 'vsep' }, sh ? cell(() => r.HP, (v) => { r.HP = v; }, 'blue') : sc('HP')),
-        el('td', null, sc('WT'))));
+        el('td', null, first ? ocCell(st, edit) : '')));
     });
     return t;
   }
@@ -102,14 +105,14 @@
   function crewStats(c, cell) {
     return el('table', { class: 'stats' },
       el('tr', { class: 'h' }, STAT_KEYS.map((k) => el('td', null, k))),
-      el('tr', { class: 'v' }, STAT_KEYS.map((k) => el('td', null, cell(() => c.stats[k], (v) => { c.stats[k] = v; }, null, k)))));
+      el('tr', { class: 'v' }, STAT_KEYS.map((k) => el('td', null, k === 'OC' ? '-' : cell(() => c.stats[k], (v) => { c.stats[k] = v; }, null, k)))));
   }
   const blankCrew = () => ({ name: '', keywords: '', stats: Object.fromEntries(STAT_KEYS.map((k) => [k, ''])) });
   function normCrew(list) {
     return (Array.isArray(list) ? list : []).map((c) => {
       const s = Object.assign(Object.fromEntries(STAT_KEYS.map((k) => [k, ''])), c.stats || {});
       if (!text(s.CON) && c.stats && c.stats.PH != null) s.CON = c.stats.PH; // 組員欄寫 PH 的當成 CON
-      delete s.PH;
+      delete s.PH; delete s.WT;
       return { name: c.name || '', keywords: c.keywords || '', stats: s };
     });
   }
@@ -125,8 +128,8 @@
       spells: normSpells(c.spells),
     };
     card.profiles = Array.isArray(c.profiles) && c.profiles.length
-      ? c.profiles.map((p) => ({ name: p.name || '', keywords: p.keywords || '', stats: Object.assign(blankStats(), p.stats || {}) }))
-      : [{ name: '', keywords: c.keywords || '', stats: Object.assign(blankStats(), c.stats || {}) }];
+      ? c.profiles.map((p) => ({ name: p.name || '', keywords: p.keywords || '', stats: fillStats(p.stats) }))
+      : [{ name: '', keywords: c.keywords || '', stats: fillStats(c.stats) }];
     if (c.kind === 'vehicle') {
       card.kind = 'vehicle';
       card.profiles = card.profiles.slice(0, 1);
@@ -348,5 +351,5 @@
     return root;
   }
 
-  global.TaktikCard = { render, normalize, normSpells, spellTable, blankSpell, spellLevel, spellQuota, STAT_KEYS, WTYPES, vehicleStats, crewStats, blankArmor, normArmor, blankCrew, normCrew };
+  global.TaktikCard = { render, normalize, normSpells, spellTable, blankSpell, spellLevel, spellQuota, STAT_KEYS, WTYPES, fillStats, ocCell, vehicleStats, crewStats, blankArmor, normArmor, blankCrew, normCrew };
 })(window);
