@@ -68,67 +68,67 @@
     },
     {
       "text": "M6C/SOCOM",
-      "pts": "每個免費",
+      "pts": "每個5pts",
       "sub": true
     },
     {
       "text": "M7衝鋒槍",
-      "pts": "每個-5pts",
+      "pts": "每個免費",
       "sub": true
     },
     {
       "text": "M7S衝鋒槍",
-      "pts": "每個免費",
+      "pts": "每個5pts",
       "sub": true
     },
     {
       "text": "CQS48鬥牛犬",
-      "pts": "每個免費",
+      "pts": "每個5pts",
       "sub": true
     },
     {
       "text": "M45霰彈槍",
-      "pts": "每個5pts",
+      "pts": "每個10pts",
       "sub": true
     },
     {
       "text": "M90霰彈槍",
-      "pts": "每個5pts",
+      "pts": "每個10pts",
       "sub": true
     },
     {
       "text": "MA40突擊步槍",
-      "pts": "每個免費",
+      "pts": "每個5pts",
       "sub": true
     },
     {
       "text": "MA5K卡賓槍",
-      "pts": "每個免費",
+      "pts": "每個5pts",
       "sub": true
     },
     {
       "text": "BR55戰鬥步槍",
-      "pts": "每個免費",
+      "pts": "每個5pts",
       "sub": true
     },
     {
       "text": "VK78突擊隊",
-      "pts": "每個免費",
+      "pts": "每個5pts",
       "sub": true
     },
     {
       "text": "M392精確射手步槍",
-      "pts": "每個免費",
+      "pts": "每個5pts",
       "sub": true
     },
     {
       "text": "能量劍",
-      "pts": "每個80pts",
+      "pts": "每個85pts",
       "sub": true
     },
     {
       "text": "重力錘",
-      "pts": "每個205pts",
+      "pts": "每個210pts",
       "sub": true
     },
     {
@@ -138,42 +138,42 @@
     },
     {
       "text": "SRS99狙擊步槍",
-      "pts": "每個95pts",
+      "pts": "每個100pts",
       "sub": true
     },
     {
       "text": "重機槍",
-      "pts": "每個85pts",
+      "pts": "每個90pts",
       "sub": true
     },
     {
       "text": "M7057火焰噴射器",
-      "pts": "每個160pts",
+      "pts": "每個165pts",
       "sub": true
     },
     {
       "text": "M319榴彈發射器",
-      "pts": "每個50pts",
+      "pts": "每個55pts",
       "sub": true
     },
     {
       "text": "九頭蛇",
-      "pts": "每個85pts",
+      "pts": "每個90pts",
       "sub": true
     },
     {
       "text": "強光發射器",
-      "pts": "每個80pts",
+      "pts": "每個85pts",
       "sub": true
     },
     {
       "text": "M41 SPNKr",
-      "pts": "每個120pts",
+      "pts": "每個125pts",
       "sub": true
     },
     {
       "text": "斯巴達雷射",
-      "pts": "每個145pts",
+      "pts": "每個150pts",
       "sub": true
     },
     {
@@ -525,6 +525,11 @@
         "label": "總分",
         "calc": "360",
         "value": 360
+      },
+      {
+        "label": "OC（佔點值）",
+        "calc": "裸裝分（本體＋額外加成，不含武器、能力）96",
+        "value": "2"
       }
     ],
     "warnings": []

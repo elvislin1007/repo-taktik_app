@@ -376,62 +376,62 @@
     },
     {
       "text": "M6C/SOCOM",
-      "pts": "免費",
+      "pts": "5pts",
       "sub": true
     },
     {
       "text": "M7衝鋒槍",
-      "pts": "-5pts",
+      "pts": "免費",
       "sub": true
     },
     {
       "text": "M7S衝鋒槍",
-      "pts": "免費",
+      "pts": "5pts",
       "sub": true
     },
     {
       "text": "CQS48鬥牛犬",
-      "pts": "免費",
+      "pts": "5pts",
       "sub": true
     },
     {
       "text": "M45霰彈槍",
-      "pts": "5pts",
+      "pts": "10pts",
       "sub": true
     },
     {
       "text": "M90霰彈槍",
-      "pts": "5pts",
+      "pts": "10pts",
       "sub": true
     },
     {
       "text": "MA40突擊步槍",
-      "pts": "免費",
+      "pts": "5pts",
       "sub": true
     },
     {
       "text": "MA5C突擊步槍",
-      "pts": "免費",
+      "pts": "5pts",
       "sub": true
     },
     {
       "text": "MA5K卡賓槍",
-      "pts": "免費",
+      "pts": "5pts",
       "sub": true
     },
     {
       "text": "BR55戰鬥步槍",
-      "pts": "免費",
+      "pts": "5pts",
       "sub": true
     },
     {
       "text": "VK78突擊隊",
-      "pts": "免費",
+      "pts": "5pts",
       "sub": true
     },
     {
       "text": "M392精確射手步槍",
-      "pts": "免費",
+      "pts": "5pts",
       "sub": true
     },
     {
@@ -441,32 +441,32 @@
     },
     {
       "text": "SRS99狙擊步槍",
-      "pts": "95pts",
+      "pts": "100pts",
       "sub": true
     },
     {
       "text": "重機槍",
-      "pts": "85pts",
+      "pts": "90pts",
       "sub": true
     },
     {
       "text": "M7057火焰噴射器",
-      "pts": "160pts",
+      "pts": "165pts",
       "sub": true
     },
     {
       "text": "M319榴彈發射器",
-      "pts": "50pts",
+      "pts": "55pts",
       "sub": true
     },
     {
       "text": "九頭蛇",
-      "pts": "85pts",
+      "pts": "90pts",
       "sub": true
     },
     {
       "text": "強光發射器",
-      "pts": "80pts",
+      "pts": "85pts",
       "sub": true
     },
     {
@@ -476,12 +476,12 @@
     },
     {
       "text": "M41 SPNKr",
-      "pts": "120pts",
+      "pts": "125pts",
       "sub": true
     },
     {
       "text": "斯巴達雷射",
-      "pts": "145pts",
+      "pts": "150pts",
       "sub": true
     },
     {
@@ -491,12 +491,12 @@
     },
     {
       "text": "能量劍",
-      "pts": "80pts",
+      "pts": "85pts",
       "sub": true
     },
     {
       "text": "重力錘",
-      "pts": "205pts",
+      "pts": "210pts",
       "sub": true
     },
     {
@@ -532,7 +532,7 @@
   ],
   "savedAt": "2026-12-15T12:00:00.000Z",
   "result": {
-    "total": 320,
+    "total": 315,
     "steps": [
       {
         "label": "武器：MA5C突擊步槍MA5C Assault Rifle",
@@ -546,13 +546,13 @@
       },
       {
         "label": "武器：麥格農手槍Magnum",
-        "calc": "RNG 12、STR 7、D 1、AS ×2、無須裝填 ×1；規則 速射 −0.1、手槍 +0.5、光學 +0.3",
+        "calc": "RNG 12、STR 7、D 1、AS ×2、無須裝填 ×1；規則 速射 −0.1、手槍 +0.3、光學 +0.3",
         "value": ""
       },
       {
         "label": "　算式",
-        "calc": "(8.8 + 0) × 1 × 0.6 × 1.7 × 2 × 1 × 1 = 17.95 → 取整",
-        "value": 20
+        "calc": "(8.8 + 0) × 1 × 0.6 × 1.5 × 2 × 1 × 1 = 15.84 → 取整",
+        "value": 15
       },
       {
         "label": "武器：破片手榴彈Frag Grenade（手榴彈）",
@@ -581,7 +581,7 @@
       },
       {
         "label": "本體特規加成",
-        "calc": "1 + (英勇（斯巴達戰士） +0.2、免傷6+ +0.2×1)",
+        "calc": "1 + (英勇（斯巴達戰士） +0.2、免傷(6+) +0.2×1)",
         "value": 1.4
       },
       {
@@ -606,13 +606,18 @@
       },
       {
         "label": "1個三期斯巴達指揮官",
-        "calc": "本體 157.9 + 額外 121.8 + 武器（MA5C突擊步槍 20、麥格農手槍 20、破片手榴彈 2）= 321.7 → 320；× 1",
-        "value": 320
+        "calc": "本體 157.9 + 額外 121.8 + 武器（MA5C突擊步槍 20、麥格農手槍 15、破片手榴彈 2）= 316.7 → 315；× 1",
+        "value": 315
       },
       {
         "label": "總分",
-        "calc": "320",
-        "value": 320
+        "calc": "315",
+        "value": 315
+      },
+      {
+        "label": "OC（佔點值）",
+        "calc": "裸裝分（本體＋額外加成，不含武器、能力）280",
+        "value": "3"
       }
     ],
     "warnings": []
