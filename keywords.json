@@ -4723,62 +4723,6 @@
       "text": "無視先攻值，無論何時皆先攻擊。雙方都有必定先攻時同時攻擊；同時受到[必定後攻]影響時互相抵消，依照先攻值決定。"
     },
     {
-      "id": "kw-difficult",
-      "group": "通用關鍵字",
-      "name": "困難地形",
-      "en": "Difficult Terrain",
-      "aliases": [
-        "困難地形",
-        "Difficult Terrain"
-      ],
-      "text": "經過時該次移動共-2”，奔跑和衝鋒另外-1D6。"
-    },
-    {
-      "id": "kw-dangerous",
-      "group": "通用關鍵字",
-      "name": "危險地形",
-      "en": "Dangerous Terrain",
-      "aliases": [
-        "危險地形",
-        "Dangerous Terrain"
-      ],
-      "text": "經過的每個模型進行1個AGI測試，失敗受到1點擦傷。"
-    },
-    {
-      "id": "kw-obstacle",
-      "group": "通用關鍵字",
-      "name": "障礙",
-      "en": "Obstacle",
-      "aliases": [
-        "障礙",
-        "路障",
-        "Obstacle"
-      ],
-      "text": "高度1”以下不影響移動。高度超過1”到3”，跨越時單位進行1個AGI測試，失敗時該次移動-2”；[載具]、[機甲]和[巨獸]不須測試。高度超過3”視為[不可通過]，[攀爬]、[跳躍]和[飛行]除外。"
-    },
-    {
-      "id": "kw-impassable",
-      "group": "通用關鍵字",
-      "name": "不可通過",
-      "en": "Impassable",
-      "aliases": [
-        "不可通過",
-        "Impassable"
-      ],
-      "text": "不能進入或穿越。[跳躍]和[飛行]可以越過，但不能停在上面。"
-    },
-    {
-      "id": "kw-water",
-      "group": "通用關鍵字",
-      "name": "水域",
-      "en": "Water",
-      "aliases": [
-        "水域",
-        "Water"
-      ],
-      "text": "包括淺水和深水。進入時移除所有著火標記。\n・淺水：視為[困難地形]。\n・深水：視為[不可通過]。[兩棲]可以用半速通過，[懸浮]和[懸停]可以通過並停在上面。"
-    },
-    {
       "id": "kw-airborne-target",
       "group": "通用關鍵字",
       "name": "空中目標",
