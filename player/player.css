@@ -217,10 +217,16 @@ body.kw-open { overflow: hidden; }
 .kws-inc { margin: 0 0 8px; }
 .kws-note { color: var(--muted, #666); font-size: 14px; }
 
+.mine-export { flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.mine-export[hidden] { display: none; }
+.mine-export p { margin: 0; font-weight: 700; }
+.mine-head .mine-export button { min-height: 48px; padding: 6px 14px; border-radius: 10px; flex-direction: column; align-items: flex-start; justify-content: center; background: var(--bg); font-weight: 700; }
+.mine-export small { color: var(--muted); font-size: 13px; font-weight: 400; }
+
 /* ---------- 組軍表 ---------- */
 .army-li { display: flex; flex-direction: column; gap: 6px; }
 .army-li-actions { display: flex; gap: 8px; justify-content: flex-end; }
-.army-li-actions button, .ae-actions button, .ae-actions a, #army-pdf, #army-pdf-full, #army-mine, .mine-head .btn, .mine-head button, .mine-tools button, #army-limits-reset {
+.army-li-actions button, .ae-actions button, .ae-actions a, #army-mine, .mine-head .btn, .mine-head button, .mine-tools button, #army-limits-reset {
   min-height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; }
 .army-li-actions .danger, .ae-actions .danger { color: var(--err); }
 .row-pts.over, .army-total .over, .ae-label.over { color: var(--err); }
@@ -407,7 +413,7 @@ h3.mine-cat { font-size: 14px; margin: 14px 0 6px; }
 .mine-unit { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 8px; }
 .mine-unit > summary { cursor: pointer; padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .mine-unit[open] > summary { border-bottom: 1px solid var(--line); }
-.mine-unit .card-frame { padding: 10px; box-sizing: border-box; }
+.mine-unit .card-frame { padding: 10px 0 0; }
 .mu-name { font-weight: 700; flex: 1 1 auto; }
 .mu-sum { color: var(--muted); font-size: 13px; order: 3; flex-basis: 100%; }
 .mu-pts { font-weight: 800; font-variant-numeric: tabular-nums; }

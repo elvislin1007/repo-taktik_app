@@ -1,7 +1,7 @@
 // 組軍表（玩家端）：軍表存在這台裝置（localStorage），可以有很多份。
 // 單位不限系列／陣營；每個單位可以調人數（OPTIONS 的「最多增加N個…每個Xpts」）和勾選選項（分數自動加總）。
 // 規則檢查：分數上限、類別數量上下限（預設不限）、分隊編制、同一個「人物(獨特)」只能一個。
-// 匯出：簡易版／詳細版（mine.js），開啟列印畫面用瀏覽器的「儲存為 PDF」。
+// 匯出：在「我的軍表」（mine.js），開啟列印畫面用瀏覽器的「儲存為 PDF」。
 (function () {
   'use strict';
   const P = window.__playerAPI;
@@ -782,9 +782,6 @@
   $('pick-q').addEventListener('input', drawPicker);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('pick-wrap').hidden) closePicker(); });
 
-  // ---------- 匯出（列印）：簡易版／詳細版都在 mine.js ----------
-  $('army-pdf').addEventListener('click', () => { if (cur && window.TaktikMine) window.TaktikMine.printArmy(cur, false); });
-  $('army-pdf-full').addEventListener('click', () => { if (cur && window.TaktikMine) window.TaktikMine.printArmy(cur, true); });
   // 我的軍表：存進去（之後在「我的軍表」用電子版查閱）
   function drawMineBtn() {
     const b = $('army-mine');

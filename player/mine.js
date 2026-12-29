@@ -129,6 +129,21 @@
   // 擔任指揮官時才加進武器表的選項武器（不算分）；目前只有亞坦尼斯的亞頓之矛
   const CMD_WEAPONS = { 亞坦尼斯: ['淨化光束', '日炎射線'] };
   const CMD_RE = /[(（]\s*Cmd\.?\s*[)）]/i;
+  // 子陣營能力的名稱（指揮官能力、腐化者(X)、祭司 不是全單位都有，不列）
+  const subAbilities = (u, sub) => (window.TaktikRules ? window.TaktikRules.items() : [])
+    .filter((r) => r.series === u.segs[0] && r.faction === u.segs[1] && r.subfaction === sub)
+    .flatMap((r) => (r.abilities || []).map((x) => text(x.name)))
+    .filter((n) => n && !CMD_RE.test(n) && !/^(指揮官能力|祭司)|[(（](指揮|X)[)）]/.test(n)).map(zhName);
+  // 通用子陣營的單位：把軍表選的子陣營能力名稱接在陣營能力那行後面（行尾的分數留在最後）
+  function addSubAbilities(card, u, sub) {
+    const add = subAbilities(u, sub);
+    if (!add.length) return;
+    const line = card.abilities.find((ab) => text(ab.text) && !/[：:]/.test(ab.text));
+    if (!line) { card.abilities.unshift({ text: add.join('、') }); return; }
+    const [, names, score] = text(line.text).match(/^(.*?)((?:「[^」]*」|\[-?\d+\])?)$/);
+    const have = names.split('、').map(zhName);
+    line.text = [names, ...add.filter((n) => !have.includes(n))].filter(Boolean).join('、') + score;
+  }
   // 一個軍表單位 → 定案的資料卡（人數、配備、升級都改進卡裡，不留 OPTIONS）
   function appliedCard(e, u) {
     const card = JSON.parse(JSON.stringify(CARD.normalize(u.data)));
@@ -207,6 +222,7 @@
     const from = u.segs[2], to = army ? A()._subOf(u, A()._ctx(e, army)) : from;
     if (from && to !== from) {
       const swap = (v) => (typeof v === 'string' ? v.split(`[${from}]`).join(`[${to}]`) : Array.isArray(v) ? v.map(swap) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'keywords' && typeof x === 'string' ? x.split('、').map((t) => (t.trim() === from ? to : t)).join('、') : swap(x)])) : v);
+      addSubAbilities(card, u, to);
       return swap(card);
     }
     return card;
@@ -329,14 +345,21 @@
     const Ar = A();
     const total = Ar._pts(a);
     const probs = Ar._checks(a);
+    // 匯出 PDF：按了再選簡易或詳細
+    const pick = (detailed) => { exportBox.hidden = true; exportBtn.setAttribute('aria-expanded', 'false'); printArmy(a, detailed); };
+    const exportBox = el('div', { class: 'mine-export', hidden: '' },
+      el('p', null, '選擇匯出內容'),
+      el('button', { type: 'button', onclick: () => pick(false) }, '簡易', el('small', null, '總表、資料卡、選擇的戰術')),
+      el('button', { type: 'button', onclick: () => pick(true) }, '詳細', el('small', null, '再加上陣營規則和關鍵字說明')));
+    const exportBtn = el('button', { type: 'button', 'aria-expanded': 'false', onclick: () => { exportBox.hidden = !exportBox.hidden; exportBtn.setAttribute('aria-expanded', String(!exportBox.hidden)); } }, '匯出PDF');
     const head = el('div', { class: 'mine-head' },
       el('div', { class: 'mine-meta' },
         el('div', { class: 'mine-fac' }, a.faction ? `${a.series} › ${a.faction}${a.subfaction ? ' › ' + a.subfaction : ''}` : '沒有選陣營'),
         el('div', { class: 'mine-total' }, el('b', null, fmt(total)), a.cap ? ` / ${a.cap}` : '', el('small', null, ' pts'), `・${a.entries.length} 個單位`)),
       el('div', { class: 'army-btns' },
         el('a', { class: 'btn', href: '#/army/' + a.id }, '到組軍表修改'),
-        el('button', { type: 'button', onclick: () => printArmy(a, false) }, '匯出簡易版'),
-        el('button', { type: 'button', onclick: () => printArmy(a, true) }, '匯出詳細版')));
+        exportBtn),
+      exportBox);
     const kids = [head];
     if (probs.length) kids.push(el('div', { class: 'notice army-warn' }, el('ul', null, probs.map((p) => el('li', null, p)))));
     // 單位：照類別，每個可以展開看套用選項後的資料卡
