@@ -481,5 +481,11 @@ h3.mine-cat { font-size: 14px; margin: 14px 0 6px; }
 .al-sels select, .al-sels button { min-width: 0; min-height: 40px; font-size: 15px; border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; background: var(--surface); color: var(--fg); }
 .al-group { margin: 16px 2px 8px; font-size: 14px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
 .al-group span { color: var(--muted); font-weight: 500; }
-.mine-uni { margin: 10px 2px; }
 @media (min-width: 640px) { .al-sels { grid-template-columns: repeat(3, 1fr); } }
+
+/* 資料卡圖解 */
+.cg-frame { margin: 4px 0 14px; }
+.cg-t { position: relative; }
+.cg-n { position: absolute; left: -22px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; background: #c62828; color: #fff; font: 700 11px/1 system-ui, sans-serif; letter-spacing: 0; }
+.cg-n.cg-r { left: auto; right: -22px; }
+.cg-n.cg-d { top: 95%; }

@@ -16,8 +16,6 @@
   if (!Array.isArray(armies)) armies = [];
   const save = () => store.set(KEY, armies);
   try { localStorage.removeItem('taktik-armies-v1'); } catch (e) { /* 使用者 2026-12-30：舊軍表全部刪除 */ }
-  // 通用戰術改放主規則，不用選也不佔數量：已經選的拿掉
-  if (armies.some((a) => (a.tactics || []).some((t) => t.rule === 'ar-universal'))) { armies.forEach((a) => { if (a.tactics) a.tactics = a.tactics.filter((t) => t.rule !== 'ar-universal'); }); save(); }
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const findArmy = (id) => armies.find((a) => a.id === id);
   // 單位搬過資料夾（例如補上子陣營）時，舊軍表用「同系列、同陣營、同檔名」找回來
@@ -570,7 +568,15 @@
   const tacWhy = (a) => { const b = tacBonus(a); return `指揮官領導等級 ${leaderLevel(a)}${b ? `＋${DET_TYPES[mainDet(a).type].name} ${b}` : ''}`; };
   // 借用別的子陣營戰術的戰術（達拉姆「盟約之力」）：挑一個其他子陣營的戰術，子陣營關鍵字換成自己的
   const BORROW = [{ series: '星海爭霸', faction: '神族', subfaction: '達拉姆', name: '盟約之力' }];
-  const ruleItems = () => (window.TaktikRules ? window.TaktikRules.items() : []);
+  // 通用戰術寫在主規則（quickref.json 的「通用戰術」），一樣要選、要佔數量
+  function coreRule() {
+    const sec = ((P.quickref && P.quickref.sections) || []).find((s) => s.title === '通用戰術');
+    const tb = sec && (sec.blocks.find((b) => b.table) || {}).table;
+    if (!tb) return null;
+    const tactics = tb.rows.filter((r) => !r.k).map((r) => { const [name, tp, timing, effect] = r.c.map((c) => c.t.join('\n')); return { name, tp, timing, effect, weapons: [] }; });
+    return { id: 'ar-universal', series: '', faction: '', subfaction: '', name: '通用戰術', intro: '', abilities: [], tactics };
+  }
+  const ruleItems = () => { const c = coreRule(); return [...(window.TaktikRules ? window.TaktikRules.items() : []), ...(c ? [c] : [])]; };
   const isBorrow = (r, t) => BORROW.some((b) => r.series === b.series && r.faction === b.faction && r.subfaction === b.subfaction && t.name.startsWith(b.name));
   const tacOf = (ref) => {
     const rule = ref && ruleItems().find((r) => r.id === ref.rule);

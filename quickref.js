@@ -228,7 +228,8 @@
     const ps = parts(sec, opts);
     const iconBase = (opts && opts.iconBase) || 'icons/qr/';
     const pick = opts && opts.part != null && opts.part !== '' ? Number(opts.part) : null;
-    host.replaceChildren(el('div', { class: 'qr-acc' }, ps.map((p, i) => el('details', { class: 'qr-part', id: 'qr-part-' + i, open: (pick != null ? i === pick : ps.length <= 2) || null },
+    const pic = sec.card && opts && opts.card ? opts.card(sec.card) : null; // 資料卡圖解（玩家端才有）
+    host.replaceChildren(...(pic ? [pic] : []), el('div', { class: 'qr-acc' }, ps.map((p, i) => el('details', { class: 'qr-part', id: 'qr-part-' + i, open: (pick != null ? i === pick : ps.length <= 2) || null },
       el('summary', null, p.icon ? el('img', { class: 'qr-sicon', src: iconBase + p.icon + '.png', alt: '' }) : null, el('span', null, p.title)),
       el('div', { class: 'qr-pbody' }, p.nodes)))));
     return ps.length;

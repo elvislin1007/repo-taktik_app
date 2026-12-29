@@ -365,7 +365,6 @@
     const secs = ruleSections(a, 'h4');
     if (secs.length) kids.push(el('h2', { class: 'mine-sec' }, '規則'));
     secs.forEach((x) => kids.push(el('details', { class: 'af-rules' }, el('summary', null, x.key === 'tactics' ? `戰術（${x.nodes.filter((n) => n.classList.contains('ar-tacs')).reduce((s, n) => s + n.children.length, 0)}）` : x.title), el('div', { class: 'af-rule' }, ...x.nodes))));
-    kids.push(el('p', { class: 'mine-uni' }, el('a', { href: '#/quickref/t/s54' }, '通用戰術（所有軍隊都能用）›')));
     // 用到的關鍵字（點了看說明）
     const tmp = el('div');
     sorted(a).forEach((e) => { const u = Ar._unitOf(e.path); if (u) tmp.append(CARD.render(appliedCard(e, u), null, { iconBase: '../icons/', keywords: P.cardKeywords() })); });

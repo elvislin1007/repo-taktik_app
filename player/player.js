@@ -186,6 +186,23 @@
     } catch (e) { /* 沒網路就用上次的 */ }
     await cats;
   }
+  // 資料卡圖解：拿真的資料卡來標號碼（單位改了就跟著變）。順序要和 quickref.json「資料卡圖解」的表一樣
+  const GUIDE = ['.bar-name td:first-child', '.bar-name td.pts', '.kw', '.stats tr.h td:first-child', '@UNIT COMPOSITION', '@ABILITIES', '.wg tr.h td:first-child', '.wg tr:nth-child(3) td:first-child, .wg tr + tr td:first-child', '.opt-wg tr.h td:first-child', '@OPTIONS'];
+  function cardGuide(path) {
+    const u = units.find((x) => x.path === path);
+    if (!u) return el('p', { class: 'empty' }, status === 'loading' ? '讀取中…' : '找不到範例單位。');
+    const card = CARD.render(u.data, null, { iconBase: '../icons/', total: u.total, keywords: cardKeywords(), showOptionWeapons: true });
+    GUIDE.forEach((s, i) => {
+      const t = s[0] === '@' ? [...card.querySelectorAll('.gray')].find((g) => g.textContent.trim().startsWith(s.slice(1))) : card.querySelector(s);
+      const box = t && i % 2 ? (t.closest('tr') ? t.closest('tr').lastElementChild : t) : t; // 偶數號放右邊
+      if (box) { box.classList.add('cg-t'); box.append(el('span', { class: 'cg-n' + (i % 2 ? ' cg-r' : '') + (i === 2 ? ' cg-d' : '') }, String(i + 1))); }
+    });
+    const frame = el('div', { class: 'cg-frame' }, card);
+    const fit = () => { const w = Math.min(540, Math.floor(frame.clientWidth - 56)); if (w > 0) { frame.style.setProperty('--card-w', w + 'px'); frame.style.setProperty('--s', (1.556 * w / 540).toFixed(4)); } };
+    requestAnimationFrame(fit);
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(frame);
+    return frame;
+  }
   // #/quickref 分類（可搜尋）  #/quickref/c/<分類> 主題列表  #/quickref/t/<主題> 主題內容（可展開的小段）
   const qrNav = (href, title, desc) => el('li', null, el('a', { class: 'bz-row', href }, el('div', { class: 'row-main' },
     el('div', { class: 'row-name' }, title), desc ? el('div', { class: 'row-path' }, desc) : null), el('div', { class: 'hc-go', 'aria-hidden': 'true' }, '›')));
@@ -208,7 +225,7 @@
       if (!sec) { $('qr-list').replaceChildren(el('div', { class: 'empty' }, el('p', null, '找不到這個主題。'))); }
       else {
         title = `${cat ? cat.no + '.' + (cat.list.indexOf(sec) + 1) + ' ' : ''}${sec.title}`;
-        Q.renderTopic($('qr-list'), sec, Object.assign({ part: r.part }, opts));
+        Q.renderTopic($('qr-list'), sec, Object.assign({ part: r.part, card: cardGuide }, opts));
         if (r.part) setTimeout(() => { const d = $('qr-part-' + r.part); if (d) d.scrollIntoView({ block: 'start' }); }, 0);
       }
     } else if (r.cat) {
@@ -657,15 +674,15 @@
   }
 
   // 組軍表（army.js）用的共用工具
-  window.__playerAPI = { el, store, CARD, catIndex, go, kwInline, kwRich, kwById, cardKeywords, kwLookup: (t) => KW.lookup(kwIndex, t), listHash, get units() { return units; }, get catList() { return catList; } };
+  window.__playerAPI = { el, store, CARD, catIndex, go, kwInline, kwRich, kwById, cardKeywords, kwLookup: (t) => KW.lookup(kwIndex, t), listHash, get units() { return units; }, get catList() { return catList; }, get quickref() { return qrdb; } };
 
   // ---------- 開始 ----------
   useBundle(store.get(BUNDLE_KEY, null));
   if (!location.hash) history.replaceState(null, '', '#/');
   renderNav();
   route();
-  sync().then(() => { const v = parseHash().view; if (v === 'unit' || v === 'army' || v === 'armies' || v === 'mine' || v === 'mineview' || v === 'browse') { if (v === 'mineview') $('screen-mineview').dataset.id = ''; route(); } });
-  loadQuickref().then(() => { renderHome(); if (parseHash().view === 'quickref') route(); });
+  sync().then(() => { const v = parseHash().view; if (v === 'unit' || v === 'army' || v === 'armies' || v === 'mine' || v === 'mineview' || v === 'browse') { if (v === 'mineview') $('screen-mineview').dataset.id = ''; route(); } else if (v === 'quickref') route(); });
+  loadQuickref().then(() => { renderHome(); const v = parseHash().view; if (v === 'quickref' || v === 'army' || v === 'armies') route(); reMine(); });
   const reMine = () => { if (parseHash().view === 'mineview') { $('screen-mineview').dataset.id = ''; route(); } };
   loadKeywords().then(() => { renderHome(); const v = parseHash().view; if (v === 'unit' || v === 'keywords') route(); reMine(); });
 
