@@ -358,7 +358,7 @@ h4.ar-sec { margin: 22px 0 10px; font-size: 13px; letter-spacing: .06em; color: 
 .ar-wg tr.h td { background: #A6A6A6; color: #000; font-size: 12px; }
 .ar-wr { color: var(--accent); font-size: 13px; }
 .ar-rel { margin-top: 18px; color: var(--muted); font-size: 14px; }
-.ar-rel a, .unit-rules a { color: var(--accent); }
+.ar-rel a { color: var(--accent); }
 
 /* 單位與陣營（一層層點進去） */
 .bz-path { margin: 0 0 10px; }

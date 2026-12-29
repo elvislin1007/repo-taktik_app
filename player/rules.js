@@ -137,11 +137,24 @@
     return items().filter((x) => (!x.faction && (!x.series || x.series === s)) || x.faction === f && (!x.series || x.series === s) && (!x.subfaction || x.subfaction === sf))
       .sort((a, b) => (a.faction ? 1 : 0) - (b.faction ? 1 : 0) || (a.subfaction ? 1 : 0) - (b.subfaction ? 1 : 0));
   }
+  // 資料卡能力欄的名稱 → 能力（id：ab:規則:第幾個），同名時先用自己子陣營的
+  const abilityItem = (r, i) => { const a = r.abilities[i], m = text(a.name).match(/^([^A-Za-z]*[^A-Za-z\s])\s*([A-Za-z].*)$/); return { id: `ab:${r.id}:${i}`, name: m ? m[1] : text(a.name), en: m ? m[2] : '', text: a.text, rich }; };
+  function ability(name, segs) {
+    const t = text(name);
+    const hits = items().filter((r) => (!r.series || r.series === segs[0]) && (!r.faction || r.faction === segs[1]))
+      .sort((a, b) => (b.subfaction === segs[2]) - (a.subfaction === segs[2]) || (a.subfaction ? 1 : 0) - (b.subfaction ? 1 : 0))
+      .flatMap((r) => (r.abilities || []).map((a, i) => abilityItem(r, i)));
+    return hits.find((x) => x.name === t) || null;
+  }
+  function abilityById(id) {
+    const m = String(id).match(/^ab:(.*):(\d+)$/), r = m && items().find((x) => x.id === m[1]);
+    return r && (r.abilities || [])[+m[2]] ? abilityItem(r, +m[2]) : null;
+  }
   $('ar-search').addEventListener('submit', (e) => { e.preventDefault(); $('ar-q').blur(); });
   $('ar-q').addEventListener('input', () => {
     const q = $('ar-q').value;
     history.replaceState(null, '', '#/rules' + (q.trim() ? '?q=' + encodeURIComponent(q.trim()) : ''));
     renderList(q);
   });
-  window.TaktikRules = { rich, tacticCard, items, label, load, renderList, renderRule, forUnit, count: () => items().length, tacticCount: () => items().reduce((n, x) => n + (x.tactics || []).length, 0), factions: () => groups() };
+  window.TaktikRules = { rich, tacticCard, items, label, load, renderList, renderRule, forUnit, ability, abilityById, count: () => items().length, tacticCount: () => items().reduce((n, x) => n + (x.tactics || []).length, 0), factions: () => groups() };
 })();

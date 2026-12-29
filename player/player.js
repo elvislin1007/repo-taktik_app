@@ -47,8 +47,9 @@
       if (kwdb && kwdb.items) C.setScores(kwdb.items);
     } catch (e) { /* 沒網路就用上次的 */ }
   }
-  const kwById = (id) => (kwIndex.items || []).find((x) => x.id === id);
-  const cardKeywords = () => ({ lookup: (t) => KW.lookup(kwIndex, t) });
+  const kwById = (id) => (/^ab:/.test(id) ? window.TaktikRules && window.TaktikRules.abilityById(id) : (kwIndex.items || []).find((x) => x.id === id));
+  // 資料卡用：關鍵字，加上能力欄的陣營能力名稱（segs＝系列、陣營、子陣營）
+  const cardKeywords = (segs) => ({ lookup: (t) => KW.lookup(kwIndex, t), ability: segs ? (t) => (window.TaktikRules ? window.TaktikRules.ability(t, segs) : null) : null });
 
   // 一段文字裡的 [ ]：查得到的變成連結（陣營規則頁也用）
   function kwInline(str) {
@@ -93,7 +94,7 @@
           return i ? ['、', node] : [node];
         })));
     }
-    $('kws-body').replaceChildren(...body, kwRich(it.text));
+    $('kws-body').replaceChildren(...body, (it.rich || kwRich)(it.text));
     const prev = kwStack.length > 1 ? kwById(kwStack[kwStack.length - 2]) : null;
     $('kws-back-label').textContent = prev ? `返回「${prev.name}」` : '返回';
     $('kw-sheet').scrollTop = 0;
@@ -191,7 +192,7 @@
   function cardGuide(path) {
     const u = units.find((x) => x.path === path);
     if (!u) return el('p', { class: 'empty' }, status === 'loading' ? '讀取中…' : '找不到範例單位。');
-    const card = CARD.render(u.data, null, { iconBase: '../icons/', total: u.total, keywords: cardKeywords(), showOptionWeapons: true });
+    const card = CARD.render(u.data, null, { iconBase: '../icons/', total: u.total, keywords: cardKeywords(u.segs), showOptionWeapons: true });
     GUIDE.forEach((s, i) => {
       const t = s[0] === '@' ? [...card.querySelectorAll('.gray')].find((g) => g.textContent.trim().startsWith(s.slice(1))) : card.querySelector(s);
       const box = t && i % 2 ? (t.closest('tr') ? t.closest('tr').lastElementChild : t) : t; // 偶數號放右邊
@@ -441,14 +442,9 @@
       frame.append(el('p', { class: 'empty' }, status === 'loading' ? '讀取中…' : '這個單位不在資料庫裡（可能被改名或刪除）。'));
       return;
     }
-    const inner = el('div', { class: 'card-scale' }, CARD.render(u.data, null, { iconBase: '../icons/', total: u.total, keywords: cardKeywords(), showOptionWeapons: true }));
+    const inner = el('div', { class: 'card-scale' }, CARD.render(u.data, null, { iconBase: '../icons/', total: u.total, keywords: cardKeywords(u.segs), showOptionWeapons: true }));
     frame.append(inner);
     fitCard();
-    // 這個單位適用的陣營／子陣營規則
-    const AR = window.TaktikRules;
-    const rules = AR ? AR.forUnit(u.segs) : [];
-    if (rules.length) $('unit-meta').append(el('span', { class: 'unit-rules' }, '陣營規則：',
-      ...rules.flatMap((x, i) => [i ? '、' : '', el('a', { href: '#/rule/' + encodeURIComponent(x.id) }, x.subfaction || (x.faction ? `${x.faction}（陣營共用）` : x.series ? `${x.series}通用規則` : '通用戰術'))])));
   }
   // 資料卡原本 540px 寬；手機上把卡片的寬度和字級變數（--card-w、--s）一起按比例縮小。
   // 不用 CSS zoom：iPhone Safari 的 zoom 只縮框不縮字，字會擠成一團。

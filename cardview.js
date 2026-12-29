@@ -177,11 +177,22 @@
     });
     return span;
   }
+  // 只列名稱的那行（陣營、子陣營能力）：查得到的跟關鍵字一樣可以點
+  function abilityNames(s) {
+    if (!KW || !KW.ability) return s;
+    const span = el('span');
+    s.split('、').forEach((part, i) => {
+      const it = KW.ability(part) || KW.lookup(part);
+      if (i) span.append('、');
+      span.append(it ? el('button', { type: 'button', class: 'kwlink', 'data-kw': it.id, title: `看「${it.name}」的說明` }, part) : part);
+    });
+    return span;
+  }
   // 「名稱 English：說明」→ 名稱到冒號粗體
   function abilityView(s) {
     s = strip(s);
     const i = s.indexOf('：');
-    if (i < 0) return s;
+    if (i < 0) return abilityNames(s);
     return el('span', null, el('b', null, s.slice(0, i + 1)), s.slice(i + 1));
   }
   // SPELLS 表：每個法術一列（圖示｜名稱 [特性]｜RNG STR D AS SC）＋效果一列

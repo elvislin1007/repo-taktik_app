@@ -235,8 +235,9 @@
     frame.style.setProperty('--s', (1.556 * w / 540).toFixed(4));
   }
   const ro = 'ResizeObserver' in window ? new ResizeObserver((xs) => xs.forEach((x) => fit(x.target))) : null;
+  const cardKw = (e, u) => { const a = A().armies.find((x) => x.entries.includes(e)); return P.cardKeywords([u.segs[0], u.segs[1], a ? A()._subOf(u, A()._ctx(e, a)) : u.segs[2]]); };
   function cardFrame(e, u, forPrint) {
-    const node = CARD.render(appliedCard(e, u), null, { iconBase: '../icons/', total: A()._entryPts(e), keywords: P.cardKeywords() });
+    const node = CARD.render(appliedCard(e, u), null, { iconBase: '../icons/', total: A()._entryPts(e), keywords: cardKw(e, u) });
     if (forPrint) return el('div', { class: 'pr-card' }, node);
     const f = el('div', { class: 'card-frame' }, el('div', { class: 'card-scale' }, node));
     if (ro) ro.observe(f);
@@ -270,7 +271,7 @@
   // 用到的關鍵字（從畫好的資料卡、陣營規則裡的連結收集，連「包含」的也收）
   function glossary(nodes) {
     const ids = [];
-    const add = (id) => { if (id && !ids.includes(id)) ids.push(id); };
+    const add = (id) => { if (id && !/^ab:/.test(id) && !ids.includes(id)) ids.push(id); }; // 陣營能力在規則區，不列進關鍵字
     nodes.forEach((n) => n.querySelectorAll('.kwlink[data-kw]').forEach((b) => add(b.dataset.kw)));
     for (let i = 0; i < ids.length; i++) {
       const it = P.kwById(ids[i]);
@@ -390,7 +391,7 @@
     secs.forEach((x) => kids.push(el('details', { class: 'af-rules' }, el('summary', null, x.key === 'tactics' ? `戰術（${x.nodes.filter((n) => n.classList.contains('ar-tacs')).reduce((s, n) => s + n.children.length, 0)}）` : x.title), el('div', { class: 'af-rule' }, ...x.nodes))));
     // 用到的關鍵字（點了看說明）
     const tmp = el('div');
-    sorted(a).forEach((e) => { const u = Ar._unitOf(e.path); if (u) tmp.append(CARD.render(appliedCard(e, u), null, { iconBase: '../icons/', keywords: P.cardKeywords() })); });
+    sorted(a).forEach((e) => { const u = Ar._unitOf(e.path); if (u) tmp.append(CARD.render(appliedCard(e, u), null, { iconBase: '../icons/', keywords: cardKw(e, u) })); });
     ruleSections(a, 'h4').forEach((x) => tmp.append(...x.nodes));
     const kws = glossary([tmp]);
     if (kws.length) kids.push(el('h2', { class: 'mine-sec' }, `關鍵字（${kws.length}）`),
