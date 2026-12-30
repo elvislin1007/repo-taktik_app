@@ -3091,7 +3091,7 @@
       "id": "ks001",
       "group": "算分特規",
       "name": "無法移動",
-      "en": "",
+      "en": "Immobile",
       "aliases": [
         "無法移動"
       ],
@@ -3110,7 +3110,7 @@
       "id": "ks002",
       "group": "算分特規",
       "name": "愚笨",
-      "en": "",
+      "en": "Dumb",
       "aliases": [
         "愚笨"
       ],
@@ -3129,7 +3129,7 @@
       "id": "ks003",
       "group": "算分特規",
       "name": "緩慢砲塔",
-      "en": "",
+      "en": "Slow Turret",
       "aliases": [
         "緩慢砲塔"
       ],
@@ -3152,7 +3152,7 @@
       "id": "ks004",
       "group": "算分特規",
       "name": "載具",
-      "en": "",
+      "en": "Vehicle",
       "aliases": [
         "載具"
       ],
@@ -3182,7 +3182,7 @@
       "id": "ks005",
       "group": "算分特規",
       "name": "無人機",
-      "en": "",
+      "en": "Drone",
       "aliases": [
         "無人機"
       ],
@@ -3201,7 +3201,7 @@
       "id": "ks007",
       "group": "算分特規",
       "name": "重裝",
-      "en": "",
+      "en": "Heavily Equipped",
       "aliases": [
         "重裝"
       ],
@@ -3224,7 +3224,7 @@
       "id": "ks008",
       "group": "算分特規",
       "name": "先攻衝鋒",
-      "en": "",
+      "en": "Charge First",
       "aliases": [
         "先攻衝鋒"
       ],
@@ -3243,7 +3243,7 @@
       "id": "ks009",
       "group": "算分特規",
       "name": "撤退射擊",
-      "en": "",
+      "en": "Fall Back and Shoot",
       "aliases": [
         "撤退射擊"
       ],
@@ -3262,7 +3262,7 @@
       "id": "ks010",
       "group": "算分特規",
       "name": "反制衝鋒",
-      "en": "",
+      "en": "Counter-Charge",
       "aliases": [
         "反制衝鋒"
       ],
@@ -3281,7 +3281,7 @@
       "id": "ks012",
       "group": "算分特規",
       "name": "快速砲塔",
-      "en": "",
+      "en": "Fast Turret",
       "aliases": [
         "快速砲塔"
       ],
@@ -3300,7 +3300,7 @@
       "id": "ks013",
       "group": "算分特規",
       "name": "飛行",
-      "en": "",
+      "en": "Fly",
       "aliases": [
         "飛行"
       ],
@@ -3338,7 +3338,7 @@
       "id": "ks016",
       "group": "算分特規",
       "name": "躲藏",
-      "en": "",
+      "en": "Hide",
       "aliases": [
         "躲藏"
       ],
@@ -3357,7 +3357,7 @@
       "id": "ks017",
       "group": "算分特規",
       "name": "超重型",
-      "en": "",
+      "en": "Super-Heavy",
       "aliases": [
         "超重型"
       ],
@@ -3376,7 +3376,7 @@
       "id": "ks018",
       "group": "算分特規",
       "name": "偽裝(X)",
-      "en": "",
+      "en": "Camouflage",
       "aliases": [
         "偽裝"
       ],
@@ -3395,7 +3395,7 @@
       "id": "ks020",
       "group": "算分特規",
       "name": "不精準",
-      "en": "",
+      "en": "Inaccurate",
       "aliases": [
         "不精準"
       ],
@@ -3414,7 +3414,7 @@
       "id": "ks021",
       "group": "算分特規",
       "name": "APCR",
-      "en": "",
+      "en": "Armour-Piercing Composite Rigid",
       "aliases": [
         "APCR"
       ],
@@ -3433,7 +3433,7 @@
       "id": "ks022",
       "group": "算分特規",
       "name": "AP",
-      "en": "",
+      "en": "Armour-Piercing",
       "aliases": [
         "AP"
       ],
@@ -3452,7 +3452,7 @@
       "id": "ks023",
       "group": "算分特規",
       "name": "APHE",
-      "en": "",
+      "en": "Armour-Piercing High Explosive",
       "aliases": [
         "APHE"
       ],
@@ -3471,7 +3471,7 @@
       "id": "ks025",
       "group": "算分特規",
       "name": "投擲",
-      "en": "",
+      "en": "Thrown",
       "aliases": [
         "投擲"
       ],
@@ -3490,7 +3490,7 @@
       "id": "ks026",
       "group": "算分特規",
       "name": "爆彈",
-      "en": "",
+      "en": "Bolt",
       "aliases": [
         "爆彈"
       ],
@@ -3509,7 +3509,7 @@
       "id": "ks027",
       "group": "算分特規",
       "name": "智能",
-      "en": "",
+      "en": "Smart",
       "aliases": [
         "智能"
       ],
@@ -3528,7 +3528,7 @@
       "id": "ks028",
       "group": "算分特規",
       "name": "沾黏",
-      "en": "",
+      "en": "Sticky",
       "aliases": [
         "沾黏"
       ],
@@ -3547,7 +3547,7 @@
       "id": "ks029",
       "group": "算分特規",
       "name": "長槍",
-      "en": "",
+      "en": "Lance",
       "aliases": [
         "長槍"
       ],
@@ -3566,7 +3566,7 @@
       "id": "ks030",
       "group": "算分特規",
       "name": "雙持",
-      "en": "",
+      "en": "Dual Wield",
       "aliases": [
         "雙持"
       ],
@@ -3585,7 +3585,7 @@
       "id": "ks031",
       "group": "算分特規",
       "name": "穿透",
-      "en": "",
+      "en": "Penetrating",
       "aliases": [
         "穿透"
       ],
@@ -3604,7 +3604,7 @@
       "id": "ks032",
       "group": "算分特規",
       "name": "撕碎",
-      "en": "",
+      "en": "Shred",
       "aliases": [
         "撕碎"
       ],
@@ -3623,7 +3623,7 @@
       "id": "ks033",
       "group": "算分特規",
       "name": "光學",
-      "en": "",
+      "en": "Optics",
       "aliases": [
         "光學"
       ],
@@ -3642,7 +3642,7 @@
       "id": "ks034",
       "group": "算分特規",
       "name": "重力偏轉",
-      "en": "",
+      "en": "Gravity Deflection",
       "aliases": [
         "重力偏轉"
       ],
@@ -3661,7 +3661,7 @@
       "id": "ks035",
       "group": "算分特規",
       "name": "鎖鏈(X)",
-      "en": "",
+      "en": "Chain",
       "aliases": [
         "鎖鏈"
       ],
@@ -3746,7 +3746,7 @@
       "id": "ks040",
       "group": "算分特規",
       "name": "一次性",
-      "en": "",
+      "en": "One Use",
       "aliases": [
         "一次性"
       ],
@@ -3762,7 +3762,7 @@
       "id": "ks041",
       "group": "算分特規",
       "name": "手榴彈",
-      "en": "",
+      "en": "Grenade",
       "aliases": [
         "手榴彈"
       ],
@@ -3778,7 +3778,7 @@
       "id": "ks042",
       "group": "算分特規",
       "name": "複選",
-      "en": "",
+      "en": "Multi-Select",
       "aliases": [
         "複選"
       ],
@@ -3794,7 +3794,7 @@
       "id": "ks043",
       "group": "算分特規",
       "name": "完全固定",
-      "en": "",
+      "en": "Fully Fixed",
       "aliases": [
         "完全固定"
       ],
@@ -3810,7 +3810,7 @@
       "id": "ks044",
       "group": "算分特規",
       "name": "角度(X)",
-      "en": "",
+      "en": "Arc",
       "aliases": [
         "角度"
       ],
