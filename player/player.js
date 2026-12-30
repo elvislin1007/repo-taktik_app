@@ -4,7 +4,6 @@
 // 玩家端只能看，不放任何編輯入口。
 (function () {
   'use strict';
-  const R = window.TaktikRepo;
   const C = window.TaktikCalc;
   const CARD = window.TaktikCard;
   const BUNDLE_KEY = 'taktik-units-bundle-v1'; // 上次讀到的 units.json，沒網路時先顯示
@@ -282,21 +281,6 @@
     generatedAt = b && b.generatedAt ? new Date(b.generatedAt) : null;
   }
 
-  // 網站上沒有 units.json（例如在自己電腦上測試）時，直接讀公開 repo 的 units/
-  async function bundleFromRepo() {
-    const files = await R.listUnitFiles();
-    const out = [];
-    const queue = files.slice();
-    async function worker() {
-      while (queue.length) {
-        const f = queue.shift();
-        try { out.push({ path: f.path, data: await R.loadBlob(f.sha) }); } catch (e) { console.warn('讀不到', f.path, e); }
-      }
-    }
-    await Promise.all(Array.from({ length: Math.min(6, files.length) }, worker));
-    return { generatedAt: new Date().toISOString(), units: out };
-  }
-
   // 類別（HQ、戰線、菁英…）的順序：編輯器存在 categories.json，玩家端照這個順序排
   const CAT_FALLBACK = ['HQ', '戰線', '菁英', '快攻', '重火力', '專用運輸', '飛行器', '領主級', '工事'];
   let catList = store.get('taktik-cats-v1', CAT_FALLBACK);
@@ -315,7 +299,6 @@
       let bundle;
       const r = await fetch('../units.json', { cache: 'no-cache' });
       if (r.ok) bundle = await r.json();
-      else if (r.status === 404) bundle = await bundleFromRepo();
       else throw new Error(`${r.status} ${r.statusText}`);
       useBundle(bundle);
       store.set(BUNDLE_KEY, bundle);
