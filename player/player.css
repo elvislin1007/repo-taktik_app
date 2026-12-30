@@ -237,7 +237,7 @@ body.kw-open { overflow: hidden; }
 /* ---------- 組軍表 ---------- */
 .army-li { display: flex; flex-direction: column; gap: 6px; }
 .army-li-actions { display: flex; gap: 8px; justify-content: flex-end; }
-.army-li-actions button, .ae-actions button, .ae-actions a, #army-mine, .mine-head .btn, .mine-head button, .mine-tools button, #army-limits-reset {
+.army-li-actions button, .ae-actions button, .ae-actions a, #army-mine, .mine-head .btn, .mine-head button, .mine-tools button {
   min-height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; }
 .army-li-actions .danger, .ae-actions .danger, .mine-head .danger { color: var(--err); }
 .row-pts.over, .army-total .over, .ae-label.over { color: var(--err); }
@@ -250,14 +250,6 @@ body.kw-open { overflow: hidden; }
 .army-total b { font-size: 26px; color: var(--fg); font-variant-numeric: tabular-nums; }
 .army-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 .army-btns .primary { min-height: 40px; }
-.army-rules { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 10px; }
-.army-rules summary { cursor: pointer; font-weight: 700; }
-.cap-row { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
-.cap-row input { width: 110px; min-height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-.lim-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; margin-bottom: 6px; }
-.lim-row { display: grid; grid-template-columns: 1fr 84px 84px; gap: 8px; align-items: center; padding: 3px 0; }
-.lim-row select { min-height: 34px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 0 6px; }
-.lim-head { color: var(--muted); font-size: 13px; }
 .hint { color: var(--muted); font-size: 13px; margin: 8px 0 2px; }
 .army-warn ul { margin: 0; padding-left: 18px; }
 .army-cat { margin: 16px 2px 6px; font-size: 13px; letter-spacing: .04em; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 3px; }
@@ -320,9 +312,9 @@ body.kw-open { overflow: hidden; }
 }
 .ae-opt input.one { border-radius: 50%; }
 /* 組軍表頁的內容跟其他頁一樣留左右邊距、限制寬度 */
-#screen-army > .army-bar, #screen-army > .army-faction, #screen-army > .army-rules, #screen-army > .army-warn, #screen-army > #army-body {
+#screen-army > .army-bar, #screen-army > .army-faction, #screen-army > .army-warn, #screen-army > #army-body {
   max-width: calc(var(--maxw) - 32px); margin-left: max(16px, env(safe-area-inset-left)); margin-right: max(16px, env(safe-area-inset-right)); }
-@media (min-width: 852px) { #screen-army > .army-bar, #screen-army > .army-faction, #screen-army > .army-rules, #screen-army > .army-warn, #screen-army > #army-body { margin-left: auto; margin-right: auto; } }
+@media (min-width: 852px) { #screen-army > .army-bar, #screen-army > .army-faction, #screen-army > .army-warn, #screen-army > #army-body { margin-left: auto; margin-right: auto; } }
 #screen-army > #army-body { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
 
 /* 加入單位：一層層點 */

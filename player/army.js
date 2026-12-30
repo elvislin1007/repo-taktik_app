@@ -231,13 +231,6 @@
     if (hqN > 1 && !commanderOf(a)) out.push(`有 ${hqN} 個單位可以當指揮官，要選一個`);
     const total = armyPts(a);
     if (a.cap > 0 && total > a.cap) out.push(`總分 ${fmt(total)} 超過上限 ${a.cap}（多 ${fmt(total - a.cap)}）`);
-    const cnt = {};
-    a.entries.forEach((e) => { const u = unitOf(e.path); const c = (u && u.category) || '未分類'; cnt[c] = (cnt[c] || 0) + 1; });
-    Object.entries(a.limits || {}).forEach(([c, l]) => {
-      const n = cnt[c] || 0;
-      if (l.min != null && n < l.min) out.push(`${c} 至少 ${l.min} 個（目前 ${n}）`);
-      if (l.max != null && n > l.max) out.push(`${c} 最多 ${l.max} 個（目前 ${n}）`);
-    });
     const subs = subOptions(a.series, a.faction);
     if (subs.length && !subs.some(([v]) => v === a.subfaction)) out.push('還沒選子陣營');
     out.push(...detChecks(a));
@@ -360,7 +353,7 @@
     const step = (n, title, ...kids) => { const f = el('fieldset', { class: 'wz-step' }, el('legend', null, `${n}. ${title}`), ...kids); sets.push(f); return f; };
     const make = el('button', { type: 'button', class: 'primary', onclick: () => {
       if (wizStep() < 6) return;
-      const a = { id: newId(), name: text(wiz.name), cap: wiz.cap, limits: {}, series: wiz.series, faction: wiz.faction, subfaction: wiz.subfaction || '', dets: [{ id: newId(), role: 'main', type: wiz.type }, ...wizMore().map((d) => ({ id: newId(), ...d }))], entries: [], createdAt: Date.now(), updatedAt: Date.now() };
+      const a = { id: newId(), name: text(wiz.name), cap: wiz.cap, series: wiz.series, faction: wiz.faction, subfaction: wiz.subfaction || '', dets: [{ id: newId(), role: 'main', type: wiz.type }, ...wizMore().map((d) => ({ id: newId(), ...d }))], entries: [], createdAt: Date.now(), updatedAt: Date.now() };
       wiz = null; armies.push(a); save();
       P.go('#/army/' + a.id);
     } }, '建立軍表');
@@ -414,8 +407,6 @@
     body.replaceChildren();
     if (!cur) { $('army-name').value = ''; body.append(el('div', { class: 'empty' }, el('p', null, '找不到這份軍表（可能已刪除）。'))); return; }
     $('army-name').value = cur.name || '';
-    $('army-cap').value = cur.cap || '';
-    renderLimits();
     renderFaction();
     drawMineBtn();
     drawArmy();
@@ -571,31 +562,6 @@
     return box;
   }
   $('army-name').addEventListener('input', (ev) => { if (cur) { cur.name = ev.target.value; touch(cur); } });
-  $('army-cap').addEventListener('input', (ev) => { if (!cur) return; const n = parseInt(ev.target.value, 10); if (!(n > 0)) return; cur.cap = n; touch(cur); drawArmy(); });
-  $('army-cap').addEventListener('change', () => { if (cur) $('army-cap').value = cur.cap; });
-
-  // 類別數量限制：每個類別 至少／最多，預設「不限」
-  function renderLimits() {
-    const box = $('army-limits');
-    box.replaceChildren();
-    const cats = [...new Set([...P.catList, ...P.units.map((u) => u.category).filter(Boolean)])];
-    const sel = (c, k) => {
-      const v = cur.limits[c] && cur.limits[c][k] != null ? String(cur.limits[c][k]) : '';
-      const s = el('select', { 'aria-label': `${c} ${k === 'min' ? '至少' : '最多'}` },
-        el('option', { value: '' }, '不限'), ...Array.from({ length: 13 }, (_, n) => el('option', { value: String(n) }, String(n))));
-      s.value = v;
-      s.addEventListener('change', () => {
-        cur.limits[c] = cur.limits[c] || {};
-        if (s.value === '') delete cur.limits[c][k]; else cur.limits[c][k] = parseInt(s.value, 10);
-        if (!Object.keys(cur.limits[c]).length) delete cur.limits[c];
-        touch(cur); drawArmy();
-      });
-      return s;
-    };
-    box.append(el('div', { class: 'lim-row lim-head' }, el('span', null, '類別'), el('span', null, '至少'), el('span', null, '最多')),
-      ...cats.map((c) => el('div', { class: 'lim-row' }, el('span', null, c), sel(c, 'min'), sel(c, 'max'))));
-  }
-  $('army-limits-reset').addEventListener('click', () => { if (!cur) return; cur.limits = {}; touch(cur); renderLimits(); drawArmy(); });
 
   // ---------- 戰術技能：可放「指揮官領導等級」個；指揮官所在的主力分隊是巡邏／營級／旅級再多 1／2／3 個 ----------
   // a.tactics = [{ rule: 規則 id, name: 戰術名稱, borrow: { rule, name } }]
