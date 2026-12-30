@@ -957,7 +957,7 @@
       "faction": "人類",
       "subfaction": "",
       "name": "人類 Humanity",
-      "intro": "#勢力\n[勢力]：此關鍵字可以替換成任何玩家所選擇的勢力，選擇後可以使用該勢力的獨特能力、單位、升級和戰術。\n・聯合國太空司令部UNSC (United Nations Space Command)\n・聯合反抗陣線URF (United Rebel Front)\n・新殖民地聯盟NCA (New Colonial Alliance)\n#關鍵字\n・斯巴達戰士Spartan：此單位適用[英勇]和[熱視線(24”)]關鍵字。\n・ODST：此單位適用[熱視線(24”)]關鍵字。",
+      "intro": "#勢力\n[勢力]：此關鍵字可以替換成任何玩家所選擇的勢力，選擇後可以使用該勢力的獨特能力、單位、升級和戰術。\n・聯合國太空司令部UNSC (United Nations Space Command)\n・聯合反抗陣線URF (United Rebel Front)\n・新殖民地聯盟NCA (New Colonial Alliance)",
       "abilities": [
         {
           "name": "斯巴達永不死Spartans Never Die",

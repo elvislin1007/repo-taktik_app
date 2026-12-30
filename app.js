@@ -1475,12 +1475,14 @@
   }
   function renderKwList() {
     const q = document.getElementById('kw-q').value;
-    const hits = kwdb.items.filter((it) => KWX.matches(it, q)).sort(KWX.byAlpha)
+    const shared = kwdb.items.filter((it) => !(it.scope || []).length); // 陣營／系列的列在陣營頁；搜尋時還是找得到
+    const hits = (q.trim() ? kwdb.items : shared).filter((it) => KWX.matches(it, q)).sort(KWX.byAlpha)
       .map((it, i) => [KWX.rank(it, q), i, it]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
-    document.getElementById('kw-count').textContent = `${hits.length} / ${kwdb.items.length} 個關鍵字`;
+    document.getElementById('kw-count').textContent = q.trim() ? `找到 ${hits.length} 個關鍵字` : `${hits.length} 個關鍵字`;
     const ul = document.getElementById('kw-list');
     ul.replaceChildren(...hits.map((it) => el('li', null, el('button', { type: 'button', class: 'kw-item' + (it.id === kwSel ? ' current' : ''), onclick: () => editKw(it.id) },
       el('span', { class: 'kw-item-name' }, it.name || '（未命名）'), ' ', el('span', { class: 'kw-item-en' }, it.en || ''),
+      it.scope ? el('span', { class: 'kw-item-group' }, it.scope.join('、')) : null,
       scoreSummary(it) ? el('span', { class: 'kw-item-score' }, scoreSummary(it)) : null))));
     document.getElementById('dl-kw-group').replaceChildren(...kwdb.groups.map((g) => el('option', { value: g })));
   }
@@ -1518,6 +1520,8 @@
     kwIn('group').value = it.group && it.group !== '複合關鍵字' ? it.group : ((kwdb && kwdb.groups[0]) || '通用關鍵字');
     kwIn('name').value = it.name || '';
     kwIn('en').value = it.en || '';
+    kwIn('scope').value = (it.scope || []).join('、');
+    document.getElementById('dl-kw-scope').replaceChildren(...[...new Set((kwdb ? kwdb.items : []).flatMap((x) => x.scope || []))].sort().map((v) => el('option', { value: v })));
     kwIn('aliases').value = (it.aliases || []).filter((a) => a !== it.name && a !== it.en && a !== String(it.en || '').replace(/\s*\(X\)\s*$/i, '')).join('、');
     kwIn('text').value = it.text || '';
     kwIn('sc-list').replaceChildren(...(it.scores || []).map(scRow));
@@ -1526,6 +1530,7 @@
     setKwKind(isCompItem(it) ? 'compound' : 'rule');
     kwIn('form-title').textContent = kwSel === 'new' ? '新增' : KWX.title(it);
     kwIn('delete').disabled = kwSel === 'new';
+    kwIn('back').hidden = true;
     kwIn('msg').textContent = ''; kwIn('msg').className = 'save-msg';
   }
   // 算分用的複合關鍵字跟著資料庫走
@@ -1546,16 +1551,18 @@
   function readKwForm() {
     const name = text(kwIn('name').value), en = text(kwIn('en').value);
     const enBase = en.replace(/\s*\(X\)\s*$/i, '');
+    const sc = String(kwIn('scope').value).split(/[、，,;；\n]/).map((v) => text(v).replace(/\s*[/／›]\s*/g, '/')).filter(Boolean);
+    const scope = sc.length ? { scope: [...new Set(sc)] } : {};
     if (kwKind === 'compound') {
       const includes = [...kwIn('inc-list').querySelectorAll('input')].map((i) => text(i.value)).filter(Boolean);
-      return { group: '複合關鍵字', name, en, includes, aliases: [...new Set([name, enBase].filter(Boolean))], text: '' };
+      return { group: '複合關鍵字', name, en, includes, aliases: [...new Set([name, enBase].filter(Boolean))], text: '', ...scope };
     }
     const extra = String(kwIn('aliases').value).split(/[、，,;；\n]/).map(text).filter(Boolean);
     return {
       group: text(kwIn('group').value) || '通用關鍵字', name, en,
       aliases: [...new Set([name, ...extra, enBase].filter(Boolean))],
       text: String(kwIn('text').value).replace(/\r/g, '').trim(),
-      scores: readScores(),
+      scores: readScores(), ...scope,
     };
   }
   async function saveKw(remove) {
@@ -2008,11 +2015,40 @@
     arIn('abil-list').replaceChildren(...(it.abilities || []).map(arAbilRow));
     arIn('tac-list').replaceChildren(...(it.tactics || []).map(arTacRow));
     fillArDatalists();
+    renderArKws();
     arIn('badge').hidden = false;
     arIn('badge').textContent = isSub ? '子陣營' : '陣營';
     arIn('delete').disabled = !arSel || arSel === 'new';
     arIn('msg').textContent = '';
   }
+  // 這個陣營的關鍵字：陣營自己的在前、整個系列的在後；點了到關鍵字表單編輯
+  const GENERIC_SUB = ['戰團', '軍團', '盾衛團', '萬夫團', '陰謀團', '王朝', '勢力', '蟲群', '政權'];
+  async function renderArKws() {
+    const s = text(arIn('series').value), f = text(arIn('faction').value);
+    arIn('kw-sec').hidden = !s || !f || !!text(arIn('subfaction').value);
+    if (arIn('kw-sec').hidden) return;
+    await ensureKwdb();
+    if (s !== text(arIn('series').value) || f !== text(arIn('faction').value)) return;
+    const own = (it) => (it.scope || []).includes(`${s}/${f}`);
+    const list = (kwdb ? kwdb.items : []).filter((it) => (own(it) || (it.scope || []).includes(s)) && !GENERIC_SUB.includes(it.name))
+      .sort((a, b) => (own(b) ? 1 : 0) - (own(a) ? 1 : 0) || KWX.byAlpha(a, b));
+    arIn('kw-list').replaceChildren(...list.map((it) => el('li', null, el('button', { type: 'button', class: 'kw-item', onclick: () => openArKw(it.id) },
+      el('span', { class: 'kw-item-name' }, it.name), ' ', el('span', { class: 'kw-item-en' }, it.en || ''),
+      el('span', { class: 'kw-item-group' }, own(it) ? '陣營' : '系列'),
+      scoreSummary(it) ? el('span', { class: 'kw-item-score' }, scoreSummary(it)) : null))));
+  }
+  async function openArKw(id, scope) {
+    await ensureKwdb();
+    show('keywords');
+    document.getElementById('kw-q').value = '';
+    if (id) editKw(id);
+    else { newKw(false); kwIn('scope').value = scope; }
+    kwIn('back').hidden = false;
+  }
+  arIn('kw-fac').addEventListener('click', () => openArKw(null, `${text(arIn('series').value)}/${text(arIn('faction').value)}`));
+  arIn('kw-ser').addEventListener('click', () => openArKw(null, text(arIn('series').value)));
+  kwIn('back').addEventListener('click', () => { show('rules'); renderArKws(); });
+  ['series', 'faction', 'subfaction'].forEach((k) => arIn(k).addEventListener('change', renderArKws));
   function editAr(id) {
     const it = ardb.items.find((x) => x.id === id);
     if (!it) return;
@@ -2081,7 +2117,7 @@
       if (e.status === 0 || e.status === 401 || e.status === 403) openSettings();
     }
   }
-  document.getElementById('btn-rules').addEventListener('click', async () => { show('rules'); if (!ardb) await loadAr(); });
+  document.getElementById('btn-rules').addEventListener('click', async () => { show('rules'); if (!ardb) await loadAr(); else renderArKws(); });
   arIn('q').addEventListener('input', () => { if (ardb) renderArList(); });
   arIn('series').addEventListener('input', fillArDatalists);
   arIn('faction').addEventListener('input', fillArDatalists);

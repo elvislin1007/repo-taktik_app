@@ -141,6 +141,7 @@
           if (!(r.abilities || []).length) return;
           const sec = el('section', { class: 'bz-src' }, el('h3', { class: 'ar-name' }, el('a', { href: '#/rule/' + encodeURIComponent(r.id) }, r.name)), el('p', { class: 'bz-from' }, ruleLabel(r)));
           if (R.introOf(r)) sec.append(el('div', { class: 'ar-intro kws-body' }, R.rich(R.introOf(r))));
+          sec.append(...R.keywordsOf(r));
           (r.abilities || []).forEach((a) => sec.append(el('section', { class: 'ar-abil kws-body' }, el('h5', null, a.name), R.rich(a.text))));
           out.push(sec);
         });

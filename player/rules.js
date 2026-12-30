@@ -116,6 +116,7 @@
     $('rule-path').textContent = it.faction ? [it.series || '所有系列', it.faction, it.subfaction || '陣營共用'].join(' › ') : it.series ? `${it.series} › 所有陣營共用` : '所有系列、所有陣營共用';
     const kids = [el('h3', { class: 'ar-name' }, it.name)];
     if (introOf(it)) kids.push(el('div', { class: 'ar-intro kws-body' }, rich(introOf(it))));
+    kids.push(...keywordsOf(it));
     if ((it.abilities || []).length) {
       kids.push(el('h4', { class: 'ar-sec' }, '能力 Abilities'));
       it.abilities.forEach((a) => kids.push(el('section', { class: 'ar-abil kws-body' }, el('h5', null, a.name), rich(a.text))));
@@ -136,6 +137,15 @@
     const [s, f, sf] = segs;
     return items().filter((x) => (!x.faction && (!x.series || x.series === s)) || x.faction === f && (!x.series || x.series === s) && (!x.subfaction || x.subfaction === sf))
       .sort((a, b) => (a.faction ? 1 : 0) - (b.faction ? 1 : 0) || (a.subfaction ? 1 : 0) - (b.subfaction ? 1 : 0));
+  }
+  // 陣營關鍵字：陣營自己的在前、整個系列共用的在後；子陣營代號（戰團、政權…）說明裡寫過了，不列
+  function keywordsOf(r) {
+    const L = window.TaktikBrowse && window.TaktikBrowse.lists;
+    if (!r.faction || r.subfaction || !api.kwOf) return [];
+    const list = api.kwOf(r.series, r.faction).filter((it) => !(L && L.GENERIC.includes(it.name)));
+    if (!list.length) return [];
+    return [el('h4', { class: 'ar-sec' }, '關鍵字 Keywords'), el('div', { class: 'ar-kws' }, list.map((it) => el('section', { class: 'ar-abil kws-body' },
+      el('h5', null, it.name, it.en === it.name ? '' : it.en), text(it.text) ? rich(it.text) : el('p', null, '包含：', api.kwInline((it.includes || []).map((x) => `[${x}]`).join('、'))))))];
   }
   // 陣營說明：通用子陣營（戰團、政權…）那段自動補上還沒寫到的子陣營；整段都沒寫就自動產生
   function introOf(r) {
@@ -174,5 +184,5 @@
     history.replaceState(null, '', '#/rules' + (q.trim() ? '?q=' + encodeURIComponent(q.trim()) : ''));
     renderList(q);
   });
-  window.TaktikRules = { rich, introOf, tacticCard, items, label, load, renderList, renderRule, forUnit, ability, abilityById, count: () => items().length, tacticCount: () => items().reduce((n, x) => n + (x.tactics || []).length, 0), factions: () => groups() };
+  window.TaktikRules = { rich, introOf, keywordsOf, tacticCard, items, label, load, renderList, renderRule, forUnit, ability, abilityById, count: () => items().length, tacticCount: () => items().reduce((n, x) => n + (x.tactics || []).length, 0), factions: () => groups() };
 })();

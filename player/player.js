@@ -35,6 +35,10 @@
   // 沒有說明的（例：只為了算分建的「算分特規」）不在玩家端顯示、不變成連結
   const kwVisible = (d) => ({ items: ((d && d.items) || []).filter((it) => String(it.text || '').trim() || (it.includes && it.includes.length)) });
   let kwIndex = KW.buildIndex(kwVisible(kwdb));
+  // 有歸屬（scope：系列 或 系列/陣營）的不列在共用清單；陣營規則頁用 kwOf 取自己的
+  const kwShared = () => kwVisible(kwdb).items.filter((it) => !(it.scope || []).length);
+  const kwOf = (s, f) => kwVisible(kwdb).items.filter((it) => (it.scope || []).some((v) => v === s || v === `${s}/${f}`))
+    .sort((a, b) => (a.scope.includes(s) ? 1 : 0) - (b.scope.includes(s) ? 1 : 0) || KW.byAlpha(a, b));
   if (kwdb && kwdb.items) C.setScores(kwdb.items); // 算法（護盾算法等）影響資料卡顯示
   async function loadKeywords() {
     try {
@@ -143,7 +147,7 @@
   // 關鍵字頁：搜尋＋列表（點了一樣跳出說明）
   function renderKeywords(q) {
     $('kw-q').value = q || '';
-    const items = kwVisible(kwdb).items;
+    const items = String(q || '').trim() ? kwVisible(kwdb).items : kwShared(); // 搜尋時陣營的也找得到
     const hits = items.filter((it) => KW.matches(it, q)).sort(KW.byAlpha).map((it, i) => [KW.rank(it, q), i, it])
       .sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
     $('kw-count').textContent = items.length ? `共 ${hits.length} 個關鍵字` : '讀取中…';
@@ -154,7 +158,7 @@
     let lastLetter = null;
     hits.forEach((it) => {
       if (!q && KW.letter(it) !== lastLetter) { lastLetter = KW.letter(it); ul.append(el('li', { class: 'cat-head' }, lastLetter)); }
-      const first = String(it.text || '').split('\n')[0].replace(/[[\]]/g, '');
+      const first = (it.scope ? `【${it.scope.map((v) => v.replace('/', ' › ')).join('、')}】` : '') + (String(it.text || '').split('\n')[0].replace(/[[\]]/g, '') || `包含：${(it.includes || []).join('、')}`);
       ul.append(el('li', null, el('button', { type: 'button', class: 'unit-row kw-row', onclick: () => openKeyword(it.id) },
         el('div', { class: 'row-main' },
           el('div', { class: 'row-name' }, it.name, it.en ? el('span', { class: 'kw-en' }, ' ' + it.en) : null),
@@ -603,7 +607,7 @@
       el('div', { class: 'hc-go', 'aria-hidden': 'true' }, '›')),
     el('a', { class: 'home-card', href: '#/keywords' },
       el('div', { class: 'hc-title' }, '關鍵字'),
-      el('div', { class: 'hc-desc' }, kwdb && kwdb.items ? `${kwVisible(kwdb).items.length} 個關鍵字` : '讀取中…'),
+      el('div', { class: 'hc-desc' }, kwdb && kwdb.items ? `${kwShared().length} 個關鍵字` : '讀取中…'),
       el('div', { class: 'hc-go', 'aria-hidden': 'true' }, '›')),
     el('a', { class: 'home-card', href: '#/mine' },
       el('div', { class: 'hc-title' }, '我的軍表'),
@@ -653,7 +657,7 @@
   }
 
   // 組軍表（army.js）用的共用工具
-  window.__playerAPI = { el, store, CARD, catIndex, go, kwInline, kwRich, kwById, cardKeywords, kwLookup: (t) => KW.lookup(kwIndex, t), listHash, get units() { return units; }, get catList() { return catList; }, get quickref() { return qrdb; } };
+  window.__playerAPI = { kwOf, el, store, CARD, catIndex, go, kwInline, kwRich, kwById, cardKeywords, kwLookup: (t) => KW.lookup(kwIndex, t), listHash, get units() { return units; }, get catList() { return catList; }, get quickref() { return qrdb; } };
 
   // ---------- 開始 ----------
   useBundle(store.get(BUNDLE_KEY, null));

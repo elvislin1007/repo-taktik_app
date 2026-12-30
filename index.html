@@ -261,6 +261,11 @@
             <div class="kw-score-head"><b>戰術技能</b><button type="button" id="ar-tac-add">＋ 新增戰術</button></div>
             <div id="ar-tac-list"></div>
           </div>
+          <div class="ar-sec" id="ar-kw-sec" hidden>
+            <div class="kw-score-head"><b>關鍵字</b><button type="button" id="ar-kw-fac">＋ 新增陣營關鍵字</button> <button type="button" id="ar-kw-ser">＋ 新增系列關鍵字</button></div>
+            <p class="hint">陣營關鍵字只列在這個陣營；系列關鍵字列在這個系列的每個陣營。都不列進共用的關鍵字資料庫，資料卡上照樣能用、能算分。</p>
+            <ul id="ar-kw-list" class="kw-list"></ul>
+          </div>
           <div class="actions kw-actions">
             <button type="button" id="ar-delete">刪除</button>
             <button type="submit" class="primary" id="ar-save">保存</button>
@@ -312,6 +317,8 @@
             <label>名稱 <input id="kw-name"></label>
             <label>英文 <input id="kw-en"></label>
           </div>
+          <label>歸屬（空白＝共用；填「系列」或「系列/陣營」就只列在該陣營的規則頁，多個用「、」分開）<input id="kw-scope" list="dl-kw-scope"></label>
+          <datalist id="dl-kw-scope"></datalist>
           <!-- 一般關鍵字 -->
           <div id="kw-rule-fields" class="kw-fields">
             <label hidden>分組 <input id="kw-group" list="dl-kw-group"></label>
@@ -333,6 +340,7 @@
             <datalist id="dl-kw-names"></datalist>
           </div>
           <div class="actions kw-actions">
+            <button type="button" id="kw-back" hidden>← 回陣營頁</button>
             <button type="button" id="kw-delete">刪除</button>
             <button type="button" id="kw-switch" class="linkish"></button>
             <button type="submit" class="primary" id="kw-save">保存</button>
