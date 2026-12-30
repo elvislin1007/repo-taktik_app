@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "M7衝鋒槍M7 SMG",
-  "rules": "速射、手槍",
+  "rules": "手槍",
   "RNG": "12",
   "STR": "6",
   "D": "1",
