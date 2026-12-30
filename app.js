@@ -943,7 +943,7 @@
 
   // ---------- 草稿（只是本機方便，正式資料以保存為準） ----------
   function saveDraft() { refreshOC(); if (!booted) return; try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch (e) { /* 無痕或封鎖時略過 */ } }
-  function loadDraft() { try { const s = localStorage.getItem(DRAFT_KEY); return s ? normalize(JSON.parse(s)) : null; } catch (e) { return null; } }
+  function loadDraft() { try { const s = localStorage.getItem(DRAFT_KEY); return s ? normalize(JSON.parse(s.replace(/"faction":"星際戰士"/g, '"faction":"阿斯塔特"'))) : null; } catch (e) { return null; } }
 
   // ---------- 共用武器庫 ----------
   // weapons/<系列>/<陣營>/<武器名稱>.json；近戰 STR 一律存成 +X，放到單位上會自動顯示成 合計(+X)

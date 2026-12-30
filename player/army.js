@@ -14,6 +14,8 @@
   // ---------- 資料 ----------
   let armies = store.get(KEY, []);
   if (!Array.isArray(armies)) armies = [];
+  // 陣營「星際戰士」2026-12-30 改名「阿斯塔特」：已存的軍表跟著換
+  armies = JSON.parse(JSON.stringify(armies).replace(/(units\/[^/"]+\/)星際戰士\//g, '$1阿斯塔特/').replace(/"faction":"星際戰士"/g, '"faction":"阿斯塔特"'));
   const save = () => store.set(KEY, armies);
   try { localStorage.removeItem('taktik-armies-v1'); } catch (e) { /* 使用者 2026-12-30：舊軍表全部刪除 */ }
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);

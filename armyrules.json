@@ -4,29 +4,29 @@
     {
       "id": "ar-space-marines-40k",
       "series": "戰鎚40000",
-      "faction": "星際戰士",
+      "faction": "阿斯塔特",
       "subfaction": "",
-      "name": "星際戰士Space Marines",
+      "name": "阿斯塔特修會(40K)Adeptus Astartes(40K)",
       "intro": "#戰團\n[戰團]：此關鍵字可以替換成任何玩家所選擇的戰團，選擇後可以使用該戰團的獨特能力、單位、升級和戰術。",
       "abilities": [
         {
           "name": "爆彈訓練Bolter Discipline",
-          "text": "擁有此能力的[星際戰士]單位使用[爆彈]關鍵字武器時，滿足下列任一項條件都可發動[速射]。\n・當射擊的目標位於武器一半射程內時。\n・當射擊的模型是[步兵]並保持靜止。\n・當射擊的模型具有[穩定作戰]關鍵字。"
+          "text": "擁有此能力的[阿斯塔特]單位使用[爆彈]關鍵字武器時，滿足下列任一項條件都可發動[速射]。\n・當射擊的目標位於武器一半射程內時。\n・當射擊的模型是[步兵]並保持靜止。\n・當射擊的模型具有[穩定作戰]關鍵字。"
         },
         {
           "name": "戰鬥教條Combat Doctrines",
-          "text": "[人類帝國(40K)]的[星際戰士]單位可獲得此能力，每個回合的[開始階段]可以選擇以下一條教條。對場上所有具有此能力的單位生效，效果持續一回合。當所有教條都使用過後才可以重複使用先前已經選擇過的。\n・毀滅教條Devastator Doctrine：此單位重型武器STR+1。\n・戰術教條Tactical Doctrine：此單位速射、突擊、手槍武器STR+1。\n・突擊教條Assault Doctrine：此單位近戰、手榴彈武器STR+1。"
+          "text": "[人類帝國(40K)]的[阿斯塔特]單位可獲得此能力，每個回合的[開始階段]可以選擇以下一條教條。對場上所有具有此能力的單位生效，效果持續一回合。當所有教條都使用過後才可以重複使用先前已經選擇過的。\n・毀滅教條Devastator Doctrine：此單位重型武器STR+1。\n・戰術教條Tactical Doctrine：此單位速射、突擊、手槍武器STR+1。\n・突擊教條Assault Doctrine：此單位近戰、手榴彈武器STR+1。"
         },
         {
           "name": "指揮官能力Commander Abilities",
-          "text": "你可以擲D6隨機選擇一個指揮官能力，或是直接從下表中選擇一個。\n・帝國之劍(指揮)The Imperium’s Sword(Cmd.)：此模型能重擲衝鋒；此模型衝鋒或[介入]後STR和AS+1。\n・恐懼化身(指揮)Fear Made Manifest(Cmd.)：此模型指揮距離內敵方單位WP-1，進行士氣測試時將擲骰結果-1。\n・鋼鐵決心(指揮)Iron Resolve(Cmd.)：此模型HP+1，獲得[免傷(6+)]。\n・人類勇士(指揮)Champion of Humanity(Cmd.)：此模型在敵方人物近戰範圍內時，AS+1；此模型對人物單位近戰命中、造傷+1。\n・烈火風暴(指揮)Storm of Fire(Cmd.)：此模型指揮距離內[星際戰士]單位射擊武器獲得[✶穿甲(1)]。\n・戰爭藝術(指揮)Arts of War(Cmd.)：此模型指揮距離內[星際戰士]單位視為[戰線]。"
+          "text": "你可以擲D6隨機選擇一個指揮官能力，或是直接從下表中選擇一個。\n・帝國之劍(指揮)The Imperium’s Sword(Cmd.)：此模型能重擲衝鋒；此模型衝鋒或[介入]後STR和AS+1。\n・恐懼化身(指揮)Fear Made Manifest(Cmd.)：此模型指揮距離內敵方單位WP-1，進行士氣測試時將擲骰結果-1。\n・鋼鐵決心(指揮)Iron Resolve(Cmd.)：此模型HP+1，獲得[免傷(6+)]。\n・人類勇士(指揮)Champion of Humanity(Cmd.)：此模型在敵方人物近戰範圍內時，AS+1；此模型對人物單位近戰命中、造傷+1。\n・烈火風暴(指揮)Storm of Fire(Cmd.)：此模型指揮距離內[阿斯塔特]單位射擊武器獲得[✶穿甲(1)]。\n・戰爭藝術(指揮)Arts of War(Cmd.)：此模型指揮距離內[阿斯塔特]單位視為[戰線]。"
         }
       ],
       "tactics": [
         {
           "name": "叛徒必死Death To The Traitors!",
           "tp": "1",
-          "timing": "一個友方[星際戰士]單位進行[近戰]攻擊時。",
+          "timing": "一個友方[阿斯塔特]單位進行[近戰]攻擊時。",
           "effect": "上述單位攻擊[異端阿斯塔特]或[叛亂軍團30K]時可以重擲任意[命中]。",
           "weapons": []
         },
@@ -47,7 +47,7 @@
         {
           "name": "蔑視甲冑Armour Of Contempt",
           "tp": "1",
-          "timing": "一個友方[星際戰士]單位被攻擊時。",
+          "timing": "一個友方[阿斯塔特]單位被攻擊時。",
           "effect": "每回合只能使用一次，此次對上述單位的攻擊STR-1。",
           "weapons": []
         },
@@ -61,14 +61,14 @@
         {
           "name": "一連之怒Fury Of The First",
           "tp": "1",
-          "timing": "一個友方[星際戰士]單位進行[射擊]時。",
+          "timing": "一個友方[阿斯塔特]單位進行[射擊]時。",
           "effect": "每回合只能使用一次，上述單位內所有[終結者]模型BS+1。",
           "weapons": []
         },
         {
           "name": "適應性策略Adaptive Strategy",
           "tp": "2",
-          "timing": "一個友方[星際戰士]單位啟動時。",
+          "timing": "一個友方[阿斯塔特]單位啟動時。",
           "effect": "每回合只能使用一次，上述單位此次啟動期間同時適用[毀滅教條]、[戰術教條]和[突擊教條]效果。",
           "weapons": []
         },
@@ -94,10 +94,10 @@
     {
       "id": "ar-ultramarines-40k",
       "series": "戰鎚40000",
-      "faction": "星際戰士",
+      "faction": "阿斯塔特",
       "subfaction": "極限戰士",
       "name": "極限戰士Ultramarines",
-      "intro": "選擇此[戰團]的[星際戰士]單位擁有下能力：",
+      "intro": "選擇此[戰團]的[阿斯塔特]單位擁有下能力：",
       "abilities": [
         {
           "name": "聖典紀律Codex Discipline",
@@ -125,10 +125,10 @@
     {
       "id": "ar-iron-hands-40k",
       "series": "戰鎚40000",
-      "faction": "星際戰士",
+      "faction": "阿斯塔特",
       "subfaction": "鋼鐵之手",
       "name": "鋼鐵之手Iron Hands",
-      "intro": "選擇此[戰團]的[星際戰士]單位擁有下能力：",
+      "intro": "選擇此[戰團]的[阿斯塔特]單位擁有下能力：",
       "abilities": [
         {
           "name": "血肉苦弱The Flesh is Weak",
@@ -159,25 +159,25 @@
     {
       "id": "ar-30k-legiones-astartes-30k-hh",
       "series": "荷魯斯之亂",
-      "faction": "星際戰士",
+      "faction": "阿斯塔特",
       "subfaction": "",
-      "name": "星際戰士軍團(30K)Legiones Astartes(30K)",
+      "name": "阿斯塔特軍團(30K)Legiones Astartes(30K)",
       "intro": "#軍團\n[軍團]：此關鍵字可以替換成任何玩家所選擇的軍團，選擇後可以使用該軍團的獨特能力、單位、升級和戰術。\n・黑暗天使Dark Angels",
       "abilities": [
         {
           "name": "爆彈訓練Bolter Discipline",
-          "text": "擁有此能力的[星際戰士]單位使用[爆彈]關鍵字武器時，滿足下列任一項條件都可發動[速射]。\n・當射擊的目標位於武器一半射程內時。\n・當射擊的模型是[步兵]並保持靜止。\n・當射擊的模型具有[穩定作戰]關鍵字。"
+          "text": "擁有此能力的[阿斯塔特]單位使用[爆彈]關鍵字武器時，滿足下列任一項條件都可發動[速射]。\n・當射擊的目標位於武器一半射程內時。\n・當射擊的模型是[步兵]並保持靜止。\n・當射擊的模型具有[穩定作戰]關鍵字。"
         },
         {
           "name": "戰爭準則Principia Belicosa",
-          "text": "[人類帝國(30K)]的[星際戰士]單位可獲得此能力，每個回合的[開始階段]可以選擇以下一條準則。對場上所有具有此能力的單位生效，效果持續一回合。當所有準則都使用過後才可以重複使用先前已經選擇過的。\n・火力覆蓋Tegimen Misilium：射擊發動[速射]時AS額外+1。\n・靈活戰術Tactica Versatilis：移動後仍視為保持靜止。\n・迅猛突擊Impetus Rapidus：發動衝鋒時可以重擲任意[近戰命中]。"
+          "text": "[人類帝國(30K)]的[阿斯塔特]單位可獲得此能力，每個回合的[開始階段]可以選擇以下一條準則。對場上所有具有此能力的單位生效，效果持續一回合。當所有準則都使用過後才可以重複使用先前已經選擇過的。\n・火力覆蓋Tegimen Misilium：射擊發動[速射]時AS額外+1。\n・靈活戰術Tactica Versatilis：移動後仍視為保持靜止。\n・迅猛突擊Impetus Rapidus：發動衝鋒時可以重擲任意[近戰命中]。"
         }
       ],
       "tactics": [
         {
           "name": "叛徒必死Death To The Traitors!",
           "tp": "1",
-          "timing": "一個友方[星際戰士]單位進行[近戰]攻擊時。",
+          "timing": "一個友方[阿斯塔特]單位進行[近戰]攻擊時。",
           "effect": "上述單位攻擊[異端阿斯塔特]或[叛亂軍團30K]時可以重擲任意[命中]。",
           "weapons": []
         },
@@ -198,7 +198,7 @@
         {
           "name": "蔑視甲冑Armour Of Contempt",
           "tp": "1",
-          "timing": "一個友方[星際戰士]單位被攻擊時。",
+          "timing": "一個友方[阿斯塔特]單位被攻擊時。",
           "effect": "每回合只能使用一次，此次對上述單位的攻擊STR-1。",
           "weapons": []
         },
@@ -212,14 +212,14 @@
         {
           "name": "一連之怒Fury Of The First",
           "tp": "1",
-          "timing": "一個友方[星際戰士]單位進行[射擊]時。",
+          "timing": "一個友方[阿斯塔特]單位進行[射擊]時。",
           "effect": "每回合只能使用一次，上述單位內所有[終結者]模型BS+1。",
           "weapons": []
         },
         {
           "name": "適應性策略Adaptive Strategy",
           "tp": "2",
-          "timing": "一個友方[星際戰士]單位啟動時。",
+          "timing": "一個友方[阿斯塔特]單位啟動時。",
           "effect": "每回合只能使用一次，上述單位此次啟動期間同時適用[火力覆蓋]、[靈活戰術]和[迅猛突擊]效果。",
           "weapons": []
         },
@@ -245,7 +245,7 @@
     {
       "id": "ar-sons-of-horus-hh",
       "series": "荷魯斯之亂",
-      "faction": "星際戰士",
+      "faction": "阿斯塔特",
       "subfaction": "荷魯斯之子",
       "name": "荷魯斯之子Sons of Horus",
       "intro": "",
@@ -260,7 +260,7 @@
     {
       "id": "ar-word-bearers-hh",
       "series": "荷魯斯之亂",
-      "faction": "星際戰士",
+      "faction": "阿斯塔特",
       "subfaction": "懷言者",
       "name": "懷言者Word Bearers",
       "intro": "",
@@ -283,7 +283,7 @@
     {
       "id": "ar-iron-warriors-hh",
       "series": "荷魯斯之亂",
-      "faction": "星際戰士",
+      "faction": "阿斯塔特",
       "subfaction": "鋼鐵勇士",
       "name": "鋼鐵勇士Iron Warriors",
       "intro": "",

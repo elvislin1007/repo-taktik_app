@@ -1,0 +1,15 @@
+{
+  "type": "melee",
+  "name": "腐化利刃Tainted Blade",
+  "rules": "✶即死",
+  "RNG": "CC1",
+  "STR": "+6",
+  "D": "1",
+  "AS": "+0",
+  "RL": "-",
+  "series": "荷魯斯之亂",
+  "faction": "阿斯塔特",
+  "subfaction": "懷言者",
+  "category": "腐化",
+  "savedAt": "2026-11-30T10:34:21.739Z"
+}

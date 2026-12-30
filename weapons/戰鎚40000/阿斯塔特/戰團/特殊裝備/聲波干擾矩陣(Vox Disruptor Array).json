@@ -1,0 +1,16 @@
+{
+  "type": "equipment",
+  "name": "聲波干擾矩陣(Vox Disruptor Array)",
+  "text": "在開始階段宣告開啟或關閉，使用後雙方單位進行[預備隊]入場的WP測試時WP-2。 「50」",
+  "series": "戰鎚40000",
+  "faction": "阿斯塔特",
+  "subfaction": "戰團",
+  "category": "特殊裝備",
+  "savedAt": "2026-11-24T12:00:00.000Z",
+  "RNG": "-",
+  "STR": "-",
+  "D": "-",
+  "AS": "-",
+  "RL": "-",
+  "rules": ""
+}

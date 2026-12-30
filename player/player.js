@@ -318,7 +318,7 @@
   // #/ 首頁    #/units?p=系列/陣營/子陣營&q=關鍵字&s=排序 單位圖鑑    #/unit/<path> 單位頁
   function parseHash() {
     const h = location.hash.replace(/^#/, '') || '/';
-    if (h.startsWith('/unit/')) return { view: 'unit', path: decodeURIComponent(h.slice(6)) };
+    if (h.startsWith('/unit/')) return { view: 'unit', path: decodeURIComponent(h.slice(6)).replace(/^(units\/[^/]+\/)星際戰士\//, '$1阿斯塔特/') };
     if (h === '/armies') return { view: 'armies' };
     if (h === '/mine') return { view: 'mine' };
     if (h.startsWith('/mine/')) return { view: 'mineview', id: decodeURIComponent(h.slice(6)) };

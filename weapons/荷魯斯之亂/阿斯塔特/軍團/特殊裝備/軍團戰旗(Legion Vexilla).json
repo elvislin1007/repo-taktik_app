@@ -1,0 +1,16 @@
+{
+  "type": "equipment",
+  "name": "軍團戰旗(Legion Vexilla)",
+  "text": "每次啟動自動移除1PIN、近戰得分+1。 「50」",
+  "series": "荷魯斯之亂",
+  "faction": "阿斯塔特",
+  "subfaction": "軍團",
+  "category": "特殊裝備",
+  "savedAt": "2026-11-24T12:00:00.000Z",
+  "RNG": "-",
+  "STR": "-",
+  "D": "-",
+  "AS": "-",
+  "RL": "-",
+  "rules": ""
+}
