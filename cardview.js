@@ -158,9 +158,14 @@
     s = strip(s);
     if (!KW || !global.TaktikKW) return s;
     const span = el('span');
+    const link = (part) => {
+      const it = KW.lookup(part);
+      return it ? el('button', { type: 'button', class: 'kwlink', 'data-kw': it.id, title: `看「${it.name}」的說明` }, part) : part;
+    };
     global.TaktikKW.split(s).forEach((part) => {
-      const it = global.TaktikKW.isSep(part) ? null : KW.lookup(part);
-      span.append(it ? el('button', { type: 'button', class: 'kwlink', 'data-kw': it.id, title: `看「${it.name}」的說明` }, part) : part);
+      const mv = part.match(/^(載具|機甲|摩托)([(（])([^)）]+)([)）])$/); // 機甲(懸浮)：類型和移動方式各自連到說明
+      if (mv) span.append(link(mv[1]), mv[2], link(mv[3]), mv[4]);
+      else span.append(global.TaktikKW.isSep(part) ? part : link(part));
     });
     return span;
   }

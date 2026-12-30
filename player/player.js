@@ -48,7 +48,7 @@
   }
   const kwById = (id) => (/^ab:/.test(id) ? window.TaktikRules && window.TaktikRules.abilityById(id) : (kwIndex.items || []).find((x) => x.id === id));
   // 資料卡用：關鍵字，加上能力欄的陣營能力名稱（segs＝系列、陣營、子陣營）
-  const cardKeywords = (segs) => ({ lookup: (t) => KW.lookup(kwIndex, /^載具\s*[(（]懸停\/飛行[)）]$/.test(t.trim()) ? '飛行/懸停' : t), ability: segs ? (t) => (window.TaktikRules ? window.TaktikRules.ability(t, segs) : null) : null });
+  const cardKeywords = (segs) => ({ lookup: (t) => KW.lookup(kwIndex, t), ability: segs ? (t) => (window.TaktikRules ? window.TaktikRules.ability(t, segs) : null) : null });
 
   // 一段文字裡的 [ ]：查得到的變成連結（陣營規則頁也用）
   function kwInline(str) {

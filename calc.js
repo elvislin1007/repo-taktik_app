@@ -18,7 +18,7 @@
     '愚笨': -0.1, '好戰': -0.1, '緩慢砲塔': -0.1,
     '載具': 0, '無人機': 0, '重甲': 0, '重裝': 0,
     '先攻衝鋒': 0.1, '迅捷': 0.1, '撤退射擊': 0.1, '決鬥士': 0.1, '反制衝鋒': 0.1, '不可阻擋': 0.1,
-    '煙霧發射器': 0.1, 'ESS': 0.1, '懸浮': 0.1, '自動滅火': 0.1, '觀測': 0.1, '半履帶': 0.1,
+    '煙霧發射器': 0.1, 'ESS': 0.1, '懸浮': 0.1, '自動滅火': 0.1, '觀測': 0.1,
     '快速砲塔': 0.1, '哨兵': 0.1, '穩定作戰': 0.1, '✶精準(近戰OR射擊)': 0.1,
     '英勇': 0.2, '堅韌': 0.2, '飛行': 0.2, '懸停': 0.2, '跳躍': 0.2, '傳送': 0.2, '巡路者': 0.2,
     '滲透': 0.2, '突擊載具': 0.2, '自動操作': 0.2, '奇襲': 0.2, '護衛': 0.2, '✶精準': 0.2,
@@ -312,6 +312,7 @@
     expanded.forEach(({ tok }) => { const r = parseRule(tok); const a = algoOf(r.name); if (a && a.type === 'barrier' && r.arg != null && !barrier) { const x = dist(r.arg); if (!isNaN(x)) barrier = { tok, x, m: 1 + x / 10 }; } });
     expanded.forEach(({ tok }) => { const r = parseRule(tok); if (VISION.includes(r.name) && r.arg != null) { const d = dist(r.arg); if (!(bestVision[r.name] >= d)) bestVision[r.name] = d; } });
     const usedVision = new Set();
+    const flyHover = ['飛行', '懸停'].every((k) => expanded.some(({ tok }) => parseRule(tok).name === k)) && !!BODY_FIXED['飛行/懸停'];
     expanded.forEach(({ tok, from }) => {
       let r = parseRule(tok);
       if (EXTRA_ALIAS[r.name]) r = Object.assign({}, r, { name: EXTRA_ALIAS[r.name] });
@@ -322,11 +323,15 @@
         if (usedVision.has(r.name) || dist(r.arg) < bestVision[r.name]) { out.notes.push(`「${tok}${tag}」：同一種視覺只算最遠的 ${bestVision[r.name]}”`); return; }
         usedVision.add(r.name);
       }
-      // 載具(履帶)、載具(懸停/飛行)：括號裡的移動方式有分數就算（懸停/飛行 ＝ 飛行/懸停）
-      if (r.name === '載具' && r.arg != null) {
-        const mv = clean(r.arg);
-        const both = /懸停/.test(mv) && /飛行/.test(mv);
-        const key = both ? '飛行/懸停' : mv;
+      // 飛行、懸停兩個都有：合起來用「飛行/懸停」的分數，不是兩個相加
+      if (flyHover && (r.name === '飛行' || r.name === '懸停') && r.arg == null) {
+        if (r.name === '懸停') return;
+        mult += BODY_FIXED['飛行/懸停']; multParts.push(`飛行＋懸停 ${fmtSigned(BODY_FIXED['飛行/懸停'])}`);
+        return;
+      }
+      // 載具(履帶)、機甲(懸浮)：括號裡的移動方式有分數就算
+      if ((r.name === '載具' || r.name === '機甲') && r.arg != null) {
+        const key = clean(r.arg);
         if (key in BODY_FIXED && BODY_FIXED[key]) { mult += BODY_FIXED[key]; multParts.push(`${tok} ${fmtSigned(BODY_FIXED[key])}`); }
         else ignored.push(tok + '（類型）');
         return;
@@ -932,10 +937,9 @@
   }
   function noHold(card) {
     if (clean(card.category) === '飛行器') return '飛行器';
-    for (const t of profilesOf(card).flatMap((p) => splitList(p.keywords))) {
-      if (t === '建築' || t === '無人駕駛') return t;
-      if (/^載具\s*[(（].*(飛行|懸停)/.test(t)) return '飛行器';
-    }
+    const toks = profilesOf(card).flatMap((p) => splitList(p.keywords));
+    for (const t of toks) if (t === '建築' || t === '無人駕駛') return t;
+    if (toks.some((t) => /^(載具|機甲)/.test(t)) && toks.some((t) => /^(飛行|懸停)/.test(t))) return '飛行器';
     return null;
   }
   function unitOC(card, res) {
