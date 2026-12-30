@@ -86,14 +86,15 @@
     const r = freeRule(ar, unitOf(e.path));
     return !!r && ar.entries.find((x) => (detOf(x, ar) || {}).role !== 'ally' && freeRule(ar, unitOf(x.path)) === r) === e;
   };
+  const GENERICS = () => (window.TaktikBrowse ? window.TaktikBrowse.lists.GENERIC : []);
   // 通用子陣營（政權、戰團、蟲群…）是代號：軍表選了實際子陣營，單位就算那個子陣營
   function subOf(u, a) {
     const s = (u && u.segs[2]) || '';
-    const G = window.TaktikBrowse.lists.GENERIC;
+    const G = GENERICS();
     return a && a.subfaction && a.faction === u.segs[1] && a.series === u.segs[0] && G.includes(s) && !G.includes(a.subfaction) ? a.subfaction : s;
   }
   // 子陣營專屬單位：資料夾是實際子陣營（不是通用代號、不是陣營共用）；只有選同一個子陣營的軍表能用
-  const ownSub = (u) => { const s = (u && u.segs[2]) || ''; return s && !window.TaktikBrowse.lists.GENERIC.includes(s) ? s : ''; };
+  const ownSub = (u) => { const s = (u && u.segs[2]) || ''; return s && !GENERICS().includes(s) ? s : ''; };
   const sameFaction = (u, a) => !!u && !!a.faction && u.segs[0] === a.series && u.segs[1] === a.faction;
   const subAllowed = (u, a) => !sameFaction(u, a) || !a.subfaction || !ownSub(u) || ownSub(u) === a.subfaction;
   const whereOf = (u, a) => [u.segs[0], u.segs[1], subOf(u, a)].filter(Boolean).join(' › ');
@@ -182,12 +183,12 @@
     allyPick = false;
     touch(cur); drawArmy();
   }
-  // 子陣營清單：真正的子陣營排前面；通用代號（政權、勢力…）排後面並註明
+  // 子陣營清單：通用代號（政權、勢力…）只代表任何子陣營，不能選；自己有子陣營規則的（30K 禁軍的萬夫團）照列
   function subOptions(s, f) {
     const L = LISTS();
     if (!L || !s || !f) return [];
-    const all = L.subs(s, f);
-    return [...all.filter((x) => !L.GENERIC.includes(x)), ...all.filter((x) => L.GENERIC.includes(x))].map((x) => [x, x + (L.GENERIC.includes(x) ? '（通用）' : '')]);
+    const ruled = (x) => (window.TaktikRules ? window.TaktikRules.items() : []).some((r) => r.series === s && r.faction === f && r.subfaction === x);
+    return L.subs(s, f).filter((x) => !L.GENERIC.includes(x) || ruled(x)).map((x) => [x, x]);
   }
   // 聯軍：目前只開放同陣營、不同子陣營（通用代號不算子陣營）
   const allySubs = (a) => { const L = LISTS(); return L && a.faction ? L.subs(a.series, a.faction).filter((x) => !L.GENERIC.includes(x) && x !== a.subfaction) : []; };
@@ -237,6 +238,8 @@
       if (l.min != null && n < l.min) out.push(`${c} 至少 ${l.min} 個（目前 ${n}）`);
       if (l.max != null && n > l.max) out.push(`${c} 最多 ${l.max} 個（目前 ${n}）`);
     });
+    const subs = subOptions(a.series, a.faction);
+    if (subs.length && !subs.some(([v]) => v === a.subfaction)) out.push('還沒選子陣營');
     out.push(...detChecks(a));
     const seen = {};
     a.entries.forEach((e) => { const u = unitOf(e.path); if (isUnique(u)) seen[u.name] = (seen[u.name] || 0) + 1; });
@@ -433,7 +436,7 @@
     const subs = subOptions(a.series, a.faction);
     const row = el('div', { class: 'af-row' }, el('span', { class: 'af-fixed' }, `${a.series} › ${a.faction}`));
     if (subs.length) row.append(el('label', { class: 'af-sel' }, el('span', null, '子陣營'),
-      el('select', { 'aria-label': '子陣營', onchange: (ev) => { a.subfaction = ev.target.value; touch(a); renderFaction(); drawArmy(); } }, subs.map(([v, t]) => el('option', { value: v, selected: a.subfaction === v ? true : null }, t)))));
+      el('select', { 'aria-label': '子陣營', onchange: (ev) => { a.subfaction = ev.target.value; touch(a); renderFaction(); drawArmy(); } }, subs.some(([v]) => v === a.subfaction) ? null : el('option', { value: '' }, '選擇子陣營'), ...subs.map(([v, t]) => el('option', { value: v, selected: a.subfaction === v ? true : null }, t)))));
     const kids = [row];
     const secs = a.faction && window.TaktikMine ? window.TaktikMine.ruleSections(a, 'h5').filter((x) => x.key !== 'tactics') : [];
     if (secs.length) {
