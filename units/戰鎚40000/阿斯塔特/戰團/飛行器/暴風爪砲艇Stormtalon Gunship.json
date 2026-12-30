@@ -47,7 +47,7 @@
   ],
   "composition": [
     "1台暴風爪砲艇配備：雙聯突擊砲[前方180°]×1、重型爆彈槍[前方固定]×2",
-    "1個阿斯塔特駕駛"
+    "1個星際戰士駕駛"
   ],
   "abilities": [
     {
@@ -108,7 +108,7 @@
   "kind": "vehicle",
   "crew": [
     {
-      "name": "阿斯塔特駕駛Space Marine Pilot",
+      "name": "星際戰士駕駛Space Marine Pilot",
       "keywords": "人類帝國(40K)、阿斯塔特、戰團、組員、生物",
       "stats": {
         "M": "7",
@@ -160,7 +160,7 @@
         "value": 25.2
       },
       {
-        "label": "〔組員：阿斯塔特駕駛Space Marine Pilot〕",
+        "label": "〔組員：星際戰士駕駛Space Marine Pilot〕",
         "calc": "",
         "value": ""
       },
