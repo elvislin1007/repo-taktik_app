@@ -329,11 +329,12 @@
     if (!list.length) { box.replaceChildren(el('div', { class: 'empty' }, el('h2', null, '還沒有存好的軍表'), el('p', null, '在組軍表裡按「存到我的軍表」，就會出現在這裡。'))); return; }
     box.replaceChildren(A()._list('mine', list, (a) => {
       const total = A()._pts(a), bad = A()._checks(a).length;
-      return el('li', null, el('a', { class: 'unit-row', href: '#/mine/' + a.id },
+      return el('li', { class: 'army-li' }, el('a', { class: 'unit-row', href: '#/mine/' + a.id },
         el('div', { class: 'row-main' },
           el('div', { class: 'row-name' }, a.name || '未命名軍表'),
           el('div', { class: 'row-path' }, `${a.faction ? `${a.faction}${a.subfaction ? '・' + a.subfaction : ''}・` : ''}${a.entries.length} 個單位${a.cap ? `・上限 ${a.cap}` : ''}${bad ? `・⚠ ${bad} 個問題` : ''}`)),
-        el('div', { class: 'row-pts' }, el('span', null, fmt(total), el('small', null, 'pts')))));
+        el('div', { class: 'row-pts' }, el('span', null, fmt(total), el('small', null, 'pts')))),
+        el('div', { class: 'army-li-actions' }, el('button', { type: 'button', class: 'danger', onclick: () => { if (A().delArmy(a)) renderList(); } }, '刪除')));
     }));
   }
 
@@ -359,7 +360,8 @@
         el('div', { class: 'mine-total' }, el('b', null, fmt(total)), a.cap ? ` / ${a.cap}` : '', el('small', null, ' pts'), `・${a.entries.length} 個單位`)),
       el('div', { class: 'army-btns' },
         el('a', { class: 'btn', href: '#/army/' + a.id }, '到組軍表修改'),
-        exportBtn),
+        exportBtn,
+        el('button', { type: 'button', class: 'danger', onclick: () => { if (Ar.delArmy(a)) location.replace('#/mine'); } }, '刪除')),
       exportBox);
     const kids = [head];
     if (probs.length) kids.push(el('div', { class: 'notice army-warn' }, el('ul', null, probs.map((p) => el('li', null, p)))));

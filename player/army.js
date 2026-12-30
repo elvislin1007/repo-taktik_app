@@ -322,8 +322,13 @@
         el('div', { class: 'army-li-actions' },
           el('button', { type: 'button', onclick: () => { const c = JSON.parse(JSON.stringify(a)); c.id = newId(); c.name = (a.name || '軍表') + '（複製）'; c.mine = false; c.updatedAt = Date.now(); armies.push(c); save(); renderList(); } }, '複製'),
           a.mine ? el('button', { type: 'button', onclick: () => { a.mine = false; touch(a); renderList(); } }, '移出我的軍表') : null,
-          el('button', { type: 'button', class: 'danger', onclick: () => { if (confirm(`刪除軍表「${a.name || '未命名軍表'}」？刪除後不能復原。`)) { armies = armies.filter((x) => x !== a); save(); renderList(); } } }, '刪除')));
+          el('button', { type: 'button', class: 'danger', onclick: () => { if (delArmy(a)) renderList(); } }, '刪除')));
     }));
+  }
+  function delArmy(a) {
+    if (!confirm(`刪除軍表「${a.name || '未命名軍表'}」？刪除後不能復原。`)) return false;
+    armies = armies.filter((x) => x !== a); save();
+    return true;
   }
   // ---------- 新增軍表：分數 → 主力分隊 → 系列／陣營／子陣營 → 名稱，前一步沒完成不能填下一步 ----------
   let wiz = null;
@@ -796,7 +801,7 @@
   });
 
   window.TaktikArmy = {
-    renderList, renderArmy,
+    renderList, renderArmy, delArmy,
     get armies() { return armies; },
     count: () => armies.length,
     _spellInfo: spellInfo, _chosenSpells: chosenSpells, _pts: armyPts, _checks: checks, _opts: optsOf, _entryPts: entryPts, _unitOf: unitOf, _summary: summary, _commander: commanderOf, _subOf: subOf, _whereOf: whereOf, _subTag: subTag, _rules: armyRules, _ctx: ctxOf, _list: filteredList, _dets: detsOf, _detMax: detMax,
