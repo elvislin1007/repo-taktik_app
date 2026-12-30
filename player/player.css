@@ -223,6 +223,17 @@ body.kw-open { overflow: hidden; }
 .mine-head .mine-export button { min-height: 48px; padding: 6px 14px; border-radius: 10px; flex-direction: column; align-items: flex-start; justify-content: center; background: var(--bg); font-weight: 700; }
 .mine-export small { color: var(--muted); font-size: 13px; font-weight: 400; }
 
+.wz-more { display: flex; flex-direction: column; gap: 10px; }
+.wz-more p { margin: 0; }
+.wz-det { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; }
+.wz-det-row { display: flex; align-items: center; gap: 8px; }
+.wz-det-row b { white-space: nowrap; }
+.wz-det-row select { flex: 1; min-width: 0; min-height: 40px; }
+.wz-det-add { display: flex; gap: 8px; flex-wrap: wrap; }
+.wz-det-row button, .wz-det-add button { min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 14px; }
+.wz-det-row .danger { color: var(--err); }
+.wz-det-add button:disabled { opacity: .45; }
+
 /* ---------- 組軍表 ---------- */
 .army-li { display: flex; flex-direction: column; gap: 6px; }
 .army-li-actions { display: flex; gap: 8px; justify-content: flex-end; }

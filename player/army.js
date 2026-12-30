@@ -330,15 +330,23 @@
     armies = armies.filter((x) => x !== a); save();
     return true;
   }
-  // ---------- 新增軍表：分數 → 主力分隊 → 系列／陣營／子陣營 → 名稱，前一步沒完成不能填下一步 ----------
+  // ---------- 新增軍表：分數 → 主力分隊 → 系列／陣營／子陣營 → 其他分隊 → 名稱，前一步沒完成不能填下一步 ----------
   let wiz = null;
   const range = ([a, b]) => (a === b ? `${a}` : `${a}–${b}`);
+  // 附加／聯軍分隊：超過分隊上限的拿掉，聯軍子陣營不合用就清空
+  function wizMore() {
+    const subs = allySubs(wiz);
+    wiz.more = (wiz.more || []).filter((d) => d.role !== 'ally' || subs.length).slice(0, wiz.cap > 0 ? detMax({ cap: wiz.cap }) - 1 : 0);
+    wiz.more.forEach((d) => { if (d.role === 'ally' && !subs.includes(d.subfaction)) d.subfaction = ''; });
+    return wiz.more;
+  }
   function wizStep() {
     if (!(wiz.cap > 0)) return 1;
     if (!wiz.type) return 2;
     if (!wiz.series || !wiz.faction || (subOptions(wiz.series, wiz.faction).length && !wiz.subfaction)) return 3;
-    if (!text(wiz.name)) return 4;
-    return 5;
+    if (wizMore().some((d) => d.role === 'ally' && !d.subfaction)) return 4;
+    if (!text(wiz.name)) return 5;
+    return 6;
   }
   function drawWizard() {
     const box = $('army-wizard'), L = LISTS();
@@ -348,29 +356,48 @@
     const sets = [];
     const step = (n, title, ...kids) => { const f = el('fieldset', { class: 'wz-step' }, el('legend', null, `${n}. ${title}`), ...kids); sets.push(f); return f; };
     const make = el('button', { type: 'button', class: 'primary', onclick: () => {
-      if (wizStep() < 5) return;
-      const a = { id: newId(), name: text(wiz.name), cap: wiz.cap, limits: {}, series: wiz.series, faction: wiz.faction, subfaction: wiz.subfaction || '', dets: [{ id: newId(), role: 'main', type: wiz.type }], entries: [], createdAt: Date.now(), updatedAt: Date.now() };
+      if (wizStep() < 6) return;
+      const a = { id: newId(), name: text(wiz.name), cap: wiz.cap, limits: {}, series: wiz.series, faction: wiz.faction, subfaction: wiz.subfaction || '', dets: [{ id: newId(), role: 'main', type: wiz.type }, ...wizMore().map((d) => ({ id: newId(), ...d }))], entries: [], createdAt: Date.now(), updatedAt: Date.now() };
       wiz = null; armies.push(a); save();
       P.go('#/army/' + a.id);
     } }, '建立軍表');
-    const lock = () => { const s = wizStep(); sets.forEach((f, i) => { f.disabled = i + 1 > s; }); make.disabled = s < 5; };
+    const lock = () => { const s = wizStep(); sets.forEach((f, i) => { f.disabled = i + 1 > s; }); make.disabled = s < 6; };
     const select = (label, val, list, none, set) => el('label', { class: 'wz-sel' }, el('span', null, label), el('select', { 'aria-label': label, onchange: (ev) => { set(ev.target.value); drawWizard(); } }, el('option', { value: '' }, none), ...list.map(([v, t]) => el('option', { value: v, selected: v === val ? true : null }, t))));
     const same = (x) => [x, x];
     const cnt = el('p', { class: 'af-hint' });
     const showMax = () => { cnt.textContent = wiz.cap > 0 ? `最多 ${detMax({ cap: wiz.cap })} 個分隊` : ''; };
-    const capIn = el('input', { type: 'number', inputmode: 'numeric', min: '1', step: '50', 'aria-label': '分數上限', placeholder: '輸入分數', value: wiz.cap || null, oninput: (ev) => { const n = parseInt(ev.target.value, 10); wiz.cap = n > 0 ? n : null; showMax(); lock(); } });
+    const capIn = el('input', { type: 'number', inputmode: 'numeric', min: '1', step: '50', 'aria-label': '分數上限', placeholder: '輸入分數', value: wiz.cap || null, oninput: (ev) => { const n = parseInt(ev.target.value, 10); wiz.cap = n > 0 ? n : null; box.querySelectorAll('.wz-caps button').forEach((b) => b.classList.toggle('on', b.textContent === String(wiz.cap))); showMax(); drawMore(); lock(); } });
+    const slotHint = (slots, tac) => el('p', { class: 'af-hint' }, Object.entries(slots).map(([c, r]) => `${c} ${range(r)}`).join('、') + (tac ? `。戰術技能 +${tac}` : ''));
+    const more = el('div', { class: 'wz-more' });
+    function drawMore() {
+      const list = wizMore(), max = wiz.cap > 0 ? detMax({ cap: wiz.cap }) : 1, full = list.length + 1 >= max, allies = allySubs(wiz), hasAlly = list.some((d) => d.role === 'ally');
+      const redo = () => { drawMore(); lock(); };
+      const pick = (label, val, opts, none, set) => el('select', { 'aria-label': label, onchange: (ev) => { set(ev.target.value); redo(); } }, none ? el('option', { value: '' }, none) : null, ...opts.map(([v, n]) => el('option', { value: v, selected: v === val ? true : null }, n)));
+      more.replaceChildren(
+        el('p', { class: 'af-hint' }, max === 1 ? '這個分數只能有主力分隊' : `分隊 ${list.length + 1} / ${max}`),
+        ...list.map((d, i) => el('div', { class: 'wz-det' }, el('div', { class: 'wz-det-row' }, el('b', null, `${DET_ROLE[d.role]}分隊`),
+          d.role === 'ally' ? pick('聯軍子陣營', d.subfaction, allies.map((x) => [x, x]), '選擇子陣營', (v) => { d.subfaction = v; }) : pick('附加分隊種類', d.type, Object.entries(DET_TYPES).map(([k, x]) => [k, x.name]), null, (v) => { d.type = v; }),
+          el('button', { type: 'button', class: 'danger', onclick: () => { wiz.more.splice(i, 1); redo(); } }, '移除')),
+          slotHint(d.role === 'ally' ? ALLY_SLOTS : DET_TYPES[d.type].slots))),
+        max === 1 ? '' : el('div', { class: 'wz-det-add' },
+          el('button', { type: 'button', disabled: full ? true : null, onclick: () => { wiz.more.push({ role: 'extra', type: 'patrol' }); redo(); } }, '＋ 附加分隊'),
+          el('button', { type: 'button', disabled: full || hasAlly || !allies.length ? true : null, onclick: () => { wiz.more.push({ role: 'ally', type: 'patrol', subfaction: '' }); redo(); } }, '＋ 聯軍分隊')),
+        max > 1 && wiz.faction && !allies.length ? el('p', { class: 'af-hint' }, `${wiz.faction}沒有其他子陣營，不能使用聯軍分隊`) : '');
+    }
     showMax();
     const t = DET_TYPES[wiz.type];
     const subs = subOptions(wiz.series, wiz.faction);
     box.replaceChildren(el('div', { class: 'wz-head' }, el('h3', null, '新增軍表'), el('button', { type: 'button', onclick: () => { wiz = null; drawWizard(); } }, '取消')),
       step(1, '分數上限', el('div', { class: 'wz-caps' }, [2500, 5000, 7500, 10000].map((n) => el('button', { type: 'button', class: wiz.cap === n ? 'on' : null, onclick: () => { wiz.cap = n; drawWizard(); } }, String(n))), capIn), cnt),
       step(2, '主力分隊', select('分隊', wiz.type, Object.entries(DET_TYPES).map(([k, x]) => [k, x.name]), '選擇分隊', (v) => { wiz.type = v; }),
-        t ? el('p', { class: 'af-hint' }, Object.entries(t.slots).map(([c, r]) => `${c} ${range(r)}`).join('、') + (t.tac ? `。戰術技能 +${t.tac}` : '')) : null),
+        t ? slotHint(t.slots, t.tac) : null),
       step(3, '陣營', select('系列', wiz.series, L.seriesList().map(same), '選擇系列', (v) => { wiz.series = v; wiz.faction = ''; wiz.subfaction = ''; }),
         wiz.series ? select('陣營', wiz.faction, L.factionList(wiz.series).map(same), '選擇陣營', (v) => { wiz.faction = v; wiz.subfaction = ''; }) : null,
         subs.length ? select('子陣營', wiz.subfaction, subs, '選擇子陣營', (v) => { wiz.subfaction = v; }) : null),
-      step(4, '軍表名稱', el('input', { type: 'text', 'aria-label': '軍表名稱', placeholder: '輸入名稱', autocomplete: 'off', value: wiz.name || null, oninput: (ev) => { wiz.name = ev.target.value; lock(); } })),
+      step(4, '其他分隊', more),
+      step(5, '軍表名稱', el('input', { type: 'text', 'aria-label': '軍表名稱', placeholder: '輸入名稱', autocomplete: 'off', value: wiz.name || null, oninput: (ev) => { wiz.name = ev.target.value; lock(); } })),
       make);
+    drawMore();
     lock();
   }
   $('army-new').addEventListener('click', () => { wiz = {}; drawWizard(); });
