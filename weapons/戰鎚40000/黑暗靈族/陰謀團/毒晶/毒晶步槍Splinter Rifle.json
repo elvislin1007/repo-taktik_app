@@ -1,11 +1,11 @@
 {
   "type": "ranged",
   "name": "毒晶步槍Splinter Rifle",
-  "rules": "生物剋星(4+)、毒(1)",
+  "rules": "生物剋星(4+)、毒(1)、速射",
   "RNG": "24",
   "STR": "5",
   "D": "1",
-  "AS": "1",
+  "AS": "1/2",
   "RL": "-",
   "series": "戰鎚40000",
   "faction": "黑暗靈族",

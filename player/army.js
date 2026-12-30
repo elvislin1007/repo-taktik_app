@@ -140,7 +140,9 @@
   // 這個分隊用的陣營：聯軍用自己的，其他跟軍表一樣
   const detCtx = (d, a) => (d && d.role === 'ally' ? { series: a.series, faction: a.faction, subfaction: d.subfaction || '', ally: true } : a);
   const ctxOf = (e, a) => (a ? detCtx(detOf(e, a), a) : a);
-  const slotLimit = (d, c, list, a) => (c === '召喚' ? [0, null] : c === '專用運輸' ? [0, detEntries(d, a).filter((e) => isInfantry(unitOf(e.path))).length] : detSlots(d)[c] || [0, 0]);
+  // 能力寫明「不佔專用運輸的數量」的（SOEIV）不算進上限
+  const freeRide = (e) => { const u = unitOf(e.path); return !!u && (u.data.abilities || []).some((x) => /不佔專用運輸的數量/.test(x.text || '')); };
+  const slotLimit = (d, c, list, a) => (c === '召喚' ? [0, null] : c === '專用運輸' ? [0, detEntries(d, a).filter((e) => isInfantry(unitOf(e.path))).length + list.filter(freeRide).length] : detSlots(d)[c] || [0, 0]);
   function detCats(d, a) {
     const groups = {};
     detEntries(d, a).forEach((e) => { const u = unitOf(e.path); const c = (u && u.category) || '未分類'; (groups[c] = groups[c] || []).push(e); });
@@ -217,8 +219,8 @@
     return el('div', { class: 'det-head' }, el('div', { class: 'det-title' }, el('h3', null, `${DET_ROLE[d.role]}分隊`), el('span', null, fmt(pts), el('small', null, ' pts'))), row);
   }
 
-  // 指揮官：軍表裡選一個 HQ（或有領導的領主級）當指揮官（只有 1 個就是它）；只有指揮官的 (Cmd.) 能力有效；使用分隊時要在主力分隊
-  const isHQ = (u) => !!u && (u.category === 'HQ' || (u.category === '領主級' && CARD.normalize(u.data).profiles.some((p) => /領導\s*[(（]/.test(p.keywords || ''))));
+  // 指揮官：軍表裡選一個 HQ 或領主級（要有[領導]的[人物]）當指揮官（只有 1 個就是它）；只有指揮官的 (Cmd.) 能力有效；使用分隊時要在主力分隊
+  const isHQ = (u) => !!u && ['HQ', '領主級'].includes(u.category) && CARD.normalize(u.data).profiles.some((p) => /領導\s*[(（]/.test(p.keywords || '') && /(^|、)\s*人物/.test(p.keywords || ''));
   const canCmd = (e, a) => isHQ(unitOf(e.path)) && (!detsOf(a).length || detOf(e, a) === mainDet(a));
   function commanderOf(a) {
     const hqs = a.entries.filter((e) => canCmd(e, a));
