@@ -7,7 +7,7 @@
       "faction": "星際戰士",
       "subfaction": "",
       "name": "星際戰士Space Marines",
-      "intro": "",
+      "intro": "#戰團\n[戰團]：此關鍵字可以替換成任何玩家所選擇的戰團，選擇後可以使用該戰團的獨特能力、單位、升級和戰術。\n・極限戰士Ultramarines\n・鋼鐵之手Iron Hands",
       "abilities": [
         {
           "name": "爆彈訓練Bolter Discipline",
@@ -162,7 +162,7 @@
       "faction": "星際戰士",
       "subfaction": "",
       "name": "阿斯塔特軍團(30K)Legiones Astartes(30K)",
-      "intro": "",
+      "intro": "#軍團\n[軍團]：此關鍵字可以替換成任何玩家所選擇的軍團，選擇後可以使用該軍團的獨特能力、單位、升級和戰術。\n・黑暗天使Dark Angels\n・鋼鐵勇士Iron Warriors\n・荷魯斯之子Sons of Horus\n・懷言者Word Bearers",
       "abilities": [
         {
           "name": "爆彈訓練Bolter Discipline",
@@ -358,7 +358,7 @@
       "faction": "禁軍",
       "subfaction": "",
       "name": "禁軍Adeptus Custodes",
-      "intro": "",
+      "intro": "#盾衛團\n[盾衛團]：此關鍵字可以替換成任何玩家所選擇的盾衛團，選擇後可以使用該盾衛團的獨特能力、單位、升級和戰術。\n・懼懲軍Dread Host",
       "abilities": [
         {
           "name": "帝皇之聲The Voice of the Emperor",
@@ -490,7 +490,7 @@
       "faction": "黑暗靈族",
       "subfaction": "",
       "name": "黑暗靈族Drukhari",
-      "intro": "",
+      "intro": "#陰謀團\n[陰謀團]：此關鍵字可以替換成任何玩家所選擇的陰謀團，選擇後可以使用該陰謀團的獨特能力、單位、升級和戰術。",
       "abilities": [
         {
           "name": "痛苦之力Power From Pain",
@@ -513,7 +513,7 @@
       "faction": "太空死靈",
       "subfaction": "",
       "name": "太空死靈Necrons",
-      "intro": "",
+      "intro": "#王朝\n[王朝]：此關鍵字可以替換成任何玩家所選擇的王朝，選擇後可以使用該王朝的獨特能力、單位、升級和戰術。\n・薩雷赫Szarekhan",
       "abilities": [
         {
           "name": "指揮協定Command Protocols",
@@ -784,7 +784,7 @@
       "faction": "人族",
       "subfaction": "",
       "name": "人族Terran",
-      "intro": "",
+      "intro": "#勢力\n[勢力]：此關鍵字可以替換成任何玩家所選擇的勢力，選擇後可以使用該勢力的獨特能力、單位、升級和戰術。\n・雷諾遊騎兵Raynor's Raiders",
       "abilities": [
         {
           "name": "陣地防禦Positional Defense",
@@ -889,7 +889,7 @@
       "faction": "蟲族",
       "subfaction": "",
       "name": "蟲族Zerg",
-      "intro": "",
+      "intro": "#蟲群\n[蟲群]：此關鍵字可以替換成任何玩家所選擇的蟲群，選擇後可以使用該蟲群的獨特能力、單位、升級和戰術。\n・凱利根蟲群Kerrigan's Swarm",
       "abilities": [
         {
           "name": "蟲群本能Brood Instinct",
