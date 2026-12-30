@@ -115,7 +115,7 @@
     if (!it) { body.replaceChildren(el('p', { class: 'empty' }, items().length ? '這筆規則不在資料庫裡（可能被改名或刪除）。' : '讀取中…')); $('rule-path').textContent = ''; return; }
     $('rule-path').textContent = it.faction ? [it.series || '所有系列', it.faction, it.subfaction || '陣營共用'].join(' › ') : it.series ? `${it.series} › 所有陣營共用` : '所有系列、所有陣營共用';
     const kids = [el('h3', { class: 'ar-name' }, it.name)];
-    if (text(it.intro)) kids.push(el('div', { class: 'ar-intro kws-body' }, rich(it.intro)));
+    if (introOf(it)) kids.push(el('div', { class: 'ar-intro kws-body' }, rich(introOf(it))));
     if ((it.abilities || []).length) {
       kids.push(el('h4', { class: 'ar-sec' }, '能力 Abilities'));
       it.abilities.forEach((a) => kids.push(el('section', { class: 'ar-abil kws-body' }, el('h5', null, a.name), rich(a.text))));
@@ -137,6 +137,24 @@
     return items().filter((x) => (!x.faction && (!x.series || x.series === s)) || x.faction === f && (!x.series || x.series === s) && (!x.subfaction || x.subfaction === sf))
       .sort((a, b) => (a.faction ? 1 : 0) - (b.faction ? 1 : 0) || (a.subfaction ? 1 : 0) - (b.subfaction ? 1 : 0));
   }
+  // 陣營說明：通用子陣營（戰團、政權…）那段自動補上還沒寫到的子陣營；整段都沒寫就自動產生
+  function introOf(r) {
+    const s = text(r.intro), L = window.TaktikBrowse && window.TaktikBrowse.lists;
+    if (!L || !r.faction || r.subfaction) return s;
+    const all = L.subs(r.series, r.faction);
+    const ruleOf = (x) => items().find((i) => i.series === r.series && i.faction === r.faction && i.subfaction === x);
+    const g = all.find((x) => L.GENERIC.includes(x) && !ruleOf(x));
+    if (!g) return s;
+    const lines = s ? s.split('\n') : [];
+    let i = lines.findIndex((x) => x.replace(/[\[\]]/g, '').startsWith(`${g}：`));
+    if (i < 0) { lines.unshift(`#${g}`, `[${g}]：此關鍵字可以替換成任何玩家所選擇的${g}，選擇後可以使用該${g}的獨特能力、單位、升級和戰術。`); i = 1; }
+    let end = lines.findIndex((x, k) => k > i && x.startsWith('#'));
+    if (end < 0) end = lines.length;
+    const listed = lines.slice(i + 1, end).join('\n');
+    const add = all.filter((x) => !L.GENERIC.includes(x) && !listed.includes(x)).map((x) => '・' + text((ruleOf(x) || {}).name || x));
+    lines.splice(end, 0, ...add);
+    return lines.join('\n');
+  }
   // 資料卡能力欄的名稱 → 能力（id：ab:規則:第幾個），同名時先用自己子陣營的
   const abilityItem = (r, i) => { const a = r.abilities[i], m = text(a.name).match(/^([^A-Za-z]*[^A-Za-z\s])\s*([A-Za-z].*)$/); return { id: `ab:${r.id}:${i}`, name: m ? m[1] : text(a.name), en: m ? m[2] : '', text: a.text, rich }; };
   function ability(name, segs) {
@@ -156,5 +174,5 @@
     history.replaceState(null, '', '#/rules' + (q.trim() ? '?q=' + encodeURIComponent(q.trim()) : ''));
     renderList(q);
   });
-  window.TaktikRules = { rich, tacticCard, items, label, load, renderList, renderRule, forUnit, ability, abilityById, count: () => items().length, tacticCount: () => items().reduce((n, x) => n + (x.tactics || []).length, 0), factions: () => groups() };
+  window.TaktikRules = { rich, introOf, tacticCard, items, label, load, renderList, renderRule, forUnit, ability, abilityById, count: () => items().length, tacticCount: () => items().reduce((n, x) => n + (x.tactics || []).length, 0), factions: () => groups() };
 })();

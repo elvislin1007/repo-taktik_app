@@ -249,7 +249,7 @@
   function ruleSections(a, Tag) {
     const AR = window.TaktikRules;
     const rs = A()._rules(a);
-    const abil = (r) => !(r.abilities || []).length ? [] : [text(r.intro) ? el('div', { class: 'ar-intro kws-body' }, AR.rich(r.intro)) : null,
+    const abil = (r) => !(r.abilities || []).length ? [] : [AR.introOf(r) ? el('div', { class: 'ar-intro kws-body' }, AR.rich(AR.introOf(r))) : null,
       ...(r.abilities || []).map((x) => el('section', { class: 'ar-abil kws-body' }, el('h5', null, x.name), AR.rich(x.text)))].filter(Boolean);
     const out = [];
     const block = (key, title, list) => {
