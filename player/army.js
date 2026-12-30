@@ -142,7 +142,10 @@
   const ctxOf = (e, a) => (a ? detCtx(detOf(e, a), a) : a);
   // 能力寫明「不佔專用運輸的數量」的（SOEIV）不算進上限
   const freeRide = (e) => { const u = unitOf(e.path); return !!u && (u.data.abilities || []).some((x) => /不佔專用運輸的數量/.test(x.text || '')); };
-  const slotLimit = (d, c, list, a) => (c === '召喚' ? [0, null] : c === '專用運輸' ? [0, detEntries(d, a).filter((e) => isInfantry(unitOf(e.path))).length + list.filter(freeRide).length] : detSlots(d)[c] || [0, 0]);
+  // 一人軍隊（士官長）：分隊裡有寫明「滿足[巡邏]分隊的最少單位數量」的單位，巡邏分隊就沒有最少數量
+  const oneMan = (d, a) => d.type === 'patrol' && detEntries(d, a).some((e) => { const u = unitOf(e.path); return !!u && (u.data.abilities || []).some((x) => /滿足\[巡邏\]分隊的最少單位數量/.test(x.text || '')); });
+  const slotLimit = (d, c, list, a) => { const [mn, mx] = slotRange(d, c, list, a); return [mn && oneMan(d, a) ? 0 : mn, mx]; };
+  const slotRange = (d, c, list, a) => (c === '召喚' ? [0, null] : c === '專用運輸' ? [0, detEntries(d, a).filter((e) => isInfantry(unitOf(e.path))).length + list.filter(freeRide).length] : detSlots(d)[c] || [0, 0]);
   function detCats(d, a) {
     const groups = {};
     detEntries(d, a).forEach((e) => { const u = unitOf(e.path); const c = (u && u.category) || '未分類'; (groups[c] = groups[c] || []).push(e); });
