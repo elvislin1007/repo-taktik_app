@@ -225,7 +225,7 @@
     {
       "type": "shield",
       "name": "聖物盾Relic Shield",
-      "rules": "能量力場、法術抗性(1)、重裝、盾牆",
+      "rules": "能量力場、法術抗性(1)、盾牆",
       "RNG": "CC1",
       "STR": "+8",
       "D": "1",
