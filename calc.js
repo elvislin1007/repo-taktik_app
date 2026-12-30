@@ -330,7 +330,7 @@
         return;
       }
       // 載具(履帶)、機甲(懸浮)：括號裡的移動方式有分數就算
-      if ((r.name === '載具' || r.name === '機甲') && r.arg != null) {
+      if (['載具', '機甲', '巨獸'].includes(r.name) && r.arg != null) {
         const key = clean(r.arg);
         if (key in BODY_FIXED && BODY_FIXED[key]) { mult += BODY_FIXED[key]; multParts.push(`${tok} ${fmtSigned(BODY_FIXED[key])}`); }
         else ignored.push(tok + '（類型）');
