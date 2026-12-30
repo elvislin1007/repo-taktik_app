@@ -20,10 +20,10 @@
     '先攻衝鋒': 0.1, '迅捷': 0.1, '撤退射擊': 0.1, '決鬥士': 0.1, '反制衝鋒': 0.1, '不可阻擋': 0.1,
     '煙霧發射器': 0.1, 'ESS': 0.1, '懸浮': 0.1, '自動滅火': 0.1, '觀測': 0.1,
     '快速砲塔': 0.1, '哨兵': 0.1, '穩定作戰': 0.1, '✶精準(近戰OR射擊)': 0.1,
-    '英勇': 0.2, '堅韌': 0.2, '飛行': 0.2, '懸停': 0.2, '跳躍': 0.2, '傳送': 0.2, '巡路者': 0.2,
+    '英勇': 0.2, '堅韌': 0.2, '飛行': 0.2, '跳躍': 0.2, '傳送': 0.2, '巡路者': 0.2,
     '滲透': 0.2, '突擊載具': 0.2, '自動操作': 0.2, '奇襲': 0.2, '護衛': 0.2, '✶精準': 0.2,
     '精準(近戰OR射擊)': 0.2, '仇恨': 0.2,
-    '飛行/懸停': 0.3, '夜視': 0.3, '躲藏': 0.3, '無懼': 0.3, '閃避專精': 0.3, '精準': 0.3,
+    '飛行器': 0.3, '夜視': 0.3, '躲藏': 0.3, '無懼': 0.3, '閃避專精': 0.3, '精準': 0.3,
     '永恆戰士': 0.5, '小目標': 0.5, '超重型': 0.5,
   };
   // 帶名詞 X、固定分數
@@ -39,7 +39,7 @@
   const BIG_RES = ['法術', '能量'];
 
   // ---------- 04 額外加成（加） ----------
-  const INDEPENDENT_KEYS = ['人物', '載具', '機甲', '巨獸'];
+  const INDEPENDENT_KEYS = ['人物', '載具', '飛行器', '機甲', '巨獸'];
   // 12 單位類型：不計分
   const TYPE_KEYS = ['生物', '步兵', '戰線', '組員', '人物', '載具', '機甲', '巨獸', '火砲'];
   // 12 複合關鍵字：預設值；編輯器讀到關鍵字資料庫後用 setCompound() 換成資料庫裡的（includes 有填的那些）
@@ -273,6 +273,7 @@
 
     let hpV = get('HP');
     let mV = get('M');
+    if (splitList(card.keywords).includes('飛行器') && /\//.test(st.M)) mV = firstNum(String(st.M).split('/')[1]); // 飛行器的 M 寫「懸停/高速」，用高速算
     if (isDash(st.HP)) hpV = 1;
     if (isDash(st.M)) mV = 0;
     const hpM = 1 + (hpV - 1) * 0.3;
@@ -312,7 +313,6 @@
     expanded.forEach(({ tok }) => { const r = parseRule(tok); const a = algoOf(r.name); if (a && a.type === 'barrier' && r.arg != null && !barrier) { const x = dist(r.arg); if (!isNaN(x)) barrier = { tok, x, m: 1 + x / 10 }; } });
     expanded.forEach(({ tok }) => { const r = parseRule(tok); if (VISION.includes(r.name) && r.arg != null) { const d = dist(r.arg); if (!(bestVision[r.name] >= d)) bestVision[r.name] = d; } });
     const usedVision = new Set();
-    const flyHover = ['飛行', '懸停'].every((k) => expanded.some(({ tok }) => parseRule(tok).name === k)) && !!BODY_FIXED['飛行/懸停'];
     expanded.forEach(({ tok, from }) => {
       let r = parseRule(tok);
       if (EXTRA_ALIAS[r.name]) r = Object.assign({}, r, { name: EXTRA_ALIAS[r.name] });
@@ -322,12 +322,6 @@
       if (VISION.includes(r.name) && r.arg != null) {
         if (usedVision.has(r.name) || dist(r.arg) < bestVision[r.name]) { out.notes.push(`「${tok}${tag}」：同一種視覺只算最遠的 ${bestVision[r.name]}”`); return; }
         usedVision.add(r.name);
-      }
-      // 飛行、懸停兩個都有：合起來用「飛行/懸停」的分數，不是兩個相加
-      if (flyHover && (r.name === '飛行' || r.name === '懸停') && r.arg == null) {
-        if (r.name === '懸停') return;
-        mult += BODY_FIXED['飛行/懸停']; multParts.push(`飛行＋懸停 ${fmtSigned(BODY_FIXED['飛行/懸停'])}`);
-        return;
       }
       // 載具(履帶)、機甲(懸浮)：括號裡的移動方式有分數就算
       if (['載具', '機甲', '巨獸', '摩托'].includes(r.name) && r.arg != null) {
@@ -939,7 +933,8 @@
     if (clean(card.category) === '飛行器') return '飛行器';
     const toks = profilesOf(card).flatMap((p) => splitList(p.keywords));
     for (const t of toks) if (t === '建築' || t === '無人駕駛') return t;
-    if (toks.some((t) => /^(載具|機甲)/.test(t)) && toks.some((t) => /^(飛行|懸停)/.test(t))) return '飛行器';
+    if (toks.includes('飛行器')) return '飛行器';
+    if (profilesOf(card).every((p) => splitList(p.keywords).includes('飛行') && !/\//.test((p.stats || {}).M))) return '一直在空中的單位'; // 只有一個 M
     return null;
   }
   function unitOC(card, res) {
