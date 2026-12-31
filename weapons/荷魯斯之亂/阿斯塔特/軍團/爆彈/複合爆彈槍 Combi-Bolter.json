@@ -1,6 +1,6 @@
 {
   "type": "ranged",
-  "name": "組合爆彈槍 Combi-Bolter",
+  "name": "複合爆彈槍 Combi-Bolter",
   "rules": "速射",
   "RNG": "24",
   "STR": "8",

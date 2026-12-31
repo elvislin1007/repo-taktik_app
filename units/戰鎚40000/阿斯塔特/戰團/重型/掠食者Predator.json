@@ -79,6 +79,26 @@
       "D": "4",
       "AS": "2",
       "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "風暴爆彈槍Storm Bolter",
+      "rules": "爆彈、速射",
+      "RNG": "24",
+      "STR": "8",
+      "D": "1",
+      "AS": "2/4",
+      "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "獵殺者導彈Hunter-Killer Missile",
+      "rules": "重型、智能導彈(1)、HEAT(3”)、曲射、一次性",
+      "RNG": "36(12-48)",
+      "STR": "17/6",
+      "D": "3/1",
+      "AS": "1",
+      "RL": "-"
     }
   ],
   "options": [
@@ -108,13 +128,13 @@
       "sub": false
     },
     {
-      "text": "狂風爆彈槍(頂掛)",
-      "pts": "50pts",
+      "text": "風暴爆彈槍(頂掛)",
+      "pts": "35pts",
       "sub": true
     },
     {
       "text": "獵殺者導彈",
-      "pts": "100pts",
+      "pts": "40pts",
       "sub": true
     }
   ],

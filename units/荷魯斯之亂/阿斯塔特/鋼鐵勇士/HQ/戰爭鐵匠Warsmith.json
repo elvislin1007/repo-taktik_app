@@ -25,7 +25,7 @@
     }
   ],
   "composition": [
-    "1個戰爭鐵匠配備：組合爆彈槍、動力錘、伺服臂"
+    "1個戰爭鐵匠配備：複合爆彈槍、動力錘、伺服臂"
   ],
   "abilities": [
     {
@@ -44,7 +44,7 @@
   "weapons": [
     {
       "type": "ranged",
-      "name": "組合爆彈槍 Combi-Bolter",
+      "name": "複合爆彈槍 Combi-Bolter",
       "rules": "速射",
       "RNG": "24",
       "STR": "8",
@@ -77,7 +77,7 @@
   "optionWeapons": [
     {
       "type": "ranged",
-      "name": "組合重力槍Combi-Grav",
+      "name": "複合重力槍Combi-Grav",
       "rules": "",
       "RNG": "",
       "STR": "",
@@ -122,7 +122,7 @@
     "total": 1085,
     "steps": [
       {
-        "label": "武器：組合爆彈槍 Combi-Bolter",
+        "label": "武器：複合爆彈槍 Combi-Bolter",
         "calc": "RNG 24、STR 8、D 1、AS 3 × 0.8、無須裝填 ×1；規則 速射 −0.1",
         "value": ""
       },
@@ -193,7 +193,7 @@
       },
       {
         "label": "1個戰爭鐵匠",
-        "calc": "本體 327.6 + 額外 205.8 + 武器（組合爆彈槍 30、動力錘 60、伺服臂 160）= 783.4 → 785；× 1",
+        "calc": "本體 327.6 + 額外 205.8 + 武器（複合爆彈槍 30、動力錘 60、伺服臂 160）= 783.4 → 785；× 1",
         "value": 785
       },
       {

@@ -72,7 +72,18 @@
       "savedAt": "2026-11-24T12:00:00.000Z"
     }
   ],
-  "optionWeapons": [],
+  "optionWeapons": [
+    {
+      "type": "ranged",
+      "name": "獵殺者導彈Hunter-Killer Missile",
+      "rules": "重型、智能導彈(1)、HEAT(3”)、曲射、一次性",
+      "RNG": "36(12-48)",
+      "STR": "17/6",
+      "D": "3/1",
+      "AS": "1",
+      "RL": "-"
+    }
+  ],
   "options": [
     {
       "text": "任意模型可以將[重型爆彈槍(車體前方90°)×2]替換成以下選項：",
@@ -120,12 +131,12 @@
       "sub": false
     },
     {
-      "text": "組合爆彈槍(外掛)",
+      "text": "複合爆彈槍(外掛)",
       "pts": "30pts",
       "sub": true
     },
     {
-      "text": "組合武器(外掛)",
+      "text": "複合武器(外掛)",
       "pts": "100pts",
       "sub": true
     },
@@ -141,7 +152,7 @@
     },
     {
       "text": "獵殺者導彈(車體前方45°)",
-      "pts": "50pts",
+      "pts": "30pts",
       "sub": true
     },
     {

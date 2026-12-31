@@ -1,0 +1,15 @@
+{
+  "type": "ranged",
+  "name": "獵殺者導彈Hunter-Killer Missile",
+  "rules": "重型、智能導彈(1)、HEAT(3”)、曲射、一次性",
+  "RNG": "36(12-48)",
+  "STR": "17/6",
+  "D": "3/1",
+  "AS": "1",
+  "RL": "-",
+  "series": "戰鎚40000",
+  "faction": "阿斯塔特",
+  "subfaction": "戰團",
+  "category": "導彈",
+  "savedAt": "2026-11-24T12:00:00.000Z"
+}
