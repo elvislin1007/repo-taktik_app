@@ -84,6 +84,16 @@
       "D": "1",
       "AS": "+0",
       "RL": "-"
+    },
+    {
+      "type": "ranged",
+      "name": "E-60R導彈發射器E-60R Missile Launcher",
+      "rules": "智能導彈(1)、HEAT(3”)、防空、重型",
+      "RNG": "48",
+      "STR": "14/6",
+      "D": "3/1",
+      "AS": "1",
+      "RL": "1"
     }
   ],
   "options": [
@@ -119,7 +129,7 @@
     },
     {
       "text": "E-60R導彈發射器",
-      "pts": "100pts",
+      "pts": "每個125pts",
       "sub": true
     }
   ],
