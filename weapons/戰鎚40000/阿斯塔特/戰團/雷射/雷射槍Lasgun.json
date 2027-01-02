@@ -1,7 +1,7 @@
 {
   "type": "ranged",
   "name": "雷射槍Lasgun",
-  "rules": "速射",
+  "rules": "速射、能量",
   "RNG": "24",
   "STR": "6",
   "D": "1",
